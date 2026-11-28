@@ -200,6 +200,71 @@
 - 5 кликов на 1 467 показов это 1.1 недобранного клика, шум. Страница молодая (247 дней), но объём мал
 - Менять сниппет на выборке 279 показов нельзя
 
-### Чего не хватает для остальных одиннадцати
+### Двенадцать оставшихся выгрузок получены 28.11.2026
 
-Нужны постраничные выгрузки «Запросы» для: `top-dashboard-design-examples-ideas`, `chip-ui-design`, `input-ui-design`, `badge-ui-design`, `breadcrumbs-ui-design`, `button-ui-design`, `tooltip-ui-design`, `avatar-ui-design`, `toggle-switch-ui-design`, `pricing-ui-design`, `strikethrough-text-deserves-more-love-in-ui`, `slider-ui-design`. Инструкция лежит в [`gsc-export-instructions.md`](plans/ctr-refresh/gsc-export-instructions.md).
+Файлы `(18)`–`(29)`. Все 15 «мягких» страниц разобраны. Ниже честный недобор: показы по «человеческим» запросам минус склейки, при медиане группы.
+
+| Страница | Покрытие | Человеч. показы | CTR | Честный недобор | Тип |
+|---|---|---|---|---|---|
+| `top-dashboard-design-examples-ideas` | 56.4% | 10 675 | 0.09% | 50.8 | A |
+| `toggle-switch-ui-design` | 39.8% | 7 981 | 0.16% | 29.3 | A |
+| `breadcrumbs-ui-design` | 58.9% | 6 677 | 0.12% | 27.4 | A |
+| `chip-ui-design` | 24.5% | 3 512 | 0.26% | 23.7 | A |
+| `slider-ui-design` | 44.4% | 2 972 | 0.13% | 11.8 | A |
+| `input-ui-design` | 25.8% | 3 516 | 0.60% | 11.7 | A |
+| `badge-ui-design` | 20.9% | 1 726 | 0.29% | 11.1 | A |
+| `button-ui-design` | 27.4% | 2 316 | 0.09% | 10.3 | A |
+| `avatar-ui-design` | 20.4% | 872 | 0.23% | 6.1 | A |
+| `dashboard-ui-design` | 27.3% | 1 681 | 0.18% | 5.9 | A |
+| `empty-state-ui-design` | 16.4% | 1 494 | 0.20% | 4.9 | A |
+| `tooltip-ui-design` | 23.3% | 1 358 | 0.22% | 4.2 | A |
+| `strikethrough-...-in-ui` | 26.3% | 668 | 0.00% | 3.8 | E |
+| `pricing-ui-design` | 44.6% | 916 | 0.22% | 2.9 | A (шум) |
+| `how-to-study-saas-dashboard...` | 19.0% | 216 | 0.00% | 1.1 | D |
+
+**Доказательства типа A по каждой из двенадцати** (запрос с нулём кликов и лучшей позицией):
+
+- `top-dashboard-design-examples-ideas`: `ideas dashboard` 40 показов на **2.02**, `dashboard idea` 83 на 2.73, `dashboard inspo` 123 на 3.87, `dashboard inspirations` 92 на 5.32. Тело содержит `## 7 best dashboard examples by choice of the client`, но слова `ideas`, `inspiration` и `inspo` в заголовке и описании нет
+- `toggle-switch-ui-design`: `switch ui` 549 показов на **4.75**, `toggles ui` 84 на 3.87, `switch design ui` 84 на 4.33. В текущем заголовке только `toggle`, синоним `switch` не упомянут, хотя он даёт больше показов
+- `breadcrumbs-ui-design`: `breadcrumb styles` 535 показов на **4.71**, `breadcrumb style` 58 на 2.59, `breadcrumb states` 78 на 4.22. Слова `styles` и `states` в сниппете нет, в теле есть `## Breadcrumb states explained` и `## Styling with design tokens & themes`
+- `chip-ui-design`: `chips ui` 231 показ на **4.45**, `chip ux` 52 на 3.81, `filter chips` 126 на 4.56. `filter chips` в сниппете нет, в теле `## Chips Use Cases`
+- `slider-ui-design`: `slider ui design` 322 показа на **4.37**, `sliders ui` 168 на 5.67, `ui sliders` 88 на 4.10. Заголовок обещает `accessibility`, вместо синонимов, которые ищут
+- `input-ui-design`: `input ui design` 158 показов на **4.03**, `field ui` 59 на 1.93, `input field designs` 51 на 5.57. Формулировки `input ui design` в заголовке нет, стоит `Input field UI design`
+- `badge-ui-design`: `ui badge` 108 показов на **2.63**, `badge ux` 43 на 3.81, `badges ui design` 40 на 4.95. Порядок слов в выдаче `ui badge` второй позицией не отражён
+- `button-ui-design`: `icon button ui` 71 показ на **2.37**, `what are ui buttons` 40 на 9.12, `ui buttons meaning` 54 на 10.06. Тело содержит `icon button` 9 раз, в сниппете слова `icon` нет
+- `avatar-ui-design`: `avatar stack ui` 44 показа на **3.23**, `avatar group ui` 40 на 3.45, `avatar ui design` 44 на 6.50. `stack` и `group` в сниппете нет
+- `dashboard-ui-design`: `dashboard layouts` 148 показов на **1.30**, `premium dashboard design` 80 на 4.72
+- `empty-state-ui-design`: `mobile app empty state design placeholder` 276 показов на **5.04**
+- `tooltip-ui-design`: `how to design mobile tooltips?` 67 показов на **5.33**, `can tooltips explain complex interface elements?` 45 на 3.64. Слова `mobile` в сниппете нет
+
+### Отклонены
+
+**`strikethrough-text-deserves-more-love-in-ui` — тип E.** Все 668 «человеческих» показов лежат на позициях 29–56 (`strikethrough text` 414 на 29.68, `strike through text` 78 на 44.54, `strikeout text` 68 на 55.76). Сниппет на 29-й позиции не решает ничего. Плюс 414 показов это запрос про значение слова, а статья про применение в интерфейсе, то есть тип D. Отдельная задача раскрутки.
+
+**`pricing-ui-design` — тип A, но объём мал.** `pricing ui design` 139 показов на **2.16** и `pricing section` 48 на 4.88, то есть тип A доказан. Однако 2.9 недобранных клика за три месяца ниже порога шума, а страница уже имеет 0.49% против медианы 0.53%, разница в пределах погрешности на 10 кликах. Правка возможна, но её эффект не измерить: на 2 055 показах изменение CTR на 0.1% это два клика.
+
+**`how-to-study-saas-dashboard-in-the-ai-era`** — отклонена ранее, тип D.
+
+### Утверждённые варианты для Гейта 2, 11 страниц
+
+Все три поля проверены посимвольно скриптом: title 60–65, description 130–160, cardDescription 90–160, двоеточий нет, generic-слов нет, конструкций «Not X, but Y» нет, sentence case с заголовка.
+
+| Страница | title | desc | card |
+|---|---|---|---|
+| `top-dashboard-design-examples-ideas` | 62 | 140 | 127 |
+| `toggle-switch-ui-design` | 60 | 139 | 125 |
+| `breadcrumbs-ui-design` | 63 | 151 | 115 |
+| `chip-ui-design` | 61 | 152 | 118 |
+| `slider-ui-design` | 61 | 156 | 112 |
+| `input-ui-design` | 63 | 158 | 104 |
+| `badge-ui-design` | 63 | 131 | 96 |
+| `pricing-ui-design` | 62 | 159 | 95 |
+| `avatar-ui-design` | 61 | 135 | 122 |
+| `dashboard-ui-design` | 63 | 158 | 103 |
+| `empty-state-ui-design` | 61 | 155 | 90 |
+
+**Что проверено в теле перед обещанием цифр.** `toggle` содержит пять пунктов в `## Common mistakes` (было заявлено семь, исправлено на пять). У `chip` семь H3 в `## Chips Use Cases`, пять состояний в `## Chip States`. У `badge` FAQ на шесть вопросов. У `breadcrumbs` пять состояний и раздел `## Styling with design tokens & themes`, слово `truncat` 12 раз. У `avatar` восемь упоминаний `stack`, четыре `presence`, раздел `## Grouped avatars`. У `slider` `keyboard` 6 раз, `snapping` 6 раз. У `top-dashboard` семь шаблонов и `## 7 best dashboard examples by choice of the client`. У `dashboard-ui-design` `kpi` 27 раз и `## Layout patterns`, FAQ на семь вопросов. У `empty-state` пять типов экранов с нумерованными H3 и чеклист.
+
+**Обещание, которое пришлось снять.** В черновике для `pricing-ui-design` было «anchors», но слова `anchor` в теле нет ни разу. Заменено на `comparison table`, `monthly toggle` и `badges`, которые в статье есть (`## Pricing Anatomy`, пункты 5 и 6).
+
+**Два описания были переделаны из-за длины.** `input` 167 → 158 при сохранении `real-time` и `mask` (в теле `### Real-Time Validation` и раздел про input masking). `dashboard` 162 с «dense» → 158, слово `dense` сохранено.
