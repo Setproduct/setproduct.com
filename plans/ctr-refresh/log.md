@@ -1250,3 +1250,174 @@ and the price`, `storytelling, CMS setup, and sometimes SEO`,
 `top-7-ui-ux-design-agencies-for-startups`) стоят в очереди и не
 правятся до замера пробы. В `baseline.csv` им проставлен
 `2-phase2-rejected`, диагноз `E`.
+
+## Фаза 2.8, две последние выгрузки закрыты, `(35)` и `(36)`
+
+Очередь по абсолютной потере закрыта полностью. Осталось два пункта,
+и оба оказались типом A, а не E.
+
+### `top-7-ai-web-design-agencies-for-high-performance-websites`, тип A
+
+Выгрузка `(35)`: 923 запроса, 25 071 показ (страница целиком 26 720),
+101 клик, CTR 0.38%, позиция 8.82, порог группы 7–10 равен 0.2995%.
+
+Распределение по позициям показывает, что клик есть, но не там, где
+объём:
+
+| Позиции | Запросов | Кликов | Показов | CTR |
+|---|---|---|---|---|
+| 1–3 | 113 | 0 | 2 031 | 0.00% |
+| 4–6 | 168 | 2 | 5 127 | 0.04% |
+| 7–10 | 347 | 16 | 11 198 | 0.14% |
+| 11–15 | 106 | 5 | 3 456 | 0.14% |
+| 16+ | 189 | 1 | 3 259 | 0.03% |
+
+Головное слово и его поведение:
+
+| Запрос | Показов | Кликов | Поз. |
+|---|---|---|---|
+| `ai web design agency` | 1 930 | 3 | 6.97 |
+| `which web design company has the strongest ai capabilities?` | 611 | 0 | 2.11 |
+| `which product design agency has the strongest ai capabilities?` | 601 | 0 | 4.02 |
+| `which web development company has the strongest ai capabilities?` | 598 | 0 | 5.59 |
+| `ai web development agency` | 539 | 0 | 8.36 |
+| `ai website design agency` | 508 | 0 | 10.08 |
+
+Разбивка по длине даёт главный аргумент: короткие запросы кликают,
+длинные нет.
+
+| Длина | Запросов | Показов | Кликов |
+|---|---|---|---|
+| 0–20 | 92 | 5 211 | **10** |
+| 21–35 | 189 | 6 622 | **13** |
+| 36–50 | 101 | 2 230 | 0 |
+| 51–80 | 290 | 7 300 | 1 |
+| 81+ | 202 | 2 950 | 0 |
+
+Это то же явление, что у `best-saas`, но с противоположным знаком:
+там на коротких запросах было ноль кликов, здесь 23. Значит страница
+конвертирует, и сниппет имеет смысл править.
+
+**Диагноз: head-слово не в первых трёх словах.** Старый title
+`Top 7 AI web design agencies for high-performance websites` начинался
+со слова `Top`, а `ai web design agency` это 1 930 показов. Плюс
+длинный хвост `high-performance websites` не запрашивается ни разу.
+
+Сниппет:
+
+| # | Вариант title | Символов |
+|---|---|---|
+| 1 | AI web design agency, 7 firms and the work each one keeps human | 63 |
+| 2 | AI web design agencies, 7 firms compared on real performance | 60 |
+| 3 | AI web design agency, 7 firms and what each one actually ships | 62 |
+
+Пошёл вариант 1. `7 firms` сохранено, потому что `best` в 244 запросах
+даёт 4 804 показа и 10 кликов, то есть числовая конкретика в этой
+выдаче работает. Слово `performance` в варианте 2 отброшено: оно
+повторяет старый хвост, которого в запросах нет.
+
+Description 143, обещания сверены: 7 агентств (7 H2 `## N.`),
+8 вопросов (`## How to choose` содержит ровно 8 нумерованных пунктов).
+
+**Лид-абзац переписан.** Старый начинался с `AI is changing how
+websites are planned`, то есть с общей фразы. Новый начинается с
+предмета: чем агентства отличаются и что они оставляют человеку.
+Первая версия содержала цифры показов прямо в тексте статьи, это
+машинный след, заменено на нормальную фразу до коммита.
+
+### `how-to-get-cited-in-google-ai-overviews`, тип A
+
+Выгрузка `(36)`: 341 запрос, 5 101 показ (страница 7 465), 1 клик,
+CTR 0.21%, позиция 7.69.
+
+| Запрос | Показов | Кликов | Поз. |
+|---|---|---|---|
+| `how to get content cited in google ai overviews` | 350 | 0 | 7.88 |
+| `how to get cited in ai overviews` | 335 | 0 | 6.91 |
+| `how to get cited by ai` | 295 | 0 | 9.68 |
+| `how to get cited ai overview` | 259 | 0 | 6.32 |
+| `how to get cited in google ai overviews` | 218 | 0 | 5.81 |
+| `how do i get my website cited in google ai overviews?` | 144 | 0 | 7.65 |
+
+171 запрос содержит `ai overview`, 114 содержит `google ai`,
+суммарно 3 436 и 2 187 показов. Ни один не принёс клика на 341
+запросе.
+
+**Диагноз: хвост `with real data` съедал место.** Старый title
+`How to get cited in Google AI Overviews with real data` (54) тратил
+11 символов на формулировку, которую не ищет ни один запрос, вместо
+того чтобы назвать то, что реально есть в теле: шесть сигналов.
+
+Сниппет:
+
+| # | Вариант title | Символов |
+|---|---|---|
+| 1 | How to get cited in Google AI Overviews, the 6 signals that do it | 65 |
+| 2 | How to get cited in Google AI Overviews, 6 signals and 10 checks | 64 |
+| 3 | How to get cited in Google AI Overviews, from 29 real citations | 63 |
+
+Пошёл вариант 1. Он держит head-фразу целиком (`how to get cited in
+google ai overviews`) и добавляет ровно то, что в теле: раздел
+`## The 6 signals that predict AIO citation` с шестью H3.
+Вариант 2 отброшен, потому что чек-лист это второй артефакт, а
+сигналы первичны: они объясняют, чек-лист применяет.
+
+Description 147, обещания сверены: `29 verified citations` (18
+упоминаний числа в теле, включая вводный абзац), `six signals`
+(6 H3), `ten checks` (10 пунктов ❶–❿).
+
+Год не добавлен: годовых запросов 2 на 8 показов.
+
+### `vectorstock-figma-plugin`, гигиена длины
+
+Отдельно от CTR, по пункту брифа. Было 86 символов, стало 54:
+
+```
+было:  From 2007 to the AI era, how VectorStock is reinventing the stock graphics marketplace  (86)
+стало: How VectorStock moved stock search from keywords to AI                                 (54)
+```
+
+Слово `VectorStock` осталось: это единственное совпадение с 8 279
+показами брендовых запросов. `2007` убрано как дата, которую никто
+не ищет, а `AI` и `search` стоят в двух разделах тела:
+`## From keyword search to AI-powered discovery` и
+`## Why better search matters more than library size`. Отказ по
+CTR (тип D) остаётся в силе, правка чисто гигиеническая.
+
+`lastUpdated` не выставлен: тело не менялось.
+
+### Самопроверка
+
+| Файл | title | desc | card | em-dash | двоеточий в H2/H3 | Not X, but Y |
+|---|---|---|---|---|---|---|
+| `top-7-ai-web-design-agencies` | 63 | 143 | 116 | 0 | 0 | 0 |
+| `how-to-get-cited-in-google-ai-overviews` | 65 | 147 | 145 | 0 | 0 | 0 |
+| `vectorstock-figma-plugin` | 54 | 152 | 97 | 0 | 0 | 0 |
+
+Пять совпадений regex `not ... but` в файле про AI Overviews
+разобраны поштучно: `is not confirmed, but the correlation`,
+`it had not accumulated`, `did not improve`, `not just a handful`,
+`is not confirmed`. Ни одно не является конструкцией «Not X, but Y»,
+все это либо честная оговорка о данных, либо часть обычного
+предложения. Оставлены как есть.
+
+`npx tsc --noEmit` вернул 0. Все три страницы отдают 200, `<title>`
+и `<h1>` совпадают с новым title, description в HTML нужной длины.
+
+### Что это дало по очереди
+
+Очередь по абсолютной потере закрыта целиком:
+
+| Потеря | Страница | Итог |
+|---|---|---|
+| 116.2 | `best-saas-web-design-agencies` | проба формата, ждёт замера |
+| 109.2 | `best-analytics-dashboard-examples` | тело переписано |
+| 105.8 | `vectorstock-figma-plugin` | тип D, гигиена title сделана |
+| 59.2 | `top-7-ai-web-design-agencies` | сниппет + лид, тип A |
+| 42.9 | `graphic-design-subscription-services` | тип E, ждёт замера пробы |
+| 36.2 | `top-7-ui-ux-design-agencies-for-startups` | тип E, ждёт замера пробы |
+| 35.1 | `effective-dashboard-design-principles` | тип E |
+| 28.7 | `how-to-get-cited-in-google-ai-overviews` | сниппет, тип A |
+
+Из восьми страниц: четыре правлены, три отклонены с доказательством,
+одна — проба. Правленых страниц в цикле 2 теперь девять.
