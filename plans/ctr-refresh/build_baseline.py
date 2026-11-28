@@ -89,6 +89,11 @@ MEASURED = [
     "settings-ui-design",
     # cycle 4: manual pair for claymorphism, band shifted to 4-6
     "complete-guide-to-blueprint-grid-design",
+    # cycle 4 top-up to 8 stable controls (cycle4.py control2, seed 20261128)
+    "strikethrough-text-deserves-more-love-in-ui",
+    "venice-ai-tool-private-uncensored",
+    "appbar-ui-design",
+    "solcard-review-usdt-crypto-card-that-actually-helps-pay-for-online-subscriptions",
 ]
 
 

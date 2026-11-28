@@ -5,6 +5,10 @@
   python3 plans/ctr-refresh/cycle4.py control    control group after the 2.5x cap
   python3 plans/ctr-refresh/cycle4.py recipe     CSS recipe line count, claymorphism
   python3 plans/ctr-refresh/cycle4.py tabs       head queries of tabs-ui-design, export (3)
+  python3 plans/ctr-refresh/cycle4.py anatomy    word counts in claymorphism queries, export (4)
+  python3 plans/ctr-refresh/cycle4.py shadows    box-shadow declarations and layers in the recipe
+  python3 plans/ctr-refresh/cycle4.py exports    28 pages waiting for an export, three batches
+  python3 plans/ctr-refresh/cycle4.py control2   control top-up to 8 stable, below-median count
 
 Sources: canonical sheet (1) through build_baseline.canonical()/medians(),
 single-page exports plans/gsc-2026-11-28/*.zip through gsc.read(), git history.
@@ -204,6 +208,149 @@ def recipe():
     print("css blocks %d, lines %d, non-blank %d" % (blocks, total, nonblank))
 
 
+def recipe_css():
+    f = "content/blog/claymorphism-design-guide.mdx"
+    out, sec, inside = [], False, False
+    for ln in open(f, encoding="utf-8").read().split("\n"):
+        if ln.startswith("## "):
+            sec = ln.startswith("## CSS recipe")
+            continue
+        if sec and ln.startswith("```css"):
+            inside = True
+            continue
+        if inside and ln.startswith("```"):
+            inside = False
+            continue
+        if sec and inside:
+            out.append(ln)
+    return out
+
+
+def shadows():
+    css = recipe_css()
+    decl = 0
+    for i, ln in enumerate(css):
+        if "box-shadow:" in ln and "transition" not in ln:
+            decl += 1
+            layers = []
+            for nxt in css[i + 1:]:
+                layers.append(nxt)
+                if nxt.rstrip().split("/*")[0].rstrip().endswith(";"):
+                    break
+            ins = sum("inset" in x for x in layers)
+            print("declaration %d: %d layers, %d inset, %d outer" % (decl, len(layers), ins, len(layers) - ins))
+    print("box-shadow declarations %d, inset tokens %d" % (decl, sum(x.count("inset") for x in css)))
+
+
+def anatomy():
+    head, rows = gsc.pick(gsc.read("4"), "Запросы")
+    ci, ii = cycle3.cols(head)
+    tot = sum(gsc.num(r[ii]) for r in rows)
+    print("export (4): %d query rows, %.0f impressions" % (len(rows), tot))
+    for w in ("anatomy", "shadow", "css", "recipe", "inset", "ui"):
+        m = [r for r in rows if w in r[0].lower().split() or (w in ("css", "shadow") and w in r[0].lower())]
+        im = sum(gsc.num(r[ii]) for r in m)
+        print("word %-8s rows %3d imp %6.0f clicks %3.0f share %.2f%%"
+              % (w, len(m), im, sum(gsc.num(r[ci]) for r in m), 100 * im / tot))
+        for r in sorted(m, key=lambda r: -gsc.num(r[ii]))[:5]:
+            print("    %-45s imp %5.0f clicks %3.0f pos %s" % (r[0], gsc.num(r[ii]), gsc.num(r[ci]), r[4]))
+
+
+def waiting():
+    rows = losses()
+    ed = set(edited())
+    ctl = {c[0] for c in active_controls()}
+    cov = cycle3.coverage()
+    out = []
+    for x in rows:
+        if x[1] in ed or x[1] in ctl or x[1] in VERDICT:
+            continue
+        if x[1] in cov:
+            continue
+        out.append(x)
+    return out
+
+
+def exports():
+    rows = waiting()
+    assert len(rows) == 28, len(rows)
+    print("| # | Партия | slug | Потеря | Клики | Показы | Полоса | Покрытие | Листы | Окно | Статус |")
+    print("|---|---|---|---|---|---|---|---|---|---|---|")
+    for i, (loss, s, p) in enumerate(rows, 1):
+        batch = 1 if i <= 10 else 2 if i <= 20 else 3
+        st = "запросить сейчас" if batch == 1 else "после партии %d" % (batch - 1)
+        print("| %d | %d | `%s` | %.1f | %.0f | %.0f | %s | нет выгрузки | Запросы, Страницы | 3 месяца | %s |"
+              % (i, batch, s, loss, p["clk"], p["imp"], bb.grp(p["pos"]), st))
+    for b, (lo, hi) in enumerate(((0, 10), (10, 20), (20, 28)), 1):
+        print("batch %d: %d pages, loss %.1f" % (b, len(rows[lo:hi]), round(sum(x[0] for x in rows[lo:hi]), 1)))
+    print("total %d pages, loss %.1f" % (len(rows), round(sum(x[0] for x in rows), 1)))
+
+
+CONTROL_SEED = 20261128
+STABLE_TARGET = 8
+BELOW_TARGET = 4
+
+
+def control_pool():
+    """Stable non-candidates, same exclusions as control_draw.py plus cycle 4 rules.
+
+    Pool = filter pages (imp >= 200, pos <= 15) that are
+      not edited in the cycle (title diff or any baseline batch),
+      not a candidate (loss < 5),
+      not touched since 2026-11-14,
+      at or above half of the band median and at or below 2.5x,
+      not already a control,
+      stable (clicks >= 10).
+    """
+    import control_draw as cd
+    pages = bb.canonical()
+    med, _, _ = bb.medians(pages)
+    ed = set(edited()) | cd.cycle_edited()
+    touched = cd.touched_since(cd.CUTOFF_DATE)
+    have = {c[0] for c in controls()}
+    pool = []
+    for s, p in sorted(pages.items()):
+        if p["imp"] < 200 or p["pos"] > 15:
+            continue
+        b = bb.grp(p["pos"])
+        r = p["ctr"] / med[b]
+        loss = round(p["imp"] * (med[b] - p["ctr"]) / 100, 1)
+        if s in ed or s in touched or s in have or loss >= cd.LOSS_CANDIDATE:
+            continue
+        if r < 0.5 or r > OUTLIER_CAP or p["clk"] < THIN:
+            continue
+        pool.append((s, p["clk"], p["imp"], p["ctr"], r, b))
+    return pool
+
+
+def control2():
+    import random
+    cur = [c for c in active_controls() if c[1] >= THIN]
+    pool = control_pool()
+    below = [x for x in pool if x[4] < 1]
+    above = [x for x in pool if x[4] >= 1]
+    need = STABLE_TARGET - len(cur) - len(below)
+    drawn = random.Random(CONTROL_SEED).sample(above, max(need, 0))
+    print("current stable %d, below median among them %d" % (len(cur), sum(c[3] < 1 for c in cur)))
+    print("pool %d (below median %d, at/above %d)" % (len(pool), len(below), len(above)))
+    print("| Контроль | Как попал | Полоса | Клики | Показы | CTR | Отношение |")
+    print("|---|---|---|---|---|---|---|")
+    for s, clk, imp, r, band, manual in cur:
+        how = "цикл 3" + (", пара вручную, полоса смещена" if manual else "")
+        print("| `%s` | %s | %s | %.0f | %.0f | %.2f%% | %.2fx |" % (s, how, band, clk, imp, 100 * clk / imp, r))
+    for s, clk, imp, ctr, r, band in below:
+        print("| `%s` | цикл 4, ниже медианы, весь пул | %s | %.0f | %.0f | %.2f%% | %.2fx |" % (s, band, clk, imp, ctr, r))
+    for s, clk, imp, ctr, r, band in drawn:
+        print("| `%s` | цикл 4, жребий seed %d | %s | %.0f | %.0f | %.2f%% | %.2fx |" % (s, CONTROL_SEED, band, clk, imp, ctr, r))
+    new = [(x[0], x[1], x[2]) for x in below + drawn]
+    allc = [(c[0], c[1], c[2]) for c in cur] + new
+    nb = sum(c[3] < 1 for c in cur) + len(below)
+    clk = sum(x[1] for x in allc)
+    imp = sum(x[2] for x in allc)
+    print("stable n=%d, below median %d, clicks %.0f, imp %.0f, pooled CTR %.3f%%" % (len(allc), nb, clk, imp, 100 * clk / imp))
+    print("below-median target %d met: %s" % (BELOW_TARGET, nb >= BELOW_TARGET))
+
+
 def tabs():
     head, rows = gsc.pick(gsc.read("3"), "Запросы")
     ci, ii = cycle3.cols(head)
@@ -223,4 +370,6 @@ if __name__ == "__main__":
         for s in edited():
             print(s)
     else:
-        {"queue": queue, "control": control, "recipe": recipe, "tabs": tabs}.get(cmd, lambda: print(__doc__))()
+        {"queue": queue, "control": control, "recipe": recipe, "tabs": tabs,
+         "anatomy": anatomy, "shadows": shadows,
+         "exports": exports, "control2": control2}.get(cmd, lambda: print(__doc__))()
