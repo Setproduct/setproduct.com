@@ -1,0 +1,310 @@
+"""Generate plans/ctr-refresh/baseline.csv from the canonical GSC sheet.
+
+baseline.csv is never edited by hand. Metrics (clicks, impressions, ctr,
+position, group, group_n, group_median, threshold, missed_clicks) are
+re-derived from export (1). Editorial fields (batch, diagnosis, note,
+title_current, title_chars, description_current, desc_chars, dates) are
+carried over from the current file.
+
+Hard validation, the script exits non-zero when any of these fail:
+  1. header has exactly the 27 expected column names, in order
+  2. every row has exactly as many fields as the header
+  3. no field contains a raw newline
+  4. slug, batch and title_current are non-empty
+
+Run:  python3 plans/ctr-refresh/build_baseline.py [--check]
+"""
+
+import csv
+import io
+import os
+import re
+import statistics
+import sys
+import zipfile
+
+BASE = "plans/ctr-refresh"
+CSV_PATH = os.path.join(BASE, "baseline.csv")
+MAIN = "plans/gsc-2026-11-28/setproduct.com-Performance-on-Search-2026-11-28 (1).zip"
+
+COLUMNS = [
+    "batch", "slug", "clicks", "clicks_prev", "impressions", "impressions_prev",
+    "ctr_pct", "ctr_prev_pct", "position", "position_prev", "group", "group_n",
+    "group_median_pct", "threshold_pct", "missed_clicks", "strict_pass",
+    "diagnosis", "note", "title_current", "title_chars", "description_current",
+    "desc_chars", "date", "last_updated", "window_start", "window_end", "measured_at",
+]
+
+WINDOW_START = "2026-08-27"
+WINDOW_END = "2026-11-26"
+MEASURED_AT = "2026-11-28"
+
+
+class CsvBroken(Exception):
+    pass
+
+
+def num(s):
+    s = (s or "").strip().replace("\xa0", "").replace(" ", "").replace("%", "")
+    if not s:
+        return None
+    try:
+        return float(s.replace(",", "."))
+    except ValueError:
+        return None
+
+
+def sheet(zpath, want):
+    with zipfile.ZipFile(zpath) as zz:
+        for info in zz.infolist():
+            if not info.filename.lower().endswith(".csv"):
+                continue
+            if want.lower() not in info.filename.lower():
+                continue
+            raw = zz.read(info)
+            for enc in ("utf-8-sig", "utf-8", "cp1251"):
+                try:
+                    return list(csv.reader(io.StringIO(raw.decode(enc))))
+                except UnicodeDecodeError:
+                    continue
+    return []
+
+
+def grp(p):
+    if p < 4:
+        return "1-3"
+    if p < 7:
+        return "4-6"
+    if p < 11:
+        return "7-10"
+    if p < 16:
+        return "11-15"
+    return "16+"
+
+
+def slug_of(url):
+    m = re.search(r"/blog/([^/?#]+)", url)
+    return m.group(1) if m else None
+
+
+def canonical():
+    rows = sheet(MAIN, "Страниц")[1:]
+    acc = {}
+    for r in rows:
+        if len(r) < 5:
+            continue
+        url = r[0]
+        if "#" in url or re.search(r"/blog/(covers|assets|authors)/", url):
+            continue
+        s = slug_of(url)
+        if not s:
+            continue
+        clk, imp, pos = num(r[1]) or 0.0, num(r[2]), num(r[4])
+        if imp is None or pos is None:
+            continue
+        a = acc.setdefault(s, {"clk": 0.0, "imp": 0.0, "posw": 0.0})
+        a["clk"] += clk
+        a["imp"] += imp
+        a["posw"] += pos * imp
+    out = {}
+    for s, a in acc.items():
+        if a["imp"] <= 0:
+            continue
+        out[s] = {"clk": a["clk"], "imp": a["imp"], "ctr": 100.0 * a["clk"] / a["imp"],
+                  "pos": a["posw"] / a["imp"]}
+    return out
+
+
+MDX_DIR = "content/blog"
+
+
+def frontmatter_field(slug, name):
+    """Read one frontmatter field, including folded/literal YAML blocks.
+
+    Plain:  title: Some text
+            title: 'Some text'
+    Folded: description: >-
+              Some text
+              continues here
+    Folded blocks join their lines with a space (that is what ">" means in
+    YAML), which is the length the page actually renders.
+    """
+    path = os.path.join(MDX_DIR, "%s.mdx" % slug)
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as fh:
+        lines = fh.read().splitlines()
+    if not lines or lines[0].strip() != "---":
+        return None
+    body = []
+    for line in lines[1:]:
+        if line.strip() == "---":
+            break
+        body.append(line)
+
+    pat = re.compile(r"^%s:\s*(.*)$" % re.escape(name))
+    for i, line in enumerate(body):
+        m = pat.match(line)
+        if not m:
+            continue
+        val = m.group(1).strip()
+        if val in (">-", ">", "|", "|-"):
+            chunk = []
+            for nxt in body[i + 1:]:
+                if not nxt.strip():
+                    if chunk:
+                        break
+                    continue
+                if not nxt.startswith((" ", "\t")):
+                    break
+                chunk.append(nxt.strip())
+            joined = " ".join(chunk) if val.startswith(">") else "\n".join(chunk)
+            return joined.strip() or None
+        if len(val) >= 2 and val[0] == val[-1] and val[0] in ("'", '"'):
+            return val[1:-1].strip()
+        return val.strip() or None
+    return None
+
+
+def frontmatter_title(slug):
+    return frontmatter_field(slug, "metaTitle") or frontmatter_field(slug, "title")
+
+
+def medians(pages):
+    filt = [p for p in pages.values() if p["imp"] >= 200 and p["pos"] <= 15]
+    med, n = {}, {}
+    for g in ("1-3", "4-6", "7-10", "11-15"):
+        vals = [p["ctr"] for p in filt if grp(p["pos"]) == g]
+        med[g] = statistics.median(vals) if vals else None
+        n[g] = len(vals)
+    return med, n, len(filt)
+
+
+def load_existing():
+    with open(CSV_PATH, newline="", encoding="utf-8") as fh:
+        reader = csv.reader(fh)
+        try:
+            head = next(reader)
+        except StopIteration:
+            raise CsvBroken("file is empty")
+        if head != COLUMNS:
+            raise CsvBroken("header mismatch\n  expected: %s\n  found:    %s" % (COLUMNS, head))
+        rows = []
+        for i, r in enumerate(reader, start=2):
+            if not r:
+                continue
+            if len(r) != len(COLUMNS):
+                raise CsvBroken("line %d has %d fields, header has %d" % (i, len(r), len(COLUMNS)))
+            rows.append(dict(zip(COLUMNS, r)))
+    return rows
+
+
+def validate(rows):
+    problems = []
+    for i, r in enumerate(rows, start=2):
+        if len(r) != len(COLUMNS):
+            problems.append("line %d: %d fields" % (i, len(r)))
+            continue
+        for name, val in zip(COLUMNS, r):
+            if "\n" in val or "\r" in val:
+                problems.append("line %d: newline inside field %s" % (i, name))
+        for must in ("batch", "slug", "title_current", "description_current"):
+            if not r[COLUMNS.index(must)].strip():
+                problems.append("line %d: empty %s" % (i, must))
+    if problems:
+        raise CsvBroken("\n".join(problems))
+
+
+def build():
+    existing = load_existing()
+    pages = canonical()
+    med, n, filt = medians(pages)
+
+    out = []
+    for r in existing:
+        s = r["slug"]
+        p = pages.get(s)
+        row = dict(r)
+        if not row["title_current"].strip():
+            t = frontmatter_title(s)
+            if t:
+                row["title_current"] = t
+        if not row["description_current"].strip():
+            d = frontmatter_field(s, "description")
+            if d:
+                row["description_current"] = d
+        if p:
+            g = grp(p["pos"])
+            m = med.get(g)
+            row["clicks"] = "%g" % p["clk"]
+            row["impressions"] = "%d" % round(p["imp"])
+            row["ctr_pct"] = "%.2f" % p["ctr"]
+            row["position"] = "%.2f" % p["pos"]
+            row["group"] = g
+            row["group_n"] = str(n.get(g, 0))
+            row["group_median_pct"] = "%.3f" % m if m else ""
+            row["threshold_pct"] = "%.4f" % (m / 2) if m else ""
+            # a page outside the 1-3..11-15 bands has no median of its own:
+            # it is reported as outside the bands and contributes no loss
+            if m is None:
+                row["missed_clicks"] = "0"
+                row["strict_pass"] = "no"
+                if "вне полосы" not in row["note"]:
+                    row["note"] = ("%s; вне полосы, в сумму промаха не входит" % row["note"]).strip("; ")
+            else:
+                miss = p["imp"] * (m - p["ctr"]) / 100
+                row["missed_clicks"] = "%.1f" % miss if miss > 0 else "0"
+                row["strict_pass"] = "yes" if (p["ctr"] < m / 2 and p["imp"] >= 200) else "no"
+        row["window_start"] = WINDOW_START
+        row["window_end"] = WINDOW_END
+        row["measured_at"] = MEASURED_AT
+        row["title_chars"] = str(len(row["title_current"]))
+        row["desc_chars"] = str(len(row["description_current"]))
+        out.append([row[c] for c in COLUMNS])
+
+    validate(out)
+
+    buf = io.StringIO()
+    w = csv.writer(buf, quoting=csv.QUOTE_MINIMAL, lineterminator="\n")
+    w.writerow(COLUMNS)
+    w.writerows(out)
+    return buf.getvalue(), out, med, n, filt
+
+
+def report(out, med, n, filt):
+    print("columns: %d (expected %d)" % (len(COLUMNS), len(COLUMNS)))
+    print("rows:    %d" % len(out))
+    bad = [i + 2 for i, r in enumerate(out) if len(r) != len(COLUMNS)]
+    print("rows with wrong field count: %d %s" % (len(bad), bad))
+    print("in-filter pages behind the medians: %d" % filt)
+    for g in ("1-3", "4-6", "7-10", "11-15"):
+        print("  %-6s n=%3d median=%.4f%% threshold=%.4f%%" % (g, n[g], med[g], med[g] / 2))
+
+
+def main():
+    check = "--check" in sys.argv
+    try:
+        text, out, med, n, filt = build()
+    except CsvBroken as exc:
+        print("BASELINE VALIDATION FAILED")
+        print(exc)
+        sys.exit(1)
+    report(out, med, n, filt)
+    if check:
+        print("\n--check: nothing written")
+        return
+    with open(CSV_PATH, "w", encoding="utf-8", newline="") as fh:
+        fh.write(text)
+    print("\nwritten: %s" % CSV_PATH)
+
+    with open(CSV_PATH, newline="", encoding="utf-8") as fh:
+        again = list(csv.reader(fh))
+    widths = sorted({len(r) for r in again})
+    print("re-read: %d rows, distinct field counts %s" % (len(again), widths))
+    if widths != [len(COLUMNS)]:
+        print("RE-READ FAILED")
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
