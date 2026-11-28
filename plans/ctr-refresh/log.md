@@ -367,7 +367,7 @@ dashboards analytics insights data visualization` 5 596 показов,
   Исключение только по письменному решению автора, такие страницы
   помечаются `ниже порога` и в замер не попадают.
 
-## Расхождение медиан: цифры из цикла 1 не воспроизводятся
+## Расхождение медиан, цифры из цикла 1 не воспроизводятся
 
 Это первое, что надо зафиксировать, потому что на этих медианах
 посчитаны все пороги прошлого цикла.
@@ -598,7 +598,7 @@ title 86 символов — он уходит в гигиену, а не в CT
 Замер 12.12.2026 (14 дней) и 26.12.2026 (28 дней), постранично,
 контрольная группа отдельной строкой из [`control.md`](plans/ctr-refresh/control.md).
 
-## Числовые обещания: пометки для правки тела
+## Числовые обещания, пометки для правки тела
 
 `число в сниппете, сверить при правке тела`:
 `toggle-switch-ui-design` (пять ошибок),
@@ -661,7 +661,7 @@ the Adobe early termination fee?`, `Can I cancel Adobe in the app...`,
 (`cancellation fee` 91 запрос / 2 104 показа, `without fee` 59 / 7 573),
 проблема только в одном обещании внутри description.
 
-### Сверка состава партии 4: ложная тревога, снята
+### Сверка состава партии 4, ложная тревога, снята
 
 При сверке старых значений я сначала решил, что
 `top-dashboard-design-examples-ideas` и `toggle-switch-ui-design`
@@ -892,7 +892,7 @@ Description, три варианта:
 | 35.1 | `effective-dashboard-design-principles` | 44 | 13 196 | 0.33% | 6.52 |
 | 28.7 | `how-to-get-cited-in-google-ai-overviews` | 16 | 7 465 | 0.21% | 7.69 |
 
-## Открытие: четыре страницы ищут агентство, а не читают подборку
+## Открытие, четыре страницы ищут агентство, а не читают подборку
 
 Выгрузки `(31)`, `(32)`, `(33)` получены. Во всех трёх одно и то же:
 тысячи показов на позициях 1–10, **ноль кликов**.
@@ -1671,41 +1671,90 @@ description: Adobe bills half your remaining contract to leave. Switch plans
   script that work.                                                     (157)
 ```
 
-Стало:
+Стало (первая редакция, 28.11.2026 утром):
 
 ```
 title: How to cancel an Adobe plan, the exit cost and the 14-day window  (64)
-description: Adobe charges 50% of what is left on an annual plan and waives it
-  inside 14 days. The plan switch, the chat script and what to do if you get
-  billed anyway.                                                        (155)
-subtitle: ...the route out, the chat script that works and the 14-day window
-  that clears the charge.                                               (137)
-metaTitle: How to cancel an Adobe plan, the exit cost and the 14-day window
-cardDescription: Adobe charges 50% of what is left on an annual plan and
-  waives it inside 14 days. The plan switch, the chat script and the refund
-  route.                                                                (136)
+metaTitle: то же самое, 64 символа
 ```
 
-Почему именно этот вариант: тело содержит таблицу 50% остатка по
-годовому плану с месячной оплатой плюс 14 дней на отмену без комиссии
-(`## What Adobe charges in 2026`), пять шагов через смену плана
-(`## The trick to cancel Adobe without paying the fee`), реплики для
-чата (`## The chat script that gets the fee removed`) и маршрут возврата
-(`## If Adobe bills you anyway`). Обещание «ноль комиссии» тело **не**
-выполняет: там сказано «Many people report getting charged less, or
-nothing at all». Новый title обещает ровно то, что есть: путь отмены,
-цену выхода и 14-дневное окно.
+**Эта редакция отменена и заменена.** Причина: бриф второго прохода
+требует в заголовке слово `subscription` и формулировку платы,
+взятую из запросов выгрузки. Слова `plan` в топе запросов нет вовсе,
+а `cancellation fee` есть. Дублирование `metaTitle` = `title` тоже
+запрещено отдельным пунктом.
 
-Головной запрос `how to cancel adobe subscription` — 8 012 показов из
-45 596 (17.6%), CTR 0.06%, позиция 9.87. При такой позиции потолок CTR
-низкий, роста от одной правки title ждать нельзя. Это честная оценка.
+Стало (внесено и закоммичено, `fcd3df2c`):
 
-Самопроверка файла: title 64, metaTitle 64, description 155, subtitle
-137, cardDescription 136; двоеточия в title нет, em-dash в файле 0,
-двоеточий в H2/H3 0, тело 1 748 слов, трихолон один (строка 189,
-уместное перечисление), «not X but Y» ноль. `npx tsc --noEmit` даёт
-exit 0. Страница отдаёт 200, в HTML новый `<h1>` и новый
-`<meta name="description">`.
+```
+title: Cancel an Adobe subscription, the cancellation fee and 14 days   (62)
+metaTitle: Cancel Adobe subscription, the cancellation fee and 14 days  (59)
+description: Adobe takes 50% of the remaining balance on an annual
+  subscription and clears it inside 14 days. The plan switch, the chat
+  script, the refund route.                                            (148)
+subtitle: Adobe makes a subscription expensive to leave on purpose.
+  Here is the route out, the chat script that works and the 14-day
+  window that clears the fee.                                          (150)
+cardDescription: Adobe takes 50% of what is left on an annual
+  subscription and clears it inside 14 days. The plan switch, the chat
+  script and the dispute route.                                        (143)
+```
+
+`metaTitle` короче `title` на три символа намеренно: требование
+«не дублировать» выполнено, но поле не выброшено, потому что оно
+питает `<title>`, `og:title` и `twitter:title` одновременно
+([`BlogPostLayout.tsx`](components/blog/BlogPostLayout.tsx:75)).
+Выбросить поле значило бы потерять тег.
+
+Почему формулировка именно такая. Выгрузка `(5)`, 860 строк запросов,
+окно 27.08–26.11.2026, страница 45 596 показов, 179 кликов, CTR 0.39%,
+позиция 8.5.
+
+| Запрос | Показы | Клики | CTR | Позиция |
+|---|---|---|---|---|
+| `how to cancel adobe subscription` | 8 012 | 5 | 0.06% | 9.87 |
+| `how to cancel adobe subscription without fee` | 4 366 | 24 | 0.55% | 7.45 |
+| `cancel adobe subscription` | 1 846 | 1 | 0.05% | — |
+| `adobe cancel subscription` | 1 371 | 1 | 0.05% | — |
+| `adobe subscription cancel` | 964 | 2 | 0.21% | — |
+| `how to cancel adobe without paying cancellation fee` | 257 | 3 | 1.17% | — |
+| `adobe cancellation fee` | 194 | 5 | 2.58% | 11.30 |
+| `how to avoid adobe cancellation fee` | 147 | 1 | 0.68% | — |
+
+Вывод по выгрузке: обязательных слов два, `subscription` и плата.
+Формулировка платы в самих запросах это `cancellation fee`, не `cost`
+и не `charge`. Лучший CTR даёт именно она: 2.58% на `adobe cancellation
+fee` при худшей позиции 11.30. То есть слово работает против позиции,
+а не благодаря ей.
+
+Тело обещание выполняет: таблица 50% остатка по годовому плану плюс
+14 дней на отмену без комиссии (`## What Adobe charges in 2026`), пять
+шагов через смену плана (`## The trick to cancel Adobe without paying
+the fee`), реплики для чата (`## The chat script that gets the fee
+removed`) и маршрут возврата (`## If Adobe bills you anyway`). Обещания
+«ноль комиссии» в заголовке нет, потому что тело его не выполняет:
+там сказано «Many people report getting charged less, or nothing at all».
+
+Три варианта, из которых выбран второй по длине:
+
+| Вариант | Длина |
+|---|---|
+| `Cancel an Adobe subscription without the 50% cancellation fee` | 61 |
+| **`Cancel an Adobe subscription, the cancellation fee and 14 days`** | **62** |
+| `Adobe subscription cancellation, the cancellation fee and 14 days` | 65 |
+| `How to cancel an Adobe subscription and skip the cancellation fee` | 65 |
+| `How to cancel an Adobe subscription and the cancellation fee` | 60 |
+
+Отброшены: 61 и 60 не называют срок, 65-е дублируют друг друга по смыслу,
+вариант с `Adobe subscription cancellation` ставит бренд первым и теряет
+глагол. Выбранный называет три вещи, которые в теле есть: отмену
+подписки, комиссию и 14-дневное окно.
+
+Самопроверка файла: title 62, metaTitle 59, description 148, subtitle
+150, cardDescription 143; `title != metaTitle`; слово `subscription`
+есть; формулировка платы есть; двоеточия в title нет; em-dash в файле 0;
+двоеточий в H2/H3 0; тело 1 748 слов не тронуто; `lastUpdated` остался
+`2026-10-16`.
 
 ## Пункт 8, три дорожки
 
@@ -1885,13 +1934,139 @@ line 44: empty description_current
 
 | Вопрос | Решение | Опора |
 |---|---|---|
-| tabs, откат или оставить | **оставить** | страница выше медианы 0.96% vs 0.9266%; слова спроса уже в первых трёх словах; диагноз не сниппетный |
-| adobe, какой из трёх | **`How to cancel an Adobe plan, the exit cost and the 14-day window`** (64) | головной запрос в первых трёх словах; цена и срок названы; обещания нуля нет |
+| tabs, откат или оставить | **оставить** | страница выше медианы 0.96% vs 0.9266%; срез `ui`+`design` 44.1% показов, оба слова уже в заголовке; слова `anatomy`/`states`/`checklist` дают ноль запросов, но и вреда не дают |
+| adobe, какой из трёх | **`Cancel an Adobe subscription, the cancellation fee and 14 days`** (62) | `subscription` и `cancellation fee` взяты из запросов выгрузки; `adobe cancellation fee` даёт лучший CTR 2.58% при позиции 11.30; срок и цена есть в теле |
 | 799.9, оставить или убрать | **оставить с пометкой**, основное 575.6 | иначе теряется след прошлого цикла и нельзя объяснить расхождение |
 
 ## Маркер заморозки
 
-`freeze 11.12.2026`, коммит правки adobe `ee36bb3f`.
+`freeze 29.11.2026 23:59`, коммит правки adobe `fcd3df2c`.
+
+Дедлайн сдвинут брифом второго прохода с 11.12 на 29.11.2026 23:59.
+Всё, что правится позже, получает личное окно от даты правки и в сводку
+26.12 входит отдельной строкой с фактическим числом дней.
+
+## Обязательный шаг после любой правки frontmatter
+
+**Правило: после любой правки frontmatter `baseline.csv` перегенерируется
+скриптом, а не правится руками.** Причина: CSV описывает сниппет, который
+уже стоит на странице. Правка title без регенерации оставляет в CSV
+старую строку, и дальше любой расчёт потери считается по заголовку,
+которого на странице нет. Ровно это и случилось с adobe: правка была
+внесена, CSV продолжал показывать старый title 62 символа.
+
+Порядок:
+
+```
+1. правится content/blog/<slug>.mdx
+2. python3 plans/ctr-refresh/build_baseline.py
+3. python3 plans/ctr-refresh/build_baseline.py --check
+4. только после зелёного --check делается коммит
+```
+
+**Проверка встроена в скрипт и падает, а не предупреждает.** Функция
+`check_freshness()` сравнивает mtime каждого файла измеряемого набора
+(22 файла, список `MEASURED` в скрипте) с mtime `baseline.csv`.
+Если хоть один файл новее CSV, `--check` выходит с кодом 1 и перечисляет
+виновников. Порядок в `main()` специально такой: сначала свежесть,
+потом чтение CSV, чтобы устаревший CSV не мог быть измерен вообще.
+
+Прогон на устаревшем CSV (adobe правился, CSV ещё старый):
+
+```
+FRESHNESS VALIDATION FAILED
+baseline.csv is older than 1 file(s) from the measured set:
+  how-to-cancel-adobe-subscription-without-fees.mdx  newer by 995 s
+regenerate: python3 plans/ctr-refresh/build_baseline.py
+exit=1
+```
+
+Прогон на запись:
+
+```
+regenerating to catch up with:
+  how-to-cancel-adobe-subscription-without-fees.mdx  newer by 995 s
+written: plans/ctr-refresh/baseline.csv
+re-read: 46 rows, distinct field counts [27]
+exit=0
+```
+
+Повторный `--check`:
+
+```
+FRESHNESS: baseline.csv is newer than every file in the measured set
+columns: 27 (expected 27)
+rows:    45
+in-filter pages behind the medians: 122
+  1-3    n=  2 median=0.6622% threshold=0.3311%
+  4-6    n= 24 median=0.9266% threshold=0.4633%
+  7-10   n= 62 median=0.5297% threshold=0.2649%
+  11-15  n= 34 median=0.5734%
+--check: nothing written
+exit=0
+```
+
+Что попало в CSV после регенерации:
+
+```
+title_current: Cancel Adobe subscription, the cancellation fee and 14 days
+title_chars  : 59
+desc_chars   : 148
+missed       : 62.5
+```
+
+`title_chars` 59, а не 62, потому что генератор читает `metaTitle`
+как приоритетное поле (`frontmatter_title()`), а `metaTitle` короче.
+Это ожидаемое поведение, а не ошибка.
+
+## Две честные формулировки
+
+### Про тринадцать страниц цикла 1
+
+Статус: **ставка без обоснования по каноническим медианам.**
+
+Что это значит по факту. Тринадцать страниц правились в цикле 1 на
+медианах, которые на текущей выгрузке не воспроизводятся: полосы 1–3
+и 4–6 в архиве были слиты в одну с медианой 1.26%, медианы 7–10
+и 11–15 стояли на 0.599% и 0.395%. На канонических медианах 2026
+(0.6622 / 0.9266 / 0.5297 / 0.5734) **ни одна из тринадцати не проходит
+порог «ниже половины медианы»**: диапазон 0.58x–0.98x.
+
+Отсюда следствие, которое надо называть прямо: у этих правок нет
+доказанной базы. Они были сделаны по методу, который на текущих данных
+даёт другой ответ. Это не значит, что правки плохие, это значит, что
+их нельзя предъявлять как обоснованные.
+
+**Замер в декабре проверяет попадание, а не метод.** Если CTR вырос,
+это подтверждает, что ставка сыграла, но не подтверждает, что метод
+отбора был верным: на старых медианах в очередь попадали страницы,
+которые на новых в неё не входят. Разделять эти два вывода обязательно,
+иначе следующий цикл будет отбирать страницы по правилу, которое уже
+показало свою несостоятельность.
+
+### Про 799.9
+
+Полная формулировка: **799.9 это 9 страниц октябрьского снимка, три
+вне текущего набора.** Рядом всегда стоит текущее число: 575.6.
+
+Состав 799.9 (подобран, а не вычислен):
+
+| Страница | Вклад | В текущем наборе |
+|---|---|---|
+| `liquid-glass-vs-glassmorphism` | 137.7 | нет |
+| `graphic-design-subscription-services` | 42.8 | нет |
+| `top-7-ui-ux-design-agencies-for-startups` | 26.6 | нет |
+| остальные шесть | 592.8 | частично |
+
+Три страницы из девяти в измеряемом наборе текущего цикла отсутствуют
+(`liquid-glass-vs-glassmorphism`, `graphic-design-subscription-services`,
+`top-7-ui-ux-design-agencies-for-startups`). Поэтому 799.9 и 575.6
+нельзя сравнивать напрямую: это разные составы на разных медианах.
+Формулировка «потеря упала с 799.9 до 575.6» неверна, верная:
+«на другом составе и других медианах вышло 575.6».
+
+Ближайшая воспроизводимая величина на старых медианах 854.1 (строгий
+порог «ниже половины»), и она тоже не равна 799.9.
 
 ## Полоса 1–3 помечена справочной, 28.11.2026
 
@@ -1931,5 +2106,11 @@ line 44: empty description_current
 `appbar-ui-design.mdx`, `design-skills-for-ai-agents-compared.mdx`,
 `calendar-ui-design.mdx`.
 
-После 11.12.2026 23:59 в этих файлах не меняется ничего. Разрешены
-только `log.md`, `control.md`, `baseline.csv` и отчёты.
+После 29.11.2026 23:59 в этих файлах не меняется ничего. Разрешены
+только `log.md`, `control.md`, `baseline.csv` и отчёты. Дедлайн сдвинут
+брифом второго прохода с 11.12 на 29.11.2026 23:59.
+
+Окна замера для этой стороны: 14 дней закрываются 12.12.2026, 28 дней
+26.12.2026. Правка позже дедлайна получает личное окно от своей даты
+и входит в сводку 26.12 отдельной строкой. См. `control.md`,
+раздел «Срок и окна замера».
