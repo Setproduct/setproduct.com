@@ -1421,3 +1421,90 @@ CTR (тип D) остаётся в силе, правка чисто гигие�
 
 Из восьми страниц: четыре правлены, три отклонены с доказательством,
 одна — проба. Правленых страниц в цикле 2 теперь девять.
+
+## Фаза 2.11, закрыты две последние страницы `3-pending`
+
+Обе страницы висели в `3-pending` с прошлого цикла: тип A доказан, но
+черновики не проходили лимит 65 символов. Здесь они закрыты только
+сниппетом, тело не тронуто, `lastUpdated` не ставится.
+
+### `button-ui-design`, тип A
+
+Доказательство: `icon button ui` — 71 показ на позиции 2.37 с нулём
+кликов, при этом слова `icon` в старом title не было. В теле под это
+есть отдельный раздел `## Icon button` (строка 159), плюс `## Icon usage`
+и `## Button vs link vs chip vs icon button`, то есть обещание сниппета
+опирается на реальные блоки.
+
+Что отвергнуто и почему (все не проходят 60–65):
+
+| Черновик | Длина |
+|---|---|
+| Button UI design, icon buttons, states and the anatomy behind them | 66 |
+| Button UI design, anatomy, icon buttons and every interactive state | 67 |
+| Button UI design guide, icon buttons, every state and the rules behind it | 73 |
+
+Внесено: title 61 → 65, `icon` вошёл в первые три слова пары
+«Button UI design, icon buttons». Description 146 → 143, обещание
+`WCAG 2.2 checklist` подтверждается разделом `## Checklist before you ship`
+(строка 354) и `### Accessibility` (221). `cardDescription` оставлен,
+он уже 134 символа и в норме.
+
+### `tooltip-ui-design`, тип A
+
+Доказательство: `how to design mobile tooltips?` — 67 показов на позиции
+5.33 с нулём кликов, слова `mobile` в старом title не было. В теле
+`mobile` встречается трижды, включая FAQ `❽ How to use tooltips on mobile
+devices?` (строка 351) с разбором tap-поведения.
+
+Что отвергнуто:
+
+| Черновик | Длина |
+|---|---|
+| Tooltip UI design, timing, placement and the mobile rules that work | 67 |
+| Tooltip UI design on desktop and mobile, timing, placement and focus | 68 |
+| Tooltip UI design, anatomy, timing and why mobile needs different rules | 71 |
+
+Внесено: title 62 → 64, `mobile` в title. Description 148 → 149.
+`subtitle` 236 → 138: старый начинался с «Our new complete guide»,
+то есть два наружу — банклише `complete` из списка антипаттернов и
+обещание «нового» у поста 2025 года. `metaTitle` синхронизирован,
+`cardDescription` 148 → 151.
+
+Обещание `ARIA wiring` в description опирается на `## Accessibility`
+(строка 215) и на FAQ `❹ Are tooltips accessible for screen readers?`,
+где прямо назван `aria-describedby`. Обещание `timing numbers`
+подтверждается таблицей в `## Timing and placement` (задержка 500ms,
+fade in 150–200ms, fade out 75–100ms, tap на тач-экране).
+
+### Самопроверка
+
+| Файл | title | metaTitle | desc | card | subtitle | em-dash | двоеточий в H2/H3 |
+|---|---|---|---|---|---|---|---|
+| button-ui-design | 65 | 65 | 143 | 134 | 97 | 0 | 0 |
+| tooltip-ui-design | 64 | 64 | 149 | 151 | 138 | 0 | 0 |
+
+`gray-matter` разобрал оба файла, даты и слаги не менялись
+(2023-01-31 и 2025-11-12). `npx tsc --noEmit` — exit 0. В dev-сервере
+обе страницы отдают 200, `<title>` и `<h1>` совпадают с новым title.
+
+Регулярка запрещённых конструкций дала один хит в tooltip,
+строка 331: «a handy tool not only for designers». Это не шаблон
+«Not only X, but Y», второй половины с `but` нет, строка к тому же
+вне зоны правки. Оставлена.
+
+### Трихолоны, счёт по смыслу
+
+Regex по button дал 4 попадания, по tooltip 19. Проверка поштучно:
+в button все четыре — уместные перечисления (три состояния
+`active, loading and disabled`, три уровня приоритета
+`primary and secondary`, повтор строки в FAQ). В tooltip все
+попадания того же рода: перечисления типов и элементов, ни одного
+риторического трихолона. Итог: уместных перечислений 23,
+реальных трихолонов 0. Лимит 2 не задет.
+
+### Что это дало по очереди
+
+`3-pending` пуст. Правленых страниц в цикле 2 стало одиннадцать:
+девять из фазы 2 и две здесь. Ниже порога 200 показов обе страницы
+идут с пометкой `ниже порога`, это разрешённое исключение брифа.
