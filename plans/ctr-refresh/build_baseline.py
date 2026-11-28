@@ -87,6 +87,8 @@ MEASURED = [
     "solo-founder-tech-stack-2026",
     "how-to-study-saas-dashboard-in-the-ai-era",
     "settings-ui-design",
+    # cycle 4: manual pair for claymorphism, band shifted to 4-6
+    "complete-guide-to-blueprint-grid-design",
 ]
 
 

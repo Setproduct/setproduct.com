@@ -1398,3 +1398,178 @@ shell-конвейером дал 67, потому что `sed` снимал т�
 Тонкие места в цикле 3 по этому правилу: `top-7-ui-ux-design-agencies-for-startups`
 (0 кликов, §23) и пять контролей из §24 с 1–5 кликами. По ним в отчётах
 пишется только направление.
+
+# Цикл 4, семь дефектов отчёта, 28.11.2026
+
+## 26. Очередь с накопленным итогом
+
+Команда: `python3 plans/ctr-refresh/cycle4.py queue`. Источник: лист
+`Страницы` выгрузки `(1)` через `build_baseline.canonical()`, покрытие
+из листов `Запросы` и `Страницы` одностраничных выгрузок.
+
+Определения шагов, записаны до таблицы:
+
+0. В таблицу входит страница с показами от 200, позицией до 15 и
+   потерей больше нуля, потеря округлена до 0.1 на каждой странице до
+   суммирования.
+1. Правленая страница это страница, у которой `title` в `HEAD` отличается
+   от `title` в коммите `97e328de` (последний коммит до первой правки
+   цикла, `04ec52ec`), а гигиенические страницы партии 4 сюда не входят.
+2. Контроль это страница из действующей контрольной группы §27.
+3. Покрытие это доля показов листа `Запросы` от показов основного адреса
+   в листе `Страницы` той же выгрузки, и ниже 50% страница выходит.
+
+Правленые по определению 1, 24 страницы (команда
+`python3 plans/ctr-refresh/cycle4.py edited`): `avatar-ui-design`,
+`badge-ui-design`, `best-analytics-dashboard-examples`,
+`best-saas-web-design-agencies-for-b2b-tech-brands`, `breadcrumbs-ui-design`,
+`button-ui-design`, `chip-ui-design`, `claymorphism-design-guide`,
+`dashboard-ui-design`, `empty-state-ui-design`,
+`getting-your-first-startup-users`, `how-much-does-guest-post-cost-2026`,
+`how-to-cancel-adobe-subscription-without-fees`,
+`how-to-get-cited-in-google-ai-overviews`, `input-ui-design`,
+`pricing-ui-design`, `slider-ui-design`, `tabs-ui-design`,
+`toggle-switch-ui-design`, `tooltip-ui-design`,
+`top-7-ai-web-design-agencies-for-high-performance-websites`,
+`top-dashboard-design-examples-ideas`, `vectorstock-figma-plugin`,
+`white-label-seo-reseller-programs`. Из них в фильтре с потерей больше
+нуля 22.
+
+Гигиенические страницы партии 4 (`figma-auto-layout-debate` 1.3,
+`launching-saas-with-zero-investments` 0.6 и ещё 13 вне фильтра или
+с отрицательной потерей) больше не исключаются и остаются в очереди.
+
+| Шаг | Убрано страниц | Убрано потери | Осталось страниц | Осталось потери |
+|---|---|---|---|---|
+| 0. Фильтр, потеря больше нуля | | | 61 | 1236.3 |
+| 1. Минус правленые | 22 | 792.5 | 39 | 443.8 |
+| 2. Минус контроли | 4 | 4.8 | 35 | 439.0 |
+| 3. Минус покрытие ниже 50% | 3 | 57.6 | 32 | 381.4 |
+
+Сведение по строкам: 61 − 22 = 39, 1236.3 − 792.5 = 443.8;
+39 − 4 = 35, 443.8 − 4.8 = 439.0; 35 − 3 = 32, 439.0 − 57.6 = 381.4.
+Скрипт проверяет каждую строку `assert` и падает, если она не сходится.
+
+Шаг 2 убирает тонкие контроли с потерей больше нуля:
+`how-to-study-saas-dashboard-in-the-ai-era` 2.8,
+`start-a-saas-business-with-no-money` 1.2,
+`top-tips-for-new-businesses-looking-to-strengthen-their-online-presence` 0.5,
+`solo-founder-tech-stack-2026` 0.3. Шаг 3: `where-to-launch-startup-2026`
+37.9 (6.9%, `(17)`), `jupiter-solana-swap-lend-and-referral-guide` 19.1
+(12.5%, `(9)`), `strikethrough-text-deserves-more-love-in-ui` 0.6 (26.3%, `(28)`).
+
+Отличие от §22: там 30 страниц и 379.4. Разница в две страницы и 2.0
+клика это гигиенические `figma-auto-layout-debate` и
+`launching-saas-with-zero-investments`, которые §22 ошибочно исключал.
+Итог 1236.3 против 1236.0 в §22: здесь потеря округляется на странице
+до суммирования, там суммировалась без округления.
+
+### Два списка
+
+Списки считаются раздельно и между собой не складываются.
+
+**Готово к работе** (тип A с доказательством, покрытие от 50%):
+**0 страниц, 0.0 клика.** Ни у одной страницы очереди тип A не доказан.
+
+**Ждёт: 32 страницы, 381.4 клика**, три причины:
+
+| Причина | Страниц | Потеря |
+|---|---|---|
+| отложенное решение | 2 | 84.8 |
+| E доказан | 2 | 127.6 |
+| нет выгрузки | 28 | 169.0 |
+
+- Отложено: `effective-dashboard-design-principles` 78.3 (позиция 6.70
+  на неделе 26.11 против 3.56–4.24 до неё, лист `Диаграмма` `(15)`,
+  решение после 26.12); `liquid-glass-design-explained-a-practical-guide`
+  6.5 (отношение 0.97x к медиане полосы 4–6, в пределах шума;
+  `liquid glass` 4 211 показов на позиции 2.19 без единого клика, лист
+  `Запросы` `(38)`, похоже на брендовый спрос по Apple, тип A не доказан).
+- E: `graphic-design-subscription-services` 69.4 (71.9%),
+  `top-7-ui-ux-design-agencies-for-startups` 58.2 (95.4%, тонкая), обе
+  ждут пробы 12.12.
+- Нет выгрузки: 28 страниц, крупнейшие
+  `top-ux-ui-design-agencies-for-saas-product-redesign-in-2026` 37.5 и
+  `top-real-estate-app-development-companies-compared` 35.5. Полный
+  список выводит команда.
+
+## 27. Контроль после порога выброса
+
+Команда: `python3 plans/ctr-refresh/cycle4.py control`.
+
+Правила, зафиксированы до пересчёта:
+
+1. Отношение выше 2.5x к медиане полосы это выброс, контроль
+   исключается с пометкой.
+2. Контроль с кликами меньше 10 помечается `тонкая` и в групповые
+   суммы не входит. Тонкие считаются отдельной строкой.
+3. `claymorphism-design-guide` получает пару вручную: страта
+   1–3 × Design Trends пуста, взята соседняя полоса 4–6 той же категории.
+
+| Контроль | Клики | Показы | Отношение | Полоса | Статус |
+|---|---|---|---|---|---|
+| `stepper-ui-design` | 31 | 2 936 | 1.84x | 11–15 | стабильный |
+| `why-apps-ux-is-getting-worse` | 13 | 1 755 | 1.40x | 7–10 | стабильный |
+| `settings-ui-design` | 82 | 13 036 | 1.19x | 7–10 | стабильный |
+| `complete-guide-to-blueprint-grid-design` | 57 | 5 284 | 1.16x | 4–6 | стабильный, пара подобрана вручную, полоса смещена |
+| `ai-agent-ui-design-patterns` | 189 | 7 394 | 2.76x | 4–6 | исключён, выброс выше 2.5x |
+| `top-tips-for-new-businesses-looking-to-strengthen-their-online-presence` | 1 | 255 | 0.68x | 11–15 | тонкая |
+| `saas-subscription-waste` | 5 | 751 | 1.16x | 11–15 | тонкая |
+| `start-a-saas-business-with-no-money` | 4 | 980 | 0.77x | 7–10 | тонкая |
+| `solo-founder-tech-stack-2026` | 1 | 244 | 0.77x | 7–10 | тонкая |
+| `how-to-study-saas-dashboard-in-the-ai-era` | 5 | 1 467 | 0.64x | 7–10 | тонкая |
+
+Ручная пара для claymorphism выбрана так: в страте 4–6 × Design Trends
+пять страниц, четыре из них менялись с 14.11 (`git log`), свободна одна,
+`complete-guide-to-blueprint-grid-design`. Выбора не было, подгонки тоже.
+
+**Итог: стабильных контролей n = 4** (183 клика, 23 011 показов,
+сводный CTR 0.795%). Сравнение по группе идёт только по ним.
+Тонкие n = 5 (16 кликов, 3 697 показов, 0.433%) идут справочной строкой,
+выводы по ней только как направление.
+
+Что это меняет по дорожкам: у `tabs-ui-design` пары больше нет
+(контроль исключён как выброс). Стабильные пары дорожки 1: adobe →
+`why-apps-ux-is-getting-worse`, tooltip → `settings-ui-design`,
+claymorphism → `complete-guide-to-blueprint-grid-design`, то есть n = 3.
+Дорожка 2: `best-analytics-dashboard-examples` → `stepper-ui-design`.
+
+## 28. Рецепт claymorphism, 28 строк
+
+Команда: `python3 plans/ctr-refresh/cycle4.py recipe`. Она считает строки
+внутри блоков ` ```css ` раздела `## CSS recipe, claymorphism in 30 lines`
+файла `content/blog/claymorphism-design-guide.mdx`.
+
+Результат: 2 блока, **28 строк** (17 в базовом и 11 в блоке
+hover/active), 26 без пустых. Ни один способ счёта не даёт 30.
+Число в `title`, `metaTitle` и `description` не совпадает с телом,
+правка заголовка подтверждена.
+
+## 29. tabs, слова без спроса заменяются
+
+Команда: `python3 plans/ctr-refresh/cycle4.py tabs`, лист `Запросы`
+выгрузки `(3)`.
+
+| Запрос | Показы | Клики | CTR | Позиция |
+|---|---|---|---|---|
+| `tabs ui` | 2 412 | 18 | 0.75% | 4.01 |
+| `tabs design` | 2 302 | 23 | 1.00% | 5.94 |
+| `tab design` | 2 185 | 1 | 0.05% | 5.72 |
+| `tab ui` | 2 008 | 10 | 0.50% | 3.75 |
+| `tabs ui design` | 1 054 | 16 | 1.52% | 3.27 |
+| `tab ui design` | 935 | 11 | 1.18% | 3.56 |
+
+Слова `anatomy`, `state`, `checklist`: 0 запросов, 0 показов.
+
+Решение: заменить. Шесть вариантов головного запроса дают 10 896
+показов (34% листа), а три сегмента заголовка не дают ни одного.
+Ставка на будущий спрос не держится: за 90 дней нет ни одного
+запроса с этими словами, то есть сигнала спроса нет совсем.
+`tab design` при позиции 5.72 даёт 1 клик на 2 185 показов: форма в
+единственном числе в title не стоит и выглядит главным пробелом. Из
+второстепенных слов есть спрос на `ux` (2 804 показа), `website`
+(1 977), `types` (828), `mobile` (699), `examples` (643).
+
+Связка с телом: в `## Types of tabs` шесть H3 (шесть типов), в
+`## Tabs use cases` пять разборов реальных продуктов (Google Analytics 4,
+Amazon, Instagram, Slack, Netflix), мобильные правила есть в FAQ.
