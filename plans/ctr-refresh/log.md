@@ -2262,3 +2262,21 @@ Claymorphism получила пару вручную, `complete-guide-to-bluepr
 Шесть форм головного (`tabs ui`, `tabs design`, `tab design`, `tab ui`,
 `tabs ui design`, `tab ui design`) дают 10 896 показов. Решение: заменить
 сегменты на то, что вводят. Таблица в §29.
+
+## Две правки цикла 4 внесены, группа B
+
+`claymorphism-design-guide`, коммит `2696dd63`: title «Claymorphism UI
+design, anatomy, shadows and a 28-line CSS recipe» (65), metaTitle
+«Claymorphism UI design, two shadows and a 28-line CSS recipe» (60),
+в description и H2 число 30 заменено на 28 по счёту `cycle4.py recipe`.
+Правка `частичная`. Якорь H2 переименован.
+
+`tabs-ui-design`, коммит `93168f1c`: title «Tabs UI design, six tab
+types and UX examples from real products» (64), metaTitle «Tab UI design,
+six tab types, styles and real product UX examples» (65). Шесть типов,
+стили и примеры из продуктов сверены с телом: шесть H3 в `## Types of
+tabs`, пять стилей в `## Tabs theming`, пять продуктов в `## Tabs use cases`.
+
+Обе страницы в группе B, окно 28 дней до 26.12.2026, отдельные строки
+в сводке. `baseline.csv` пересобран, `--check` проходит.
+
