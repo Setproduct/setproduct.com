@@ -35,6 +35,20 @@ COLUMNS = [
     "desc_chars", "date", "last_updated", "window_start", "window_end", "measured_at",
 ]
 
+# Editorial fields this script may not derive: batch, diagnosis and note are
+# authored by hand. They live here rather than in the CSV so that regenerating
+# the file cannot silently drop them. title_current and description_current are
+# NOT here: they are read from the MDX frontmatter every run, because the file
+# on disk is the only trustworthy source for what the page currently ships.
+EDITORIAL = {
+    "how-to-cancel-adobe-subscription-without-fees": {
+        "batch": "2-phase0-edited",
+        "diagnosis": "A",
+        "note": "пункт 7 гейта 1: title обещал ноль комиссий, тело не обещало; "
+                "новый title обещает путь отмены, цену выхода и 14 дней",
+    },
+}
+
 WINDOW_START = "2026-08-27"
 WINDOW_END = "2026-11-26"
 MEASURED_AT = "2026-11-28"
@@ -225,14 +239,18 @@ def build():
         s = r["slug"]
         p = pages.get(s)
         row = dict(r)
-        if not row["title_current"].strip():
-            t = frontmatter_title(s)
-            if t:
-                row["title_current"] = t
-        if not row["description_current"].strip():
-            d = frontmatter_field(s, "description")
-            if d:
-                row["description_current"] = d
+
+        # the MDX file on disk wins: it is what the page actually ships.
+        t = frontmatter_title(s)
+        if t:
+            row["title_current"] = t
+        d = frontmatter_field(s, "description")
+        if d:
+            row["description_current"] = d
+
+        # hand-authored fields live in EDITORIAL, not in the CSV
+        for k, v in EDITORIAL.get(s, {}).items():
+            row[k] = v
         if p:
             g = grp(p["pos"])
             m = med.get(g)
