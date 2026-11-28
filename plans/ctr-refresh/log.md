@@ -268,3 +268,25 @@
 **Обещание, которое пришлось снять.** В черновике для `pricing-ui-design` было «anchors», но слова `anchor` в теле нет ни разу. Заменено на `comparison table`, `monthly toggle` и `badges`, которые в статье есть (`## Pricing Anatomy`, пункты 5 и 6).
 
 **Два описания были переделаны из-за длины.** `input` 167 → 158 при сохранении `real-time` и `mask` (в теле `### Real-Time Validation` и раздел про input masking). `dashboard` 162 с «dense» → 158, слово `dense` сохранено.
+
+## Партия 3, правка внесена 28.11.2026
+
+Одиннадцать страниц, по три поля каждая. Тип A у всех, `pricing-ui-design` включён по решению автора, хотя честный недобор 2.9 клика ниже порога шума.
+
+| Страница | Что изменилось в заголовке |
+|---|---|
+| `top-dashboard-design-examples-ideas` | было `Top dashboard design examples & ideas. Dashboard inspiration` (62), стало про 7 реальных шаблонов, в описании убраны `✔` и `➤` |
+| `toggle-switch-ui-design` | ушло отрицание `not a checkbox`, пришли `anatomy`, `states`, `mobile behavior` |
+| `breadcrumbs-ui-design` | `styles`, `states`, `mobile overflow` вместо `when they help and when they hurt` |
+| `chip-ui-design` | `seven real use cases` вместо сравнения с тегами и бейджами |
+| `slider-ui-design` | `snapping rules` вместо `accessibility` в заголовке |
+| `input-ui-design` | `anatomy`, `states`, `validation rules` |
+| `badge-ui-design` | `styles` и отличие от чипа |
+| `avatar-ui-design` | `fallbacks`, `stacked groups`, `presence dots` |
+| `dashboard-ui-design` | `KPI examples` появились, плюс создан `cardDescription` (его не было) |
+| `empty-state-ui-design` | `five screen types`, `message patterns` |
+| `pricing-ui-design` | `types`, `anatomy`, `usability rules`; в `coverImageAlt` убрано `Extensive` |
+
+**Самопроверка прогоном.** title 60–65 у всех одиннадцати (60, 61 ×3, 62 ×2, 63 ×3, 61, 63, 62). description 130–160 у всех. cardDescription 90–160 у всех. Двоеточий в заголовках ноль. `em-dash` по файлам: 0, 1, 2, 2, 2, 1, 1, 0, 0, 0, 0, ни один файл не превысил бюджета. Мусорных глифов в шести полях сниппета ноль. `npx tsc --noEmit` — код 0. YAML парсится `gray-matter` без ошибок на всех одиннадцати.
+
+**Что осталось нетронутым.** `lastUpdated` не выставлен никому, кроме того, где он уже был. Слаги и даты не менялись. Тело статей не трогалось. `how-to-study`, `strikethrough`, `pricing`-шум и девять других отклонённых страниц остались как есть.
