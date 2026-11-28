@@ -77,16 +77,16 @@ MEASURED = [
     "getting-your-first-startup-users",
     # lane 3, probe
     "best-saas-web-design-agencies-for-b2b-tech-brands",
-    # control group, never edited before the measurement
-    "neumorphism-design-guide",
-    "steps-ui-design",
+    # control group, cycle 3 random draw (control_draw.py, seed 20261128)
+    "top-tips-for-new-businesses-looking-to-strengthen-their-online-presence",
+    "saas-subscription-waste",
+    "stepper-ui-design",
+    "ai-agent-ui-design-patterns",
+    "why-apps-ux-is-getting-worse",
+    "start-a-saas-business-with-no-money",
+    "solo-founder-tech-stack-2026",
+    "how-to-study-saas-dashboard-in-the-ai-era",
     "settings-ui-design",
-    "notifications-ui-design",
-    "radio-button-ui-design",
-    "checkbox-ui-design",
-    "appbar-ui-design",
-    "design-skills-for-ai-agents-compared",
-    "calendar-ui-design",
 ]
 
 
