@@ -853,3 +853,200 @@ Description, три варианта:
 запрос: 0.46% против 0.63% порога, прогноз выхода на 0.62% по слову
 `claymorphism` даёт примерно 123 клика вместо 92, то есть +31 только
 по головному слову.
+
+---
+
+# Цикл 2, фаза 2. Тело и настоящая очередь, 28.11.2026
+
+## Состав очереди пересобран по правилам, а не по брифу
+
+Список из брифа (`best-analytics`, `e-commerce-dashboard-examples`,
+`saas-dashboard-examples`, `innovative-ideas-for-video-creation`,
+`streamlining-website-development`) проверен по фильтру. Четыре из пяти
+в фильтр не проходят по позиции:
+
+| Страница | Показы | CTR | Позиция | Потеря | Вердикт |
+|---|---|---|---|---|---|
+| `best-analytics-dashboard-examples` | 31 685 | 0.05% | 13.77 | 109.2 | в работе |
+| `e-commerce-dashboard-examples` | 7 350 | 0.16% | 35.91 | 0.4 | вне фильтра |
+| `saas-dashboard-examples` | 6 280 | 0.51% | 31.64 | −21.4 | вне фильтра |
+| `innovative-ideas-for-video-creation` | 2 891 | 0.38% | 18.86 | −6.1 | вне фильтра |
+| `streamlining-website-development` | 2 031 | 0.05% | 42.72 | 2.4 | вне фильтра |
+
+У двух последних потеря отрицательная: их CTR выше медианы полосы,
+они просто плохо ранжируются. Правило «позиция 4–15» это отсекает,
+и правильно: сниппет на 35-й позиции не показывается.
+
+Настоящая очередь по правилам, после исключения 16 правленых и
+9 контрольных:
+
+| Потеря | Страница | Клики | Показы | CTR | Поз. |
+|---|---|---|---|---|---|
+| 116.6 | `best-saas-web-design-agencies-for-b2b-tech-brands` | 15 | 21 959 | 0.07% | 7.91 |
+| 109.2 | `best-analytics-dashboard-examples` | 16 | 31 685 | 0.05% | 13.77 |
+| 105.8 | `vectorstock-figma-plugin` | 2 | 8 559 | 0.02% | 3.71 |
+| 59.2 | `top-7-ai-web-design-agencies-...` | 101 | 26 720 | 0.38% | 8.82 |
+| 42.9 | `graphic-design-subscription-services` | 16 | 14 893 | 0.11% | 13.66 |
+| 36.2 | `top-7-ui-ux-design-agencies-for-startups` | 4 | 6 711 | 0.06% | 6.87 |
+| 35.1 | `effective-dashboard-design-principles` | 44 | 13 196 | 0.33% | 6.52 |
+| 28.7 | `how-to-get-cited-in-google-ai-overviews` | 16 | 7 465 | 0.21% | 7.69 |
+
+## Открытие: четыре страницы ищут агентство, а не читают подборку
+
+Выгрузки `(31)`, `(32)`, `(33)` получены. Во всех трёх одно и то же:
+тысячи показов на позициях 1–10, **ноль кликов**.
+
+| Страница | Запросов | Показов | Кликов | Поз. 1–10 |
+|---|---|---|---|---|
+| `best-saas-web-design-agencies-...` | 1 000 | 17 783 | 1 | 883 запроса, 12 851 показ, 0 кликов |
+| `graphic-design-subscription-services` | 737 | 11 204 | 1 | 580 запросов, 6 738 показов, 0 кликов |
+| `top-7-ui-ux-design-agencies-for-startups` | 928 | 5 433 | 0 | 785 запросов, 4 577 показов, 0 кликов |
+| `how-much-does-guest-post-cost-2026` | 483 | 8 856 | 23 | 451 запрос, 8 743 показа, 17 кликов |
+
+Ключ к разгадке в формулировках запросов. У трёх первых половина
+выдачи это вопросы:
+
+- `what is the best web design company for saas?` 205 показов, позиция 3.18
+- `which agencies redesign websites for fast-growing saas companies?` 132 показа, позиция 2.67
+- `which web design subscriptions are actually worth the monthly fee?` 102 показа, позиция 2.70
+- `what's the best ui/ux design company for a growth-stage product?` 27 показов, позиция 1.00
+
+Доля вопросительных запросов: 40% у `best-saas`, 38% у
+`graphic-design-subscription`, 52% у `top-7-ui-ux`. Это **не поиск
+статьи, а поиск агентства**. Человек формулирует запрос как бриф:
+«кто лучший», «какие агентства делают». Под такие запросы Google
+показывает страницы с ответом на вопрос и сайты агентств. Сниппет
+нашей подборки на этом месте стоит, но кликнуть по нему незачем:
+читатель ищет исполнителя, а не чтение.
+
+У `how-much-does-guest-post-cost-2026` картина обратная: запросы
+короткие и покупательские (`guest post pricing` 1 325 показов,
+`guest post price` 1 090, `guest posting prices` 1 065). Там клики
+есть, 23 за окно. Разница не в качестве контента, а в типе
+намерения.
+
+**Вывод по трём страницам: тип E, отказ.** Правится не сниппет и не
+тело, а формат: под вопрос нужна страница-ответ, а не подборка.
+Это отдельная работа, не рефреш. В `baseline.csv` помечены
+`2-phase2-rejected`, диагноз E, причина записана.
+
+## `how-much-does-guest-post-cost-2026`, тип A, сниппет внесён
+
+Выгрузка `(34)`: 483 запроса, 8 856 показов, 23 клика, CTR 0.26%,
+взвешенная позиция 5.47. Пятая группа, медиана 1.26%, порог 0.63%.
+CTR 0.26% ниже порога.
+
+Распределение по позициям показывает, где теряется клик:
+
+| Позиции | Показы | Клики | CTR |
+|---|---|---|---|
+| 1–3 | 2 752 | 14 | 0.51% |
+| 4–6 | 2 573 | 3 | 0.12% |
+| 7–10 | 3 418 | 0 | 0.00% |
+| 11–15 | 64 | 1 | 1.56% |
+
+3 418 показов на позициях 7–10 и ноль кликов. Это 39% всего объёма.
+
+**Главная находка: слово в заголовке не то.** Люди ищут `pricing`,
+а заголовок начинался с `How much does a guest post cost`.
+
+| Формулировка | Показов | Кликов |
+|---|---|---|
+| `price` / `pricing` | 5 872 | — |
+| `cost` | 745 | — |
+
+Разница в восемь раз. При этом слово `cost` в заголовке уже было,
+так что дело не в отсутствии слова, а в его весе: `pricing` это то,
+что печатают, `cost` это то, что дописывают.
+
+| # | Вариант title | Символов |
+|---|---|---|
+| 1 | Guest post pricing in 2026, the real rates by DR tier and niche | 63 |
+| 2 | Guest post pricing 2026, real rates by DR tier and niche type | 61 |
+| 3 | Guest post pricing in 2026, what each DR tier really charges | 60 |
+
+**Пошёл вариант 1.** Год оставлен осознанно: 14 запросов с `2026`,
+238 показов, включая `how much does a guest post cost in 2026?` 62 показа.
+Правило «год только при наличии годовых запросов» выполнено.
+
+Description, три варианта:
+
+1. Real guest post pricing from $50 to $15,000. Rate tables by DR tier and niche, why crypto costs three times more, and eight red flags that mark a PBN seller. (157)
+2. What guest post pricing looks like in 2026, from $50 to $15,000. Rate tables by DR tier, niche multipliers, marketplace markups and eight red flags to spot a PBN. (162, не проходит)
+3. Guest post pricing broken down by DR tier and niche, with rate tables, marketplace markups, the crypto premium explained, and eight red flags that mean walk away. (162, не проходит)
+
+Пошёл вариант 1. Числа сверены с телом: `$50` есть в тир-таблице
+(DR 10-25), `$15,000` в строке DR 71+, `eight red flags` — ровно
+восемь пунктов `→`. Заодно `3x` заменено на `three times more`:
+цифробуквенная запись это признак машинного текста.
+
+## `best-analytics-dashboard-examples`, тип E, тело переписано
+
+Тип E подтверждён и уточнён. Выгрузка `(14)`: 274 запроса,
+29 746 показов, 1 клик.
+
+**22 197 показов из 29 746 это склейки чужих доменов**, и все на
+позициях 6.6–10:
+
+| Запрос | Показы | Поз. | Клики |
+|---|---|---|---|
+| loopfront product features reporting dashboards analytics insights | 5 596 | 6.60 | 0 |
+| authenticateis.com product features reporting dashboards... | 5 248 | 8.00 | 0 |
+| setle.app product features reporting dashboards analytics... | 3 609 | 8.31 | 0 |
+| vibbio product features dashboards analytics | 3 086 | 8.24 | 0 |
+| loopfront.com product features reporting dashboards... | 2 301 | 7.67 | 0 |
+
+Google склеил блок «product features» четырёх чужих дашбордов с нашей
+страницей, потому что там совпадают слова «reporting dashboards
+analytics insights data visualization». Кликнуть по такой выдаче
+физически нельзя, это не SERP, а внутренние страницы продуктов.
+
+**Реальный запрос один и он на 32-й позиции:** `analytics dashboard`
+2 037 показов, 0 кликов. Сниппет тут бессилен, потому что на 32-й
+позиции его не показывают.
+
+Что сделано в теле, четыре точечные правки:
+
+1. Абзац в `### Comprehensive reporting` переписан: убрана
+   конструкция `not only in monitoring but also assists`, убраны
+   `divestment`, `converged`, `evidence-based`. Введены факты вместо
+   оценок.
+2. Вступление к списку примеров переписано, убрана та же
+   конструкция и `well appreciated`.
+3. Абзац в `## Conclusion` переписан, убрано `not only look great but
+   also serve as invaluable assets` и `leverage`.
+4. Финальный абзац заменён: было `not just well-designed and
+   functional but also great decision-support assets`, стало
+   конкретное правило выбора метрики.
+
+Запрещённых конструкций было 4, стало 0. Двоеточий в заголовках 0:
+пять совпадений по regex это URL внутри markdown-ссылок в H3.
+
+Сниппет:
+
+| # | Вариант title | Символов |
+|---|---|---|
+| 1 | Analytics dashboard examples and the KPI layout rules behind them | 65 |
+| 2 | Analytics dashboard examples with the KPI rules that read fast | 63 |
+
+**Пошёл вариант 1.** Ключевое отличие от старого: убрано слово
+`Best`. Страница не выигрывает по «best», она выигрывает по
+`analytics dashboard` (2 037 показов) и `analytics dashboards`
+(606). `Best` в заголовке вдобавок обещает рейтинг, которого в теле
+нет: это пять примеров из своих же UI-китов.
+
+`lastUpdated: '2026-11-28'` выставлен, тело изменилось. У
+`how-much-does-guest-post-cost-2026` не выставлен: правился только
+сниппет.
+
+## Защита числовых обещаний в фазе 2
+
+| Страница | Число в сниппете | Что в теле | Вердикт |
+|---|---|---|---|
+| `how-much-does-guest-post-cost-2026` | `eight red flags` | 8 пунктов `→` в разделе Red flags | совпадает |
+| | `$50 to $15,000` | DR 10-25 `$50-150`, DR 71+ `$2,500-15,000+` | совпадает |
+| | `three times more` для crypto | раздел `## Niche multipliers, why crypto costs 3x more` | совпадает |
+| `best-analytics-dashboard-examples` | `Five examples` | 5 H3 в разделе Top 5 | совпадает |
+
+Пометки `число в сниппете, сверить при правке тела` сняты с обеих
+страниц: сверка выполнена, расхождений нет.
