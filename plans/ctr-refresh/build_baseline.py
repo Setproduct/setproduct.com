@@ -11,6 +11,10 @@ Hard validation, the script exits non-zero when any of these fail:
   2. every row has exactly as many fields as the header
   3. no field contains a raw newline
   4. slug, batch and title_current are non-empty
+  5. no MDX file from the measured set is newer than baseline.csv
+
+Rule 5 is the freshness gate. The CSV must never be older than the content
+it describes: after any frontmatter edit, regenerate before committing.
 
 Run:  python3 plans/ctr-refresh/build_baseline.py [--check]
 """
@@ -52,6 +56,38 @@ EDITORIAL = {
 WINDOW_START = "2026-08-27"
 WINDOW_END = "2026-11-26"
 MEASURED_AT = "2026-11-28"
+
+# The measured set: every page whose snippet or body is under observation in
+# cycle 2. If any of these files is touched, baseline.csv is stale until the
+# script is re-run. Keep this list in sync with control.md.
+MEASURED = [
+    # lane 1, snippet
+    "claymorphism-design-guide",
+    "tabs-ui-design",
+    "how-much-does-guest-post-cost-2026",
+    "top-7-ai-web-design-agencies-for-high-performance-websites",
+    "how-to-get-cited-in-google-ai-overviews",
+    "vectorstock-figma-plugin",
+    "button-ui-design",
+    "tooltip-ui-design",
+    "white-label-seo-reseller-programs",
+    "how-to-cancel-adobe-subscription-without-fees",
+    # lane 2, body
+    "best-analytics-dashboard-examples",
+    "getting-your-first-startup-users",
+    # lane 3, probe
+    "best-saas-web-design-agencies-for-b2b-tech-brands",
+    # control group, never edited before the measurement
+    "neumorphism-design-guide",
+    "steps-ui-design",
+    "settings-ui-design",
+    "notifications-ui-design",
+    "radio-button-ui-design",
+    "checkbox-ui-design",
+    "appbar-ui-design",
+    "design-skills-for-ai-agents-compared",
+    "calendar-ui-design",
+]
 
 
 class CsvBroken(Exception):
@@ -213,6 +249,37 @@ def load_existing():
     return rows
 
 
+def check_freshness():
+    """Fail loudly when baseline.csv is older than the content it describes.
+
+    The CSV is the frozen baseline for the 12.12 and 26.12 measurements. If a
+    file from the measured set was edited after the last regeneration, the CSV
+    no longer reflects what the pages ship and every miss figure in it is
+    describing a snippet that no longer exists.
+    """
+    if not os.path.exists(CSV_PATH):
+        return ["baseline.csv does not exist, run the script without --check"]
+    csv_mtime = os.path.getmtime(CSV_PATH)
+    stale = []
+    for s in MEASURED:
+        path = os.path.join(MDX_DIR, "%s.mdx" % s)
+        if not os.path.exists(path):
+            stale.append((s, None))
+            continue
+        if os.path.getmtime(path) > csv_mtime:
+            stale.append((s, os.path.getmtime(path) - csv_mtime))
+    if not stale:
+        return []
+    lines = ["baseline.csv is older than %d file(s) from the measured set:" % len(stale)]
+    for s, delta in stale:
+        if delta is None:
+            lines.append("  %s.mdx  MISSING" % s)
+        else:
+            lines.append("  %s.mdx  newer by %d s" % (s, int(delta)))
+    lines.append("regenerate: python3 plans/ctr-refresh/build_baseline.py")
+    return lines
+
+
 def validate(rows):
     problems = []
     for i, r in enumerate(rows, start=2):
@@ -301,6 +368,18 @@ def report(out, med, n, filt):
 
 def main():
     check = "--check" in sys.argv
+
+    # --check is the health probe: it never writes, and it FAILS when the CSV
+    # is stale, because a stale CSV must never be committed or measured against.
+    if check:
+        stale = check_freshness()
+        if stale:
+            print("FRESHNESS VALIDATION FAILED")
+            for line in stale:
+                print(line)
+            sys.exit(1)
+        print("FRESHNESS: baseline.csv is newer than every file in the measured set")
+
     try:
         text, out, med, n, filt = build()
     except CsvBroken as exc:
@@ -308,6 +387,17 @@ def main():
         print(exc)
         sys.exit(1)
     report(out, med, n, filt)
+
+    # the write run cannot fail on pre-existing staleness, that is exactly the
+    # condition it exists to repair. It names the files it is catching up with,
+    # writes, then proves the result is fresh.
+    if not check:
+        behind = check_freshness()
+        if behind:
+            print("\nregenerating to catch up with:")
+            for line in behind[1:]:
+                if not line.startswith("regenerate:"):
+                    print(line)
     if check:
         print("\n--check: nothing written")
         return
