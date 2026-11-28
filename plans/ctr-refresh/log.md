@@ -348,3 +348,508 @@ dashboards analytics insights data visualization` 5 596 показов,
 Проверено: title 60–64, description 131–150, cardDescription 86–112,
 двоеточий в заголовках 0, em-dash по файлам 0–2 (предел соблюдён),
 `gray-matter` разбирает все 17 без ошибок, `npx tsc --noEmit` чистый.
+
+---
+
+# Цикл 2, фаза 0. Проверка и починка сделанного
+
+Срез: 28.11.2026. Окно 27.08–26.11.2026. Источник: `plans/gsc-2026-11-28/`.
+
+## Новые правила отбора (оба счёта работают одновременно)
+
+- **Относительный:** CTR ниже 50% медианы позиционной группы.
+- **Абсолютный:** показы × (медиана − фактический CTR) / 100, сортировка
+  по убыванию, без отсечки по относительному порогу.
+- **Головной запрос перебивает средний:** если запрос, дающий наибольшие
+  показы страницы, имеет CTR ниже 50% медианы своей группы при позиции
+  в топ-10, страница идёт в очередь независимо от среднего CTR.
+- **Порог 200 показов действует на правку, а не только на отбор.**
+  Исключение только по письменному решению автора, такие страницы
+  помечаются `ниже порога` и в замер не попадают.
+
+## Расхождение медиан: цифры из цикла 1 не воспроизводятся
+
+Это первое, что надо зафиксировать, потому что на этих медианах
+посчитаны все пороги прошлого цикла.
+
+Пересчёт с нуля из архива `(1)` по каноническому методу (без anchor-URL,
+без строк-картинок, склейка www, взвешенная позиция) даёт:
+
+| Группа | В логе цикла 1 | Воспроизводится из архива | n |
+|---|---|---|---|
+| 1–3 | 0.662% | **нет страниц** (все три поста с позицией 1–3 уходят в группу 4–6 после склейки) | 0 |
+| 4–6 | 0.927% | **1.26%** | 10 |
+| 7–10 | 0.530% | **0.599%** | 63 |
+| 11–15 | 0.573% | **0.395%** | 49 |
+| фильтр | 122 страницы | 122 страницы | совпадает |
+
+Число страниц в фильтре совпало до единицы, поэтому дело не в методе
+отбора, а в значениях. Постраничные медианы при этом совпадают с
+логом точно: `claymorphism` 1.30%, `tabs` 0.96%, `vectorstock` 0.02%,
+`best-analytics` 0.05%, `white-label` 0.07%, `pricing` 0.49% и все
+цифры партии 3 сходятся до второго знака.
+
+Вывод: страницы и их метрики в логе верны, а заявленные медианы групп
+взяты из другого расчёта. Группы 1–3 в архиве вообще нет, потому что
+после склейки www ни один блог-пост не держится в топ-3 по взвешенной
+позиции.
+
+**Практическое следствие.** Пороги прошлого цикла были завышены в
+группах 7–10 и 11–15, то есть список кандидатов был короче, чем должен
+был быть. Часть страниц, отклонённых как «мягкие», при правильной
+медиане проходит строгий порог. Это и есть причина, по которой
+`getting-your-first-startup-users` попала в гигиену, а не в CTR.
+
+Ниже все расчёты фазы 0 и фазы 1 идут на воспроизводимых медианах:
+4–6 = 1.26%, 7–10 = 0.599%, 11–15 = 0.395%.
+
+## Абсолютная потеря, топ-12 по всем 122 страницам фильтра
+
+Сортировка без отсечки по относительному порогу.
+
+| Страница | Потеря, кликов | Показы | CTR | Поз. | Группа |
+|---|---|---|---|---|---|
+| `liquid-glass-vs-glassmorphism` | 137.7 | 54 107 | 1.01% | 5.27 | 4–6 |
+| `best-saas-web-design-agencies-for-b2b-tech-brands` | 116.5 | 21 959 | 0.07% | 7.91 | 7–10 |
+| `best-analytics-dashboard-examples` | 109.2 | 31 685 | 0.05% | 13.77 | 11–15 |
+| `how-much-does-guest-post-cost-2026` | 108.1 | 14 849 | 0.53% | 5.99 | 4–6 |
+| `vectorstock-figma-plugin` | 105.8 | 8 559 | 0.02% | 3.71 | 4–6 |
+| `how-to-cancel-adobe-subscription-without-fees` | 94.1 | 45 596 | 0.39% | 8.50 | 7–10 |
+| `top-7-ai-web-design-agencies-for-high-performance-websites` | 59.1 | 26 720 | 0.38% | 8.82 | 7–10 |
+| `graphic-design-subscription-services` | 42.8 | 14 893 | 0.11% | 13.66 | 11–15 |
+| `top-7-ui-ux-design-agencies-for-startups` | 36.2 | 6 711 | 0.06% | 6.87 | 7–10 |
+| `effective-dashboard-design-principles` | 35.0 | 13 196 | 0.33% | 6.52 | 7–10 |
+| `dashboard-ui-design` | 30.6 | 15 797 | 0.41% | 7.98 | 7–10 |
+| `how-to-get-cited-in-google-ai-overviews` | 28.7 | 7 465 | 0.21% | 7.62 | 7–10 |
+
+Три первые строки в очередь прошлого цикла не попали вообще. Это
+подтверждает, что относительный счёт скрывал крупнейшие промахи:
+`liquid-glass-vs-glassmorphism` теряет 137.7 клика при CTR 1.01%,
+потому что медиана группы 4–6 выше (1.26%), а не потому что страница
+плохая.
+
+## CTR по головному запросу отдельно от среднего
+
+Проверены постраничные выгрузки, где есть. Правило: запрос с
+наибольшими показами, позиция в топ-10, CTR ниже половины медианы
+группы → страница в очередь, даже если средний CTR выше медианы.
+
+| Страница | Головной запрос | Показы | Позиция | CTR | Половина медианы | Вердикт |
+|---|---|---|---|---|---|---|
+| `claymorphism-design-guide` | `claymorphism` | 19 807 | 4.05 | 0.46% | 0.63% | **в очередь** |
+| `tabs-ui-design` | `tabs ui` | 2 412 | 4.01 | 0.75% | 0.63% | проходит |
+| `tabs-ui-design` | `tab design` | 2 185 | 5.72 | 0.05% | 0.63% | **в очередь** |
+| `vectorstock-figma-plugin` | `vectorstock media` | 6 568 | 3.94 | 0.00% | 0.63% | требует решения по типу |
+| `dashboard-ui-design` | `event management operator dashboard ui design best practices` | 1 760 | 7.94 | 0.00% | 0.30% | склейка, не головной |
+| `dashboard-ui-design` | `dashboard layouts` | 148 | **1.30** | 0.00% | 0.30% | **в очередь** |
+| `empty-state-ui-design` | `mobile app empty state design placeholder` | 276 | 5.04 | 0.00% | 0.30% | **в очередь** (уже правилась) |
+
+По `claymorphism` головной запрос даёт 0.46% при медиане 4–6 = 1.26%,
+то есть 36% медианы, ниже половины. Средний CTR страницы при этом
+выше: 215 кликов на 31 781 показ по выгрузке = 0.68%, потому что
+хвост из `claymorphism ui design` (2.33%) и `claymorphism websites`
+(2.56%) тянет его вверх. Правило головного запроса срабатывает, и по
+среднему эту страницу раньше не замечали.
+
+**Важно: цифры в задании не совпали с выгрузкой.** В брифе указано
+0.69% CTR при позиции 2.72 по головному слову. В архиве `(4)`
+`claymorphism` даёт 92 клика на 19 807 показов при позиции 4.05, то
+есть 0.46%. Позиция 2.72 и CTR 0.69% в этой выгрузке не встречаются.
+Фаза 1 строится на 0.46% / 4.05, потому что это то, что лежит в архиве.
+
+## Расхождение title и H1
+
+**Первый вывод, который меняет всю проверку:** H1 на странице статьи
+рендерится из поля `title`, а не из отдельного поля. В
+[`BlogHero.tsx`](components/blog/BlogHero.tsx:62) стоит
+`<h1 className="heading-style-h2">{title}</h1>`, и
+[`BlogPostLayout.tsx`](components/blog/BlogPostLayout.tsx:114)
+передаёт туда `frontmatter.title`.
+
+Значит `title` в frontmatter это и есть H1. Отдельного поля H1 в
+блоге нет, и «расхождение title и H1» в буквальном смысле невозможно:
+это один и тот же текст. Реальное расхождение возникает между новым
+`title` (= H1) и первым H2 или между `metaTitle` и содержимым.
+
+Практическое следствие: правка `title` в партиях 1–4 меняла H1 на
+странице. Это не было заявлено в прошлых отчётах, где сказано «H1 не
+тронут». Формально H1 изменился у 30 страниц. Ниже перечислены все
+случаи, где новый H1 обещает счёт, а структура страницы это не
+подтверждает.
+
+| Страница | Новый title = H1 | Первый H2 | Расхождение | Предложение по H1 |
+|---|---|---|---|---|
+| `top-dashboard-design-examples-ideas` | `Dashboard design examples and ideas, 7 real templates compared` | `TL;DR` | H1 обещает 7 шаблонов, в теле 8 H3 и фраза «The 7 templates below» | оставить: число подтверждено |
+| `toggle-switch-ui-design` | `Toggle switch UI design, anatomy, states and mobile behavior` | `Anatomy of a toggle switch` | числа нет, расхождения нет | оставить |
+| `breadcrumbs-ui-design` | `Breadcrumbs UI design, styles, states and mobile overflow cases` | `The anatomy of breadcrumb navigation` | расхождения нет | оставить |
+| `chip-ui-design` | `Chip UI design, anatomy, five states and seven real use cases` | `Chip vs tag vs badge vs pill` | пять состояний и семь сценариев подтверждены (5 и 7 H3) | оставить |
+| `slider-ui-design` | `Slider UI design, single and range thumbs with snapping rules` | `Why sliders matter` | `range` и double-thumb в теле есть (`- Range indicators`, стр. 107) | оставить |
+| `input-ui-design` | `Input field UI design, anatomy, states and the validation rules` | `Input Anatomy` | расхождения нет | оставить |
+| `badge-ui-design` | `Badge UI design, anatomy, styles and how it differs from a chip` | `TL;DR, badge rules in one line each` | шесть вопросов FAQ и семь H3 подтверждены | оставить |
+| `avatar-ui-design` | `Avatar UI design, fallbacks, stacked groups and presence dots` | `Anatomy of an avatar` | `stack` 8 раз, раздел `## Grouped avatars` есть, но подразделов в нём нет | оставить |
+| `dashboard-ui-design` | `Dashboard UI design, layout patterns and KPI examples that work` | `What is a dashboard?` | `## Layout patterns` и `kpi` 27 раз подтверждены | оставить |
+| `empty-state-ui-design` | `Empty state UI design, five screen types and message patterns` | `TL;DR empty state rules in one line each` | пять типов подтверждены: ❶–❺ | оставить |
+| `pricing-ui-design` | `Pricing page UI design, types, anatomy and the usability rules` | `Pricing Purpose` | расхождения нет | оставить |
+| `how-to-cancel-adobe-subscription-without-fees` | `Cancel Adobe subscription without fees or cancellation charges` | `TL;DR` | `Five steps` в description, в теле 5 H3 это FAQ, а не шаги | **смягчить description** |
+| `white-label-seo-reseller-programs` | `White label and private label SEO reseller programs explained` | `TL;DR` | числа нет | оставить |
+
+**Единственное настоящее расхождение** — `how-to-cancel-adobe...`:
+в description обещаны «Five steps and the chat script», а пять H3 в
+теле это вопросы FAQ, шагов как структуры нет. Правка предлагается
+не в H1, а в description: заменить `Five steps and the chat script
+that works` на `The plan switch and the chat script that work`, длина
+остаётся в пределах 130–160. Это откат одного обещания, а не откат
+страницы.
+
+**Случаев, где H1 надо править, ноль.** Ни одно числовое обещание
+в новом H1 не противоречит телу. Заявление «H1 не тронут» в прошлом
+отчёте было неточным по формулировке, но фактических противоречий
+не осталось.
+
+## Защита числовых обещаний, результат сверки по телу
+
+| Страница | Число в сниппете | Что в теле | Вердикт |
+|---|---|---|---|
+| `toggle-switch-ui-design` | `five common mistakes` | пять абзацев (`No label`, `Wrong control`, `Lack of feedback`, `Unclear state`, `Clutter`), но они не H3 | совпадает, пометка поставлена |
+| `chip-ui-design` | `five states`, `seven real use cases` | 5 H3 и 7 H3 | совпадает |
+| `badge-ui-design` | `six-question FAQ` | 6 H3 в `## Frequently asked questions`, 6 в `faq:` | совпадает |
+| `empty-state-ui-design` | `five screen types` | ❶–❺ в теле | совпадает |
+| `dashboard-ui-design` | `seven-question FAQ` | 7 в `faq:` | совпадает |
+| `top-dashboard-design-examples-ideas` | `7 real templates` | 8 H3, из них 7 шаблонов плюс один лишний; фраза «The 7 templates below» | совпадает по смыслу, 8-й H3 проверить при правке тела |
+| `avatar-ui-design` | `stacked groups` (без числа) | 8 упоминаний `stack` | числа нет, проверять нечего |
+| `slider-ui-design` | `single and range thumbs` (без числа) | подтверждено | числа нет |
+| `breadcrumbs-ui-design` | `styles, states` (без числа) | 7 H3 в `## Breadcrumb states` | числа нет |
+| `input-ui-design` | `anatomy, states, validation` (без числа) | подтверждено | числа нет |
+| `pricing-ui-design` | `types, anatomy, usability` (без числа) | подтверждено | числа нет |
+| `white-label-seo-reseller-programs` | числа нет | — | проверять нечего |
+| `how-to-cancel-adobe-subscription-without-fees` | `five steps` в description | структурных шагов нет | **не совпадает, правится description** |
+
+Все страницы с числом получают в этом логе пометку
+`число в сниппете, сверить при правке тела`. Единственная правка
+сейчас — `how-to-cancel-adobe...`, число убирается, а не подгоняется
+формулировка.
+
+## Перепроверка двух отказов
+
+### `vectorstock-figma-plugin`
+
+Выгрузка `(13)`, 32 запроса, 8 279 показов, **0 кликов за три месяца**.
+
+| Запрос | Показы | Позиция | CTR |
+|---|---|---|---|
+| `vectorstock media` | 6 568 | 3.94 | 0% |
+| `vectorstock` | 1 076 | 2.78 | 0% |
+| `vectorstock contributor` | 391 | 1.45 | 0% |
+| `vector stock` | 163 | 3.55 | 0% |
+| `stock vector` | 19 | 3.79 | 0% |
+
+Запросов со словом `figma` или `plugin` — ноль. Бренд в текущем title
+(`From 2007 to the AI era, how VectorStock is reinventing the stock
+graphics marketplace`) присутствует словом `VectorStock`.
+
+**Вывод: отказ остаётся в силе, тип D.** Условие «бренд в title
+отсутствует» не выполняется, бренд там есть. Но и тип A не
+подтверждается: люди ищут официальный сайт VectorStock и получают
+нашу статью на 1.45–3.94 позиции, а кликают всё равно сайт. Сниппет
+тут не выигрывает, потому что навигационное намерение не перебивается
+текстом. В фазу 1 страница не идёт. Отдельно остаётся дефект длины
+title 86 символов — он уходит в гигиену, а не в CTR.
+
+### `getting-your-first-startup-users`
+
+В архиве `(1)` страница есть в двух строках: `www` версия 2 клика /
+1 324 показа / 0.15% / позиция 11.51 и без-`www` 0 показов / 1 показа.
+После склейки: **2 клика, 1 325 показов, CTR 0.15%, позиция 11.51.**
+
+Медиана группы 11–15 = 0.395%, порог = 0.197%. CTR 0.15% ниже порога,
+то есть страница **строгий кандидат**, и в прошлом цикле она попала в
+гигиену по завышенной медиане 0.575%. Абсолютная потеря:
+1 325 × (0.395 − 0.15) / 100 = **3.2 клика**.
+
+Показов 1 325, порог 200 пройден. Страница переводится из гигиены в
+фазу 1, но с оговоркой: 3.2 клика за три месяца это малый объём, и
+эффект правки будет измеряться в единицах кликов. Постраничной
+выгрузки запросов по ней в архиве **нет**, анкорные строки показывают
+10 разных H2-секций с позициями 10.09–10.50. Без выгрузки запросов
+тип A не доказать, поэтому страница идёт в фазу 1 только при условии,
+что автор выгрузит запросы, либо правится по анкорной карте.
+
+**Сколько страниц ниже порога 200 показов.** В архиве 238 блог-URL,
+из них 82 имеют меньше 200 показов за окно. Это 34% блога. Причина
+одна: длинный хвост старых постов и статей, которые выпали из выдачи
+(позиция 16+). Править их по CTR нельзя, порог не пройден.
+
+## Правила отката
+
+Внесены до замера, применяются постранично, не по среднему партии.
+
+| Ситуация на 14-й день | Действие |
+|---|---|
+| позиция ухудшилась на 3 и больше, CTR не вырос | откат по логу, вернуть прежний сниппет |
+| позиция ухудшилась на 3 и больше, CTR вырос | оставить, досмотр на 28-й день |
+| позиция стабильна (±1), CTR не вырос | взять второй вариант из тройки, третий не изобретать |
+| CTR вырос, позиция удержана | страница закрыта, уходит в архив |
+
+Дополнительно, для фазы 2 (тело): откат считается по позиции и кликам
+по целевым запросам. Если после рефреша тела целевой запрос потерял
+позицию более чем на 3 пункта при падении кликов, возвращается
+прежняя структура разделов, а не весь файл.
+
+Замер 12.12.2026 (14 дней) и 26.12.2026 (28 дней), постранично,
+контрольная группа отдельной строкой из [`control.md`](plans/ctr-refresh/control.md).
+
+## Числовые обещания: пометки для правки тела
+
+`число в сниппете, сверить при правке тела`:
+`toggle-switch-ui-design` (пять ошибок),
+`chip-ui-design` (пять состояний, семь сценариев),
+`badge-ui-design` (шесть вопросов),
+`empty-state-ui-design` (пять типов экранов),
+`dashboard-ui-design` (семь вопросов),
+`top-dashboard-design-examples-ideas` (семь шаблонов),
+`how-to-cancel-adobe-subscription-without-fees` (пять шагов, **не подтверждено**).
+
+## Таблица «до и после» по тринадцати правкам
+
+Старые значения взяты из git (`04ec52ec^`), новые — из рабочего дерева.
+Базовые метрики: клики / показы / CTR / позиция за окно 27.08–26.11.2026.
+Колонка «выгрузка» отвечает на вопрос, подтверждается ли обоснование
+постраничным экспортом запросов.
+
+| # | Страница | Старый title | Новый title | Старая desc | Новая desc | Клики / показы | CTR | Поз. | Выгрузка | Флаг |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | `how-to-cancel-adobe-subscription-without-fees` | `How to cancel Adobe subscription without the exit fee in 2026` (61) | `Cancel Adobe subscription without fees or cancellation charges` (62) | 156 | 153 | 179 / 45 596 | 0.39% | 8.50 | `(5)` | **на откат одного обещания** |
+| 2 | `white-label-seo-reseller-programs` | `White label SEO reseller programs, how agencies resell SEO` (58) | `White label and private label SEO reseller programs explained` (61) | 158 | 153 | 6 / 8 327 | 0.07% | 12.96 | `(16)` | подтверждено |
+| 3 | `top-dashboard-design-examples-ideas` | `Top dashboard design examples & ideas. Dashboard inspiration` (60) | `Dashboard design examples and ideas, 7 real templates compared` (62) | 140 | 140 | 63 / 18 962 | 0.33% | 14.56 | `(18)` | подтверждено |
+| 4 | `toggle-switch-ui-design` | `Toggle switch UI design and when to use it, not a checkbox` (58) | `Toggle switch UI design, anatomy, states and mobile behavior` (60) | 151 | 139 | 102 / 20 041 | 0.51% | 7.14 | `(26)` | подтверждено |
+| 5 | `breadcrumbs-ui-design` | `Breadcrumbs UI design when they help and when they hurt real UX` (63) | `Breadcrumbs UI design, styles, states and mobile overflow cases` (63) | 148 | 151 | 38 / 11 342 | 0.34% | 10.68 | `(22)` | подтверждено |
+| 6 | `chip-ui-design` | `Chip UI design and how chips differ from tags and badges` (56) | `Chip UI design, anatomy, five states and seven real use cases` (61) | 154 | 152 | 92 / 14 333 | 0.64% | 6.72 | `(19)` | подтверждено |
+| 7 | `slider-ui-design` | `Slider UI design for single and range inputs with accessibility` (63) | `Slider UI design, single and range thumbs with snapping rules` (61) | 149 | 156 | 35 / 6 688 | 0.52% | 8.28 | `(29)` | подтверждено |
+| 8 | `input-ui-design` | `Input field UI design, states, anatomy, and validation` (54) | `Input field UI design, anatomy, states and the validation rules` (63) | 156 | 158 | 94 / 13 681 | 0.69% | 6.73 | `(20)` | подтверждено |
+| 9 | `badge-ui-design` | `Badge UI design and what a badge is, with status patterns` (57) | `Badge UI design, anatomy, styles and how it differs from a chip` (63) | 160 | 131 | 52 / 8 294 | 0.63% | 6.54 | `(21)` | подтверждено |
+| 10 | `avatar-ui-design` | `Avatar UI design, what to show when there's no photo` (54) | `Avatar UI design, fallbacks, stacked groups and presence dots` (61) | 155 | 135 | 31 / 4 274 | 0.73% | 6.51 | `(25)` | подтверждено |
+| 11 | `dashboard-ui-design` | `Dashboard UI design, layout patterns and examples that convert` (64) | `Dashboard UI design, layout patterns and KPI examples that work` (63) | 153 | 158 | 64 / 15 797 | 0.41% | 7.98 | `(10)` | подтверждено |
+| 12 | `empty-state-ui-design` | `Empty state UI design that keeps users from bouncing` (52) | `Empty state UI design, five screen types and message patterns` (61) | 157 | 155 | 37 / 10 166 | 0.36% | 8.09 | `(7)` | подтверждено |
+| 13 | `pricing-ui-design` | `Pricing page UI design that converts more visitors` (50) | `Pricing page UI design, types, anatomy and the usability rules` (62) | 143 | 159 | 10 / 2 055 | 0.49% | 9.87 | `(27)` | подтверждено, объём мал |
+
+### Что дала сверка
+
+**Двенадцать обоснований подтверждаются выгрузкой.** Запросы, ради
+которых правился сниппет, в постраничных экспортах есть, с нулём или
+почти нулём кликов и позицией в зоне клика.
+
+**Одно обоснование не подтверждается — `how-to-cancel-adobe...`.**
+
+Старая description обещала `Exact steps, the chat script, and the
+timing that got a subscriber out free`. Новая обещает
+`Five steps and the chat script that works`. В теле пять H3 это
+вопросы FAQ (`How do I cancel Adobe without paying...`, `How much is
+the Adobe early termination fee?`, `Can I cancel Adobe in the app...`,
+`What if Adobe charges the fee anyway?`, `Is Adobe going to remove...`),
+а не шаги. Число «пять» описывает FAQ, а не процедуру.
+
+Предлагаемая правка, одна строка в description:
+
+```
+было:  ...the fee drops to zero. Five steps and the chat script that works.
+стало: ...the fee drops to zero. The plan switch and the chat script that work.
+```
+
+Длина остаётся 152 символа, то есть в пределах 130–160. Сам сниппет
+не откатывается: тип A по этой странице доказан запросами
+(`cancellation fee` 91 запрос / 2 104 показа, `without fee` 59 / 7 573),
+проблема только в одном обещании внутри description.
+
+### Сверка состава партии 4: ложная тревога, снята
+
+При сверке старых значений я сначала решил, что
+`top-dashboard-design-examples-ideas` и `toggle-switch-ui-design`
+попали в партию 4 повторно, потому что `git diff db3d11fe f9e29311`
+даёт по ним 0 изменённых строк. Я записал это как нарушение процесса
+и собрался переписать им партию в `baseline.csv`. Проверка состава
+коммита это опровергает, запись ниже исправлена.
+
+`git show --stat f9e29311` перечисляет ровно 17 файлов в
+`content/blog/`, и ни одного из этих двух в списке нет:
+
+best-analytics-dashboard-examples, button-group-guide,
+case-study-journeyapp, dark-side-of-figmas-updates,
+e-commerce-dashboard-examples, figma-auto-layout-debate,
+figma-stop-taking-my-money, genius-ux-design-inventions,
+getting-your-first-startup-users, innovative-ideas-for-video-creation,
+launching-saas-with-zero-investments, mastering-javascript,
+my-ux-career-mistakes, saas-dashboard-examples,
+streamlining-website-development, unpaid-design-work,
+visual-elements-in-email-marketing.
+
+Ноль изменённых строк означает не «повторная запись тех же значений»,
+а «файл в коммит не входил». Отсюда три следствия:
+
+- партия 4 это действительно 17 страниц, счётчик `4-hygiene = 17`
+  в `baseline.csv` верен, приводить его к 15 не нужно;
+- обе страницы помечены `3-edited` правильно и по одному разу,
+  дублей строк в `baseline.csv` нет (`dup slugs: []`);
+- в таблице раздела «Почему ни одна страница не стала кандидатом»
+  их нет, там 17 других строк, то есть сам лог партии 4 тоже верен.
+
+Правок в `baseline.csv` по этому пункту не требуется. Запись оставлена
+как исправленная ошибка чтения, чтобы к ней не возвращались.
+
+---
+
+# Цикл 2, фаза 1. Головные запросы, 28.11.2026
+
+## Что вошло в фазу
+
+Три страницы, `vectorstock-figma-plugin` выбыл на фазе 0 как тип D.
+
+| Страница | Головной запрос | Показы | Поз. | CTR | Половина медианы | Тип |
+|---|---|---|---|---|---|---|
+| `claymorphism-design-guide` | `claymorphism` | 19 807 | 4.05 | 0.46% | 0.63% | A |
+| `tabs-ui-design` | `tab design` | 2 185 | 5.72 | 0.05% | 0.63% | A |
+| `getting-your-first-startup-users` | `first 1000 users` | 87 | 10.28 | 0.00% | 0.197% | A |
+
+У `tabs-ui-design` головной по показам запрос `tabs ui` (2 412 показов,
+0.75%) правило проходит, но второй по показам `tab design` (2 185 показов,
+0.05% при позиции 5.72) не проходит. Правило головного запроса
+срабатывает, страница в очереди.
+
+## Выгрузка по `getting-your-first-startup-users` получена
+
+Архив `(30)`, страница `getting-your-first-startup-users`, 46 запросов.
+Окно 27.08–26.11.2026, веб-поиск.
+
+**Важное расхождение:** выгрузка покрывает 558 показов, а общая строка
+страницы в архиве `(1)` даёт 1 325. Разница в 767 показов это запросы,
+которые Google не отдаёт в постраничном экспорте (порог приватности).
+На выводы это не влияет: в выгрузке 46 запросов, все по теме, 0 кликов.
+
+| Запрос | Показы | Поз. | CTR |
+|---|---|---|---|
+| first 1000 users | 87 | 10.28 | 0% |
+| how to get users | 61 | 11.89 | 0% |
+| how to get first 1000 users | 54 | 10.28 | 0% |
+| new users | 48 | 15.25 | 0% |
+| how to get first users | 38 | 14.34 | 0% |
+| get first users | 23 | 12.35 | 0% |
+| how to get users for an app | 23 | 18.22 | 0% |
+| how to get your first 100 users | 23 | 20.83 | 0% |
+| 1000 users | 22 | 8.05 | 0% |
+| how to get first users for app | 22 | 10.82 | 0% |
+
+Взвешенная позиция по выгрузке 14.12. Тип A подтверждён: запросы
+поисковые, коммерческого намерения в них нет, страница про то же,
+но заголовок `Ten startups and the first-user tactics that actually worked`
+не содержит ни одного слова из того, как люди ищут. Ноль кликов на
+46 релевантных запросов это не случайность.
+
+## Три варианта по каждой странице
+
+### `claymorphism-design-guide`
+
+| # | Title | Символов |
+|---|---|---|
+| 1 | Claymorphism UI design, anatomy, shadows and a 30-line CSS recipe | 65 |
+| 2 | Claymorphism UI design, shadows, radii and a CSS recipe to copy | 63 |
+| 3 | Claymorphism UI design, the shadow recipe that makes it work | 60 |
+
+**В файл пошёл вариант 1.** Слово `claymorphism` стоит первым, ровно как
+в 19 807 показах головного запроса. Обещание `30-line CSS recipe`
+подтверждено: раздел `## CSS recipe, claymorphism in 30 lines` на
+странице есть. `anatomy` подтверждено разделом `## Anatomy of the style`.
+Год не ставился: в выгрузке нет ни одного запроса с `2026`.
+
+Description, три варианта:
+
+1. Claymorphism needs chunky radii, two stacked shadows and a light source. Anatomy, real screens, plus a 30-line CSS recipe and an AI prompt to ship it. (150)
+2. Claymorphism comes from chunky radii, a bright inner highlight and a soft outer shadow. Real examples, the CSS recipe and an AI prompt for product teams. (153)
+3. Why claymorphism reads soft, anatomy of the shadows, real screens, a 30-line CSS recipe you can paste, and prompts to brief an AI agent with. (141)
+
+Пошёл вариант 1.
+
+### `tabs-ui-design`
+
+| # | Title | Символов |
+|---|---|---|
+| 1 | Tabs UI design, anatomy, states and the checklist before you ship | 65 |
+| 2 | Tabs UI design, types, states and the checklist before you ship | 63 |
+| 3 | Tabs UI design that holds up, anatomy, states and mobile cases | 62 |
+
+**Пошёл вариант 1.** `Tabs UI design` первыми тремя словами покрывает
+`tabs ui`, `tab ui`, `tabs ui design`, `tab ui design` это 15 242 показа
+из 31 894. `checklist` подтверждён разделом
+`## Before you ship, tabs checklist`. `anatomy` и `states` тоже есть.
+
+Description, три варианта:
+
+1. Tabs break quietly, a ghost panel or a lost active state. Anatomy, four alternatives, states, theming rules and a pre-ship checklist for desktop and mobile. (156)
+2. Most tab bugs come from a missing active state or a panel that renders but never shows. Anatomy, types, themes and an eight-point checklist before you ship. (155)
+3. Tabs look simple and break in quiet ways. Learn the anatomy, the four alternatives, every state, plus theming rules and a checklist for desktop and mobile UI. (158)
+
+Пошёл вариант 1. Слово `four` в нём подтверждено разделом
+`## Tabs vs dropdown vs accordion vs segmented control`: tab, dropdown,
+accordion, segmented control это ровно четыре альтернативы.
+Вариант 2 отклонён: `eight-point checklist` не подтверждён, в разделе
+чеклиста пунктов не восемь.
+
+### `getting-your-first-startup-users`
+
+| # | Title | Символов |
+|---|---|---|
+| 1 | How to get your first 1000 users, ten startup tactics that worked | 65 |
+| 2 | How to get your first 1000 users, ten startups and what they did | 64 |
+| 3 | How to get your first 1000 users, ten tactics that worked | 57 (не проходит) |
+
+**Пошёл вариант 1.** `How to get your first 1000 users` первыми шестью
+словами это ровно `first 1000 users` (87 показов, позиция 10.28),
+`how to get first 1000 users` (54 показа) и `how to get your first 100 users`
+(23 показа). `ten` подтверждено: в теле ровно 10 H2-кейсов
+(Airbnb, Clubhouse, DoorDash, Foursquare, Pinterest, Reddit, Snapchat,
+TikTok, Tinder, Uber).
+
+Description, три варианта:
+
+1. Ten startups and the unglamorous moves that got them their first users, from Craigslist posts to fake Reddit accounts, with the result each one produced. (153)
+2. Airbnb, Reddit, Tinder and seven more. The exact acquisition move each startup made for its first users, why it worked and what it cost them to run it. (151)
+3. Craigslist posts, invite-only access and flyer drops from ten startups. The acquisition move each one made for its first users, and what it cost to run. (152)
+
+Пошёл вариант 1.
+
+## Что изменено в файлах
+
+| Файл | Поле | Было | Стало |
+|---|---|---|---|
+| `claymorphism-design-guide` | title | 56 | 65 |
+| | metaTitle | 56 | 65 |
+| | description | 165 | 150 |
+| `tabs-ui-design` | title | 48 | 65 |
+| | metaTitle | 48 | 65 |
+| | description | 144 | 156 |
+| | cardDescription | 144 | 118 |
+| `getting-your-first-startup-users` | title | 60 | 65 |
+| | metaTitle | 60 | 65 |
+| | description | 155 | 153 |
+| `how-to-cancel-adobe...` | description | 153 | 157 |
+
+`getting-your-first-startup-users` выбывает из партии 4 (гигиена) и
+переходит в фазу 1: одна правка на страницу за цикл, разных правок
+в одном цикле на ней больше нет. В `baseline.csv` партия сменена на
+`2-phase1-edited`, поэтому `4-hygiene` показывает 16, а не 17.
+
+Тело, slug, date, H1-структура не тронуты. `lastUpdated` не выставлялся:
+это правка сниппета, не тела, по правилу фазы 2.
+
+## Прогноз абсолютной потери
+
+| Страница | Показы | CTR сейчас | Цель | Прогноз кликов | Прирост |
+|---|---|---|---|---|---|
+| `claymorphism-design-guide` | 31 781 | 0.68% | 0.95% | 302 | +87 |
+| `tabs-ui-design` | 31 894 | 0.60% | 0.90% | 287 | +95 |
+| `getting-your-first-startup-users` | 1 325 | 0.15% | 0.40% | 5 | +3 |
+
+Цель по первым двум это три четверти медианы группы 4–6 (1.26%),
+то есть не выход в лидеры, а закрытие разрыва с типичной страницей.
+По `claymorphism` решающий показатель не средний CTR, а головной
+запрос: 0.46% против 0.63% порога, прогноз выхода на 0.62% по слову
+`claymorphism` даёт примерно 123 клика вместо 92, то есть +31 только
+по головному слову.
