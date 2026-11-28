@@ -73,3 +73,31 @@ dПозиция_правленых − dПозиция_контроля
 контроля возникнет срочная необходимость правки, страница выбывает из
 группы, помечается в этом файле и исключается из расчёта; на её место
 никто не добирается, чтобы не подгонять базу.
+
+## Состав правленой стороны на 26.12.2026
+
+К правленой стороне относятся все страницы из `baseline.csv`, у которых
+в колонке `batch` стоит `edited`. На 28.11.2026 их одиннадцать:
+
+| # | Страница | Что менялось |
+|---|---|---|
+| 1 | `claymorphism-design-guide` | title, description |
+| 2 | `tabs-ui-design` | title, description |
+| 3 | `getting-your-first-startup-users` | title, description, тело |
+| 4 | `how-much-does-guest-post-cost-2026` | title, description |
+| 5 | `best-analytics-dashboard-examples` | тело |
+| 6 | `best-saas-web-design-agencies-for-b2b-tech-brands` | title, description, тело (проба) |
+| 7 | `top-7-ai-web-design-agencies-for-high-performance-websites` | title, description, лид-абзац |
+| 8 | `how-to-get-cited-in-google-ai-overviews` | title, description |
+| 9 | `vectorstock-figma-plugin` | title (гигиена длины) |
+| 10 | `button-ui-design` | title, description |
+| 11 | `tooltip-ui-design` | title, description, subtitle |
+
+Страница 6 считается отдельно: у неё правка формата страницы-ответа,
+и её результат либо подтверждает, либо опровергает гипотезу пробы.
+Смешивать её с восемью сниппетными правками в среднем нельзя, иначе
+одна страница исказит общий знак.
+
+Страницы 9 и 10 отдельно не выделяются: у vectorstock правился только
+title без тела, у button и tooltip правился только сниппет. Это тот же
+класс правки, что и у остальных сниппетных.
