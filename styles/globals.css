@@ -71,6 +71,20 @@ h1[id], h2[id], h3[id], h4[id] {
 }
 
 /*
+ * The navbar is fixed, so every anchor needs the offset above. A bare
+ * <span id="..."> anchor lives outside the heading rule, so it gets the same
+ * value explicitly, otherwise the legacy recipe anchor in the claymorphism
+ * guide would scroll the heading under the navbar instead of below it.
+ */
+.rich-text-18 h2[id] > span[id]:only-child,
+.rich-text-18 span[id]:has(+ h2[id]),
+.rich-text-18 span[id]:has(+ h3[id]) {
+  scroll-margin-top: 100px;
+  display: block;
+  height: 0;
+}
+
+/*
  * /ui-guides hub: the jump row links to the group wrappers
  * (<section id="visual-styles">), not to the heading inside them, so the
  * heading rule above never matched and the group title landed under the fixed
@@ -411,7 +425,10 @@ h1[id], h2[id], h3[id], h4[id] {
   /* Leave room for the navbar plus the sticky section bar. */
   .rich-text-18 h2[id],
   .rich-text-18 h3[id],
-  .rich-text-18 h4[id] {
+  .rich-text-18 h4[id],
+  .rich-text-18 span[id]:has(+ h2[id]),
+  .rich-text-18 span[id]:has(+ h3[id]),
+  .rich-text-18 span[id]:has(+ h4[id]) {
     scroll-margin-top: calc(150 * var(--em-px));
   }
 
