@@ -25,9 +25,10 @@ export const FREEBIE_PRODUCTS: FreebieItem[] = [
     title: "Openvector, raster images to clean SVG",
     description:
       "Open source tracer that turns raster images into editable SVG, PDF, EPS, AI, DXF and EMF. Runs on desktop, in the browser tab, in the terminal, or from node.",
-    thumb: "/assets/placeholders/missing-image.webp",
-    image: "/assets/placeholders/missing-image.webp",
-    imageAlt: "Openvector editor tracing a bitmap logo into editable vector shapes",
+    thumb: "/freebies/thumbs/freebie-openvector.webp",
+    image: "/freebies/freebie-openvector.webp",
+    imageAlt:
+      "Openvector editor turning a five colour bitmap into five SVG paths with a size comparison",
     category: "Design and AI tools",
     previewHref: "/freebies/openvector",
     duplicateHref: "https://github.com/Microck/openvector",
@@ -45,10 +46,10 @@ export const FREEBIE_PRODUCTS: FreebieItem[] = [
     title: "Liquid Glass bottom tabs for Expo Router",
     description:
       "Bottom tab bar for Expo Router that grows into a workspace and profile card. Liquid Glass on iOS 26, springy motion from Reanimated, all source in TypeScript.",
-    thumb: "/assets/placeholders/missing-image.webp",
-    image: "/assets/placeholders/missing-image.webp",
+    thumb: "/freebies/thumbs/freebie-expandable-bottom-tabs.webp",
+    image: "/freebies/freebie-expandable-bottom-tabs.webp",
     imageAlt:
-      "Expanded bottom tab bar on iOS showing a workspace card and a profile card with status menu",
+      "Tilted iPhone with the expanded tab bar, a profile row and an idle status",
     category: "UI components",
     previewHref: "/freebies/expandable-bottom-tabs",
     duplicateHref: "https://github.com/rit3zh/expandable-bottom-tabs",
