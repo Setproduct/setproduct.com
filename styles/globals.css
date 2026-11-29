@@ -76,9 +76,9 @@ h1[id], h2[id], h3[id], h4[id] {
  * value explicitly, otherwise the legacy recipe anchor in the claymorphism
  * guide would scroll the heading under the navbar instead of below it.
  */
-.rich-text-18 h2[id] > span[id]:only-child,
 .rich-text-18 span[id]:has(+ h2[id]),
-.rich-text-18 span[id]:has(+ h3[id]) {
+.rich-text-18 span[id]:has(+ h3[id]),
+.rich-text-18 span[id]:has(+ h4[id]) {
   scroll-margin-top: 100px;
   display: block;
   height: 0;
