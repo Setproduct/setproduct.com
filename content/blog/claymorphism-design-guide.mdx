@@ -1,6 +1,6 @@
 ---
-title: "Claymorphism UI design, six app screens and a 26-line CSS recipe"
-description: "Claymorphism needs chunky radii, a three-layer shadow and a light source. Six real screens, a 26-line CSS recipe and an AI prompt to ship it."
+title: "Claymorphism examples for UI design and a 26-line CSS recipe"
+description: "Claymorphism needs chunky radii, two shadows of three layers each and a light source. Six real screens, a 26-line CSS recipe and an AI prompt to ship it."
 slug: claymorphism-design-guide
 date: "2026-06-25"
 author: Roman Kamushken
@@ -10,8 +10,8 @@ coverImageAlt: "Claymorphism UI cards with soft pastel depth and rounded shadows
 thumbImage: /blog/covers/thumbs/claymorphism-design-guide.webp
 canonical: "https://www.setproduct.com/blog/claymorphism-design-guide"
 subtitle: "The soft, tactile look that makes interfaces feel friendly, plus the shadow recipe and AI prompt to ship it"
-metaTitle: "Claymorphism UI, a three-layer shadow and a 26-line CSS recipe"
-cardDescription: "Soft shadows, pastel depth, and a copy-paste CSS recipe for the claymorphism UI style."
+metaTitle: "Claymorphism UI, two shadows of three layers each, 26 CSS lines"
+cardDescription: "Soft shadows, pastel depth and a copy-paste CSS recipe for the claymorphism UI style."
 relatedSlugs:
   - liquid-glass-design-explained-a-practical-guide
   - liquid-glass-vs-glassmorphism
@@ -32,10 +32,11 @@ faq:
       embossed and risks accessibility problems.
   - question: How do I create the claymorphism shadow in CSS?
     answer: >-
-      Stack three shadows on one box-shadow: a large soft outer drop shadow tinted with
-      the surface hue, an inset shadow on the bottom-right for shade, and an inset white
-      highlight on the top-left. Match the shadow color to the surface color instead of
-      using gray, and keep a border radius of at least 24px on cards.
+      Use two shadows, three layers each, on one box-shadow: a large soft outer drop
+      shadow tinted with the surface hue, then two insets over it, a shade on the
+      bottom-right and a white highlight on the top-left. Match the shadow color to the
+      surface color instead of using gray, and keep a border radius of at least 24px on
+      cards.
   - question: Is claymorphism accessible?
     answer: >-
       It can be, if you control contrast. The danger is letting pastel surfaces and soft
@@ -68,11 +69,11 @@ People constantly confuse it with neumorphism, so here is the clean line between
 
 Every claymorphism interface I have taken apart shares the same handful of moves. Learn these six and you can recognize it instantly, or rebuild it from scratch.
 
-![A breakdown panel showing claymorphism border radius, dual shadows, and pastel swatches](/blog/assets/claymorphism-design-guide/img-2.webp "float-left")
+![A breakdown panel showing claymorphism border radius, two shadows and pastel swatches](/blog/assets/claymorphism-design-guide/img-2.webp "float-left")
 
 ❶ **Soft, oversized border radius.** This is the signature. Cards sit around 24-32px radius, buttons around 16-20px, small chips around 12px. The rule of thumb: bigger than you think is comfortable, then a little bigger. Sharp corners instantly break the clay illusion.
 
-❷ **Dual shadow recipe.** The depth comes from two shadows working together. A soft outer drop shadow (large blur, low opacity, brand-tinted) pushes the element up off the page, while a bright inner highlight along the top edge fakes light hitting a rounded surface. Skip either one and it flattens.
+❷ **Two shadows, three layers each.** The depth comes from two shadows working together. A soft outer drop shadow (large blur, low opacity, brand-tinted) pushes the element up off the page, and two inset layers inside it fake light on a rounded surface: a dark shade on the bottom-right, a bright highlight on the top-left. Skip any layer and it flattens.
 
 ❸ **Pastel, saturated palette.** Backgrounds are pale and tinted, rarely pure white. Surfaces use soft pastels with enough saturation to feel candy-like: lavender, mint, peach, sky blue. The shadows borrow the surface hue instead of using neutral gray, which is what gives clay its colored glow.
 
@@ -133,7 +134,7 @@ Six interfaces where the style earns its keep. Hover any tile for the context.
 
 ## CSS recipe, claymorphism in 26 lines
 
-Here is a working card you can paste into any project. The trick is the dual shadow on the `box-shadow` property: one soft colored drop shadow for lift, one bright inset highlight for the inflated top edge. Variables keep the palette swappable.
+Here is a working card you can paste into any project. The trick is two shadows, three layers each, on the `box-shadow` property: one soft colored drop shadow for lift, then two insets for the inflated edge, a dark shade at the bottom-right and a bright highlight at the top-left. Variables keep the palette swappable.
 
 ```css
 :root {
@@ -344,7 +345,7 @@ Neumorphism extrudes shapes from the same background color using one light and o
 
 ### How do I create the claymorphism shadow in CSS?
 
-Stack three shadows on one `box-shadow`: a large soft outer drop shadow tinted with the surface hue, an inset shadow on the bottom-right for shade, and an inset white highlight on the top-left. Match the shadow color to the surface color instead of using gray, and keep a border radius of at least 24px on cards.
+Use two shadows, three layers each, on one `box-shadow`: a large soft outer drop shadow tinted with the surface hue, then two insets over it, a shade on the bottom-right and a white highlight on the top-left. Match the shadow color to the surface color instead of using gray, and keep a border radius of at least 24px on cards.
 
 ### Is claymorphism accessible?
 
