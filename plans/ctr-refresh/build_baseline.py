@@ -94,6 +94,9 @@ MEASURED = [
     "venice-ai-tool-private-uncensored",
     "appbar-ui-design",
     "solcard-review-usdt-crypto-card-that-actually-helps-pay-for-online-subscriptions",
+    # cycle 5: two pages taken out of the queue into the control group
+    "how-to-get-better-at-ui-design-by-studying-ai-generated-examples",
+    "figma-plugins-review-2020",
 ]
 
 

@@ -9,6 +9,7 @@
   python3 plans/ctr-refresh/cycle4.py shadows    box-shadow declarations and layers in the recipe
   python3 plans/ctr-refresh/cycle4.py exports    28 pages waiting for an export, three batches
   python3 plans/ctr-refresh/cycle4.py control2   control top-up to 8 stable, below-median count
+  python3 plans/ctr-refresh/cycle4.py words      title-word candidates in claymorphism queries, export (4)
 
 Sources: canonical sheet (1) through build_baseline.canonical()/medians(),
 single-page exports plans/gsc-2026-11-28/*.zip through gsc.read(), git history.
@@ -38,6 +39,12 @@ THIN = 10          # control with fewer clicks is "тонкая"
 DRAWN = cycle3.CONTROL
 # Manual pair for claymorphism (1-3 Design Trends stratum is empty).
 MANUAL = {"claymorphism-design-guide": "complete-guide-to-blueprint-grid-design"}
+# Cycle 5: two pages taken out of the queue into the control group on the owner's
+# order (lowest loss in batch 3, both below their band median).
+CYCLE5 = [
+    "how-to-get-better-at-ui-design-by-studying-ai-generated-examples",
+    "figma-plugins-review-2020",
+]
 
 # Queue verdicts with evidence, see repair-gate1.md §26.
 # A = ready; everything else waits. Pages absent here wait for an export.
@@ -94,10 +101,12 @@ def controls():
     pages = bb.canonical()
     med, _, _ = bb.medians(pages)
     out = []
-    for s in DRAWN + list(MANUAL.values()):
+    for s in DRAWN + list(MANUAL.values()) + CYCLE5:
         p = pages[s]
         r = p["ctr"] / med[bb.grp(p["pos"])]
-        out.append((s, p["clk"], p["imp"], r, bb.grp(p["pos"]), s in MANUAL.values()))
+        out.append((s, p["clk"], p["imp"], r, bb.grp(p["pos"]),
+                    s in MANUAL.values(),
+                    "цикл 5, выведена из очереди" if s in CYCLE5 else ""))
     return out
 
 
@@ -166,7 +175,7 @@ def control():
     allc = controls()
     print("| Контроль | Клики | Показы | Отношение | Полоса | Статус |")
     print("|---|---|---|---|---|---|")
-    for s, clk, imp, r, band, manual in allc:
+    for s, clk, imp, r, band, manual, src in allc:
         if r > OUTLIER_CAP:
             st = "исключён, выброс > %.1fx" % OUTLIER_CAP
         elif clk < THIN:
@@ -175,6 +184,8 @@ def control():
             st = "стабильный"
         if manual:
             st += ", пара подобрана вручную, полоса смещена"
+        if src:
+            st += ", " + src
         print("| `%s` | %.0f | %.0f | %.2fx | %s | %s |" % (s, clk, imp, r, band, st))
     act = [c for c in allc if c[3] <= OUTLIER_CAP]
     stable = [c for c in act if c[1] >= THIN]
@@ -263,7 +274,7 @@ def waiting():
     cov = cycle3.coverage()
     out = []
     for x in rows:
-        if x[1] in ed or x[1] in ctl or x[1] in VERDICT:
+        if x[1] in ed or x[1] in ctl or x[1] in VERDICT or x[1] in CYCLE5:
             continue
         if x[1] in cov:
             continue
@@ -273,15 +284,15 @@ def waiting():
 
 def exports():
     rows = waiting()
-    assert len(rows) == 28, len(rows)
+    assert len(rows) == 26, len(rows)
     print("| # | Партия | slug | Потеря | Клики | Показы | Полоса | Покрытие | Листы | Окно | Статус |")
     print("|---|---|---|---|---|---|---|---|---|---|---|")
     for i, (loss, s, p) in enumerate(rows, 1):
-        batch = 1 if i <= 10 else 2 if i <= 20 else 3
-        st = "запросить сейчас" if batch == 1 else "после партии %d" % (batch - 1)
+        batch = 1 if i <= 13 else 2
+        st = "запросить сейчас" if batch == 1 else "после партии 1"
         print("| %d | %d | `%s` | %.1f | %.0f | %.0f | %s | нет выгрузки | Запросы, Страницы | 3 месяца | %s |"
               % (i, batch, s, loss, p["clk"], p["imp"], bb.grp(p["pos"]), st))
-    for b, (lo, hi) in enumerate(((0, 10), (10, 20), (20, 28)), 1):
+    for b, (lo, hi) in enumerate(((0, 13), (13, 26)), 1):
         print("batch %d: %d pages, loss %.1f" % (b, len(rows[lo:hi]), round(sum(x[0] for x in rows[lo:hi]), 1)))
     print("total %d pages, loss %.1f" % (len(rows), round(sum(x[0] for x in rows), 1)))
 
@@ -326,6 +337,7 @@ def control_pool():
 def control2():
     import random
     cur = [c for c in active_controls() if c[1] >= THIN]
+    cyl5 = [c for c in active_controls() if c[6]]
     pool = control_pool()
     below = [x for x in pool if x[4] < 1]
     above = [x for x in pool if x[4] >= 1]
@@ -335,7 +347,10 @@ def control2():
     print("pool %d (below median %d, at/above %d)" % (len(pool), len(below), len(above)))
     print("| Контроль | Как попал | Полоса | Клики | Показы | CTR | Отношение |")
     print("|---|---|---|---|---|---|---|")
-    for s, clk, imp, r, band, manual in cur:
+    for s, clk, imp, r, band, manual, src in cyl5:
+        print("| `%s` | %s | %s | %.0f | %.0f | %.2f%% | %.2fx |"
+              % (s, src or "цикл 5", band, clk, imp, 100 * clk / imp, r))
+    for s, clk, imp, r, band, manual, src in cur:
         how = "цикл 3" + (", пара вручную, полоса смещена" if manual else "")
         print("| `%s` | %s | %s | %.0f | %.0f | %.2f%% | %.2fx |" % (s, how, band, clk, imp, 100 * clk / imp, r))
     for s, clk, imp, ctr, r, band in below:
@@ -349,6 +364,20 @@ def control2():
     imp = sum(x[2] for x in allc)
     print("stable n=%d, below median %d, clicks %.0f, imp %.0f, pooled CTR %.3f%%" % (len(allc), nb, clk, imp, 100 * clk / imp))
     print("below-median target %d met: %s" % (BELOW_TARGET, nb >= BELOW_TARGET))
+
+
+def words():
+    head, rows = gsc.pick(gsc.read("4"), "Запросы")
+    ci, ii = cycle3.cols(head)
+    tot = sum(gsc.num(r[ii]) for r in rows)
+    print("export (4): %d query rows, %.0f impressions" % (len(rows), tot))
+    for w in ("examples", "gallery", "screens", "screenshot"):
+        m = [r for r in rows if w in r[0].lower()]
+        im = sum(gsc.num(r[ii]) for r in m)
+        print("%-12s rows %3d imp %5.0f clicks %3.0f share %.2f%%"
+              % (w, len(m), im, sum(gsc.num(r[ci]) for r in m), 100 * im / tot))
+        for r in sorted(m, key=lambda r: -gsc.num(r[ii]))[:4]:
+            print("     %-40s imp %4.0f clk %2.0f pos %s" % (r[0], gsc.num(r[ii]), gsc.num(r[ci]), r[4]))
 
 
 def tabs():
@@ -372,4 +401,4 @@ if __name__ == "__main__":
     else:
         {"queue": queue, "control": control, "recipe": recipe, "tabs": tabs,
          "anatomy": anatomy, "shadows": shadows,
-         "exports": exports, "control2": control2}.get(cmd, lambda: print(__doc__))()
+         "exports": exports, "control2": control2, "words": words}.get(cmd, lambda: print(__doc__))()
