@@ -2301,3 +2301,16 @@ tabs`, пять стилей в `## Tabs theming`, пять продуктов �
 **Якорь H2.** Старый адрес на продакшне
 `#css-recipe-claymorphism-in-30-lines`, внешние ссылки на него
 перестанут вести к рецепту после деплоя.
+
+**Правка claymorphism внесена 29.11.2026**, коммит `85b6ca40`. Title
+«Claymorphism UI design, six app screens and a 26-line CSS recipe» (64),
+metaTitle «Claymorphism UI, a three-layer shadow and a 26-line CSS recipe»
+(62), description (141) и H2 «CSS recipe, claymorphism in 26 lines».
+Число 26 совпадает во всех четырёх местах и с `cycle4.py recipe`, «six»
+с шестью плитками галереи. Группа B, окно от 29.11, 27 дней до 26.12.
+Пометка `смешанная механика: title, description, H2`. Новый якорь
+`#css-recipe-claymorphism-in-26-lines`, старый на продакшне
+`#css-recipe-claymorphism-in-30-lines` перестаёт работать.
+
+tabs помечена `ставка, страница была выше медианы при правке`:
+CTR 0.96% при медиане 0.927%, 1.04x.
