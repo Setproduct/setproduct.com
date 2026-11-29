@@ -21,6 +21,47 @@ export const FREEBIE_CODE_CATEGORIES: string[] = [
 
 export const FREEBIE_PRODUCTS: FreebieItem[] = [
   {
+    slug: "openvector",
+    title: "Openvector, raster images to clean SVG",
+    description:
+      "Open source tracer that turns raster images into editable SVG, PDF, EPS, AI, DXF and EMF. Runs on desktop, in the browser tab, in the terminal, or from node.",
+    thumb: "/assets/placeholders/missing-image.webp",
+    image: "/assets/placeholders/missing-image.webp",
+    imageAlt: "Openvector editor tracing a bitmap logo into editable vector shapes",
+    category: "Design and AI tools",
+    previewHref: "/freebies/openvector",
+    duplicateHref: "https://github.com/Microck/openvector",
+    isFree: true,
+    ctaLabel: "View on GitHub ★",
+    menuCtaLabel: "Get the code",
+    relatedPosts: [
+      "the-art-of-logo-design",
+      "case-study-design-image-upload-component",
+      "open-source-tools-digest-2026-10",
+    ],
+  },
+  {
+    slug: "expandable-bottom-tabs",
+    title: "Liquid Glass bottom tabs for Expo Router",
+    description:
+      "Bottom tab bar for Expo Router that grows into a workspace and profile card. Liquid Glass on iOS 26, springy motion from Reanimated, all source in TypeScript.",
+    thumb: "/assets/placeholders/missing-image.webp",
+    image: "/assets/placeholders/missing-image.webp",
+    imageAlt:
+      "Expanded bottom tab bar on iOS showing a workspace card and a profile card with status menu",
+    category: "UI components",
+    previewHref: "/freebies/expandable-bottom-tabs",
+    duplicateHref: "https://github.com/rit3zh/expandable-bottom-tabs",
+    isFree: true,
+    ctaLabel: "View on GitHub ★",
+    menuCtaLabel: "Get the code",
+    relatedPosts: [
+      "tabs-ui-design",
+      "liquid-glass-design-explained-a-practical-guide",
+      "depth-in-ios-design",
+    ],
+  },
+  {
     slug: "archify",
     title: "Archify, system diagrams from your agent",
     description:

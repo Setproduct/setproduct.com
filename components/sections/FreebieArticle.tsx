@@ -17,6 +17,27 @@ type ArticleHeading = {
   text: string;
 };
 
+const OPENVECTOR_HEADINGS: ArticleHeading[] = [
+  { id: "what-openvector-does", text: "What Openvector actually does" },
+  { id: "why-tracing-matters", text: "Why tracing still matters" },
+  { id: "how-the-engine-works", text: "How the engine works" },
+  { id: "export-formats", text: "Six vector formats out of one trace" },
+  { id: "use-cases-openvector", text: "Use cases" },
+  { id: "faq-openvector", text: "Frequently asked questions" },
+  { id: "why-it-belongs-openvector", text: "Why it belongs in your stack" },
+];
+
+const EXPANDABLE_TABS_HEADINGS: ArticleHeading[] = [
+  { id: "what-expandable-tabs-does", text: "What the component actually does" },
+  { id: "why-the-tab-bar-grows", text: "Why the tab bar needed to grow" },
+  { id: "how-the-expansion-works", text: "How the expansion works" },
+  { id: "what-you-can-change", text: "What you can change" },
+  { id: "where-it-stops", text: "Where it stops working" },
+  { id: "use-cases-expandable-tabs", text: "Use cases" },
+  { id: "faq-expandable-tabs", text: "Frequently asked questions" },
+  { id: "why-it-belongs-expandable-tabs", text: "Why it belongs in your stack" },
+];
+
 const ARCHIFY_HEADINGS: ArticleHeading[] = [
   { id: "what-archify-does", text: "What Archify actually does" },
   { id: "why-diagrams-from-chat", text: "Why the diagram lives in the chat now" },
@@ -254,6 +275,8 @@ const USEANIMATIONS_HEADINGS: ArticleHeading[] = [
 ];
 
 const ARTICLE_HEADINGS: Record<string, ArticleHeading[]> = {
+  openvector: OPENVECTOR_HEADINGS,
+  "expandable-bottom-tabs": EXPANDABLE_TABS_HEADINGS,
   archify: ARCHIFY_HEADINGS,
   desigma: DESIGMA_HEADINGS,
   looseleaf: LOOSELEAF_HEADINGS,
@@ -1212,6 +1235,603 @@ export default function FreebieArticle({ slug }: Props) {
                   other <Link href="/freebies">free resources</Link> and{" "}
                   <Link href="/code">design and code kits</Link> are built for the
                   same ship-it-yourself workflow.
+                </p>
+                  </>
+                )}
+
+                {slug === "openvector" && (
+                  <>
+                <p className="blog_big-paragraph">
+                  You have the logo as a PNG. It was exported at 2000 pixels wide
+                  in 2019, it looks soft on a retina screen, and the client
+                  cannot find the original file. Redrawing it by hand costs an
+                  afternoon. Openvector takes the bitmap you already have and
+                  returns paths you can edit, in the format your next tool
+                  expects.
+                </p>
+
+                <h2 id="what-openvector-does">What Openvector actually does</h2>
+                <p>
+                  Openvector turns png, jpeg, bmp, gif and tiff images into
+                  editable vectors. One Rust engine sits behind four different
+                  surfaces: a browser editor, a native desktop app, a command
+                  line tool, and a node library. The same code produces the same
+                  paths whether you drag a file into the window or run it inside
+                  a build script.
+                </p>
+                <p>
+                  The web editor is the same GPUI interface as the desktop app,
+                  compiled to WebAssembly. Images stay in the tab memory, the
+                  trace runs locally, and exports download straight to your
+                  disk. Nothing is uploaded, which matters when the artwork is a
+                  client logo under an NDA. The editor needs WebGL2 and a browser
+                  with shared WebAssembly memory, so a locked-down browser at a
+                  bank will refuse to open it.
+                </p>
+                <p>
+                  The project ships under the MIT licence, currently at version
+                  0.1.7 with 571 stars on GitHub. macOS builds are signed and
+                  notarized. Windows builds are unsigned, so SmartScreen will
+                  warn on first launch. Linux packages target Ubuntu 24.04 with
+                  glibc 2.39 and were tested on X11, while Wayland is listed as
+                  unverified in the readme.
+                </p>
+
+                <h2 id="why-tracing-matters">Why tracing still matters</h2>
+                <p>
+                  Every design system eventually hits the same wall. Someone
+                  drops a raster mark into a component library, and it survives
+                  three redesigns because nobody has time to redraw it. Scaling a
+                  bitmap to 32 pixels for a favicon and to 512 pixels for an app
+                  icon from a single asset is the job vectors do without
+                  complaint.
+                </p>
+                <p>
+                  The usual objection is that automatic tracers produce garbage.
+                  That was fair for a long time. A photograph traced by a naive
+                  algorithm becomes thousands of tiny polygons that look worse
+                  than the source and weigh more than a photo. The real fix is
+                  giving the person control over how many colours survive and
+                  which regions merge.
+                </p>
+                <p>
+                  ☞ A trace is a decision about how much detail you keep. Count
+                  the paths before you ship the file.
+                </p>
+
+                <h2 id="how-the-engine-works">How the engine works</h2>
+                <p>
+                  The editor walks the image through a fixed pipeline, and each
+                  stage is something you can override.
+                </p>
+                <ul>
+                  <li>
+                    ❶ Load. The engine reads the bitmap and reports its real
+                    size, so you know whether the source is worth tracing at all.
+                  </li>
+                  <li>
+                    ❷ Quantize. Colours collapse into a palette. Automatic
+                    palettes work for flat art, and manual palettes let you name
+                    the exact colours your brand allows.
+                  </li>
+                  <li>
+                    ❸ Segment. Adjacent regions can be merged or deleted by hand.
+                    A photo background becomes one region you remove instead of
+                    four hundred shapes you clean up later.
+                  </li>
+                  <li>
+                    ❹ Trace. Contours become paths with adjustable smoothing.
+                    Fewer anchor points mean a cleaner file and a slightly softer
+                    edge.
+                  </li>
+                  <li>
+                    ❺ Export. The result leaves as a vector format or as a fresh
+                    raster at whatever size you choose.
+                  </li>
+                </ul>
+                <p>
+                  The npm package carries no dependencies at all, an empty{" "}
+                  <code>dependencies</code> object in its manifest. Native
+                  binaries for macOS, Windows and Linux arrive with the install,
+                  so you do not need Rust on the machine that runs the trace. It
+                  asks for Node 22.19 or newer. Batch conversion and saved
+                  profiles make a repeat job a one-line command:
+                </p>
+                <ul>
+                  <li>
+                    <code>
+                      npx openvector vectorize logo.png --output logo.svg
+                    </code>
+                  </li>
+                  <li>
+                    <code>
+                      npx openvector batch first.png second.jpg --format svg
+                      --output-dir vectors
+                    </code>
+                  </li>
+                </ul>
+
+                <h2 id="export-formats">Six vector formats out of one trace</h2>
+                <p>
+                  A trace is only useful if the file opens wherever the work
+                  continues. Openvector writes SVG, PDF, EPS, AI, DXF and EMF,
+                  plus rasterized PNG, JPEG, BMP and TIFF when a downstream slot
+                  still wants pixels. DXF and EMF matter more than designers
+                  expect, because sign shops and manufacturing tools ask for them
+                  and usually get a JPG instead.
+                </p>
+                <p>
+                  The SVG output is ordinary{" "}
+                  <a
+                    href="https://www.w3.org/TR/SVG2/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    SVG 2 markup
+                  </a>
+                  , which means a traced icon drops into a component library and
+                  inherits <code>currentColor</code> like any hand-written icon.
+                  That single property decides whether a traced asset behaves
+                  like part of the system or like a foreign object.
+                </p>
+                <p>
+                  There is a benchmark worth reading on the project page: one test
+                  image comes out at 3.2 KB across 4 paths, against 13.4 KB across
+                  21 paths in VTracer and 66.6 KB across 405 paths in
+                  ImageTracerJS. Path count is the number that matters, since it
+                  decides how painful the file will be to edit six months later.
+                  The{" "}
+                  <a
+                    href="https://openvector.app/"
+                    rel="nofollow noopener noreferrer"
+                    target="_blank"
+                  >
+                    Openvector site
+                  </a>{" "}
+                  hosts the browser editor and the build notes for every platform.
+                </p>
+
+                <h2 id="use-cases-openvector">Use cases</h2>
+
+                <h3>For a founder</h3>
+                <ul>
+                  <li>
+                    → An investor deck needs the mark at slide size, and the only
+                    source is a favicon pulled from the old site. One trace
+                    returns a clean SVG for the title slide.
+                  </li>
+                  <li>
+                    → A landing page is shipping to a print partner next month.
+                    The EMF export saves a redraw fee that a studio would charge
+                    for the same job.
+                  </li>
+                  <li>
+                    → A contractor rebuilds the brand assets as a favour nobody
+                    budgeted. Batch mode turns eleven PNGs into one folder of
+                    vectors in a single command.
+                  </li>
+                </ul>
+
+                <h3>For a designer</h3>
+                <ul>
+                  <li>
+                    → A client sends a scanned signature and wants it as a
+                    watermark. Segmentation removes the paper texture before the
+                    trace, so the path follows the ink instead of the noise.
+                  </li>
+                  <li>
+                    → An icon set arrives as flat PNG exports with no source file.
+                    Tracing with a locked palette keeps every icon on the brand
+                    colours, and the SVG output inherits text colour inside our
+                    own <Link href="/templates/react-ui-kit">React UI kit</Link>{" "}
+                    without extra work.
+                  </li>
+                  <li>
+                    → A packaging mockup needs a vector copy of a stock illustration
+                    for a print run. DXF goes to the shop, and nobody argues about
+                    resolution.
+                  </li>
+                </ul>
+
+                <h3>For a coder</h3>
+                <ul>
+                  <li>
+                    → A build step needs every raster mark in the repo converted
+                    once. The node library exposes the engine, so the conversion
+                    runs in CI and the artifacts are committed together.
+                  </li>
+                  <li>
+                    → A dashboard prints charts at three sizes. Exporting the chart
+                    as SVG instead of a 2x PNG removes the blurry print every time
+                    someone exports a report.
+                  </li>
+                  <li>
+                    → A self-hosted tool cannot send customer artwork anywhere.
+                    The browser editor keeps the image in tab memory, so the
+                    privacy review passes without a network exception.
+                  </li>
+                </ul>
+
+                <h2 id="faq-openvector">Frequently asked questions</h2>
+
+                <h3>Do I need to install anything to try it?</h3>
+                <p>
+                  No. Open the browser editor, drop a file, and export. The
+                  desktop app and the command line tool are separate downloads for
+                  people who trace in batches or offline.
+                </p>
+
+                <h3>Does it work on photographs?</h3>
+                <p>
+                  It runs on them and the result is usually a stylised version with
+                  a flat palette. Tracing earns its keep on logos, icons,
+                  line art, and scanned signatures. A product photo is still
+                  better served by a camera and a crop.
+                </p>
+
+                <h3>What does it not do yet?</h3>
+                <p>
+                  Version 0.1.7 is early software. Full screen-reader support in
+                  the desktop app is listed as unverified, Windows builds ship
+                  unsigned, and Linux has only been tested on X11 with Ubuntu
+                  24.04 libraries. Read the verification notes before you put it in
+                  a production pipeline.
+                </p>
+
+                <h3>Can I use the output commercially?</h3>
+                <p>
+                  The MIT licence covers the tool, so yes. The artwork you feed it
+                  carries its own terms, and a client logo still belongs to the
+                  client.
+                </p>
+
+                <h2 id="why-it-belongs-openvector">
+                  Why it belongs in your stack
+                </h2>
+                <p>
+                  Most vector work happens once per project, which is exactly why
+                  an expensive subscription is hard to justify. A local tracer
+                  that also runs in CI covers the two cases that actually come up:
+                  one-off rescue of a bad source file, and a repeatable conversion
+                  for a repository.
+                </p>
+                <p>
+                  Start with the worst asset in your library. The{" "}
+                  <Link href="/blog/the-art-of-logo-design">
+                    notes on logo design that survives redraws
+                  </Link>{" "}
+                  explain what separates a mark that traces cleanly from one that
+                  does not, and the{" "}
+                  <Link href="/blog/case-study-design-image-upload-component">
+                    image upload component case study
+                  </Link>{" "}
+                  covers what happens to artwork after users hand it to you. Our{" "}
+                  <Link href="/blog/vectorstock-figma-plugin">
+                    review of the Vectorstock Figma plugin
+                  </Link>{" "}
+                  covers the other end of the same workflow, and the monthly{" "}
+                  <Link href="/blog/open-source-tools-digest-2026-10">
+                    digest of open source design tools
+                  </Link>{" "}
+                  tracks the rest of the list. Fresh references live in the{" "}
+                  <a
+                    href="https://app.setproduct.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    AI inspiration gallery
+                  </a>
+                  , and the other{" "}
+                  <Link href="/freebies">free open source resources</Link> follow
+                  the same ship-it-yourself pattern.
+                </p>
+                  </>
+                )}
+
+                {slug === "expandable-bottom-tabs" && (
+                  <>
+                <p className="blog_big-paragraph">
+                  Your app has four tabs and two of them are crowded. Messages
+                  wants a list, settings wants a profile, and the team switcher
+                  has been living behind an avatar in the top bar for a year.
+                  Expandable bottom tabs answers that with a different idea. The
+                  tab bar stays small until you touch it, then it opens into a
+                  full card with the workspace and the account status.
+                </p>
+
+                <h2 id="what-expandable-tabs-does">
+                  What the component actually does
+                </h2>
+                <p>
+                  It is a single React Native component, written in TypeScript,
+                  that replaces Expo Router tab bar. You pass it through the{" "}
+                  <code>tabBar</code> prop and it renders the same tabs Expo would
+                  render, with one addition. Tap the workspace name or the avatar
+                  and the bar grows upward into a rounded card. Tap outside and it
+                  collapses back.
+                </p>
+                <p>
+                  The repository is a working Expo app rather than a published
+                  package. You clone it, then copy the component folder into your
+                  own project. That decision costs you minutes of setup and buys
+                  you full control, since every constant sits in a file you can
+                  edit instead of a dependency you cannot.
+                </p>
+                <p>
+                  It ships under the MIT licence at 131 stars, built on Expo SDK
+                  58 and React Native 0.88. The author credits a design from
+                  another iOS developer as the starting point, which is honest
+                  attribution and worth knowing when you evaluate where the
+                  original idea came from.
+                </p>
+
+                <h2 id="why-the-tab-bar-grows">
+                  Why the tab bar needed to grow
+                </h2>
+                <p>
+                  The bottom bar has one job and it does that job well. It swaps
+                  the root screen. Everything else, the workspace switcher and the
+                  account status, has nowhere to live, so it climbs into the
+                  navigation bar and crowds the title.
+                </p>
+                <p>
+                  Apple has published its own opinion on this. The{" "}
+                  <a
+                    href="https://developer.apple.com/design/human-interface-guidelines/tab-bars"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    tab bar guidance in the Apple HIG
+                  </a>{" "}
+                  says the bar is for navigation between top-level sections, not
+                  for content that belongs to one section. Once your bar carries a
+                  workspace name and a presence dot, it has quietly become a
+                  toolbar, and the reader has two patterns fighting for the same
+                  strip of glass.
+                </p>
+                <p>
+                  The card in this component gives those actions a second layer
+                  that exists only while you touch it. Nothing is added to the
+                  default state, so the bar stays legible at rest.
+                </p>
+                <p>
+                  ☞ A control that only appears while it is being used costs
+                  nothing at rest. That is the whole trick.
+                </p>
+
+                <h2 id="how-the-expansion-works">
+                  How the expansion works
+                </h2>
+                <p>
+                  Four states cycle on tap, and each one has a different rhythm.
+                </p>
+                <ul>
+                  <li>
+                    ❶ Rest. Standard tabs with Liquid Glass material, a workspace
+                    pill on the left, and the avatar on the right.
+                  </li>
+                  <li>
+                    ❷ Workspace open. The bar lifts into a card listing the
+                    workspaces and the members currently online.
+                  </li>
+                  <li>
+                    ❸ Profile open. The same card flips to account details and a
+                    status button that opens a menu.
+                  </li>
+                  <li>
+                    ❹ Pick. Tap a status, or drag across the rows and release,
+                    which is the gesture people already use on the iOS control
+                    centre sliders.
+                  </li>
+                </ul>
+                <p>
+                  The motion is Reanimated springs, and the numbers are exposed
+                  rather than hidden. Changing the response feels like tuning a
+                  spring instead of fighting a black box. Skia draws what needs
+                  custom painting, and the glass itself comes from the platform
+                  material through <code>expo-glass-effect</code>.
+                </p>
+                <p>
+                  One constraint decides most of the adoption question. Liquid
+                  Glass only exists on iOS 26 and newer, so on an older device
+                  there is no material to render. The component targets the newest
+                  system on purpose, and the readme says so before you install
+                  anything.
+                </p>
+
+                <h2 id="what-you-can-change">What you can change</h2>
+                <p>
+                  Five files hold everything a designer usually asks about, and
+                  none of them are buried inside node_modules.
+                </p>
+                <ul>
+                  <li>
+                    → <code>navigation.const.ts</code> holds the tab list and
+                    their titles.
+                  </li>
+                  <li>
+                    → <code>TAB_ICONS</code> inside{" "}
+                    <code>expandable-tab-bar.const.ts</code> holds the SF Symbols
+                    names, so swapping an icon is one string.
+                  </li>
+                  <li>
+                    → <code>workspace.data.ts</code> holds the workspace and the
+                    account that appear in the card.
+                  </li>
+                  <li>
+                    → The same constants file holds the sizes and the spring
+                    values for the expansion.
+                  </li>
+                  <li>
+                    → <code>palette.const.ts</code> holds the colours, including
+                    the tints that sit on top of the glass.
+                  </li>
+                </ul>
+                <p>
+                  Using SF Symbols instead of shipped PNG assets keeps the set
+                  consistent with the rest of iOS, and it means a 4x icon never
+                  appears in your diff. If your brand needs its own icons, they
+                  have to be drawn as symbol images, which is an extra step worth
+                  planning before you commit to the pattern.
+                </p>
+
+                <h2 id="where-it-stops">Where it stops working</h2>
+                <p>
+                  Three limits are honest enough that they belong near the top
+                  rather than in a footnote. The component uses native modules, so
+                  it does not run in Expo Go, and you need a development build to
+                  see it at all. Liquid Glass needs iOS 26, which rules out a
+                  large share of devices in active use. There is also no Android
+                  version, since the material it depends on does not exist there.
+                </p>
+                <p>
+                  Add the cost of a custom bar to that list. Once the tab bar is
+                  yours, accessibility is yours too. Expo Router handles focus and
+                  labels for the stock bar, and a replacement has to carry the
+                  same <code>accessibilityRole</code> values and selected states,
+                  or VoiceOver users lose the ability to tell which tab is active.
+                </p>
+                <p>
+                  None of this makes the component a bad choice. It makes it a
+                  choice for a specific situation, which is a healthy thing for a
+                  reference implementation to be. If you need the pattern on an
+                  older system, the{" "}
+                  <Link href="/blog/liquid-glass-vs-glassmorphism">
+                    comparison of Liquid Glass and glassmorphism
+                  </Link>{" "}
+                  covers what a hand-built approximation can reproduce.
+                </p>
+
+                <h2 id="use-cases-expandable-tabs">Use cases</h2>
+
+                <h3>For a founder</h3>
+                <ul>
+                  <li>
+                    → A team workspace app launches on the App Store next quarter.
+                    The expansion card gives workspace switching a home without a
+                    second settings screen to build.
+                  </li>
+                  <li>
+                    → The presence feature is the reason people open the app. A
+                    status menu inside the bar shows who is available before the
+                    user commits to tapping anything.
+                  </li>
+                  <li>
+                    → A design partner asks for a prototype that feels like iOS 26
+                    without a native hire. The repo runs in a development build
+                    the same afternoon.
+                  </li>
+                </ul>
+
+                <h3>For a designer</h3>
+                <ul>
+                  <li>
+                    → The pattern lands in a Figma file and the developer asks how
+                    the card should open. Running the reference app answers the
+                    timing question faster than three annotated frames would.
+                  </li>
+                  <li>
+                    → A tab bar in our own{" "}
+                    <Link href="/templates/full-ios">iOS UI kit</Link> gets pressure
+                    tested against real spring values instead of a static
+                    prototype.
+                  </li>
+                  <li>
+                    → Handing over a project with an unusual bar, the constants
+                    files act as the spec. Sizes and spring values sit next to the
+                    palette, so nobody guesses what the gap should be.
+                  </li>
+                </ul>
+
+                <h3>For a coder</h3>
+                <ul>
+                  <li>
+                    → A new Expo Router project needs a custom bar and the team
+                    has a week. Copying a working component beats building a
+                    Reanimated gesture stack from an empty file.
+                  </li>
+                  <li>
+                    → The drag across status rows is gesture code that usually
+                    takes a day to get right. Reading how this one hooks into
+                    Reanimated saves that day.
+                  </li>
+                  <li>
+                    → Upgrading to Expo SDK 58 raises questions about native
+                    modules. The project already lists every dependency in working
+                    order, which is a checklist you can borrow.
+                  </li>
+                </ul>
+
+                <h2 id="faq-expandable-tabs">
+                  Frequently asked questions
+                </h2>
+
+                <h3>Can I install it with npm?</h3>
+                <p>
+                  No. The repository is a template you clone and run, and the
+                  component folder gets copied into your own project. That also
+                  means you carry the updates yourself.
+                </p>
+
+                <h3>Does it work on Android?</h3>
+                <p>
+                  There is no Android build. The material it renders exists only on
+                  iOS 26 and newer, so an Android version would be a different
+                  component with the same idea.
+                </p>
+
+                <h3>Why it needs a development build</h3>
+                <p>
+                  It imports native modules, and Expo Go cannot load modules that
+                  are not part of its own binary. Run a development build with{" "}
+                  <code>bunx expo run:ios</code> and the tab bar appears.
+                </p>
+
+                <h3>Is the code safe to copy into production?</h3>
+                <p>
+                  Treat it as a reference implementation. Read the gesture and
+                  accessibility code, then decide what your own product needs. The
+                  MIT licence allows commercial use, and the usual rule applies:
+                  you own whatever you copy.
+                </p>
+
+                <h2 id="why-it-belongs-expandable-tabs">
+                  Why it belongs in your stack
+                </h2>
+                <p>
+                  Good iOS patterns are easier to feel than to describe. Running a
+                  working example on a phone in two minutes beats reading four
+                  paragraphs about spring curves, and that is the real value here.
+                </p>
+                <p>
+                  Start with the{" "}
+                  <Link href="/blog/liquid-glass-design-explained-a-practical-guide">
+                    practical guide to Liquid Glass
+                  </Link>{" "}
+                  if the material itself is still new to you, then the{" "}
+                  <Link href="/blog/tabs-ui-design">
+                    tab design anatomy
+                  </Link>{" "}
+                  for the states a bar has to carry. The{" "}
+                  <Link href="/blog/depth-in-ios-design">
+                    notes on depth in iOS design
+                  </Link>{" "}
+                  explain why a floating card reads as closer than the screen
+                  behind it, and{" "}
+                  <Link href="/blog/choosing-right-ios-kit">
+                    how to pick an iOS kit
+                  </Link>{" "}
+                  covers the rest of the stack. Fresh iOS references sit in the{" "}
+                  <a
+                    href="https://app.setproduct.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    AI inspiration gallery
+                  </a>
+                  , and the other{" "}
+                  <Link href="/freebies">free open source resources</Link> include
+                  more Expo and React Native starting points.
                 </p>
                   </>
                 )}
