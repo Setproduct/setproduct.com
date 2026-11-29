@@ -2336,3 +2336,25 @@ CTR 0.96% при медиане 0.927%, 1.04x.
 **Партии.** 26 страниц, две по 13.
 
 **Якорь.** Хэш-редирект невозможен, механизм описан в §39.
+
+## Правка claymorphism внесена, цикл 5, 29.11.2026
+
+Коммит `ce7ed909`. Title «Claymorphism examples for UI design and a
+26-line CSS recipe» (60): `examples` из выгрузки (103 показа, 30
+запросов) стоит первым. `six app screens` из правки `85b6ca40` убрано,
+у `screens` ноль показов. metaTitle «Claymorphism UI, two shadows of
+three layers each, 26 CSS lines» (63), не дубль. description (153).
+
+Тени сведены к одной формулировке `two shadows, three layers each`
+в семи местах: description, metaTitle, анатомия (75), вводка к рецепту
+(136), FAQ в теле (347), FAQ во frontmatter (35), alt-картинки (72).
+`three shadows` и `dual shadow` в файле больше нет.
+
+Трихолон в `cardDescription` сведён к двум членам. Осталось два,
+оба уместные (см. §36).
+
+Якорь после правки `#css-recipe-claymorphism-in-26-lines` (не менялся
+в этом цикле, H2 тот же). Хэш-редирект невозможен, §39.
+
+FREEZE 29.11.2026, последний контентный коммит `ce7ed909`.
+
