@@ -1,0 +1,237 @@
+{
+ "button-ui-design": [
+  "date-picker-ui-design",
+  "button-group-guide",
+  "tabs-ui-design"
+ ],
+ "button-group-guide": [
+  "button-ui-design",
+  "dropdown-ui-design",
+  "tabs-ui-design"
+ ],
+ "checkbox-ui-design": [
+  "toggle-switch-ui-design",
+  "radio-button-ui-design",
+  "data-table-ui-design"
+ ],
+ "date-picker-ui-design": [
+  "button-ui-design",
+  "dropdown-ui-design",
+  "data-table-ui-design"
+ ],
+ "dropdown-ui-design": [
+  "button-group-guide",
+  "date-picker-ui-design",
+  "filter-ui-design"
+ ],
+ "form-controls-reference-2026": [
+  "stepper-ui-design",
+  "input-ui-design",
+  "settings-ui-design"
+ ],
+ "input-ui-design": [
+  "slider-ui-design",
+  "form-controls-reference-2026",
+  "search-ui-design"
+ ],
+ "stepper-ui-design": [
+  "form-controls-reference-2026",
+  "slider-ui-design",
+  "steps-ui-design"
+ ],
+ "radio-button-ui-design": [
+  "checkbox-ui-design",
+  "toggle-switch-ui-design",
+  "pricing-ui-design"
+ ],
+ "slider-ui-design": [
+  "input-ui-design",
+  "stepper-ui-design",
+  "pricing-ui-design"
+ ],
+ "toggle-switch-ui-design": [
+  "checkbox-ui-design",
+  "radio-button-ui-design",
+  "settings-ui-design"
+ ],
+ "appbar-ui-design": [
+  "tabs-ui-design",
+  "sidebar-navigation-ui-design",
+  "dashboard-ui-design"
+ ],
+ "breadcrumbs-ui-design": [
+  "steps-ui-design",
+  "pagination-ui-design",
+  "settings-ui-design"
+ ],
+ "command-palette-ui-design-guide": [
+  "search-ui-design",
+  "filter-ui-design",
+  "ai-agent-ui-design-patterns"
+ ],
+ "filter-ui-design": [
+  "command-palette-ui-design-guide",
+  "search-ui-design",
+  "data-table-ui-design"
+ ],
+ "pagination-ui-design": [
+  "breadcrumbs-ui-design",
+  "steps-ui-design",
+  "data-table-ui-design"
+ ],
+ "search-ui-design": [
+  "filter-ui-design",
+  "command-palette-ui-design-guide",
+  "empty-state-ui-design"
+ ],
+ "sidebar-navigation-ui-design": [
+  "appbar-ui-design",
+  "tabs-ui-design",
+  "dashboard-ui-design"
+ ],
+ "steps-ui-design": [
+  "breadcrumbs-ui-design",
+  "pagination-ui-design",
+  "pricing-ui-design"
+ ],
+ "tabs-ui-design": [
+  "sidebar-navigation-ui-design",
+  "appbar-ui-design",
+  "settings-ui-design"
+ ],
+ "accordion-ui-design": [
+  "card-ui-design",
+  "carousel-ui-design",
+  "settings-ui-design"
+ ],
+ "avatar-ui-design": [
+  "badge-ui-design",
+  "chip-ui-design",
+  "settings-ui-design"
+ ],
+ "badge-ui-design": [
+  "avatar-ui-design",
+  "chip-ui-design",
+  "notifications-ui-design"
+ ],
+ "calendar-ui-design": [
+  "chart-ui-design-guide",
+  "data-table-ui-design",
+  "date-picker-ui-design"
+ ],
+ "card-ui-design": [
+  "carousel-ui-design",
+  "accordion-ui-design",
+  "pricing-ui-design"
+ ],
+ "carousel-ui-design": [
+  "card-ui-design",
+  "accordion-ui-design",
+  "dashboard-ui-design"
+ ],
+ "chart-ui-design-guide": [
+  "calendar-ui-design",
+  "data-table-ui-design",
+  "dashboard-ui-design"
+ ],
+ "chip-ui-design": [
+  "avatar-ui-design",
+  "badge-ui-design",
+  "filter-ui-design"
+ ],
+ "data-table-ui-design": [
+  "calendar-ui-design",
+  "chart-ui-design-guide",
+  "pagination-ui-design"
+ ],
+ "how-to-design-dialogs": [
+  "empty-state-ui-design",
+  "tooltip-ui-design",
+  "ai-chat-interface-ui-design"
+ ],
+ "empty-state-ui-design": [
+  "notifications-ui-design",
+  "how-to-design-dialogs",
+  "dashboard-ui-design"
+ ],
+ "notifications-ui-design": [
+  "empty-state-ui-design",
+  "tooltip-ui-design",
+  "settings-ui-design"
+ ],
+ "tooltip-ui-design": [
+  "notifications-ui-design",
+  "how-to-design-dialogs",
+  "form-controls-reference-2026"
+ ],
+ "ai-agent-ui-design-patterns": [
+  "ai-chat-interface-ui-design",
+  "dashboard-ui-design",
+  "command-palette-ui-design-guide"
+ ],
+ "ai-chat-interface-ui-design": [
+  "pricing-ui-design",
+  "ai-agent-ui-design-patterns",
+  "how-to-design-dialogs"
+ ],
+ "dashboard-ui-design": [
+  "settings-ui-design",
+  "ai-agent-ui-design-patterns",
+  "data-table-ui-design"
+ ],
+ "pricing-ui-design": [
+  "ai-chat-interface-ui-design",
+  "settings-ui-design",
+  "button-ui-design"
+ ],
+ "settings-ui-design": [
+  "dashboard-ui-design",
+  "pricing-ui-design",
+  "form-controls-reference-2026"
+ ],
+ "bento-grid-layout-design-guide": [
+  "retro-brutalist-ui-design-2026",
+  "complete-guide-to-blueprint-grid-design",
+  "dashboard-ui-design"
+ ],
+ "complete-guide-to-blueprint-grid-design": [
+  "retro-brutalist-ui-design-2026",
+  "bento-grid-layout-design-guide",
+  "dashboard-ui-design"
+ ],
+ "claymorphism-design-guide": [
+  "material-3-expressive-guide",
+  "neumorphism-design-guide",
+  "card-ui-design"
+ ],
+ "glassmorphism-design-guide": [
+  "liquid-glass-design-explained-a-practical-guide",
+  "liquid-glass-vs-glassmorphism",
+  "card-ui-design"
+ ],
+ "liquid-glass-vs-glassmorphism": [
+  "glassmorphism-design-guide",
+  "liquid-glass-design-explained-a-practical-guide",
+  "card-ui-design"
+ ],
+ "liquid-glass-design-explained-a-practical-guide": [
+  "liquid-glass-vs-glassmorphism",
+  "glassmorphism-design-guide",
+  "settings-ui-design"
+ ],
+ "material-3-expressive-guide": [
+  "claymorphism-design-guide",
+  "neumorphism-design-guide",
+  "slider-ui-design"
+ ],
+ "neumorphism-design-guide": [
+  "material-3-expressive-guide",
+  "claymorphism-design-guide",
+  "toggle-switch-ui-design"
+ ],
+ "retro-brutalist-ui-design-2026": [
+  "bento-grid-layout-design-guide",
+  "complete-guide-to-blueprint-grid-design",
+  "pricing-ui-design"
+ ]
+}
