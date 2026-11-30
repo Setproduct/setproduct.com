@@ -1,0 +1,615 @@
+---
+title: "Material 3 Expressive (M3E), a practical guide for product teams"
+metaTitle: "Material 3 Expressive (M3E), a practical guide for product teams"
+description: "Where Material 3 Expressive pays off and where it hurts dense screens. Shape and motion rules, material3 1.5.0 code and a migration checklist for M3 apps."
+slug: material-3-expressive-guide
+date: "2026-11-29"
+author: Roman Kamushken
+category: Design Trends
+coverImage: /blog/covers/material-3-expressive-guide.webp
+coverImageAlt: "A mosaic of Material 3 Expressive buttons, chips, a switch and a slider among large cookie and clover shapes"
+thumbImage: /blog/covers/thumbs/material-3-expressive-guide.webp
+readingTimeText: "36 min read"
+canonical: "https://www.setproduct.com/blog/material-3-expressive-guide"
+tags: []
+subtitle: "What changed from Material 3, which screens deserve springs and morphing shapes, and how to move an M3 app to material3 1.5.0 without breaking it"
+cardDescription: "What M3E changes in shape, color, type and motion, which screens deserve it and where it hurts dense layouts."
+relatedSlugs:
+  - button-group-guide
+  - liquid-glass-vs-glassmorphism
+  - slider-ui-design
+faq:
+  - question: What does M3E stand for?
+    answer: >-
+      M3E is short for Material 3 Expressive. Google introduced it in 2025 as an extension of Material 3 with spring motion and a larger shape library. Jetpack Compose made most of its APIs stable in material3 1.5.0 on November 18, 2026.
+  - question: Is Material 3 Expressive the same as Material 4?
+    answer: >-
+      No. Google presents M3E as an update to Material 3, and there is no Material 4. Your existing M3 color roles and components keep working. M3E adds new tokens and components on top of them, so you can adopt it one screen at a time.
+  - question: Is M3E stable in Jetpack Compose?
+    answer: >-
+      Mostly. MaterialExpressiveTheme, toggle buttons, split buttons, button groups and the wavy progress indicators are stable in material3 1.5.0. LoadingIndicator, ContainedLoadingIndicator and MaterialShapes still sit behind the ExperimentalMaterial3ExpressiveApi opt-in, so wrap them in your own composables and keep the annotation in one file.
+  - question: Can I use Material 3 Expressive on the web?
+    answer: >-
+      There is no stable official M3E library for the web yet. Material Web 2.5.0 does ship experimental expressive components in its labs folder. You can also rebuild the shape scale and springs on your own tokens, or prototype screens in M3E Canvas, a free open-source builder that runs in the browser and exports prompts for AI coding agents.
+  - question: Does MUI or React support M3E?
+    answer: >-
+      MUI's Material UI follows Material Design 2, and no official React library ships M3E components. For a React stack, theme your components with the M3E shape and motion values on a Material 3 base, such as our Material You kit for Next.js.
+  - question: Where is the source code of M3E Canvas?
+    answer: >-
+      M3E Canvas is open source under the MIT license, in the lnkiai/m3e-canvas repository on GitHub. It is a Next.js app with about 11,000 stars as of November 2026, and it runs entirely in the browser with no account and no server, and nothing to install.
+  - question: Does Material 3 Expressive work on Wear OS?
+    answer: >-
+      Wear OS has its own library, Wear Compose Material 3, with components designed for round screens. The phone library androidx.compose.material3 covered in this guide does not target watches, so check the Wear documentation for its expressive components before you plan a watch screen.
+---
+
+<span class="blog_big-paragraph">Material 3 Expressive (M3E) is Google's extension of Material 3. It adds spring-based motion and a wider shape system, plus heavier type for the moments a user should notice. On November 18, 2026 most of its Compose APIs went stable in `material3` 1.5.0.</span>
+
+That release note is long. It lists 11 groups of new components, a new theme function and one source-breaking change to Slider. A product team that reads it ends up with two questions. Which of this do we actually need? And what will it cost us on screens that already work?
+
+This guide answers both. It is written for designers and Android developers who ship a Material 3 app today and want to adopt M3E on purpose, screen by screen. If you came here from M3E Canvas, this is the system the builder assumes you know.
+
+Every token value below comes from the Compose Material3 source code or the official release notes. Where an API is still experimental, I say so.
+
+Before the details, the short answer. Pick your row in the table and read only the sections it points to.
+
+<div class="blog-fit-table">
+
+| Your product | What to take from M3E | Motion |
+|---|---|---|
+| A consumer app with hero screens | Everything: shapes, emphasized type, the FAB menu and wavy progress | Expressive |
+| An editor, a productivity tool or a camera | Components and the shape scale, with type and color on the primary action only | Standard |
+| An enterprise tool or a dense data screen | The new corner tokens on large containers, nothing else | Standard |
+| A web app | Try the experimental `labs` components in Material Web 2.5.0 or prototype in M3E Canvas, then carry the tokens into your own CSS by hand | Your own |
+
+</div>
+
+The four rows map to four sections below. Consumer apps belong with [the shape library](#shape-and-the-35-shape-library) and [the budget](#where-to-spend-expressiveness). Editors lean on [the components](#expressive-buttons-and-the-fab-menu). Enterprise tools should read [where M3E hurts](#where-m3e-hurts) before anything else. Web teams start with [M3E on the web, in Figma and in M3E Canvas](#m3e-on-the-web-in-figma-and-in-m3e-canvas).
+
+## What Material 3 Expressive is
+
+![A plant app home screen where one oversized Water now button dominates the card above a garden update](/blog/assets/material-3-expressive-guide/m3e-home-hero-action-864.webp "float 4:5 864x1080")
+
+Material 3 Expressive is a set of new tokens and components layered on top of Material 3. It keeps the M3 color roles, the type scale and the component names. It adds four things: extra corner sizes and 35 decorative shapes, a more saturated text color on containers, an emphasized version of every text style, and a spring motion scheme that overshoots.
+
+Google announced it in May 2025 on the [Material Design blog](https://m3.material.io/blog/building-with-m3-expressive). For implementation details I rely on the Android side, the Compose source and the [Material3 release notes](https://developer.android.com/jetpack/androidx/releases/compose-material3), because that is where the code lives.
+
+M3E ships inside the same `androidx.compose.material3` artifact as Material 3. There is no separate library and no "Material 4" package to migrate to. You opt in by wrapping your app in `MaterialExpressiveTheme` or by picking expressive components one at a time.
+
+That last point matters for planning. Visual styles like the ones in our [glassmorphism and liquid glass comparison](/blog/liquid-glass-vs-glassmorphism) change how a surface looks. M3E changes the defaults of a whole design system. You can apply it to one hero screen and leave the settings page alone, and both will still be valid Material 3.
+
+## What changed from Material 3
+
+Here is the short version. Each row names the API you will touch in Compose.
+
+<div class="blog-fit-table">
+
+| Area | Material 3 | Material 3 Expressive |
+|---|---|---|
+| Corner sizes | 4, 8, 12, 16 and 28 dp, plus full | Adds 20, 32 and 48 dp (`largeIncreased`, `extraLargeIncreased`, `extraExtraLarge`) |
+| Decorative shapes | Rounded rectangles and circles | 35 `MaterialShapes` with morphing between them (experimental) |
+| Color on containers | `on*Container` roles at tone 10 | `expressiveLightColorScheme()` moves four of them to tone 30 |
+| Type | 15 styles | 15 more `*Emphasized` styles, same size, one weight heavier |
+| Motion | `MotionScheme.standard()`, damping 0.9 | `MotionScheme.expressive()`, damping 0.8 and 0.6 |
+| Components | Buttons, chips, menus, progress | Toggle and split buttons, FAB menu, floating toolbars, wavy progress, loading indicator, segmented lists |
+
+</div>
+
+![Three comparisons between Material 3 and Material 3 Expressive: corners, shapes and motion](/blog/assets/material-3-expressive-guide/m3e-m3-vs-expressive-comparison.webp)
+
+Two patterns stand out in this table.
+
+First, almost every change is additive. The old corner sizes keep their values, the old type styles keep their weights, and `MotionScheme.standard()` is still the default in plain `MaterialTheme`. An M3 screen does not change until you ask it to.
+
+Second, the changes cluster around attention. Bigger corners and bouncier springs make one element louder than its neighbors. That is useful on a few screens and noisy on most. The rest of this guide is about telling those screens apart.
+
+## Shape and the 35-shape library
+
+M3E treats shape as a signal. A rounder or stranger shape says "this is the thing to look at." Material 3 already used corner radius to separate a chip from a card. M3E pushes the range further in both directions.
+
+There are two separate systems here, and teams mix them up. The corner radius scale lives in `MaterialTheme.shapes` and is stable. The decorative shape library lives in `MaterialShapes` and is experimental in 1.5.0.
+
+![A shape library screen with twelve decorative MaterialShapes tiles, each labelled, above a four item bottom bar](/blog/assets/material-3-expressive-guide/m3e-shape-library-tiles.webp)
+
+### Corner radius scale
+
+The Compose source defines nine steps. M3E adds three of them.
+
+<div class="blog-fit-table">
+
+| Token | Radius | Status |
+|---|---|---|
+| `extraSmall` | 4 dp | Material 3 |
+| `small` | 8 dp | Material 3 |
+| `medium` | 12 dp | Material 3 |
+| `large` | 16 dp | Material 3 |
+| `largeIncreased` | 20 dp | New in M3E |
+| `extraLarge` | 28 dp | Material 3 |
+| `extraLargeIncreased` | 32 dp | New in M3E |
+| `extraExtraLarge` | 48 dp | New in M3E |
+| `full` | circle | Material 3 |
+
+</div>
+
+The new steps fill gaps. Between 16 and 28 dp there was nothing, so teams invented 20 or 24 dp locally and the values drifted between screens. Now 20 dp has a name.
+
+My rule for picking a step: radius around 8 to 12% of the shorter side, rounded to the nearest token. A 160 dp card lands on `large` or `largeIncreased`. A 400 dp hero panel can take `extraExtraLarge`. Nested shapes follow the same logic we use on this site: outer radius equals inner radius plus the padding between them.
+
+### Shape morphing
+
+![Three note screens on a violet backdrop where the Bold toggle goes from a plain pill to a pressed pill to a checked square](/blog/assets/material-3-expressive-guide/m3e-toggle-bold-morph-states-864.webp "float 1:1 864x864")
+
+Morphing is the most visible M3E effect. A component changes its outline when its state changes. By default a toggle button is a full pill, flattens slightly while pressed and settles into a rounded square once checked.
+
+In stable components you get this for free. `ToggleButton` takes three shapes through `ToggleButtonShapes(shape, pressedShape, checkedShape)` and animates between them. `FilterChip`, `ElevatedFilterChip` and `InputChip` morph on selection in 1.5.0.
+
+The decorative library is a different tool. `MaterialShapes` gives you 35 normalized `RoundedPolygon` outlines, including `Cookie9Sided`, `Clover4Leaf`, `Sunny`, `SoftBurst` and `Heart`. You convert one to a Compose `Shape` with `toShape()` or animate between two with a `Morph`. All of it sits behind `@ExperimentalMaterial3ExpressiveApi`, so the API can still change.
+
+☞ Use morphing to confirm a state change the user caused. A shape that moves on its own competes with the content.
+
+Good places for decorative shapes are avatars and the [empty state of a screen that has nothing to show yet](/blog/empty-state-ui-design). A single hero illustration is the other one. Bad places are list rows and form fields, where a scalloped outline adds noise and saves no time.
+
+## Color and emphasis
+
+![One shop screen split in two, prices near black on the left and deep violet on the right, everything else identical](/blog/assets/material-3-expressive-guide/m3e-on-container-tone-comparison.webp "3:2")
+
+The expressive color change is smaller than people expect. `expressiveLightColorScheme()` is `lightColorScheme()` with four overrides. Text and icons on primary, secondary, tertiary and error containers move from tone 10 to tone 30. The containers themselves stay at tone 90.
+
+In practice, a label on a tonal button stops being near-black and becomes a deep version of the container color. The screen looks more colorful without adding any new color roles. The tone gap between text and container shrinks from 80 to 60 steps.
+
+The smaller gap still clears both WCAG levels. In the baseline palette, tone 30 on tone 90 gives 7.23:1 on `primaryContainer`, 7.19:1 on `secondaryContainer`, 7.20:1 on `tertiaryContainer` and 7.17:1 on `errorContainer`. The old tone 10 text measured 12.8:1 to 13.3:1 against the same containers. At 7.2:1 the expressive default sits above the 4.5:1 that [SC 1.4.3 requires for normal text at level AA](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html), and above the 7:1 that [SC 1.4.6 requires at level AAA](https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html). A palette generated in HCT keeps that margin for any seed hue.
+
+Three details catch teams off guard.
+
+❶ The function takes no parameters. If your brand color is the seed, build `lightColorScheme()` yourself and set the four `on*Container` roles to tone 30 of your palette.
+
+❷ There is no expressive dark scheme. `MaterialExpressiveTheme` uses plain `darkColorScheme()` in dark mode, so expect the difference to vanish there.
+
+❸ The scheme does not decide where color goes. That part is a product decision.
+
+My budget is one filled or tonal accent per screen region. A primary action, a selected toggle or a key metric can carry the container color. Everything else stays on `surface` and `surfaceContainer` roles. When three cards on one screen use `primaryContainer`, none of them reads as important.
+
+## Emphasized typography
+
+![Four checkout screens where the order total and the pay label gain weight and keep their size](/blog/assets/material-3-expressive-guide/m3e-emphasized-type-checkout.webp "16:9")
+
+M3E doubles the type scale. Each of the 15 Material 3 styles gets an emphasized twin: `displayLargeEmphasized`, `headlineMediumEmphasized`, `bodyLargeEmphasized` and so on. You read them from `MaterialTheme.typography` like any other style.
+
+The twin keeps the size and line height of the base style. Only the weight changes, one step up. Display, headline, body and `titleLarge` go from Regular to Medium. Label, `titleMedium` and `titleSmall` go from Medium to Bold.
+
+<div class="blog-fit-table">
+
+| Style | Base | Emphasized |
+|---|---|---|
+| `displayLarge` | 57 sp, Regular | 57 sp, Medium |
+| `headlineMedium` | 28 sp, Regular | 28 sp, Medium |
+| `titleMedium` | 16 sp, Medium | 16 sp, Bold |
+| `bodyLarge` | 16 sp, Regular | 16 sp, Medium |
+| `labelLarge` | 14 sp, Medium | 14 sp, Bold |
+
+</div>
+
+So emphasis in M3E means weight, and size stays put. That is a smart constraint. Your layout grid and line heights survive the switch, and a heavier word does not push a card one row taller.
+
+One thing surprised me in the source. `MaterialExpressiveTheme` still uses the plain `Typography()` by default, with a TODO note about expressive defaults. The emphasized styles exist, yet nothing applies them for you. Each one is a deliberate choice in your code.
+
+Use one emphasized line per screen region: the price on a checkout card, the active step in a flow, the number that changed. If a whole paragraph is emphasized, the reader loses the one thing you wanted to point at.
+
+## Motion with springs
+
+Material 3 described motion with durations and easing curves. M3E describes it with springs. A spring has no fixed duration. It has stiffness, which sets how fast it moves, and a damping ratio, which sets how much it bounces before it settles. A damping ratio of 1.0 means no bounce at all, and lower values mean more overshoot.
+
+Compose bundles these values into a `MotionScheme`. There are two built-in schemes, `MotionScheme.standard()` and `MotionScheme.expressive()`. Plain `MaterialTheme` uses standard. `MaterialExpressiveTheme` switches to expressive. Components read the current scheme through `MaterialTheme.motionScheme`, which replaced the deprecated `LocalMotionScheme` in 1.5.0.
+
+![Standard and expressive spring curves on a timeline, the expressive one overshoots](/blog/assets/material-3-expressive-guide/m3e-spring-curves-timeline.webp)
+
+The difference sits in the spatial springs:
+
+<div class="blog-fit-table">
+
+| Spring | Standard | Expressive |
+|---|---|---|
+| Fast spatial | damping 0.9, stiffness 1400 | damping 0.6, stiffness 800 |
+| Default spatial | damping 0.9, stiffness 700 | damping 0.8, stiffness 380 |
+| Slow spatial | damping 0.9, stiffness 300 | damping 0.8, stiffness 200 |
+| Effects (all three) | damping 1.0 | damping 1.0, same stiffness |
+
+</div>
+
+Read the expressive column as "softer and bouncier." Lower stiffness means a sheet takes longer to arrive. Lower damping means it slides slightly past its resting point and comes back. The fast spatial spring at 0.6 is the bounciest value in the system.
+
+☛ If your QA team reports that "animations feel slower" after switching themes, that is the expressive spring doing its job. Before you tune it, check whether the screen should be expressive at all.
+
+### Spatial and effects springs
+
+![Two media player screens, one with a bottom sheet caught above its resting edge, one with a card caught mid color change](/blog/assets/material-3-expressive-guide/m3e-motion-mid-transition.webp "3:2")
+
+Every scheme has two families. Spatial springs move things: position, size, rotation, the corners of a morphing shape. Effects springs change how things look: color, opacity, elevation.
+
+Effects springs never bounce in either scheme. Their damping is 1.0 in both columns, and stiffness is identical. That makes sense. A color that overshoots its target flashes a wrong shade for a few frames, and that reads as a glitch.
+
+The 1.5.0 release notes give a clean example. Bottom sheets now take their springs from `MaterialTheme.motionScheme` during drag and nested scroll. The sheet's position follows a spatial spring, so under the expressive scheme it can land with a small bounce. The scrim behind it fades on an effects spring and never overshoots.
+
+When you write a custom animation, pick the family first:
+
+```kotlin
+val motion = MaterialTheme.motionScheme
+
+// Moves: may bounce under the expressive scheme
+val offset by animateDpAsState(target, motion.defaultSpatialSpec())
+
+// Changes color: never bounces
+val tint by animateColorAsState(color, motion.defaultEffectsSpec())
+```
+
+Reading specs from the theme means one theme switch updates every custom animation along with the built-in components.
+
+## Expressive buttons and the FAB menu
+
+Buttons got the largest share of new APIs in 1.5.0. All of the ones below are stable.
+
+![A schedule screen with a connected Day Week Month group, an agenda of four rows and a split send button](/blog/assets/material-3-expressive-guide/m3e-connected-button-group.webp)
+
+**Toggle buttons.** `ToggleButton` and its filled tonal, outlined and elevated variants hold a checked state and morph their shape on it. A [toggle switch](/blog/toggle-switch-ui-design) turns a setting on and off and takes effect immediately. A toggle button holds the state of a tool or a choice, the way Bold stays on while you type. Toggle buttons come in five sizes through `ToggleButtonSize`:
+
+<div class="blog-fit-table">
+
+| Size | Height |
+|---|---|
+| `ExtraSmall` | 32 dp |
+| `Small` (default) | 40 dp |
+| `Medium` | 56 dp |
+| `Large` | 96 dp |
+| `ExtraLarge` | 136 dp |
+
+</div>
+
+The jump from 56 to 96 dp is the expressive part. A 96 dp button is a hero element, about the height of a small card. Use the large sizes for one primary action on a sparse screen, like "Start workout" or a play button. The general rules on hierarchy and labels from our [button UI design guide](/blog/button-ui-design) still apply at every size.
+
+**Button groups.** `ButtonGroup` lays related buttons in a row and animates their widths. When you press one, it grows by `ButtonGroupDefaults.ExpandedRatio` (0.15, so 15% of its width) and its neighbors shrink to make room. Items that do not fit move into an overflow menu. I wrote a separate [guide to button groups](/blog/button-group-guide) with eleven use cases, so I will keep this short: the width animation is a nice touch on 3 to 5 buttons and becomes jittery on a crowded toolbar.
+
+**Split buttons.** A split button pairs a main action with a trailing button that opens a menu of related actions. Compose builds it from `SplitButtonDefaults.LeadingButton` and `TrailingButton`, with tonal, outlined and elevated versions of each. The classic use is "Send" plus "Schedule send," or "Export" plus a format menu.
+
+![A Today task list where the plus button opens four labelled actions, New note, Add photo, Record voice and Assign](/blog/assets/material-3-expressive-guide/m3e-fab-menu-today-list.webp "16:9")
+
+**FAB menu.** `FloatingActionButtonMenu` turns a floating action button into a vertical list of `FloatingActionButtonMenuItem` actions. Its trigger is usually a `ToggleFloatingActionButton`, which shrinks from a full FAB into a smaller close button while the list expands upward.
+
+This one solves a real problem. Teams used to put three actions on a FAB through a custom speed dial, each with its own animation and accessibility bugs. The built-in version handles focus and keyboard input for you. Keep the list short, though. Six items on a FAB menu is a hidden navigation drawer.
+
+A FAB menu loses to a bottom sheet when the actions need a label long enough to explain them, or when the list has more than five items. The sheet has room for a sentence under each title and scrolls, and on a phone it lands where the thumb already is.
+
+## Loading indicators and wavy progress
+
+![A files screen with a wavy upload bar over a list, and a sync screen with a wavy ring at seventy percent](/blog/assets/material-3-expressive-guide/m3e-wavy-progress-tasks-sync.webp "16:9")
+
+M3E adds two kinds of progress UI, and their stability status differs.
+
+`LinearWavyProgressIndicator` and `CircularWavyProgressIndicator` are stable. They draw the familiar track and indicator, except the active part is a wave. Both have determinate and indeterminate modes. The indeterminate versions accept `amplitude` and `waveSpeed`. The 1.5.0 summary calls them `WavyLinearProgressIndicator` and `WavyCircularProgressIndicator`, while the source code uses the names above, so search for both if autocomplete fails.
+
+`LoadingIndicator` and `ContainedLoadingIndicator` are still experimental. They morph through a sequence of `MaterialShapes` polygons, a cookie becoming a pentagon becoming a pill. The contained version sits on a colored circle. `PullToRefreshDefaults.LoadingIndicator` brings the same animation to pull-to-refresh.
+
+Where each fits:
+
+→ A wavy bar for real progress the user is waiting on, like an upload or a download. The wave tells them the app is still working, and the length tells them how far it got.
+
+→ A loading indicator for short, unknown waits in a branded moment: the first launch, a refresh of the home feed.
+
+→ A plain `LinearProgressIndicator` on dense screens and on anything that loads often. A wave on every row of a list is too much movement.
+
+The experimental status of `LoadingIndicator` matters for planning. Compose requires an opt-in annotation at each call site, and the parameters may change in a later release. If you ship it now, wrap it in your own composable so the change touches one file.
+
+## Floating toolbars and adaptive navigation
+
+This group changes the layout of an app, so it deserves a design review before anyone writes code.
+
+![A photo editor with a pill toolbar for Crop and Adjust, an open Revert and Save menu, and a filmstrip of cliff crops](/blog/assets/material-3-expressive-guide/m3e-photo-editor-pill-toolbar-864.webp "float 2:3 864x1296")
+
+**Floating toolbars.** `HorizontalFloatingToolbar` and `VerticalFloatingToolbar` are pill-shaped bars that float above content instead of sticking to an edge. They take an `expanded` flag and an optional `scrollBehavior`, so the bar can collapse while the user scrolls and return when they stop. A second overload pairs the toolbar with a floating action button. Colors come from `FloatingToolbarDefaults.standardFloatingToolbarColors()` or the louder `vibrantFloatingToolbarColors()`.
+
+A floating toolbar works well for contextual actions on a content screen, such as formatting in an editor or actions on a photo. It is a poor replacement for a bottom app bar on a screen where those actions must always be visible.
+
+**Short navigation bar and wide navigation rail.** `ShortNavigationBar` is a bottom bar that works on phones and medium windows. `ShortNavigationBarArrangement` switches between equal-width items on a phone and a centered group of three to six items on a wider screen. `WideNavigationRail` is a side rail that collapses to icons or expands to show labels, controlled by `rememberWideNavigationRailState()`. Together they let one navigation model adapt as the window grows, the same job a [sidebar or drawer](/blog/sidebar-navigation-ui-design) does on a desktop layout.
+
+![Short navigation bar on a phone next to a wide navigation rail on a tablet](/blog/assets/material-3-expressive-guide/m3e-navigation-bar-vs-rail.webp)
+
+The 1.5.0 notes also changed the high-contrast label color of horizontal navigation items in the wide rail. If your QA screenshots include high-contrast mode, expect a diff.
+
+**Flexible app bars.** `MediumFlexibleTopAppBar`, `LargeFlexibleTopAppBar` and `FlexibleBottomAppBar` are now stable and no longer need the expressive opt-in. The flexible top bars take a subtitle slot and a larger title that collapses on scroll. My suggestion: use the large flexible bar on top-level screens only. On a detail screen, a tall header pushes the content the user tapped for below the fold.
+
+## Lists, menus and pickers
+
+These components look like small upgrades, but they show up on almost every screen, so they change how an app feels more than a hero button does.
+
+**Segmented list items.** `SegmentedListItem` renders a row as its own rounded block, with small gaps between rows. A group of settings looks like a stack of cards. Interactive `ListItem` variants also accept `ListItemShapes` and morph their corners on press and selection. Segmenting works well for short groups of 3 to 7 settings and looks noisy on a 40-row inbox, where a plain divider list reads faster.
+
+**Menus.** `SelectableDropdownMenuItem` gives a menu row radio-button behavior. `CheckableDropdownMenuItem` gives it checkbox behavior. Both support a line of supporting text and vibrant colors. `DropdownMenuGroup` visually groups rows, and `DropdownMenuPopupPositionProvider` places cascading submenus next to their parent row. Before 1.5.0 most teams faked selection with a trailing check icon, and screen readers announced nothing.
+
+**Time pickers.** `VibrantTimePickerDialog` wraps the time picker in a dialog with stronger colors and supports both the dial and the scrolling input mode. A new scrollable `TimePicker` variant uses a wheel for fast number selection, with keyboard and screen reader support.
+
+**Chips and text fields.** `FilterChip`, `ElevatedFilterChip` and `InputChip` morph on selection, as mentioned in the shape section. Our [chip UI design guide](/blog/chip-ui-design) covers when a chip beats a checkbox. Text fields gained `TextFieldDefaults.roundedShape`, `tonalColors()` and two label positions, `TextFieldLabelPosition.Inside` and `Cutout`.
+
+☞ Change list rows, menus and fields last. They appear on every screen, so a small style change there touches the whole app at once.
+
+## Where to spend expressiveness
+
+M3E gives you more volume knobs than any Material release before it. The mistake I see most often is turning all of them up on every screen.
+
+I treat expressiveness as a budget. Each screen gets one loud element, and the rest of the screen stays calm so that element can be heard. A 96 dp toggle button next to a morphing loading indicator next to a vibrant floating toolbar is three solos played at once.
+
+![Five screens of one running app flow where only the start screen carries an oversized action](/blog/assets/material-3-expressive-guide/m3e-one-hero-per-flow.webp)
+
+The places where the budget pays off:
+
+→ Moments the user remembers, like finishing a workout or sending money. A large button and a bouncy confirmation make these feel earned.
+
+→ The one primary action on a sparse screen. A media player or a camera has one thing to do, and a big shape-morphing button tells the user what it is.
+
+→ Waits the user cannot skip. The first launch or a sync after login. A `LoadingIndicator` makes ten seconds feel shorter than a gray spinner does.
+
+→ Brand surfaces such as the home screen and the empty state. Shape and color are where your product looks like yours.
+
+The places where it costs more than it gives are routine screens the user visits fifty times a day, such as settings and search results. Here the user wants speed. Keep standard springs and regular type weights there, and use the emphasized styles only for the one heading that matters.
+
+A simple rule for design reviews: if you remove the expressive treatment from an element and nobody on the team notices, it did not need it. If the screen suddenly feels flat and you cannot tell what to tap first, put it back.
+
+## Where M3E hurts
+
+Some interfaces work against everything M3E is built for. Dense data screens are the clearest case. A table needs tight rows and zero motion while the user scans, which is the opposite of big corners and bouncing springs. The patterns in our [data table UI design guide](/blog/data-table-ui-design) still apply, and none of them get better with a wave or a cookie shape.
+
+Enterprise tools are the second case. People use them for eight hours, on a large monitor, with a keyboard. Springs that feel playful on the first day feel slow by the third week. Pick `MotionScheme.standard()` for these products and keep the new shape tokens to large containers like dialogs and cards.
+
+Long forms are the third. A 30-field insurance form with tonal text fields and morphing chips becomes a wall of rounded blobs. Plain outlined fields with a clear label and a clear error state still read fastest.
+
+Dashboards sit in between. The overview page can carry a little expressiveness in its header or empty state, while the charts and tables below stay quiet. Rounded cards look friendly, and dense grids need straight edges to stay readable. My answer is to round the container and keep the data inside it square. If you want to see that balance in a full set of screens, [Material X](/templates/material-x) has 1100+ components built around Material dashboards.
+
+![Two dashboards side by side, a rounded chart card above a pill shaped table and the same table with square rows](/blog/assets/material-3-expressive-guide/m3e-rounded-container-square-table.webp "16:9")
+
+☛ If your users measure your app in tasks per hour, ship the M3E components and set the theme to standard motion. You get the new APIs without the bounce.
+
+## Material 3 Expressive in Jetpack Compose
+
+![An editor with a Compose file tree, a theme file and a live phone preview fed by the theme tokens for color and motion](/blog/assets/material-3-expressive-guide/m3e-compose-token-preview.webp "16:9")
+
+Compose is where M3E is most complete today. Everything below works on `material3` 1.5.0, the stable release from November 18, 2026.
+
+**Add the dependency.** If you use the Compose BOM, check that it maps to 1.5.0. Otherwise pin the version directly:
+
+```kotlin
+dependencies {
+    implementation("androidx.compose.material3:material3:1.5.0")
+}
+```
+
+**Wrap the app in the expressive theme.** `MaterialExpressiveTheme` is stable and takes the same four slots as `MaterialTheme`. Any slot you leave as `null` falls back to the expressive defaults: `expressiveLightColorScheme()`, `MotionScheme.expressive()`, the default `Shapes()` and `Typography()`. There is no expressive dark color scheme, so the dark theme uses the regular one:
+
+```kotlin
+@Composable
+fun AppTheme(content: @Composable () -> Unit) {
+    val colors = if (isSystemInDarkTheme()) {
+        darkColorScheme()
+    } else {
+        lightColorScheme(
+            primary = Color(0xFF6750A4),                 // tone 40
+            primaryContainer = Color(0xFFEADDFF),        // tone 90
+            secondaryContainer = Color(0xFFE8DEF8),      // tone 90
+            tertiaryContainer = Color(0xFFFFD8E4),       // tone 90
+            errorContainer = Color(0xFFF9DEDC),          // tone 90
+            onPrimaryContainer = Color(0xFF4F378B),      // tone 30, 20 tone steps lighter than the old tone 10
+            onSecondaryContainer = Color(0xFF4A4458),    // tone 30
+            onTertiaryContainer = Color(0xFF633B48),     // tone 30
+            onErrorContainer = Color(0xFF8C1D18),        // tone 30
+        )
+    }
+    MaterialExpressiveTheme(
+        colorScheme = colors,
+        motionScheme = MotionScheme.expressive(),
+        content = content,
+    )
+}
+```
+
+The colors here are the Material baseline palette, and every value matches what `expressiveLightColorScheme()` returns for that palette. Regular `lightColorScheme()` keeps the same on-container roles at tone 10, so the two functions are not interchangeable. Swap in your own palette and keep the rule from the color section: text on a container sits at tone 30 of its color, and the container stays at tone 90. Set all four roles. A theme that moves `onPrimaryContainer` alone leaves the secondary, tertiary and error containers on the old tone 10, and the app ends up with two text colors on the same kind of surface.
+
+Typography stays at the default because the library has no expressive type scale yet. Pick the `*Emphasized` styles by hand where you need them.
+
+**Build a connected button group.** A segmented control for "Day, week, month" is three toggle buttons with connected shapes. The first and last buttons round their outer corners, and the middle one stays square until it is checked:
+
+```kotlin
+val options = listOf("Day", "Week", "Month")
+var selected by remember { mutableIntStateOf(0) }
+
+Row(
+    modifier = Modifier.selectableGroup(),
+    horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
+) {
+    options.forEachIndexed { index, label ->
+        ToggleButton(
+            checked = selected == index,
+            onCheckedChange = { selected = index },
+            shapes = when (index) {
+                0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
+                options.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
+                else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
+            },
+            modifier = Modifier
+                .weight(1f)
+                .semantics { role = Role.RadioButton },
+        ) {
+            Text(label)
+        }
+    }
+}
+```
+
+The `Role.RadioButton` line matters. Without it a screen reader announces three toggles, and the user has no idea that only one can be on. The `Modifier.selectableGroup()` line matters as well: it tells accessibility services that the three children form one control, which is what Google's own guidance on [custom selectable groups](https://developer.android.com/reference/kotlin/androidx/compose/foundation/selection/package-summary) asks for. A role without the group is a radio button in a set that does not exist.
+
+**Keep experimental APIs behind your own wrapper.** `LoadingIndicator`, `ContainedLoadingIndicator` and `MaterialShapes` still require `@OptIn(ExperimentalMaterial3ExpressiveApi::class)`. The annotation is a warning that the signature can change in any release. Put each one in a small composable you own, and the rest of the codebase never sees the opt-in:
+
+```kotlin
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+fun AppLoading(modifier: Modifier = Modifier) {
+    LoadingIndicator(modifier = modifier)
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+fun BrandAvatar(image: Painter, modifier: Modifier = Modifier) {
+    Image(
+        painter = image,
+        contentDescription = null,
+        modifier = modifier
+            .size(56.dp)
+            .clip(MaterialShapes.Cookie9Sided.toShape()),
+    )
+}
+```
+
+When the API changes, you edit two functions instead of forty call sites. When it goes stable, you delete the annotations and nothing else moves.
+
+One more practical note. Judge springs on a real phone, held in the hand. A bounce that looks charming on a large monitor can feel long when the user just wants to get to the next screen.
+
+## M3E on the web, in Figma and in M3E Canvas
+
+On the web the picture is thin, and it is thinner than it looks at first. Google has not released a stable official M3E component library for the web. Material Web, the official web components project, moved to maintenance mode in June 2024 in a [discussion its team opened in the repository](https://github.com/material-components/material-web/discussions/5642). It still ships releases, and [v2.5.0 in July 2026](https://github.com/material-components/material-web/releases/tag/v2.5.0) added something worth knowing about: a `labs` folder with expressive buttons, an expressive FAB, an expressive list, an expressive menu, a split button, a Material for Tailwind theme stylesheet and a spacing system. Those are utility-class components in an experimental folder, and the release that shipped them still calls the project maintenance work.
+
+That leaves web teams with three honest options. You can rebuild the parts you need on top of your own design tokens, using the shape scale and spring values from this guide. You can wait for community libraries to catch up. Or you can prototype first and decide later.
+
+For the third option I recommend [M3E Canvas](/freebies/m3e-canvas). It is a free, open-source (MIT) sketchpad built from real M3E parts that runs entirely in the browser, with no account and no server. You sketch phone and desktop screens on a 4 dp grid, tap through them in a preview with transitions, then copy a prompt for Claude Code, Codex, Gemini CLI or Cursor that describes the screen in code terms. There is also an MCP server, so an AI agent can lay out screens directly.
+
+The Theme tab is the part I use most. It offers 7 palettes or a custom seed color, light and dark modes, 3 contrast levels, corner styles, fonts and the expressive spring motion. You can test how your brand color looks with tone 30 text on its containers before anyone touches Kotlin.
+
+![The M3E Canvas editor with one phone screen and the theme panel open](/blog/assets/material-3-expressive-guide/m3e-canvas-editor.webp "1600x919")
+
+The project took off fast. By late November 2026 its [repository](https://github.com/lnkiai/m3e-canvas) had about 11,000 stars. For a designer who needs to show a team what M3E will do to their app, it is the quickest way I know to turn an idea into a clickable screen.
+
+Figma sits in between the browser and the codebase. [Material Theme Builder](https://m3.material.io/theme-builder/) ships as a web tool and as a [plugin for Figma](https://goo.gle/material-theme-builder-figma), and its [repository](https://github.com/material-foundation/material-theme-builder) describes it as a way to explore dynamic color and take a type scale into a design file. It builds a Material 3 scheme from a seed color, a source image or extended colors, exports it as Figma styles and as code, and its Swap action re-themes the components of Google's Material 3 Design Kit in Figma Community.
+
+That covers the color and type side of Material 3, and it does not cover M3E. The plugin README has no mention of the expressive shape scale, the 20, 32 and 48 dp corners or the expressive motion tokens, so the springs and the new shape steps are still yours to add by hand. Use the Theme Builder for the scheme, then add the expressive steps on top of it.
+
+## Migrating an existing Material 3 app
+
+![Six migration steps from a fixed slider to rerun tests, cards shading from pale lavender to filled violet](/blog/assets/material-3-expressive-guide/m3e-migration-steps.webp "16:9")
+
+Moving an M3 app to M3E is a library upgrade plus a series of design decisions. Do them in this order, and each step stays small enough to review in one pull request.
+
+❶ **Upgrade to 1.5.0 and fix the Slider first.** It is the only source-breaking change, and the build will tell you where it is. Stateless `Slider` and `RangeSlider` overloads are deprecated in favor of the ones that take a state object. `onValueChange` is now required and moved in the parameter list. In `RangeSliderState`, `activeRangeStart` and `activeRangeEnd` became `startValue` and `endValue`:
+
+```kotlin
+// Simple case: value plus callback
+Slider(value = value, onValueChange = { value = it })
+
+// Stateful case: the state holds the value, the callback is for side effects
+val state = remember { SliderState(value = 0.5f) }
+Slider(state = state, onValueChange = { /* analytics, haptics */ })
+```
+
+Our [slider UI design guide](/blog/slider-ui-design) covers the design side of the same component, if this is a good moment to revisit steps and labels.
+
+❷ **Replace `LocalMotionScheme`.** It is deprecated. Read `MaterialTheme.motionScheme` instead, as in the motion section above.
+
+❸ **Switch the theme function.** Replace `MaterialTheme` with `MaterialExpressiveTheme` and pass your existing color scheme. Then decide on the on-container tone. Keeping tone 10 is a valid choice, and moving to tone 30 matches the expressive default. Pick one for all four container roles, primary through error, and document it so a later pull request does not mix the two.
+
+❹ **Delete opt-ins you no longer need.** The flexible app bars and many button APIs became stable. A search for `ExperimentalMaterial3ExpressiveApi` shows which annotations still guard something experimental and which are leftovers.
+
+❺ **Adopt components screen by screen.** Start with the screens from the budget section, such as onboarding and the main action. Leave list rows and fields for last.
+
+❻ **Rerun screenshot tests, including high contrast.** The label color of horizontal navigation items changed under high-contrast themes. The release notes give the revert: set `selectedTextColorStartIconPosition` to `MaterialTheme.colorScheme.secondary`.
+
+Design files need the same pass. If your Figma library is still a mix of Material 2 and early M3 parts, a clean M3 base helps before you add the expressive tokens on top. [Material You](/templates/material-you) has 2600+ components compatible with Material Design 3, which is the base I use for this kind of migration.
+
+## Accessibility in an expressive UI
+
+![Accessibility settings with a control size diagram and switches for reduce motion and high contrast](/blog/assets/material-3-expressive-guide/m3e-accessibility-settings.webp "3:2")
+
+Bigger shapes and livelier motion change three accessibility checks.
+
+**Motion.** Some users turn off animations in Android settings because movement makes them dizzy. Compose already honors that choice. `WindowRecomposer` reads the animation scale in [`getAnimationScaleFlowFor`](https://github.com/androidx/androidx/blob/androidx-main/compose/ui/ui/src/androidMain/kotlin/androidx/compose/ui/platform/WindowRecomposer.android.kt) and feeds it to the frame clock, so a scale of 0 finishes every animation instantly. You do nothing, and the motion scheme you picked makes no difference at that point.
+
+**Read the scale the right way.** It multiplies the time delta, so a value below 1 makes animations shorter, that is faster. A user who wants less movement is not the one who sets 0.5x, because that setting lives in developer options and half the time means sluggish frames rather than calm ones. The accessibility switch is the one that writes 0.
+
+**Is there a separate reduce-motion signal?** As of November 2026, no. Android exposes the animation scale and `ValueAnimator.areAnimatorsEnabled()`, and the [reference page for the latter](https://developer.android.com/reference/android/animation/ValueAnimator#areAnimatorsEnabled()) says the value changes when the duration scale is 0 or when battery saver disables animations. Both are the same switch seen from two sides. There is no separate accessibility API for "less motion but not none."
+
+**Offer a calmer scheme inside the app.** If you want a middle setting, add your own toggle, for example "Calmer motion" in settings. It picks `MotionScheme.standard()` instead of `expressive()`, and the value comes from your own preferences storage:
+
+```kotlin
+@Composable
+fun AppTheme(calmerMotion: Boolean, content: @Composable () -> Unit) {
+    MaterialExpressiveTheme(
+        motionScheme = if (calmerMotion) MotionScheme.standard() else MotionScheme.expressive(),
+        content = content,
+    )
+}
+```
+
+Standard spatial springs use a damping ratio of 0.9, against 0.6 to 0.8 in the expressive set. Under the standard scheme a screen settles with almost no overshoot, which is what the toggle is for.
+
+**Touch targets.** The extra-small toggle button is 32 dp tall, and Material components pad it to a 48 dp touch target. Custom components built on `MaterialShapes` do not get that padding for free. Add `Modifier.minimumInteractiveComponentSize()` to anything clickable you draw yourself.
+
+**State and contrast.** A shape change alone is a weak signal of selection. A user with low vision may not see a corner go from round to square. Pair the morph with a color change or a check icon. For text, the expressive tone 30 on a tone 90 container drops from about 13:1 to about 7.2:1. That clears the 4.5:1 that [Understanding SC 1.4.3](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) asks for at level AA, and it also clears the 7:1 that [Understanding SC 1.4.6](https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html) asks for at level AAA. Measure your own palette if you replace the roles by hand, and treat anything under 4.5:1 as a bug rather than a style choice.
+
+## Anti-patterns to avoid
+
+These are the mistakes I expect to see in the first wave of M3E apps:
+
+![Six tiles, each crossed out, naming one M3E mistake such as bouncy everything or a hidden action](/blog/assets/material-3-expressive-guide/m3e-anti-patterns-tiles.webp)
+
+→ **Bounce on every animation.** Effects springs exist so that color and opacity changes do not wobble. Use spatial specs only for things that move.
+
+→ **Large buttons in a row.** Two 96 dp buttons side by side compete for the same attention. One hero button per screen.
+
+→ **Morphing shapes as decoration.** A cookie-shaped avatar on every list row makes the shape mean nothing. Keep `MaterialShapes` for brand moments and loading states.
+
+→ **Wavy progress on short waits.** A wave that appears for 300 ms reads as a glitch. Use it for waits of a few seconds and longer.
+
+→ **Experimental APIs scattered across the codebase.** Every direct call to `LoadingIndicator` is a file to fix when its signature changes. Wrap it once.
+
+→ **A floating toolbar that hides required actions.** If the action is essential on that screen, it belongs in a bar that stays visible.
+
+## Release checklist
+
+![An M3E release check card with six passed rows, a launch checklist, a progress ring and a ship button](/blog/assets/material-3-expressive-guide/m3e-release-checklist-card.webp "16:9")
+
+Run this list before an M3E screen goes to production:
+
+❶ The app builds on `material3` 1.5.0 with no Slider deprecation warnings.
+
+❷ No references to `LocalMotionScheme` remain.
+
+❸ The theme uses `MaterialExpressiveTheme`, and the on-container tone is a documented decision.
+
+❹ Each screen has at most one expressive hero element.
+
+❺ Dense screens such as tables and long forms use the standard motion scheme.
+
+❻ Every experimental API sits behind a wrapper composable.
+
+❼ Remove animations is respected, and if you offer a calmer motion option, it switches the theme to standard springs.
+
+❽ Custom clickable shapes have a 48 dp touch target.
+
+❾ Selection state is visible without relying on shape alone.
+
+❿ Screenshot tests pass in every theme you ship, high contrast included.
+
+## Material 3 Expressive questions and answers (FAQ)
+
+❶ **What does M3E stand for?**
+M3E is short for Material 3 Expressive. Google introduced it in 2025 as an extension of Material 3 with spring motion and a larger shape library. Jetpack Compose made most of its APIs stable in `material3` 1.5.0 on November 18, 2026.
+
+❷ **Is Material 3 Expressive the same as Material 4?**
+No. Google presents M3E as an update to Material 3, and there is no Material 4. Your existing M3 color roles and components keep working. M3E adds new tokens and components on top of them, so you can adopt it one screen at a time.
+
+❸ **Is M3E stable in Jetpack Compose?**
+Mostly. `MaterialExpressiveTheme`, toggle buttons, split buttons, button groups and the wavy progress indicators are stable in material3 1.5.0. `LoadingIndicator`, `ContainedLoadingIndicator` and `MaterialShapes` still sit behind the `ExperimentalMaterial3ExpressiveApi` opt-in, so wrap them in your own composables and keep the annotation in one file.
+
+❹ **Can I use Material 3 Expressive on the web?**
+There is no stable official M3E library for the web yet. Material Web 2.5.0 does ship experimental expressive components in its `labs` folder. You can also rebuild the shape scale and springs on your own tokens, or prototype screens in M3E Canvas, a free open-source builder that runs in the browser and exports prompts for AI coding agents.
+
+❺ **Does MUI or React support M3E?**
+[MUI's Material UI follows Material Design 2](https://mui.com/material-ui/getting-started/), and no official React library ships M3E components. For a React stack, theme your components with the M3E shape and motion values on a Material 3 base, such as our [Material You kit for Next.js](/blog/material-nextjs-ui-kit).
+
+❻ **Where is the source code of M3E Canvas?**
+M3E Canvas is open source under the MIT license, in the [lnkiai/m3e-canvas repository on GitHub](https://github.com/lnkiai/m3e-canvas). It is a Next.js app with about 11,000 stars as of November 2026, and it runs entirely in the browser with no account and no server, and nothing to install.
+
+❼ **Does Material 3 Expressive work on Wear OS?**
+Wear OS has its own library, Wear Compose Material 3, with components designed for round screens. The phone library `androidx.compose.material3` covered in this guide does not target watches, so check the Wear documentation for its expressive components before you plan a watch screen.

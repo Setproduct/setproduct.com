@@ -1,5 +1,17 @@
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import AppLightbox, { preloadLightbox } from "../ui/AppLightbox";
+import { reviewForSrc } from "./review/m3e-review";
+import { useReviewMode } from "./review/useReviewMode";
+
+// Review mode is a local-only tool. The ternary is folded at build time, so
+// webpack drops the whole branch and never emits the picker chunk into
+// production: `?review` does nothing on the live site.
+const REVIEW_BUILD = process.env.NODE_ENV !== "production";
+
+const ImageReview = REVIEW_BUILD
+  ? dynamic(() => import("./review/ImageReview"), { ssr: false })
+  : null;
 
 type MDXImageProps = {
   src?: string;
@@ -20,8 +32,22 @@ export default function MDXImage({
   float,
 }: MDXImageProps) {
   const [open, setOpen] = useState(false);
+  const reviewOn = useReviewMode();
+  const reviewEntry = REVIEW_BUILD ? reviewForSrc(src) : null;
 
   if (!src) return null;
+
+  if (ImageReview && reviewOn && reviewEntry) {
+    return (
+      <ImageReview
+        entry={reviewEntry}
+        alt={alt}
+        width={width}
+        height={height}
+        float={float}
+      />
+    );
+  }
 
   const floatClass =
     float === "right"

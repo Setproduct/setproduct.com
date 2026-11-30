@@ -406,9 +406,9 @@ export const FREEBIE_PRODUCTS: FreebieItem[] = [
     ctaLabel: "View on GitHub ★",
     menuCtaLabel: "Get the code",
     relatedPosts: [
+      "material-3-expressive-guide",
       "tabs-ui-design",
       "ai-chat-interface-ui-design",
-      "chip-ui-design",
     ],
   },
   {

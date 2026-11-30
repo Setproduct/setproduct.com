@@ -66,7 +66,7 @@ export default function BlogHero({
                 </div>
               )}
             </div>
-            {coverImage && (
+            {coverImage ? (
               <div className="blogpost_hero-img-wr relative overflow-hidden">
                 <Image
                   src={coverImage}
@@ -77,7 +77,7 @@ export default function BlogHero({
                   className="image-cover"
                 />
               </div>
-            )}
+            ) : null}
             <div className="spacer-24" />
             <div className="blogpost_hero-info-wr">
               {category && (

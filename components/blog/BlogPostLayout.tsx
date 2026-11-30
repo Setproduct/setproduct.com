@@ -19,6 +19,17 @@ import BlogNextArticle from "./BlogNextArticle";
 import BlogReadNextBar from "./BlogReadNextBar";
 import CtaSubscribe from "../sections/CtaSubscribe";
 import { blogMdxComponents } from "./mdx-components";
+import dynamic from "next/dynamic";
+import { useReviewMode } from "./review/useReviewMode";
+import { M3E_REVIEW_SLUG } from "./review/m3e-review";
+
+// Local-only candidate picker. Same build-time fold as the inline picker, so
+// the panel chunk never reaches the production bundle.
+const REVIEW_BUILD = process.env.NODE_ENV !== "production";
+
+const ReviewPanel = REVIEW_BUILD
+  ? dynamic(() => import("./review/ReviewPanel"), { ssr: false })
+  : null;
 import {
   buildBlogPostingJsonLd,
   buildBreadcrumbJsonLd,
@@ -68,6 +79,10 @@ export default function BlogPostLayout({ post, relatedPosts, postUrl, navData }:
   // relatedSlugs of 3 or fewer, Related keeps all of them.
   const nextArticle = relatedPosts[0];
   const relatedBelow = relatedPosts.length > 3 ? relatedPosts.slice(1, 4) : relatedPosts;
+  // Review mode only exists for the guide it was built for, and only in a
+  // development build.
+  const reviewOn =
+    REVIEW_BUILD && frontmatter.slug === M3E_REVIEW_SLUG && useReviewMode();
 
   return (
     <>
@@ -168,6 +183,7 @@ export default function BlogPostLayout({ post, relatedPosts, postUrl, navData }:
       <BlogReadNextBar key={frontmatter.slug} post={nextArticle} articleRef={contentSectionRef} />
       <BlogFloatingShare url={postUrl} title={frontmatter.title} />
       <ScrollUpButton />
+      {ReviewPanel && reviewOn ? <ReviewPanel /> : null}
     </>
   );
 }

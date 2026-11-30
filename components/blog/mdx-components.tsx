@@ -8,13 +8,24 @@ export const blogMdxComponents: MDXRemoteProps["components"] = {
   PublishBanner,
   pre: (props) => <CodeBlock {...props} />,
   img: (props) => {
+    // The markdown title carries placement markers, optionally followed by a
+    // free-form note: "float", "float-right", "float-left", "float 21:9".
+    // Only the first token decides the wrap; the rest is documentation for
+    // whoever maintains the post.
+    //
+    // A "1600x2000" token anywhere in the title supplies the real pixel size.
+    // Markdown images cannot carry width/height attributes, so without it a
+    // portrait or square asset would be laid out at the 1600x900 default
+    // until it loads, then jump and reflow the text wrapped around it.
     const title = typeof props.title === "string" ? props.title : "";
+    const marker = title.trim().split(/\s+/)[0] ?? "";
     const float =
-      title === "float" || title === "float-right"
+      marker === "float" || marker === "float-right"
         ? "right"
-        : title === "float-left"
+        : marker === "float-left"
           ? "left"
           : undefined;
+    const size = title.match(/(\d{2,5})x(\d{2,5})/);
     return (
       <MDXImage
         src={props.src}
@@ -23,12 +34,12 @@ export const blogMdxComponents: MDXRemoteProps["components"] = {
         width={
           typeof props.width === "string"
             ? parseInt(props.width, 10)
-            : props.width
+            : props.width ?? (size ? parseInt(size[1], 10) : undefined)
         }
         height={
           typeof props.height === "string"
             ? parseInt(props.height, 10)
-            : props.height
+            : props.height ?? (size ? parseInt(size[2], 10) : undefined)
         }
       />
     );

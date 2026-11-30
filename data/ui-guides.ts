@@ -100,6 +100,7 @@ export const UI_GUIDES: UiGuide[] = [
   { slug: "glassmorphism-design-guide", label: "Glassmorphism", group: "visual-styles" },
   { slug: "liquid-glass-vs-glassmorphism", label: "Glass styles", group: "visual-styles" },
   { slug: "liquid-glass-design-explained-a-practical-guide", label: "Liquid glass", group: "visual-styles" },
+  { slug: "material-3-expressive-guide", label: "Material 3 Expressive", group: "visual-styles" },
   { slug: "neumorphism-design-guide", label: "Neumorphism", group: "visual-styles" },
   { slug: "retro-brutalist-ui-design-2026", label: "Retro brutalism", group: "visual-styles" },
 ];

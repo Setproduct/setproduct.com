@@ -1,0 +1,338 @@
+{
+  "style_preset": "Minimalist",
+  "model": "nano-banana-2-1",
+  "resolution": "2K",
+  "anchor": "Minimalist flat illustration for a product design blog. Background solid off-white #FBFAFF, generous empty space, one clear subject. Strict palette of six colors only: near-black #19181B for outlines and text, purple #7C4DFF as the single accent that marks the important element, light lavender #EBE0FF and deep indigo #39198F for secondary fills, neutral grey #ADADAD for inactive or 'before' elements, white #FFFFFF for surfaces. The purple accent must stay saturated and clearly visible, do not desaturate it. Flat fills, crisp geometric rounded shapes, at most one soft shadow. No gradients, no textures, no photo realism. No scattered decorative elements, no confetti, no sparkles, no plants, no people, no hands, no logos, no brand names. Text only where specified, short, in a clean sans-serif, spelled exactly.",
+  "jobs": [
+    {
+      "id": "01-A",
+      "aspect_ratio": "16:9",
+      "prompt": "Exploded diagram of one expressive mobile screen. In the center a phone screen with a large rounded card titled \"Morning run\", a big purple pill button \"Start\", and a wavy progress bar. Three thin callout lines lead to three small labels around it: \"Shape\", \"Color\", \"Motion\". Wide composition with plenty of empty space on both sides."
+    },
+    {
+      "id": "01-B",
+      "aspect_ratio": "16:9",
+      "prompt": "A calm composition of five large flat geometric shapes from the Material Expressive library arranged loosely like a still life: a scalloped cookie shape in purple, a pill in deep indigo, a soft rounded square in lavender, a circle in white with a thin outline, a four-pointed soft star in purple. Shapes overlap slightly and sit on an invisible baseline. Nothing else."
+    },
+    {
+      "id": "01-C",
+      "aspect_ratio": "16:9",
+      "prompt": "One smartphone tilted about 15 degrees, floating on an empty background, showing a fitness app screen: bold title \"Morning run\", a big number \"5.2 km\", a lavender card with rounded corners, an oversized purple squircle play button, a wavy purple progress bar. One soft shadow under the phone."
+    },
+    {
+      "id": "02-A",
+      "aspect_ratio": "1:1",
+      "prompt": "One rounded card in the center with three thin callout lines pointing to three labels: \"Shape\" pointing at its large rounded corner, \"Color\" pointing at a purple button on the card, \"Emphasis\" pointing at a bold title \"Today\" on the card."
+    },
+    {
+      "id": "02-B",
+      "aspect_ratio": "1:1",
+      "prompt": "One single scalloped cookie shape in purple standing in the center, casting one short soft shadow, with a small lavender circle bouncing just above it, frozen mid-air. Nothing else."
+    },
+    {
+      "id": "02-C",
+      "aspect_ratio": "1:1",
+      "prompt": "A phone screen, front view, showing a weather app: bold title \"Today\", a big temperature \"21°\", a lavender container with large rounded corners, one purple pill button \"Details\". Clean and centered."
+    },
+    {
+      "id": "03-A",
+      "aspect_ratio": "16:9",
+      "prompt": "Diagram comparing two design systems side by side. Two columns, left column labeled 'M3', right column labeled 'M3E'. Each column stacks the same three interface elements: a button, a card, a horizontal progress bar. Left column in grey: small corner radius, thin regular title text, straight progress line. Right column with purple accent: pill-shaped button, card with large rounded corners, bold title text, wavy progress line. Thin near-black connector arrows link matching rows from left to right."
+    },
+    {
+      "id": "03-B",
+      "aspect_ratio": "16:9",
+      "prompt": "Two versions of the same object side by side on an empty background. Left: a plain rounded-square tile in grey with small corners, flat and still. Right: the same tile transformed into a larger scalloped cookie-like shape in purple #7C4DFF, with a short motion trail of two fading lavender outlines behind it suggesting a springy bounce. A single thin arrow points from left to right between them."
+    },
+    {
+      "id": "03-C",
+      "aspect_ratio": "16:9",
+      "prompt": "Two identical smartphones standing side by side, front view, showing the same music player screen. Left phone, standard style: small corner radius, regular weight title, small round play button, straight thin progress bar, all in grey. Right phone, expressive style: large rounded album card in lavender, bold title, oversized purple play button with a squircle shape, wavy purple progress bar. Same layout on both so the difference is easy to see."
+    },
+    {
+      "id": "04-A",
+      "aspect_ratio": "3:2",
+      "prompt": "Grid of twelve flat shapes, four columns by three rows, each shape in its own cell with a tiny label below: \"Circle\", \"Square\", \"Pill\", \"Cookie 4\", \"Cookie 9\", \"Clover\", \"Sunny\", \"Burst\", \"Gem\", \"Arch\", \"Heart\", \"Flower\". All shapes in lavender except one, \"Cookie 9\", in purple."
+    },
+    {
+      "id": "04-B",
+      "aspect_ratio": "3:2",
+      "prompt": "Twelve flat shapes laid out like game tokens on an empty surface, in loose rows: circles, pills, scalloped cookies, soft stars, arches. Lavender, white and deep indigo, with one purple token slightly lifted above the others."
+    },
+    {
+      "id": "04-C",
+      "aspect_ratio": "3:2",
+      "prompt": "Interface sampler showing expressive shapes in use: a row of four round avatars clipped into different shapes (cookie, clover, soft square, circle), below them a row of three buttons with different corner shapes, one of them purple. Labels \"Avatars\" and \"Buttons\" on the left."
+    },
+    {
+      "id": "05-A",
+      "aspect_ratio": "2:3",
+      "prompt": "Vertical diagram of a shape morph in four steps, stacked top to bottom. Four equal frames, each holding one shape: a circle, a soft rounded square, a scalloped cookie shape with nine bumps, a pill. Shapes go from lavender at the top to purple #7C4DFF at the bottom. Thin near-black downward arrows between frames. Small labels next to the frames: '0%', '33%', '66%', '100%'."
+    },
+    {
+      "id": "05-B",
+      "aspect_ratio": "2:3",
+      "prompt": "A single shape flowing into another, arranged vertically. At the top a lavender circle, below it the same shape gradually changing through two in-between forms, ending at the bottom as a purple rounded square. The four silhouettes slightly overlap like frames of one continuous movement, the color deepening from light lavender to purple. Empty background, nothing else."
+    },
+    {
+      "id": "05-C",
+      "aspect_ratio": "2:3",
+      "prompt": "One large round button shown in four states stacked vertically, top to bottom. State one: a resting purple circle. State two: pressed, slightly squished and smaller. State three: checked, morphed into a rounded square with a white check icon. State four: released, back toward a circle. Each state has a short caption to its right: 'rest', 'pressed', 'checked', 'released'."
+    },
+    {
+      "id": "07-A",
+      "aspect_ratio": "4:5",
+      "prompt": "Vertical scale of five stacked horizontal bars showing emphasis levels from bottom to top: \"Surface\" in white with outline, \"Secondary\" in lavender, \"Tertiary\" in light lavender with indigo text, \"Primary container\" in lavender with deep indigo text, \"Primary\" in solid purple with white text. A thin arrow on the left labeled \"Emphasis\" points upward."
+    },
+    {
+      "id": "07-B",
+      "aspect_ratio": "4:5",
+      "prompt": "A neat vertical stack of five flat square tiles seen from the front, each slightly offset, going from white at the bottom through lavender to a solid purple tile on top. Nothing else."
+    },
+    {
+      "id": "07-C",
+      "aspect_ratio": "4:5",
+      "prompt": "A phone screen with a settings-like list of white rows and one lavender container near the top holding deep indigo text \"Backup is on\" and a purple pill button \"Manage\". Only that container carries color."
+    },
+    {
+      "id": "08-A",
+      "aspect_ratio": "4:5",
+      "prompt": "Typography comparison on two lines with thin dimension marks. Top line, grey: the word \"Headline\" in regular weight, label \"Regular\". Bottom line, near-black: the same word \"Headline\" in bold weight, same size, label \"Emphasized\". A thin bracket on the right marks that the height of both lines is equal: \"28 sp\"."
+    },
+    {
+      "id": "08-B",
+      "aspect_ratio": "4:5",
+      "prompt": "The single word \"Aa\" printed twice, stacked vertically: top in thin light grey, bottom in heavy bold purple. Same size, centered, huge, nothing else."
+    },
+    {
+      "id": "08-C",
+      "aspect_ratio": "4:5",
+      "prompt": "A phone screen with a card titled \"Order shipped\" in bold, a regular body line \"Arrives Tuesday\" below it, a lavender container with rounded corners, a purple pill button \"Track\". The bold title is clearly the focal point."
+    },
+    {
+      "id": "09-A",
+      "aspect_ratio": "16:9",
+      "prompt": "Motion graph with two curves on a time axis. Horizontal axis labeled \"time\", vertical axis labeled \"position\". Grey curve labeled \"Standard\" rises smoothly and settles at the target line. Purple curve labeled \"Expressive\" rises, overshoots above the target line, dips once, then settles. A thin dashed horizontal line labeled \"target\"."
+    },
+    {
+      "id": "09-B",
+      "aspect_ratio": "16:9",
+      "prompt": "A purple ball moving left to right along a thin horizontal line, shown as a sequence of five positions with fading lavender copies; at the end it overshoots a small vertical marker and springs back. Nothing else."
+    },
+    {
+      "id": "09-C",
+      "aspect_ratio": "16:9",
+      "prompt": "A phone at the right side of the frame with a bottom sheet sliding up, shown with three faint outlines of the sheet at different heights, the top outline slightly above the final position to show overshoot. The sheet has a handle and a bold title \"Share\"."
+    },
+    {
+      "id": "10-A",
+      "aspect_ratio": "1:1",
+      "prompt": "Two-part diagram. Top half: a purple square with a horizontal arrow and the label \"Spatial: position, size\" and a small bounce at the arrow tip. Bottom half: a square changing from grey to purple with a gradient-free three-step swatch and the label \"Effects: color, opacity\" and a flat arrow without bounce."
+    },
+    {
+      "id": "10-B",
+      "aspect_ratio": "1:1",
+      "prompt": "Two objects on an empty background. Upper object: a purple circle sliding right with a short springy trail. Lower object: a circle that stays in place while its fill changes from grey to purple, shown as three side-by-side frames. Nothing else."
+    },
+    {
+      "id": "10-C",
+      "aspect_ratio": "1:1",
+      "prompt": "One pill button shown twice: on the left in grey, labeled \"Follow\"; on the right moved a bit to the right and filled purple, labeled \"Following\". A thin arrow between them. Empty background."
+    },
+    {
+      "id": "11-A",
+      "aspect_ratio": "3:2",
+      "prompt": "Anatomy diagram of a split button and a button group. Top: a split button with a purple leading part \"Send\" and a separate trailing part with a down chevron, callout labels \"Leading button\" and \"Trailing button\". Bottom: a connected button group of three segments \"Day\", \"Week\", \"Month\", with \"Week\" selected in purple."
+    },
+    {
+      "id": "11-B",
+      "aspect_ratio": "3:2",
+      "prompt": "Three flat pill-shaped segments joined edge to edge in a row like a toy train, the middle segment wider and purple, the two outer segments lavender. Nothing else."
+    },
+    {
+      "id": "11-C",
+      "aspect_ratio": "3:2",
+      "prompt": "A photo editor toolbar at the bottom of a tablet screen: a connected button group with icons for crop, rotate, filter, the crop button checked and purple, next to a split button \"Export\" with a chevron. Above it a simple landscape photo placeholder made of flat shapes."
+    },
+    {
+      "id": "12-A",
+      "aspect_ratio": "2:3",
+      "prompt": "Diagram of a floating action button menu opening upward. At the bottom right a purple close button. Above it four stacked pill items, each with a small icon and a label: \"Note\", \"Photo\", \"Reminder\", \"List\". Thin arrows show the items growing upward from the button."
+    },
+    {
+      "id": "12-B",
+      "aspect_ratio": "2:3",
+      "prompt": "Four rounded cards fanning upward from a single purple circle at the bottom, like a hand of cards opening, each card lavender, the top card slightly larger. Nothing else."
+    },
+    {
+      "id": "12-C",
+      "aspect_ratio": "2:3",
+      "prompt": "A phone screen with a notes list in the background, dimmed, and an open FAB menu in the lower right: four lavender pill items \"Note\", \"Photo\", \"Reminder\", \"List\" stacked above a small purple close button."
+    },
+    {
+      "id": "13-A",
+      "aspect_ratio": "1:1",
+      "prompt": "Two progress indicators with labels. Top: a morphing loading indicator shown as three shapes in a row, circle, cookie, pill, connected by thin arrows, labeled \"LoadingIndicator\". Bottom: a horizontal wavy progress bar, purple wave on a lavender track, about 60 percent filled, labeled \"Wavy progress\"."
+    },
+    {
+      "id": "13-B",
+      "aspect_ratio": "1:1",
+      "prompt": "One purple scalloped shape in the center caught halfway between a circle and a cookie, with a thin purple wave line passing under it from left to right. Nothing else."
+    },
+    {
+      "id": "13-C",
+      "aspect_ratio": "1:1",
+      "prompt": "A phone screen showing a sync screen: bold title \"Syncing photos\", a contained loading indicator in the center (purple shape on a lavender circle), and a wavy purple progress bar at the bottom with the text \"128 of 240\"."
+    },
+    {
+      "id": "14-A",
+      "aspect_ratio": "4:5",
+      "prompt": "Diagram of a floating toolbar. A tall content area with grey placeholder lines, and a pill-shaped toolbar floating above the bottom edge with a visible gap, holding four icons and one purple action. A thin bracket marks the gap labeled \"floats above content\"."
+    },
+    {
+      "id": "14-B",
+      "aspect_ratio": "4:5",
+      "prompt": "A single pill-shaped bar with four small round tools on it, hovering above a flat surface and casting one soft shadow. Nothing else."
+    },
+    {
+      "id": "14-C",
+      "aspect_ratio": "4:5",
+      "prompt": "A phone screen with an article being edited, and a floating pill toolbar near the bottom with formatting icons for bold, italic, list and a purple button \"Done\"."
+    },
+    {
+      "id": "15-A",
+      "aspect_ratio": "16:9",
+      "prompt": "Three device widths in a row with matching navigation. Left: a phone with a bottom bar of four items, labeled \"Short navigation bar\". Middle: a foldable with the same bar, items centered, labeled \"Medium\". Right: a tablet with a side rail showing icons and labels, labeled \"Wide navigation rail\". The active item is purple everywhere."
+    },
+    {
+      "id": "15-B",
+      "aspect_ratio": "16:9",
+      "prompt": "One flat purple band that changes shape from left to right: a short horizontal strip on the left, a wider strip in the middle, then bending into a vertical strip on the right. Nothing else."
+    },
+    {
+      "id": "15-C",
+      "aspect_ratio": "16:9",
+      "prompt": "A phone, a foldable and a tablet standing in a row, all showing the same mail app: the phone with a bottom navigation bar, the foldable with a centered bottom bar, the tablet with a side navigation rail. Active item \"Inbox\" in purple."
+    },
+    {
+      "id": "16-A",
+      "aspect_ratio": "3:2",
+      "prompt": "A flow of five phone screens in a row connected by thin arrows: \"Welcome\", \"Profile\", \"Goals\", \"Plan\", \"Done\". Four screens are grey and plain. The \"Done\" screen is larger, colored, with a big purple button and a bold title, clearly the hero moment."
+    },
+    {
+      "id": "16-B",
+      "aspect_ratio": "3:2",
+      "prompt": "Five flat cards in a row on an empty surface, four grey and flat, one card in the fourth position lifted up with a soft shadow and filled purple. Nothing else."
+    },
+    {
+      "id": "16-C",
+      "aspect_ratio": "3:2",
+      "prompt": "An onboarding flow of five small phone screens in a row: welcome, sign in, pick interests, permissions, and a final celebration screen with a large purple button \"Start\" and a bold title \"You are all set\". Only the last screen uses strong color."
+    },
+    {
+      "id": "17-A",
+      "aspect_ratio": "1:1",
+      "prompt": "Diagram of a data table overwhelmed by expressive styling: a dense table with rows of grey numbers, partly covered by an oversized purple cookie shape and a huge pill button, a thin near-black cross mark in the corner labeled \"too loud\"."
+    },
+    {
+      "id": "17-B",
+      "aspect_ratio": "1:1",
+      "prompt": "A neat stack of thin horizontal lines like table rows, with one big purple blob resting on top and pushing the lines apart. Nothing else."
+    },
+    {
+      "id": "17-C",
+      "aspect_ratio": "1:1",
+      "prompt": "A desktop dashboard with a data table of twelve rows and small numbers, where every element has huge rounded corners and a big wavy progress bar crosses the header, making the table hard to read."
+    },
+    {
+      "id": "18-A",
+      "aspect_ratio": "1:1",
+      "prompt": "Three layers stacked top to bottom connected by downward arrows: \"Theme\" (a single wide bar), \"Tokens\" (a row of small chips labeled \"color\", \"shape\", \"motion\", \"type\"), \"Components\" (a row of a button, a card, a switch). Purple accent on the \"Theme\" bar."
+    },
+    {
+      "id": "18-B",
+      "aspect_ratio": "1:1",
+      "prompt": "Three nested rounded squares, one inside another: outer white with outline, middle lavender, inner solid purple. Nothing else."
+    },
+    {
+      "id": "18-C",
+      "aspect_ratio": "1:1",
+      "prompt": "A code editor window split in two: left side shows a few lines of Kotlin code with the visible word \"MaterialExpressiveTheme\", right side shows a phone preview with a purple button and a lavender card."
+    },
+    {
+      "id": "19-A",
+      "aspect_ratio": "4:5",
+      "prompt": "Three steps arranged vertically connected by arrows: a browser window with a screen sketch labeled \"Sketch\", a speech-bubble card with text lines labeled \"Prompt\", a code window with brackets labeled \"Code\". Purple accent on the arrows."
+    },
+    {
+      "id": "19-B",
+      "aspect_ratio": "4:5",
+      "prompt": "Three rounded blocks linked by a thin line from top to bottom: a square with a grid inside, a rounded rectangle with lines of text, a rectangle with curly brackets. Nothing else."
+    },
+    {
+      "id": "19-C",
+      "aspect_ratio": "4:5",
+      "prompt": "A browser window showing a canvas-style design tool: a phone frame in the middle with an expressive screen, a component panel on the left, a theme panel on the right with seven color dots, and a purple button \"Copy prompt\" in the top bar."
+    },
+    {
+      "id": "20-A",
+      "aspect_ratio": "2:3",
+      "prompt": "A vertical staircase of six numbered steps from bottom to top, each step a rounded block with a short label: \"1 Slider\", \"2 Motion scheme\", \"3 Theme\", \"4 Opt-ins\", \"5 Screens\", \"6 Screenshots\". The top step is purple."
+    },
+    {
+      "id": "20-B",
+      "aspect_ratio": "2:3",
+      "prompt": "A path of six flat stepping stones leading upward, grey at the bottom and turning purple at the top. Nothing else."
+    },
+    {
+      "id": "20-C",
+      "aspect_ratio": "2:3",
+      "prompt": "One phone screen shown in three stages from top to bottom: plain grey Material 3 screen, the same screen with a purple button, the same screen fully expressive with a large rounded card and bold title. Thin arrows between stages."
+    },
+    {
+      "id": "21-A",
+      "aspect_ratio": "4:5",
+      "prompt": "Accessibility diagram. Top: a small 32 dp purple button inside a dashed square marked \"48 dp touch target\" with dimension lines. Bottom: a toggle switch labeled \"Remove animations\" turned on."
+    },
+    {
+      "id": "21-B",
+      "aspect_ratio": "4:5",
+      "prompt": "A large round target of concentric circles, purple in the center, next to a single simple toggle switch in the on position. Nothing else."
+    },
+    {
+      "id": "21-C",
+      "aspect_ratio": "4:5",
+      "prompt": "A phone settings screen titled \"Accessibility\" with rows \"Remove animations\", \"Color correction\", \"Text size\", the first row has its switch turned on in purple."
+    },
+    {
+      "id": "22-A",
+      "aspect_ratio": "3:2",
+      "prompt": "A grid of six tiles, three columns by two rows, each tile shows one small interface mistake with a thin cross mark: two big buttons side by side, cookie-shaped avatars on every row, a wavy bar on a tiny wait, scattered warning tags, a toolbar covering a key button, every element bouncing. Short captions under tiles: \"Two heroes\", \"Shape noise\", \"Wave on 300 ms\", \"Opt-ins everywhere\", \"Hidden action\", \"Bounce on all\"."
+    },
+    {
+      "id": "22-B",
+      "aspect_ratio": "3:2",
+      "prompt": "Six everyday objects out of place on a flat surface, arranged in two rows: a mug upside down, a spoon bent, a book standing on its corner, a pencil with two tips, a clock with three hands, a key too large for its lock. Flat and simple. Nothing else."
+    },
+    {
+      "id": "22-C",
+      "aspect_ratio": "3:2",
+      "prompt": "Six small phone screens in two rows, each showing one design mistake: two oversized buttons, cookie-shaped avatars on every list row, a wavy progress bar in a tiny chip, a floating toolbar covering the main button, a dense form with blob shapes, a list where every row bounces."
+    },
+    {
+      "id": "23-A",
+      "aspect_ratio": "1:1",
+      "prompt": "A single card titled \"Release checklist\" with six rows, each row with a purple check mark and a short line of grey placeholder text. Clean and centered."
+    },
+    {
+      "id": "23-B",
+      "aspect_ratio": "1:1",
+      "prompt": "A neat stack of four flat cards, each with one purple check mark in the corner, slightly offset. Nothing else."
+    },
+    {
+      "id": "23-C",
+      "aspect_ratio": "1:1",
+      "prompt": "A phone screen titled \"Ready to ship\" with a list of six items all checked in purple, and a bold purple button \"Release\" at the bottom."
+    }
+  ]
+}
