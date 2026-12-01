@@ -80,9 +80,12 @@ export default function BlogPostLayout({ post, relatedPosts, postUrl, navData }:
   const nextArticle = relatedPosts[0];
   const relatedBelow = relatedPosts.length > 3 ? relatedPosts.slice(1, 4) : relatedPosts;
   // Review mode only exists for the guide it was built for, and only in a
-  // development build.
-  const reviewOn =
-    REVIEW_BUILD && frontmatter.slug === M3E_REVIEW_SLUG && useReviewMode();
+  // development build. The hook is called unconditionally: React keeps this
+  // component mounted when the reader moves from one post to another, so a
+  // short-circuited call changes the hook count between renders and blows up
+  // with "Rendered fewer hooks than expected".
+  const reviewMode = useReviewMode();
+  const reviewOn = REVIEW_BUILD && frontmatter.slug === M3E_REVIEW_SLUG && reviewMode;
 
   return (
     <>
