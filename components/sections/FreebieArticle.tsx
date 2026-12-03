@@ -4,6 +4,7 @@ import Link from "next/link";
 import MDXImage from "../blog/MDXImage";
 import TableOfContents from "../blog/TableOfContents";
 import MobileTableOfContents from "../blog/MobileTableOfContents";
+import PublishCard from "../blog/PublishCard";
 import ReadingProgress from "../blog/ReadingProgress";
 import { useArticleToc } from "../../hooks/useArticleToc";
 import type { BlogHeading } from "../../types/blog";
@@ -56,6 +57,26 @@ const DRIVER_JS_HEADINGS: ArticleHeading[] = [
   { id: "more-than-tours", text: "More than tours" },
   { id: "wiring-into-ai-app", text: "Wiring it into an AI-built app" },
   { id: "why-it-belongs", text: "Why it belongs in your stack" },
+];
+
+const ANIME_JS_HEADINGS: ArticleHeading[] = [
+  { id: "what-anime-js-does", text: "What anime.js actually does" },
+  { id: "why-motion-gets-postponed", text: "Why motion ships last and gets noticed first" },
+  { id: "how-the-engine-works", text: "How the engine works" },
+  { id: "what-version-5-changed", text: "What version 5 changed" },
+  { id: "use-cases-anime-js", text: "Use cases" },
+  { id: "faq-anime-js", text: "Frequently asked questions" },
+  { id: "why-it-belongs-anime-js", text: "Why it belongs in your stack" },
+];
+
+const GLISSE_HEADINGS: ArticleHeading[] = [
+  { id: "what-glisse-does", text: "What Glisse actually does" },
+  { id: "why-glass-needs-a-backdrop", text: "Why glass needs something behind it" },
+  { id: "how-refraction-works", text: "How the refraction is calculated" },
+  { id: "what-ships-glisse", text: "What ships in the package" },
+  { id: "where-it-does-not-fit", text: "Where it does not fit" },
+  { id: "faq-glisse", text: "Frequently asked questions" },
+  { id: "why-it-belongs-glisse", text: "Why it belongs in your stack" },
 ];
 
 const RAMKA_HEADINGS: ArticleHeading[] = [
@@ -283,6 +304,7 @@ const ARTICLE_HEADINGS: Record<string, ArticleHeading[]> = {
   "react-useanimations": USEANIMATIONS_HEADINGS,
   "matita-icons": MATITA_ICONS_HEADINGS,
   "driver-js": DRIVER_JS_HEADINGS,
+  "anime-js": ANIME_JS_HEADINGS,
   ramka: RAMKA_HEADINGS,
   "m3e-canvas": M3E_CANVAS_HEADINGS,
   pdfcn: PDFCN_HEADINGS,
@@ -292,6 +314,7 @@ const ARTICLE_HEADINGS: Record<string, ArticleHeading[]> = {
   fsearch: FSEARCH_HEADINGS,
   rea: REA_HEADINGS,
   "liquid-glass": LIQUID_GLASS_HEADINGS,
+  glisse: GLISSE_HEADINGS,
   mailcheap: MAILCHEAP_HEADINGS,
   compositor: COMPOSITOR_HEADINGS,
   "spectrum-ui": SPECTRUM_UI_HEADINGS,
@@ -329,6 +352,10 @@ export default function FreebieArticle({ slug }: Props) {
                 activeId={toc.activeId}
                 onNavigate={toc.onSidebarNavigate}
               />
+              {/* The TOC rarely fills the column, so the publishing offer
+                  sits in the space below it, like on blog posts. The gap
+                  comes from the list's own bottom padding (16em). */}
+              <PublishCard location="freebie_sidebar" />
             </aside>
 
             <div className="blogpost_content-column2">
@@ -2310,6 +2337,644 @@ export default function FreebieArticle({ slug }: Props) {
                   <Link href="/freebies">free Figma files</Link> and{" "}
                   <Link href="/code">design and code kits</Link> are built for
                   the same fast, solo-founder workflow.
+                </p>
+                  </>
+                )}
+
+                {slug === "glisse" && (
+                  <>
+                <p className="blog_big-paragraph">
+                  You want the interface to feel like glass, the way it does on
+                  an iPhone running iOS 26. You add a translucent panel and a
+                  backdrop blur, and the result reads as a grey rectangle. The
+                  surface does not bend what sits behind it, the rim has no
+                  light, and a card over a photo looks identical whether that
+                  photo is bright or dark. Glisse closes that gap with React
+                  components instead of a design brief.
+                </p>
+
+                <h2 id="what-glisse-does">What Glisse actually does</h2>
+                <p>
+                  Glisse is a React component library where every control is made
+                  of the same material. Buttons, switches, sliders, segmented
+                  controls, tab bars, toolbars, sheets, menus and sidebars all
+                  render as Liquid Glass, and the material bends and frosts
+                  whatever is underneath them. You install one package and import
+                  a component the way you would import anything else.
+                </p>
+                <p>
+                  The project is TypeScript, MIT licensed, and published as{" "}
+                  <code>glisse</code> on npm at version 1.0.2. It has no runtime
+                  dependencies of its own and asks for React 18 or newer as a
+                  peer. The repository opened on 23 October 2026, passed 1,698
+                  stars in six weeks, and npm records about 93,500 downloads a
+                  month. The source lives at the{" "}
+                  <a
+                    href="https://github.com/0kzh/glisse"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Glisse repository
+                  </a>
+                  .
+                </p>
+                <p>
+                  Setup is two lines, and no provider or Tailwind plugin sits
+                  between them:
+                </p>
+                <ul>
+                  <li>
+                    <code>npm install glisse</code>
+                  </li>
+                  <li>
+                    <code>
+                      import &#123; Button, Switch &#125; from "glisse"
+                    </code>
+                  </li>
+                </ul>
+                <p>
+                  Styles arrive with the components. Importing the package
+                  inserts its stylesheet once, first in the document head, so your
+                  own CSS wins any tie without a specificity fight. Under server
+                  rendering you can also import <code>glisse/styles.css</code> in
+                  the root layout, which gets the glass into the first paint
+                  before hydration.
+                </p>
+
+                <h2 id="why-glass-needs-a-backdrop">
+                  Why glass needs something behind it
+                </h2>
+                <p>
+                  Glassmorphism on the web usually means{" "}
+                  <code>backdrop-filter: blur()</code> over a semi-transparent
+                  fill. That reads as glass until the page moves. The blur is
+                  uniform, so it ignores the shape of the light and the depth of
+                  the content behind it, and the surface never picks up an edge.
+                </p>
+                <p>
+                  Liquid Glass does something different. It samples what sits
+                  behind a surface, bends it near the rim, and paints a thin line
+                  of light along the edge. That displacement is what gives the
+                  material its thickness. The catch is that the effect needs
+                  content worth bending. Over a flat white page it reads as a
+                  faint outline, because there is nothing behind it to distort.
+                </p>
+                <p>
+                  Glisse makes that requirement explicit. Mark the element behind
+                  the glass with <code>data-glisse-backdrop</code>, and every
+                  browser bends it. Leave the marker off and only Chromium bends
+                  the live page, while Safari and Firefox show the frost and the
+                  lit rim without the bend. On a photo, a video, a map or
+                  scrolling content, the difference is the whole effect.
+                </p>
+                <p>
+                  ☞ Put glass over something worth looking at. A hero image, a
+                  gradient mesh, a chart mid-render. Glass over plain white is a
+                  border with extra steps.
+                </p>
+
+                <h2 id="how-refraction-works">
+                  How the refraction is calculated
+                </h2>
+                <p>
+                  The bend is not a blur with a filter bolted on. Glisse models
+                  it as light passing through a rounded bezel. A point inside the
+                  glass shows what sits further in along the way in from the rim,
+                  and the pull is strongest at the very edge. The band that bends
+                  is three tenths of the shorter side, capped at 36 pixels, and it
+                  reaches as far again into the surface as the band is wide.
+                </p>
+                <p>
+                  Colour splits along that curve the way it does in a real lens.
+                  The default dispersion is 0.6, which means red bends about 12
+                  percent further than blue. That fraction is the reason the edge
+                  of an iOS 26 control shows a faint colour fringe instead of a
+                  clean grey falloff.
+                </p>
+                <p>
+                  Two rendering paths do the work. When the backdrop is an image,
+                  a video or a canvas, Glisse uploads it as a texture and draws
+                  the whole face with a WebGL shader, so the result is identical
+                  in every browser. When the backdrop is live DOM, the library
+                  draws a displacement map for the surface and filters the content
+                  under it, which bends only what the glass covers. Several
+                  surfaces over one piece of content share a single filter.
+                </p>
+                <p>
+                  The live DOM path has a cost worth knowing before you animate
+                  it. Safari runs that filter on the CPU, at roughly 40
+                  milliseconds a frame for content 1200 by 800 at 2x, so a moving
+                  lens over a large element is heavy there. A still one costs
+                  nothing after its first frame. Animating the glass itself, or
+                  layering it over a picture, keeps the work on the GPU.
+                </p>
+                <p>
+                  Everything visual is tunable, and nothing needs a style override
+                  to change. The library exposes custom properties such as{" "}
+                  <code>--lg-glass-bend</code> for how far the rim reaches,{" "}
+                  <code>--lg-glass-dispersion</code> for the colour split,{" "}
+                  <code>--lg-tint</code> for a colour laid over the glass, and{" "}
+                  <code>--lg-fill</code> for the accent inside a control. The full
+                  component reference, with a live example and the code beside
+                  it, sits in the{" "}
+                  <a
+                    href="https://glisse.kelvinzhang.com/"
+                    target="_blank"
+                    rel="nofollow noopener noreferrer"
+                  >
+                    Glisse documentation
+                  </a>
+                  .
+                </p>
+
+                <h2 id="what-ships-glisse">What ships in the package</h2>
+                <p>
+                  The set covers a full application shell rather than a demo
+                  grid. Nineteen shipped modules, and most of them are complete
+                  controls rather than primitives you finish yourself:
+                </p>
+                <ul>
+                  <li>
+                    → Form controls, with <code>Button</code>, <code>Input</code>,{" "}
+                    <code>SearchField</code>, <code>Checkbox</code>,{" "}
+                    <code>Switch</code>, <code>Slider</code>, <code>Stepper</code>,{" "}
+                    <code>Select</code>, <code>Combobox</code> and{" "}
+                    <code>RadioGroup</code>
+                  </li>
+                  <li>
+                    → Navigation, with <code>TabBar</code>, <code>Toolbar</code>,{" "}
+                    <code>Sidebar</code> and its twenty parts, plus{" "}
+                    <code>SegmentedControl</code>
+                  </li>
+                  <li>
+                    → Overlays, with <code>Sheet</code> and its snap points,{" "}
+                    <code>Dialog</code>, <code>Modal</code>, <code>Menu</code> and{" "}
+                    <code>ContextMenu</code>
+                  </li>
+                  <li>
+                    → Support pieces, with <code>Progress</code>,{" "}
+                    <code>Spinner</code> and <code>ScrollArea</code>
+                  </li>
+                  <li>
+                    → The raw material, <code>Glass</code> itself, with{" "}
+                    <code>regular</code> and <code>clear</code> variants and an{" "}
+                    <code>interactive</code> mode that lights under the pointer
+                  </li>
+                </ul>
+                <p>
+                  Sizing is not negotiable in a useful way. Controls come in three
+                  heights through <code>size</code>, at 28, 32 and 40 pixels, and
+                  the docs tell you not to override them. That rule is what keeps
+                  a mixed interface looking like one system instead of twelve
+                  contributors agreeing on nothing.
+                </p>
+                <p>
+                  State follows the same pattern. There is no <code>onChange</code>{" "}
+                  anywhere. Controls use <code>onValueChange</code>,{" "}
+                  <code>onCheckedChange</code> and <code>onOpenChange</code>, and
+                  each one receives the new value rather than an event. Passing{" "}
+                  <code>value</code> without the matching handler is the mistake
+                  the docs warn about first.
+                </p>
+                <p>
+                  Overlays handle their own stacking. <code>Dialog</code>,{" "}
+                  <code>Sheet</code> and <code>Modal</code> open as a native{" "}
+                  <code>dialog</code> element in the top layer, and the menu lists
+                  portal themselves. You never give them a <code>z-index</code>,
+                  which removes the class of bug where a sheet disappears behind a
+                  sticky header.
+                </p>
+                <p>
+                  There is also an agent skill, which matters if you build by
+                  prompting. <code>npx skills add 0kzh/glisse</code> installs a
+                  guide that teaches a coding assistant which component to reach
+                  for and which mistakes to avoid, including the ones in this
+                  article. The skill ships its own rules files, one of them on
+                  glass and the rest on composition, styling and accessibility.
+                </p>
+
+                <h2 id="where-it-does-not-fit">Where it does not fit</h2>
+                <p>
+                  Three limits belong near the top rather than in a footnote. The
+                  library is React only, so a Vue or Svelte project is out of
+                  scope. Every control is glass, which is the whole point and also
+                  the constraint, because a dense data table with forty rows of
+                  glass controls is not a good interface. And the effect depends
+                  on a backdrop, so an app that lives on a white canvas will look
+                  like it is wearing a costume.
+                </p>
+                <p>
+                  There is a related trap in the composition rules. Glass takes
+                  its shape from <code>border-radius</code>, so a circle becomes a
+                  lens and a rounded rectangle becomes a rounded pane. Faking the
+                  shape with <code>clip-path</code> or a wrapper with{" "}
+                  <code>overflow: hidden</code> breaks the rim, and the light along
+                  the edge stops matching the corner.
+                </p>
+                <p>
+                  Bundling is the last thing to measure. The unpacked package is
+                  about 907 KB, which includes the stylesheet, the shader source
+                  and every component. Your bundler keeps what you import, but a
+                  strict performance budget on a marketing page deserves a check
+                  before you ship a tab bar on top of it.
+                </p>
+
+                <h2 id="faq-glisse">Frequently asked questions</h2>
+
+                <h3>Does it work with Next.js server components?</h3>
+                <p>
+                  Yes. The bundle is marked <code>"use client"</code>, so you can
+                  import components directly in a server component tree. To get
+                  the styles into the first paint before hydration, import{" "}
+                  <code>glisse/styles.css</code> once in the root layout.
+                </p>
+
+                <h3>Why does the glass look flat on my page?</h3>
+                <p>
+                  Because nothing is behind it. Glass over a plain background has
+                  no light to bend. Put it over an image, a video, a map or
+                  scrolling content, and mark that element with{" "}
+                  <code>data-glisse-backdrop</code> so every browser applies the
+                  refraction.
+                </p>
+
+                <h3>Can I use my own brand colours?</h3>
+                <p>
+                  Yes, through the <code>--lg-*</code> custom properties rather
+                  than by overriding component CSS. <code>--lg-tint</code> colours
+                  the glass itself, <code>--lg-fill</code> sets the accent inside a
+                  control, and the rest of the token set covers surfaces, edges and
+                  selection.
+                </p>
+
+                <h3>Is dark mode supported?</h3>
+                <p>
+                  It follows the system by default. Force it with{" "}
+                  <code>data-theme="light"</code> or{" "}
+                  <code>data-theme="dark"</code> on any ancestor. The library
+                  handles reduced transparency and increased contrast, along with
+                  reduced motion, so adding your own media queries for those only
+                  duplicates the work.
+                </p>
+
+                <h2 id="why-it-belongs-glisse">
+                  Why it belongs in your stack
+                </h2>
+                <p>
+                  Rebuilding this by hand means writing a displacement shader,
+                  measuring a rim light off a screenshot, and then maintaining all
+                  of it across three engines that each handle SVG filters
+                  differently. Glisse has done that work and packaged it as
+                  components that behave like React components should.
+                </p>
+                <p>
+                  It also pairs with what we already published. If the material
+                  itself is still unfamiliar, the{" "}
+                  <Link href="/blog/liquid-glass-design-explained-a-practical-guide">
+                    practical guide to Liquid Glass
+                  </Link>{" "}
+                  covers the visual language, and the{" "}
+                  <Link href="/blog/liquid-glass-vs-glassmorphism">
+                    comparison with glassmorphism
+                  </Link>{" "}
+                  explains where a plain blur falls short. The notes on{" "}
+                  <Link href="/blog/depth-in-ios-design">
+                    depth in iOS design
+                  </Link>{" "}
+                  cover why a floating card reads as closer than the screen behind
+                  it. Our own{" "}
+                  <Link href="/freebies/liquid-glass">Liquid Glass library</Link>{" "}
+                  takes a different route with Base UI behaviour underneath, so
+                  the two are worth comparing before you pick one.
+                </p>
+                <p>
+                  For the screens that need to hold up around those controls, the
+                  other <Link href="/freebies">free resources</Link> and{" "}
+                  <Link href="/code">design and code kits</Link> follow the same
+                  ship-it-yourself pattern.
+                </p>
+                  </>
+                )}
+
+                {slug === "anime-js" && (
+                  <>
+                <p className="blog_big-paragraph">
+                  The layout is finished. Every card sits on the grid, the
+                  spacing is right, and the page looks correct in a screenshot.
+                  Then a visitor opens it and nothing moves, so the whole thing
+                  reads like a wireframe with real text. anime.js exists for that
+                  moment. It turns a static layout into motion with a few
+                  readable lines of JavaScript, and more than 75,000 people have
+                  starred it on GitHub.
+                </p>
+
+                <h2 id="what-anime-js-does">What anime.js actually does</h2>
+                <p>
+                  anime.js is an animation engine for the web, published as the
+                  <code> animejs </code> package under the MIT license. You point
+                  it at elements, describe the values you want them to reach,
+                  and it runs the whole sequence on a single frame loop. CSS
+                  properties, SVG attributes, plain HTML attributes, and ordinary
+                  JavaScript objects all take the same calls, which is why one
+                  library covers a loading spinner, a chart reveal, and a logo
+                  draw-on without three different tools.
+                </p>
+                <p>
+                  The numbers are current as of December 2026. Version 5.0.0
+                  shipped on 1 December 2026, the package has no runtime
+                  dependencies at all, and npm records about 4.9 million
+                  downloads a month. The repository passed 75,000 stars, and the
+                  source lives at the{" "}
+                  <a
+                    href="https://github.com/juliangarnier/anime"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    anime.js repository
+                  </a>
+                  . The author, Julian Garnier, keeps the API shape across major
+                  versions and ships a migration guide for each jump.
+                </p>
+                <p>
+                  Installation is one line, and the modern build is pure ESM:
+                </p>
+                <ul>
+                  <li>
+                    <code>npm i animejs</code>
+                  </li>
+                  <li>
+                    <code>
+                      import &#123; animate, stagger &#125; from "animejs"
+                    </code>
+                  </li>
+                  <li>
+                    <code>
+                      animate(".card", &#123; y: 24, opacity: 1, delay:
+                      stagger(60) &#125;)
+                    </code>
+                  </li>
+                </ul>
+                <p>
+                  That third line is the whole pitch. Nine words move twenty
+                  cards into place with a sixty millisecond offset between them.
+                  The same call accepts <code>duration</code>, <code>loop</code>,{" "}
+                  <code>alternate</code>, and any easing you name, and every
+                  property is optional.
+                </p>
+
+                <h2 id="why-motion-gets-postponed">
+                  Why motion ships last and gets noticed first
+                </h2>
+                <p>
+                  Motion is the first item cut from a sprint and the first thing
+                  a user feels. A dropdown that appears over 120 milliseconds
+                  reads as responsive. The same dropdown appearing instantly
+                  reads as cheap, even when the latency is identical. Nobody
+                  files a bug about it, and everybody notices it.
+                </p>
+                <p>
+                  The usual reason it stays cut is cost. A CSS transition handles
+                  a hover state, and then the real sequence arrives: six cards
+                  that arrive one after another, a number counting up, a line
+                  that draws itself along a path. Each of those needs its own
+                  keyframes, its own timing, and its own cleanup code. By the
+                  fourth one the stylesheet has a section nobody wants to touch.
+                </p>
+                <p>
+                  A timeline collapses that work into an object you can read.
+                  You add children in order, give each a duration, and the engine
+                  handles the queue. Change one number and the rest shifts with
+                  it. That is the difference between animation as a feature and
+                  animation as a chore.
+                </p>
+                <p>
+                  ☞ If a motion detail only appears in the first three seconds of
+                  a session, it is doing onboarding work. Treat the timing with
+                  the same care as the copy.
+                </p>
+
+                <h2 id="how-the-engine-works">How the engine works</h2>
+                <p>
+                  Four objects cover almost everything, and each one answers a
+                  different question.
+                </p>
+                <ul>
+                  <li>
+                    ❶ <code>animate()</code> moves values once. Targets can be a
+                    CSS selector, a DOM node, a NodeList, or an array. Values are
+                    absolute, relative, or returned by a function per target.
+                  </li>
+                  <li>
+                    ❷ <code>createTimeline()</code> sequences several
+                    animations. Position parameters decide whether a child starts
+                    after the previous one, at the same time, or at an offset you
+                    give in milliseconds.
+                  </li>
+                  <li>
+                    ❸ <code>stagger()</code> distributes a delay across a group.
+                    The delay can start from the first item, the centre, or a
+                    grid cell, and the grid can be three dimensional when the
+                    layout is.
+                  </li>
+                  <li>
+                    ❹ <code>onScroll()</code> links a timeline to the scroll
+                    position, so a page can scrub an animation instead of
+                    playing it.
+                  </li>
+                </ul>
+                <p>
+                  SVG gets its own helpers, because SVG is where most web motion
+                  lives and where most libraries give up. <code>svg.draw</code>{" "}
+                  animates a stroke along a path the way a pen would,{" "}
+                  <code>svg.morphTo</code> interpolates one path shape into
+                  another, and <code>svg.motionPath</code> sends an element along
+                  a curve. Text is handled by <code>splitText</code>, which breaks
+                  a string into words and characters, then into lines, so a
+                  headline can arrive letter by letter without extra markup.
+                </p>
+                <p>
+                  Two more objects matter once the motion needs input.{" "}
+                  <code>createAnimatable</code> returns an object whose properties
+                  you set directly, which suits cursor followers and audio
+                  meters. <code>createDraggable</code> adds pointer dragging with
+                  velocity and snapping, plus optional bounds. Both run on the
+                  same clock, so a dragged card and a fading label stay in sync.
+                </p>
+                <p>
+                  Under all of it sits one requestAnimationFrame loop. Every
+                  animation and timeline, plus every draggable, registers with the
+                  same engine. A page with twenty effects still runs a single loop
+                  instead of twenty competing ones.
+                </p>
+
+                <h2 id="what-version-5-changed">What version 5 changed</h2>
+                <p>
+                  Version 5, released at the start of December 2026, adds the
+                  piece that was missing for designers. The{" "}
+                  <a
+                    href="https://animejs.com/editor"
+                    target="_blank"
+                    rel="nofollow noopener noreferrer"
+                  >
+                    Anime.js editor
+                  </a>{" "}
+                  reads the animation in your code, draws it as controls and a
+                  timeline in the browser, and writes your adjustments back into
+                  the source. You drag a keyframe, the file changes. That is a
+                  different deal from a timeline you build by hand and then
+                  describe to someone in a meeting.
+                </p>
+                <p>
+                  The rest of the release is quieter and more useful day to day.
+                  Springs gained <code>stretch()</code>, which makes a spring
+                  settle in a given time while keeping its bounce. A{" "}
+                  <code>muted</code> parameter turns value updates off while
+                  keeping the timing intact, which is how you test a sequence
+                  without moving anything. <code>utils.parseColor()</code> reads
+                  hex, <code>rgb()</code>, <code>hsl()</code>,{" "}
+                  <code>oklab()</code>, and <code>oklch()</code> strings, so
+                  palette work no longer needs a converter.
+                </p>
+                <p>
+                  The previous major release brought adapters.{" "}
+                  <code>registerAdapter()</code> teaches <code>animate()</code>{" "}
+                  about a target type it does not know, and an official three.js
+                  adapter animates objects, materials, lights, and cameras from
+                  the same API. If your product draws in WebGL, the animation
+                  layer is not a separate system any more.
+                </p>
+
+                <h2 id="use-cases-anime-js">Use cases</h2>
+
+                <h3>For a founder</h3>
+                <ul>
+                  <li>
+                    → A landing page built from a template needs to feel
+                    custom. One timeline brings the hero headline in by word,
+                    lifts the product screenshot, and holds the call to action
+                    for the last beat.
+                  </li>
+                  <li>
+                    → A dashboard launches and the numbers jump from zero. A
+                    counter animation over 800 milliseconds makes the first load
+                    look intentional instead of broken.
+                  </li>
+                  <li>
+                    → A pricing page has three plans and no motion designer. A
+                    staggered entrance takes an afternoon and separates the page
+                    from every competitor using the same layout.
+                  </li>
+                </ul>
+
+                <h3>For a designer</h3>
+                <ul>
+                  <li>
+                    → A handoff needs a motion spec. The editor turns the timing
+                    into visible tracks, so the developer reads the same curve
+                    you signed off on.
+                  </li>
+                  <li>
+                    → A logo needs an animated reveal for a deck.{" "}
+                    <code>svg.draw</code> traces the existing paths, so the mark
+                    does not have to be redrawn for motion.
+                  </li>
+                  <li>
+                    → A prototype in our{" "}
+                    <Link href="/templates/react-ui-kit">React UI kit</Link> gets
+                    a page transition that actually matches the intent, without
+                    waiting on a motion library evaluation.
+                  </li>
+                </ul>
+
+                <h3>For a coder</h3>
+                <ul>
+                  <li>
+                    → A React app needs scroll linked reveals.{" "}
+                    <code>onScroll()</code> plus a timeline replaces a wrapper
+                    library and a hook stack.
+                  </li>
+                  <li>
+                    → A chart library exports SVG and the client wants it
+                    animated. <code>svg.morphTo</code> handles the shape change
+                    between two datasets.
+                  </li>
+                  <li>
+                    → A mobile web build stutters. One engine loop and
+                    transform-only properties are a shorter fix than auditing a
+                    pile of independent CSS animations.
+                  </li>
+                </ul>
+
+                <h2 id="faq-anime-js">Frequently asked questions</h2>
+
+                <h3>Does anime.js work with React and Next.js?</h3>
+                <p>
+                  Yes. The package is framework agnostic, so you import it inside
+                  a component and pass a ref or a selector as the target. In
+                  Next.js, calls that touch the DOM belong in{" "}
+                  <code>useEffect</code> or in a client component, which is the
+                  same rule every animation library follows.
+                </p>
+
+                <h3>How big is the bundle?</h3>
+                <p>
+                  The full minified bundle is about 128 KB, and you rarely ship
+                  all of it. The package ships ES modules, so a bundler keeps only
+                  the functions you import. A page using <code>animate</code> and{" "}
+                  <code>stagger</code> carries a small fraction of that figure.
+                </p>
+
+                <h3>Can I use it in commercial work?</h3>
+                <p>
+                  Yes. The license is MIT, which covers paid products, client
+                  work, and modification. Keep the license notice in the source
+                  and nothing has to appear in your interface. The project is
+                  funded by GitHub sponsors instead of a paid tier.
+                </p>
+
+                <h3>Do I still need CSS animations?</h3>
+                <p>
+                  For hover states and simple fades, CSS is fine and costs
+                  nothing. Reach for the engine when you need a sequence, a
+                  stagger across many items, a value that depends on scroll
+                  position, or coordination between several elements. Mixing both
+                  on one page is normal.
+                </p>
+
+                <h2 id="why-it-belongs-anime-js">
+                  Why it belongs in your stack
+                </h2>
+                <p>
+                  A product feels faster when the interface answers the click.
+                  That answer is a design decision, and it needs a tool that does
+                  not fight the rest of the page. anime.js covers CSS, SVG, text,
+                  and canvas targets from one API, runs one loop, and adds
+                  nothing to your dependency tree.
+                </p>
+                <p>
+                  Start with one moment that matters, usually the first screen
+                  or the moment a result appears. The{" "}
+                  <Link href="/blog/how-to-3d-animate-scroll">
+                    breakdown of scroll driven 3D animation
+                  </Link>{" "}
+                  shows how far a single timeline can carry a page, and the{" "}
+                  <Link href="/blog/open-source-tools-digest-2026-10">
+                    open source tools digest
+                  </Link>{" "}
+                  places it next to the rest of the stack we track. When the
+                  motion is about icons rather than layout,{" "}
+                  <Link href="/freebies/react-useanimations">
+                    react-useanimations
+                  </Link>{" "}
+                  handles hover states and{" "}
+                  <Link href="/freebies/amicro">Amicro</Link> collects ready-made
+                  micro-interactions you can drop into a landing page.
+                </p>
+                <p>
+                  For a designer working between Figma and code, the{" "}
+                  <Link href="/code">design and code kits</Link> and the other{" "}
+                  <Link href="/freebies">free resources</Link> follow the same
+                  pattern of one small tool that removes a specific chore.
                 </p>
                   </>
                 )}
