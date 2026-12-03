@@ -67,6 +67,8 @@ export type PublishLocation =
   | "faq"
   | "blog_inline"
   | "blog_sidebar"
+  // Resources (freebie) detail pages, under the "On this page" list.
+  | "freebie_sidebar"
   // In-article Delegate banner (components/blog/PublishBanner.tsx).
   | "blog_banner"
   | "terms_page"

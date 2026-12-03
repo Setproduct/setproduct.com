@@ -3,9 +3,9 @@ import Link from "next/link";
 import type { BlogHeading, BlogPostMeta } from "../../types/blog";
 import { useSubscribe } from "../../hooks/useSubscribe";
 import { event } from "../../lib/gtag";
-import { PUBLISH_OFFER, getPublishLinkProps, isPublishAudienceCategory } from "../../lib/publish";
-import ArrowIcon from "../sections/ArrowIcon";
+import { isPublishAudienceCategory } from "../../lib/publish";
 import TableOfContents, { buildTocEntries } from "./TableOfContents";
+import PublishCard from "./PublishCard";
 
 type BlogSidebarProps = {
   headings: BlogHeading[];
@@ -74,33 +74,6 @@ function ReadNext({ posts, onBack }: { posts: BlogPostMeta[]; onBack?: () => voi
         })}
       </ol>
     </nav>
-  );
-}
-
-/**
- * Publishing offer for founder/marketer categories. Takes the place of the
- * subscribe block: one call to action per column.
- */
-function PublishCard() {
-  return (
-    <div className="blog-publish-card hide-on-mobile">
-      <p className="blog-publish-card-eyebrow">For founders</p>
-      <p className="text-size-medium text-weight-bold">
-        Launching a product? Get it in front of {PUBLISH_OFFER.readersPerMonth} readers
-      </p>
-      <ul className="blog-publish-card-facts text-size-small">
-        <li>Live within {PUBLISH_OFFER.turnaround}</li>
-        <li>Link to your site, DR {PUBLISH_OFFER.domainRating}</li>
-        <li>From ${PUBLISH_OFFER.priceFrom}</li>
-        <li>Or ${PUBLISH_OFFER.priceWritten} and we write it for you</li>
-      </ul>
-      <a className="button-small w-inline-block" {...getPublishLinkProps("blog_sidebar")}>
-        <div className="text-size-medium text-weight-bold">Pricing</div>
-        <div className="button-icon is-small w-embed">
-          <ArrowIcon />
-        </div>
-      </a>
-    </div>
   );
 }
 
@@ -195,7 +168,7 @@ export default function BlogSidebar({ headings, activeId, onNavigate, category, 
       ) : hasToc ? (
         <TableOfContents items={headings} activeId={activeId} onNavigate={onNavigate} />
       ) : null}
-      {showPublish ? <PublishCard /> : (
+      {showPublish ? <PublishCard location="blog_sidebar" /> : (
       <div className="blogpost_content-cta-wr hide-on-mobile">
         <p className="text-size-medium text-weight-bold">Subscribe to new posts</p>
         {!isSubscribed ? (

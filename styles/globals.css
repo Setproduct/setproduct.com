@@ -2945,6 +2945,25 @@ body:has(.navbar.is-mobile-open) .blog-reading-progress {
   background-color: var(--light-purple);
 }
 
+/* This file loads after the Webflow styles and sets display: flex here, so
+   .hide-on-mobile on the element alone cannot win at 479px and below. Without
+   this rule the offer sits above the article on phones, where the sidebar
+   does not exist. */
+@media screen and (max-width: 479px) {
+  .blog-publish-card {
+    display: none;
+  }
+}
+
+/* The sidebar is capped to the viewport height. On a very short window the
+   card alone would fill that cap and squeeze the TOC to zero, so the list
+   keeps the space and the offer steps aside. */
+@media screen and (min-width: 480px) and (max-height: 560px) {
+  .blog-publish-card {
+    display: none;
+  }
+}
+
 .blog-publish-card p {
   margin: 0;
 }
