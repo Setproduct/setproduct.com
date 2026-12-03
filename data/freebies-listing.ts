@@ -20,13 +20,59 @@ export const FREEBIE_CODE_CATEGORIES: string[] = [
 ];
 
 export const FREEBIE_PRODUCTS: FreebieItem[] = [
+  // Order matters beyond the listing. The mega-menu "Latest" tab and each
+  // category tab take the first six matches of this array, and data/home.ts
+  // mirrors the top of it for the home page. A new resource therefore goes
+  // first here, not at the end.
+  {
+    slug: "glisse",
+    title: "Glisse, Apple Liquid Glass in React",
+    description:
+      "React components made of real Liquid Glass. Controls bend, frost and light whatever sits behind them, from buttons and sliders to sheets and tab bars.",
+    thumb: "/freebies/thumbs/freebie-glisse-hd-q75.webp",
+    image: "/freebies/freebie-glisse-hd-q75.webp",
+    imageAlt:
+      "Glisse playground with a glass tab bar of Home, Search and Library floating over orange gradient wallpaper, and sliders for size, depth and bend below",
+    category: "UI components",
+    previewHref: "/freebies/glisse",
+    duplicateHref: "https://github.com/0kzh/glisse",
+    isFree: true,
+    ctaLabel: "View on GitHub ★",
+    menuCtaLabel: "Get the code",
+    relatedPosts: [
+      "liquid-glass-design-explained-a-practical-guide",
+      "liquid-glass-vs-glassmorphism",
+      "depth-in-ios-design",
+    ],
+  },
+  {
+    slug: "anime-js",
+    title: "anime.js, motion engine for the web",
+    description:
+      "Open source animation engine with timelines, staggers and SVG morphing. Version 5 adds a visual editor that writes your changes back into the code.",
+    thumb: "/freebies/thumbs/freebie-anime-js-hd-q75.webp",
+    image: "/freebies/freebie-anime-js-hd-q75.webp",
+    imageAlt:
+      "Anime.js editor showing a 3D engine model on the canvas, a timeline of animation tracks below, and parameter controls on the right",
+    category: "Design and AI tools",
+    previewHref: "/freebies/anime-js",
+    duplicateHref: "https://github.com/juliangarnier/anime",
+    isFree: true,
+    ctaLabel: "View on GitHub ★",
+    menuCtaLabel: "Get the code",
+    relatedPosts: [
+      "how-to-3d-animate-scroll",
+      "open-source-tools-digest-2026-10",
+      "toggle-switch-ui-design",
+    ],
+  },
   {
     slug: "openvector",
     title: "Openvector, raster images to clean SVG",
     description:
       "Open source tracer that turns raster images into editable SVG, PDF, EPS, AI, DXF and EMF. Runs on desktop, in the browser tab, in the terminal, or from node.",
-    thumb: "/freebies/thumbs/freebie-openvector.webp",
-    image: "/freebies/freebie-openvector.webp",
+    thumb: "/freebies/thumbs/freebie-openvector-hd-q75.webp",
+    image: "/freebies/freebie-openvector-hd-q75.webp",
     imageAlt:
       "Openvector editor turning a five colour bitmap into five SVG paths with a size comparison",
     category: "Design and AI tools",
@@ -46,8 +92,8 @@ export const FREEBIE_PRODUCTS: FreebieItem[] = [
     title: "Liquid Glass bottom tabs for Expo Router",
     description:
       "Bottom tab bar for Expo Router that grows into a workspace and profile card. Liquid Glass on iOS 26, springy motion from Reanimated, all source in TypeScript.",
-    thumb: "/freebies/thumbs/freebie-expandable-bottom-tabs.webp",
-    image: "/freebies/freebie-expandable-bottom-tabs.webp",
+    thumb: "/freebies/thumbs/freebie-expandable-bottom-tabs-hd-q75.webp",
+    image: "/freebies/freebie-expandable-bottom-tabs-hd-q75.webp",
     imageAlt:
       "Tilted iPhone with the expanded tab bar, a profile row and an idle status",
     category: "UI components",
@@ -67,8 +113,8 @@ export const FREEBIE_PRODUCTS: FreebieItem[] = [
     title: "Archify, system diagrams from your agent",
     description:
       "Agent skill that turns a repository or a one-line description into a single interactive HTML diagram. Ten diagram types, Apache 2.0 licence, no account needed.",
-    thumb: "/freebies/thumbs/freebie-archify.webp",
-    image: "/freebies/freebie-archify.webp",
+    thumb: "/freebies/thumbs/freebie-archify-hd-q75.webp",
+    image: "/freebies/freebie-archify-hd-q75.webp",
     imageAlt:
       "Archify editor showing a generated agent workflow map with planner, approval gate and trace log",
     category: "Design and AI tools",
@@ -88,8 +134,8 @@ export const FREEBIE_PRODUCTS: FreebieItem[] = [
     title: "Ramka, the headless lightbox for React",
     description:
       "Headless lightbox primitives for React with View Transition morphs, native scroll swiping and pinch to zoom. MIT licensed, zero runtime dependencies.",
-    thumb: "/freebies/thumbs/freebie-ramka.webp",
-    image: "/freebies/freebie-ramka.webp",
+    thumb: "/freebies/thumbs/freebie-ramka-hd-q75.webp",
+    image: "/freebies/freebie-ramka-hd-q75.webp",
     imageAlt:
       "Masonry photo grid of landscape shots, a husky portrait and bokeh lights, with a plus two counter on the last tile",
     category: "UI components",
@@ -109,8 +155,8 @@ export const FREEBIE_PRODUCTS: FreebieItem[] = [
     title: "Desigma, a design tool written in Rust",
     description:
       "Open source design tool in Rust for macOS, Windows and Linux. Opens real Figma files, keeps components and variables, and runs offline with no account.",
-    thumb: "/freebies/thumbs/freebie-desigma.webp",
-    image: "/freebies/freebie-desigma.webp",
+    thumb: "/freebies/thumbs/freebie-desigma-hd-q75.webp",
+    image: "/freebies/freebie-desigma-hd-q75.webp",
     imageAlt:
       "desigma launch cover with the headline the design tool you actually own, a download button, the editor on four phone screens and a layers panel",
     category: "Design and AI tools",
@@ -130,8 +176,8 @@ export const FREEBIE_PRODUCTS: FreebieItem[] = [
     title: "Looseleaf, 123 hand-drawn shadcn/ui components",
     description:
       "Every shadcn/ui part redrawn as paper and ink, with 123 components, 61 blocks, 160 icons. Installs as source through the shadcn registry, MIT licensed.",
-    thumb: "/freebies/thumbs/freebie-looseleaf.webp",
-    image: "/freebies/freebie-looseleaf.webp",
+    thumb: "/freebies/thumbs/freebie-looseleaf-hd-q75.webp",
+    image: "/freebies/freebie-looseleaf-hd-q75.webp",
     category: "UI components",
     previewHref: "/freebies/looseleaf",
     duplicateHref: "https://github.com/kevintngo/looseleaf",
@@ -150,7 +196,7 @@ export const FREEBIE_PRODUCTS: FreebieItem[] = [
     description:
       "300 free animated icons for React with hover, click and loop interactions built in. Zero dependencies, an 8 kB player, and reduced-motion support.",
     thumb: "/freebies/thumbs/freebie-react-useanimations-v2.webp",
-    image: "/freebies/freebie-react-useanimations-cover.webp",
+    image: "/freebies/freebie-react-useanimations-cover-hd-q75.webp",
     category: "Icons and animations",
     previewHref: "/freebies/react-useanimations",
     duplicateHref: "https://github.com/useAnimations/react-useanimations",
@@ -168,8 +214,8 @@ export const FREEBIE_PRODUCTS: FreebieItem[] = [
     title: "Matita icons, 200 pencil-style glyphs",
     description:
       "200 pencil-style icons as SVG files and React components. Every stroke overshoots like a ruled pencil line, and the whole set is free under the MIT license.",
-    thumb: "/freebies/thumbs/freebie-matita-icons.webp",
-    image: "/freebies/freebie-matita-icons.webp",
+    thumb: "/freebies/thumbs/freebie-matita-icons-hd-q75.webp",
+    image: "/freebies/freebie-matita-icons-hd-q75.webp",
     category: "Icons and animations",
     previewHref: "/freebies/matita-icons",
     duplicateHref: "https://github.com/matita-dev/icons",
@@ -187,8 +233,8 @@ export const FREEBIE_PRODUCTS: FreebieItem[] = [
     title: "CleanYourTV — Android TV without the ads",
     description:
       "Open source setup that disables ad services and bloatware on Android TV and Google TV over Wi-Fi. No root, nothing uninstalled, one line restores it.",
-    thumb: "/freebies/thumbs/freebie-cleanyourtv.webp",
-    image: "/freebies/freebie-cleanyourtv.webp",
+    thumb: "/freebies/thumbs/freebie-cleanyourtv-hd-q75.webp",
+    image: "/freebies/freebie-cleanyourtv-hd-q75.webp",
     category: "Desktop utilities",
     previewHref: "/freebies/cleanyourtv",
     duplicateHref: "https://github.com/Gathin23/cleanyourtv",
@@ -206,8 +252,8 @@ export const FREEBIE_PRODUCTS: FreebieItem[] = [
     title: "Gr8r Studio — calm project management workspace",
     description:
       "A calm project workspace with dashboard, inbox, board, calendar and timeline views. Plain JavaScript modules, no UI framework, zero runtime dependencies.",
-    thumb: "/freebies/thumbs/freebie-gr8r-task-management.webp",
-    image: "/freebies/freebie-gr8r-task-management.webp",
+    thumb: "/freebies/thumbs/freebie-gr8r-task-management-hd-q75.webp",
+    image: "/freebies/freebie-gr8r-task-management-hd-q75.webp",
     category: "Self-hosted apps",
     previewHref: "/freebies/gr8r-task-management",
     duplicateHref: "https://github.com/gr8rstudio/gr8r-studio/",
@@ -225,8 +271,8 @@ export const FREEBIE_PRODUCTS: FreebieItem[] = [
     title: "Spectrum UI — animated React components you copy and own",
     description:
       "Open source React and Tailwind component library for animated interfaces. Buttons, cards, loaders, and text effects arrive through one CLI command and land in your own repo as editable files.",
-    thumb: "/freebies/thumbs/freebie-spectrum-ui.webp",
-    image: "/freebies/freebie-spectrum-ui.webp",
+    thumb: "/freebies/thumbs/freebie-spectrum-ui-hd-q75.webp",
+    image: "/freebies/freebie-spectrum-ui-hd-q75.webp",
     category: "UI components",
     previewHref: "/freebies/spectrum-ui",
     duplicateHref: "https://github.com/arihantcodes/spectrum-ui",
@@ -244,8 +290,8 @@ export const FREEBIE_PRODUCTS: FreebieItem[] = [
     title: "Compositor — free Photoshop alternative for macOS",
     description:
       "Free and open source Photoshop alternative for macOS. Layers, masks, PSD import, and a project format any AI agent can read and write.",
-    thumb: "/freebies/thumbs/freebie-compositor.webp",
-    image: "/freebies/freebie-compositor.webp",
+    thumb: "/freebies/thumbs/freebie-compositor-hd-q75.webp",
+    image: "/freebies/freebie-compositor-hd-q75.webp",
     category: "Design and AI tools",
     previewHref: "/freebies/compositor",
     duplicateHref: "https://github.com/robbietilton/Compositor",
@@ -264,7 +310,7 @@ export const FREEBIE_PRODUCTS: FreebieItem[] = [
     description:
       "Self-hosted newsletter on Amazon SES. Write an issue, send it to your list, publish an archive, and pay about $0.10 per 1,000 emails with no per-subscriber fee.",
     thumb: "/freebies/thumbs/freebie-mailcheap-contacts.webp",
-    image: "/freebies/freebie-mailcheap.webp",
+    image: "/freebies/freebie-mailcheap-hd-q75.webp",
     category: "Self-hosted apps",
     previewHref: "/freebies/mailcheap",
     duplicateHref: "https://github.com/marclou/mailcheap",
