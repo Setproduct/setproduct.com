@@ -3623,7 +3623,9 @@ body:has(.navbar.is-mobile-open) .blog-reading-progress {
 
 .home-resource-img {
   display: block;
-  aspect-ratio: 16 / 10;
+  /* Match the 4:3 resource thumbs (800x600), the same files the mega menu shows,
+     so object-fit: cover no longer trims the top and bottom of the picture. */
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   border-radius: calc(24 * var(--em-px));
   background-color: var(--light-primary);

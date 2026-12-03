@@ -30,7 +30,13 @@ export default function HomeResources({ items }: Props) {
               <li key={item.slug} data-home-position={index + 1}>
                 <Link className="home-resource-card hover-lift is-large" href={item.previewHref}>
                   <span className="home-resource-img hover-lift-media">
-                    <img alt={item.imageAlt ?? item.title} src={item.thumb} loading="lazy" decoding="async" />
+                    <img
+                      alt={item.imageAlt ?? item.title}
+                      src={item.thumb}
+                      className="image-cover is-fit-top-left"
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </span>
                   <span className="home-resource-info">
                     <span className="text-size-tiny text-weight-semibold text-color-primary">{item.category}</span>
