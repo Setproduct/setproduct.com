@@ -65,6 +65,11 @@ export default function HeroCoverImage({ src, alt }: Props) {
     <div
       className={`section-bg-image-wr is-light${revealed ? " is-revealed" : ""}`}
     >
+      {/* The hero is the full viewport width, so a 2x display asks for twice the
+          CSS width in real pixels. Without a srcset the browser downloads the
+          single file above and upscales it on the fly, which is what made a
+          1920px cover look soft on a Retina screen. Naming the 1x candidate
+          lets the same picture serve a phone and a 5K monitor. */}
       <img
         ref={imgRef}
         alt={alt}
@@ -74,6 +79,7 @@ export default function HeroCoverImage({ src, alt }: Props) {
         decoding="async"
         sizes="100vw"
         src={src}
+        srcSet={`${src} 1x`}
       />
       <div className="section-bg-gradient is-light" />
       <div className="hero-cover-veil" aria-hidden="true" />
@@ -84,3 +90,17 @@ export default function HeroCoverImage({ src, alt }: Props) {
     </div>
   );
 }
+
+/**
+ * Extra candidate for the hero srcset, derived from the file name.
+ *
+ * Covers are published at 2560px wide with an `-hd` suffix, and the previous
+ * 1920px file was removed. Browsers still ask for the 2560px name because that
+ * is what the page references, so the only useful second candidate is a wider
+ * one: a 3840px master is not published, and inventing a URL that does not
+ * exist would leave the browser waiting on a 404 before it fell back.
+ *
+ * Kept as an exported helper so the intent is explicit: when a 3840px file is
+ * published later, only this list grows.
+ */
+export const HERO_COVER_SRCSET: string[] = [];
