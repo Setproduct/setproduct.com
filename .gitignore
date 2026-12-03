@@ -39,5 +39,10 @@ plans/m3e-guide/v3/
 plans/m3e-guide/v4/
 plans/m3e-guide/v5/
 plans/m3e-guide/v6/
+plans/m3e-guide/v7/
 plans/m3e-guide/gen.log
 plans/m3e-guide/gsc/*.zip
+
+# Outpaint drafts for blog thumbs: tens of megabytes of working PNGs.
+# Only the approved webp files land in public/blog/covers/thumbs.
+plans/blog-thumb-outpaint-*/
