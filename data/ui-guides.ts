@@ -84,6 +84,7 @@ export const UI_GUIDES: UiGuide[] = [
   { slug: "how-to-design-dialogs", label: "Dialogs", group: "feedback" },
   { slug: "empty-state-ui-design", label: "Empty state", group: "feedback" },
   { slug: "notifications-ui-design", label: "Notifications", group: "feedback" },
+  { slug: "toast-ui-design", label: "Toast", group: "feedback" },
   { slug: "tooltip-ui-design", label: "Tooltip", group: "feedback" },
 
   // Screens
