@@ -789,6 +789,39 @@ body:has(.navbar.is-mobile-open) .blog-reading-progress {
 }
 
 /*
+ * Toast post: the paused-timer float sits under an h3 subsection, and the
+ * prose that wraps it ends 50px short of the image bottom, so the next h3
+ * printed inside the image column. h3 does not clear floats on purpose
+ * (short subsections read better wrapped), so clear it for this slug only.
+ */
+.rich-text-18[data-post="toast-ui-design"] h3 {
+  clear: both;
+}
+
+/*
+ * Toast post: the "4 more" stack screenshot is 2:3 portrait (1248x1872). At
+ * the default 40% it runs taller than the prose that wraps it once the column
+ * narrows to the tablet width, so the code block below starts inside the image
+ * and gets squeezed. 34% keeps it level with its text block at 1440 and 1024.
+ * Same scoping rule as the SEO audit post above: stay inside min-width: 768px.
+ */
+@media (min-width: 768px) {
+  .rich-text-18[data-post="toast-ui-design"]
+    .blog-img-float--right:has(img[src*="toast-ui-design/10.webp"]) {
+    width: 34%;
+  }
+}
+
+/*
+ * Toast post: that float is the last image before the region code sample, and
+ * the sample needs the full column width to stay readable. Clear it so the
+ * code block always starts on a clean line, whatever the prose height is.
+ */
+.rich-text-18[data-post="toast-ui-design"] .code-block-wrap {
+  clear: both;
+}
+
+/*
  * Command palette post: every teardown h3 subsection carries its own float
  * image, so each heading must start on a clean line below the previous
  * image. Without this, a short block of prose lets the next brand heading
