@@ -773,6 +773,16 @@ body:has(.navbar.is-mobile-open) .blog-reading-progress {
 }
 
 /*
+ * Floot build log: the opening screenshot floats right at the very top of its
+ * section and the whole section wraps around it. The caption closes the block,
+ * so it must span the full column under the wrapped text rather than squeeze
+ * into the 60% strip beside the image.
+ */
+.rich-text-18[data-post="floot-client-portal-cursor"] p.blog-figcaption {
+  clear: both;
+}
+
+/*
  * SEO audit post: both floats are near-square scanner cards (1280x1115), so at
  * the default 40% they run taller than the prose beside them and leave a gap
  * under the last line. 34% brings the card height level with its text block in
