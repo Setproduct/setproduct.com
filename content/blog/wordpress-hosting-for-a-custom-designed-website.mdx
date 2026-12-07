@@ -1,0 +1,82 @@
+---
+title: How to choose WordPress hosting for a custom designed website
+description: >-
+  Your theme is approved and the files are ready to deploy. Here is how to vet a
+  server on PHP limits, image formats and deployment access.
+slug: wordpress-hosting-for-a-custom-designed-website
+date: '2026-12-07'
+author: Connor Patterson
+coverImage: /blog/covers/wordpress-hosting-custom-website-2k.webp
+coverImageAlt: >-
+  Glossy lilac server rack floating between a browser window and a laptop, with
+  a WordPress speech bubble above it on a pastel studio pedestal
+thumbImage: /blog/covers/thumbs/wordpress-hosting-custom-website-2k.webp
+tags: []
+canonical: 'https://www.setproduct.com/blog/wordpress-hosting-for-a-custom-designed-website'
+category: Design & Code
+subtitle: >-
+  A custom theme asks more of its server than an off-the-shelf one. The questions
+  to ask before you sign, starting from what the design actually needs.
+metaTitle: How to choose WordPress hosting for a custom designed website
+cardDescription: >-
+  A custom build needs the right PHP limits and image libraries. The checklist to
+  run before you sign a hosting contract, plus the one test that settles it.
+relatedSlugs:
+  - solo-founder-tech-stack-2026
+  - design-to-code-ai-agents-guide
+  - why-landing-page-optimization-is-essential
+---
+
+You have paid a designer for a custom theme, with templates built around your brand and a layout approved page by page. The files are in a repository, ready to deploy. What happens next depends on a server you have not chosen yet. A poor match can leave an approved design loading slowly or refusing to install at all. A custom build asks more of its server than an off-the-shelf theme, and the selection process should start from the design's requirements.
+
+## Theme requirements before price
+
+The developer who built the theme knows what it needs to run. That list usually includes a minimum PHP version, specific PHP extensions for image handling, a memory allowance and any server modules the theme's features depend on. Get this list in writing before comparing offers, because it turns a vague purchase into a checklist. Some themes also depend on a specific web server. Rewrite rules written for Apache need changes before they work on Nginx.
+
+When a site does not set its own value, WordPress requests 40 MB of memory for a single site and 64 MB for a multisite network. Page builders and large custom themes often need far more, and W3Techs reports that Elementor alone is used by 31.5% of WordPress sites. Below the theme's needs, a PHP memory cap produces blank pages and failed saves that look like design faults. The Site Health screen in the WordPress dashboard reports the limit the server actually allows, under the server details.
+
+Custom builds also tend to add their own content types and fields, such as case studies or staff profiles. Each custom field adds database queries to the pages that display it. Database speed therefore matters more on a custom build than on a theme with fixed [templates](/blog/ai-editable-landing-template-case-study). Ask which database version the provider runs, and if the database is on the same machine as the website files or on a separate one.
+
+## Comparing offers on the right figures
+
+![Isometric diagram of two hosting limits: a page overflowing a 128M memory ceiling on the left, and every PHP process slot busy on the right](/blog/assets/wordpress-hosting-for-a-custom-designed-website/memory-limit-and-php-processes-isometric.webp "float-right 1344x1344")
+
+Most offers of [web hosting for wordpress](https://www.greengeeks.com/wordpress-hosting/) lead with storage space and monthly visitor counts. For a custom build, performance depends on the PHP memory limit, the number of PHP processes the account can run at once, and the versions of PHP and the database on offer.
+
+Processes matter because each visitor who reaches a page that cannot be served from cache needs one. With only a small number of simultaneous processes, the account queues visitors during a busy hour. The design appears frozen while the queue clears. Providers do not always publish this figure, so the question should go to their sales team before purchase.
+
+## Developer access and deployment
+
+A custom theme keeps changing after launch, and the person maintaining it needs a reliable way to move new code onto the server. Uploading files through a browser-based file manager works for small edits. On larger ones it leads to mistakes. Secure Shell access lets a developer work on the server directly, and command-line tools make routine jobs such as clearing caches or updating plugins faster to repeat. WP-CLI, the official command-line tool for WordPress, runs on most servers that allow Secure Shell access and can update every plugin on a site with 1 command. Command-line access also makes it practical to run a database search-and-replace when a finished site moves from its development address to the live domain.
+
+Teams that keep the theme in version control can track every change and roll back a bad release to a known state. Deployment from a Git repository goes further. The developer pushes an approved change to the server in 1 step, with a record of who changed what and when.
+
+## Image processing for modern formats
+
+Custom designs tend to rely on large photography, and the server does much of the work of resizing it. WordPress creates several sizes of each uploaded image, using the Imagick or GD library on the server. AVIF, one of the <a href="https://www.pcworld.com/article/2466439/this-is-why-jpg-is-dying-and-these-are-its-successors.html" rel="nofollow noopener noreferrer" target="_blank">modern successors to JPG</a>, produces smaller files than JPEG at comparable quality and has been supported in WordPress since version 6.5 in April 2024, but only when the server's image library can process it. WebP support arrived earlier, in version 5.8, with the same dependency on the server library.
+
+Older image libraries reject AVIF uploads or fall back to larger files. Site Health confirms support after a trial installation. The check takes minutes and avoids discovering the gap after launch.
+
+## Store features and uncached pages
+
+Online stores put extra work on the server. According to W3Techs <a href="https://w3techs.com/technologies/details/cm-wordpress" rel="nofollow noopener noreferrer" target="_blank">usage statistics</a>, WooCommerce is used by 19.7% of WordPress sites, and every one of those stores has cart, checkout and account pages that must be built fresh for each visitor. Those pages bypass the page cache. Their speed depends on the server's processing power and the speed of database queries.
+
+![Isometric flow from a visitor request through page cache or PHP processes and the database, with an object cache answering repeated queries](/blog/assets/wordpress-hosting-for-a-custom-designed-website/cache-layers-isometric-flow-2x.webp "3072x1728")
+
+A persistent object cache reduces that load. Tools that keep frequently requested data in memory, such as an <a href="https://www.freecodecamp.org/news/how-in-memory-caching-works-in-redis/" rel="nofollow noopener noreferrer" target="_blank">in-memory cache like Redis</a>, answer repeated database queries from RAM, which shortens the time needed to build a cart or account page. For a store, confirm that the object cache is available on the chosen tier and is not charged as a separate add-on.
+
+## Upgrade paths for a growing site
+
+A custom site is usually built to serve the [business](/blog/the-ux-decisions-that-make-or-break-small-business-websites) for several years, and its traffic and content will grow. Ask how an upgrade works before signing. On some accounts, moving to a larger tier only changes the resource limits on the same server. On others, it means migrating the site to a new machine, which can change the IP address and require a short period of downtime. When the IP address changes, the domain's DNS records must point to the new address, and some visitors will reach the old server until their cached records expire.
+
+The answer affects launch planning. Product launches and press features bring traffic spikes, and a design that performs well for 500 daily visitors may slow down at 5,000. The business needs to know how long an upgrade takes and if it can be scheduled outside business hours.
+
+## Support scope for custom code
+
+Support teams separate problems with the server from problems with the site. Most will restart services and restore backups. Debugging a custom theme falls outside that list. Ask where the boundary is, since a theme error at midnight will reach the developer either way, and the provider's role is to supply logs fast enough for the developer to act on them.
+
+PHP error logs in the control panel let the developer find a fault in minutes. Where the same log needs a support ticket to retrieve, every diagnosis takes hours longer.
+
+## A test before the contract
+
+Before signing a long contract, install the theme on a trial or monthly account and load it with real content and the plugins it will use in production. The results of that test answer the question a sales page cannot: will this server deliver the approved design at the speed the client expects on launch day?
