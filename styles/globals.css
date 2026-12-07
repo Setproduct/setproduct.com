@@ -773,13 +773,31 @@ body:has(.navbar.is-mobile-open) .blog-reading-progress {
 }
 
 /*
- * Floot build log: the opening screenshot floats right at the very top of its
- * section and the whole section wraps around it. The caption closes the block,
- * so it must span the full column under the wrapped text rather than squeeze
- * into the 60% strip beside the image.
+ * Floot build log: three screenshots float right, each at the top of its own
+ * section, so the section text wraps around them. The caption that closes each
+ * block has to span the full column under the wrapped text instead of
+ * squeezing into the strip beside a still-floating image.
  */
 .rich-text-18[data-post="floot-client-portal-cursor"] p.blog-figcaption {
   clear: both;
+}
+
+/*
+ * The Cursor chat screenshot is 1358x568, which at the default 40% renders
+ * 393x164 in the 982px column and the prompt text inside it stops being
+ * readable. 55% brings it to roughly 540x226, where the four table names in
+ * the message are still legible. Scoped per image so the two other floats in
+ * this post keep the default width.
+ *
+ * Must stay inside min-width: 768px. This selector is more specific than the
+ * base `.blog-img-float--right` mobile reset, so an unscoped width would also
+ * apply under 768px and cancel the full-width stacking.
+ */
+@media (min-width: 768px) {
+  .rich-text-18[data-post="floot-client-portal-cursor"]
+    .blog-img-float--right:has(img[src*="chat-schema-prompt"]) {
+    width: 55%;
+  }
 }
 
 /*

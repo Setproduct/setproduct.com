@@ -114,13 +114,13 @@ client. Seed two sample clients, Northwind Studio and Harbor Labs, with two
 records and one file each. Do not add email sending, payments or mobile builds.
 ```
 
+![Prompt listing the four tables and the two seed clients](/blog/assets/floot-client-portal/chat-schema-prompt.webp "float-right 1358x568")
+
 Naming the columns is the difference between a schema you can read six weeks later and one you reverse engineer from the screens. `role` on `profiles` decides who may request a room, and `client_id` on `files` is the line the access fix depends on. Seeding two clients was a decision about testing, because one client proves nothing about isolation.
 
-![Prompt listing the four tables and the two seed clients](/blog/assets/floot-client-portal/chat-schema-prompt.webp)
+Typography and spacing came after the data model, the order I defend in the [UI kit foundation guide](/blog/how-to-design-a-ui-kit-foundation). When the model is wrong, no amount of polish rescues the flows.
 
 <p class="blog-figcaption">The schema prompt, where the four tables and the two seeded clients are named before any styling happens.</p>
-
-Typography and spacing came after the data model, the order I defend in the [UI kit foundation guide](/blog/how-to-design-a-ui-kit-foundation). When the model is wrong, no amount of polish rescues the flows.
 
 ## The design pass
 
