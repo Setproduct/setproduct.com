@@ -19,7 +19,7 @@ metaTitle: 'Toast UI design, how long each toast stays and how they stack'
 cardDescription: >-
   Success toasts fade before anyone reads them. Duration, pause on hover, stack
   limits and the live-region wiring, with working code.
-readingTimeText: 18 mins read
+readingTimeText: 23 min read
 relatedSlugs:
   - notifications-ui-design
   - how-to-design-dialogs
@@ -28,270 +28,255 @@ thumbImage: /blog/covers/thumbs/toast-ui-design.webp
 faq:
   - question: Is a toast the same as a snackbar?
     answer: >-
-      Yes, they describe the same pattern. A snackbar is the name Material Design
-      gives to a short message at the bottom of the screen that reports the
-      result of an action and disappears on its own. Other systems call it a
-      toast. The behaviour is identical, so pick one word for your product and
-      use it everywhere, including in code.
+      Yes. Material Design calls the pattern snackbar: a short message at the
+      bottom of the screen that reports the result of an action and leaves.
+      Other systems say toast. The behaviour is identical, so pick one term for
+      the file.
   - question: What makes a success toast feel like spam?
     answer: >-
-      Three things. It confirms something the user can already see on screen. It
-      appears for an action nobody needed confirming, like switching a tab. Or it
-      fires so often that the corner becomes wallpaper. A success toast earns its
-      interruption only when the outcome is invisible without it, such as a
-      background send or a save that closed the editor.
+      It confirms something already visible, or fires for an action nobody
+      needed confirmed. A success toast earns the interruption only when the
+      outcome is invisible without it.
   - question: How many toasts can show at once?
     answer: >-
-      Three is the practical ceiling. Past three the oldest message is already
-      unreadable and the corner covers real content. Show the newest three, and
-      collapse the rest into a counter that says how many are waiting. When the
-      third toast leaves, the queue moves up one. An error always takes a slot
-      ahead of a success.
+      Three visible is the practical ceiling, and Sonner ships three as its
+      default. Past three the corner covers working content. Collapse the rest
+      into a counter and give errors a slot first.
   - question: Should an error toast close on its own?
     answer: >-
-      No. An error asks the user to act, so removing it on a timer removes the
-      action with it. Keep the error until the user dismisses it or retries
-      successfully. If the error is recoverable, keep it visible and keep the
-      retry reachable by keyboard. The one exception is a harmless, informational
-      warning that repeats something persistent elsewhere on the screen.
+      Only when the message and its action stay reachable after the toast
+      leaves, for example in a row that keeps a Retry button. Otherwise keep it
+      until the user dismisses or retries. WCAG 2.2.1 allows a time limit only
+      when the information stays elsewhere.
   - question: Where should a toast appear on a phone?
     answer: >-
-      Above the bottom navigation, not on top of it. The navigation is the way
-      out of the screen, so covering it traps the user. Leave a gap of about 12
-      to 16 pixels and respect the safe area on phones with a home indicator.
-      When the keyboard is open, lift the toast above the keyboard or the user
-      will never see the confirmation of what they just typed.
+      Above the bottom navigation, never over it, because the bar is the way
+      out. Leave 12 to 16 pixels plus the safe area. With the keyboard open,
+      lift the toast into the field area.
   - question: How do I make a toast readable for screen readers?
     answer: >-
-      Put the toast in a live region. Use role status for confirmations, which
-      announces politely after the current sentence, and role alert only for
-      errors that need attention now. Both carry an implicit aria-live value, so
-      you do not set it twice. Keep the message as text inside the region, never
-      as an image, and do not move focus into the toast unless it holds an action
-      the user must reach.
+      Render both regions in the initial HTML, inside a labelled region. Use
+      role status with a redundant aria-live polite for confirmations, and a
+      separate role alert region without aria-live, because the duplicate
+      double-speaks in VoiceOver on iOS. Fill it with text, since a button
+      inside is announced as plain text.
   - question: What is the difference between a toast and an inline message?
     answer: >-
-      An inline message sits next to the thing it describes and stays there. A
-      field error belongs under the field, because that is where the user is
-      looking and where the fix happens. A toast floats over the interface and
-      leaves. Use inline for anything tied to a specific input or row, and save
-      the toast for the outcome of a finished action.
+      An inline message sits next to the thing it describes and stays. A field
+      error belongs under the field, where the fix happens. A toast floats and
+      leaves, so it carries the outcome of a finished action.
 ---
 
-A toast is a short message that floats over the interface, reports the result of an action and leaves without asking for a decision. Material Design calls the same pattern a snackbar, and the behaviour is identical, so the two words describe one component. Reach for something else when the message needs an answer, points at a field, or has to stay until the problem is fixed.
+A toast is a short message that floats over the interface, reports the result of an action and leaves without asking for a decision. Material Design calls the pattern a snackbar, and products say toast notification or toast message; the words change nothing. Reach for something else when the message needs an answer, points at a field, or has to stay until the problem is solved.
 
-**TL;DR.** Time a toast from its text length. Pause the timer when the pointer or the focus rests on it. Cap the visible stack at three and give errors priority. Wire the toast to a live region so screen readers hear it without losing focus. Never auto-close an error, and never put a field error in a toast.
-
-Timing and stacking get the most room here, because the title promises them and because that is where implementations fail. The rest is the part people skip.
+**TL;DR.** One rule decides every timer: a toast closes on its own only when the same information or action stays reachable after it goes. Errors and undo carry their own handling, progress messages skip the timer, and a fixed four seconds is defensible only for short copy.
 
 ## What a toast is and where it stops being one
 
-One real failure from a billing app. Northbill tries to send invoice INV-2044 to Okafor & Reyes for $3,275.50 and the mail server rejects it. That event can be told four ways.
+Northbill tries to send invoice INV-2044 to Okafor & Reyes and the mail server rejects it. That event can be told four ways.
 
-![The same send error shown as a toast, a banner, an inline message and a dialog](/blog/assets/toast-ui-design/toast-banner-inline-dialog.webp)
+![One send error as a toast, banner, inline row and dialog](/blog/assets/toast-ui-design/01.webp "2048x1152")
 
-| Container | What it says | Where it lives | What it asks of the user |
+<div class="blog-fit-table">
+
+| Container | What it says | Where it lives | Asks of the user |
 |---|---|---|---|
 | Toast | `Couldn't send INV-2044` with `Retry` | floats in a corner | nothing, it can be ignored |
-| Banner | the same text, full width | pinned under the header | notice it and act eventually |
+| Banner | the same text, full width | pinned under the header | notice and act eventually |
 | Inline message | the same text | under the INV-2044 row | fix this row |
 | Dialog | the same text | centred, page dimmed | decide before continuing |
 
-The table is the boundary. A toast reports an outcome that needs no answer right now. The moment the message carries a decision, it becomes a dialog. The moment it points at a record or field, it becomes inline. The moment it stays true until resolved, like an outage, it becomes a banner.
+</div>
 
-That leaves the toast a narrow job. Confirmations, background results, reversible actions with an undo. The notification centre and push channel live in a different family with a [guide of their own](/blog/notifications-ui-design).
+A toast reports an outcome that needs no answer now. A decision becomes a dialog, a pointer at a record becomes inline, and something true until resolved, like an outage, belongs in a banner.
 
-If your team says snackbar, you are building the same thing. Pick one term for the design file and the code.
+That leaves the toast a narrow job: confirmations, background results, reversible actions with an undo. The notification centre lives in a [different family](/blog/notifications-ui-design), and every component sits in the [UI guides index](/ui-guides).
 
 ## When a toast is the wrong component
 
-The most common toast bug is not visual. It is using a toast where the message belonged somewhere else.
+![CVC error as a toast versus inline under the field](/blog/assets/toast-ui-design/02.webp "float-right 1344x1792")
 
-**A field error.** Someone types four digits into a CVC box and the toast says `Enter a valid CVC` in the corner, eight centimetres from the box. The eye is on the field, the fix is in the field, and the toast vanishes before the hand moves.
+The most common toast bug is a placement one: the message belonged somewhere else.
 
-![A field error shown as a toast and then inline under the field](/blog/assets/toast-ui-design/toast-wrong-for-field-errors.webp "float-right 576x720")
+**A field error.** Someone types four digits into a CVC box and the toast says `Enter a valid CVC` eight centimetres away. The eye is on the field, the fix is in the field, and the toast vanishes before the hand moves. Field states belong under the box, as the [input guide](/blog/input-ui-design) says.
 
-**A decision.** A toast that asks the user to choose is a dialog in the wrong clothes. If the answer changes what happens next, the user must not be able to miss the question, and a message that leaves after six seconds can always be missed. A blocking decision is a [job for a dialog](/blog/how-to-design-dialogs).
+**A decision.** A toast asking the user to choose is a dialog in the wrong clothes. If the answer changes what happens next, the question cannot be missable, and a message that leaves after six seconds is. That is [a job for a dialog](/blog/how-to-design-dialogs).
 
-**Something already on screen.** Toggle a switch, watch it turn purple, then read a toast that says the switch was toggled. The interface already answered, and the second confirmation teaches the user that toasts can be ignored. That lesson spreads to the ones that matter.
+**Something already on screen.** Toggle a switch, watch it turn purple, then read a toast saying it was toggled. The second confirmation teaches the user to ignore toasts.
 
-A short explanation on hover is a [tooltip, not a toast](/blog/tooltip-ui-design). The trigger separates them. A tooltip answers "what is this thing", a toast answers "what just happened".
+An explanation on hover is a [tooltip, not a toast](/blog/tooltip-ui-design): a tooltip answers "what is this thing", a toast answers "what just happened".
 
-## Anatomy
+## Toast anatomy, five parts and two you need
 
-Five parts, two required. A toast without a message is not a toast, and a toast without a container is invisible. Including all five is the fastest way to make the component feel heavy.
+Five parts, two required: a message, or nothing is announced, and a container, or nothing appears.
 
-![Toast anatomy with its five parts labelled](/blog/assets/toast-ui-design/toast-anatomy.webp "float-right 576x576")
+![Toast anatomy labelled icon, message, action, close and timer](/blog/assets/toast-ui-design/03.webp "float-right 1536x1536")
 
-**Icon.** The cheapest way to say the severity before a word is read. One shape per level across the product. An icon that changes style between screens is decoration, not signal.
+**Icon.** The cheapest way to say the severity before a word is read. One shape per level, and an icon that changes style between screens is decoration.
 
-**Message.** One line when possible, two at the absolute limit. `Invoice INV-2039 deleted` beats `Deleted` and beats `Success`.
+**Message.** One line when possible, two at the limit. `Invoice INV-2039 deleted` beats `Deleted` and beats `Success`.
 
-**Action.** One, never two. `Undo`, `View`, `Retry`. Two actions turn a floating message into a tiny toolbar, and the third is always the one the user wanted.
+**Action.** One, never two, because a second action turns a floating message into a toolbar. Keep it at text weight, since a filled button reads as the primary action.
 
-**Close control.** A toast that leaves on its own does not need a cross. Add it when the message stays, which means errors and undo toasts.
+**Close control.** A toast that leaves on its own needs no cross. Add it when the message stays: errors, warnings and undo.
 
-**Timer line.** A thin line at the bottom edge that shrinks with the remaining time. It answers the question every user asks silently, which is whether this thing is about to disappear.
+**Timer line.** A thin line at the bottom edge that shrinks with the remaining time, answering what every user asks silently: is this about to disappear. Only a toast with a timer gets one, so errors, undo and progress have no line at all.
 
-The action also sits at the same visual weight as the message, not as a filled button, because a filled button inside a floating message reads as the primary action of the whole screen.
+## Toast types by severity
 
-## Types and severity
+Four levels, one overused.
 
-Four levels, and one of them is overused.
+![Success, info, warning and error toasts in one billing app](/blog/assets/toast-ui-design/04.webp "2048x1152")
 
-![Toast severity levels shown in a billing app](/blog/assets/toast-ui-design/toast-types-severity.webp)
+**Success** confirms an action finished and the result is not visible on its own. `Invoice INV-2041 sent to Halden Studio` is the real case: the editor closes and the list updates, yet the user needs to know the mail left.
 
-**Success** confirms that an action finished and the result is not visible on its own. `Invoice INV-2041 sent to Halden Studio` is a real case: the editor closes, the list updates, and the user still needs to know the mail left.
+**Info** reports something neutral the user did not trigger, like a background export. No icon needed, since there is no verdict.
 
-Success is also the level that gets abused. In the query data I pulled, `success toast` was 6 of 43 impressions in the topic, the second strongest intent after the head term.
+**Warning** says something is about to go wrong or went slightly wrong, as in `Stripe payout delayed until Dec 14`.
 
-**Info** reports something neutral the user did not trigger, like a background export in progress. No icon obligation, because there is no verdict to signal.
+**Error** says the action failed. It stays until the user deals with it, because a timer closes the fix too. `Couldn't send INV-2044` with `Retry` is the pattern.
 
-**Warning** says something is about to go wrong or already went slightly wrong. `Stripe payout delayed until Dec 14` is a warning: the money is fine and the date moved.
+Colour alone does not carry the level. WCAG 1.4.1 Use of Color requires a second channel, so icon and border weight repeat the tint.
 
-**Error** says the action failed. It is the only level that never closes on a timer. `Couldn't send INV-2044` with `Retry` is the pattern, because an error without a next step is a dead end, and dead ends are worse than silence.
-
-Colour alone does not carry the level. Red text on white fails for roughly one man in twelve with a red-green deficiency, and it fails completely for a screen reader. Icon and border weight carry the same information, so losing colour costs nothing.
-
-## Timing
-
-This is the section the title promises, so it gets the most room. Timing is also where most implementations quietly fail, because the default is a fixed number that has nothing to do with the message.
+## How long a toast should stay on screen
 
 ### Duration from text length
 
-A fixed four seconds is fine for `Payment link copied` and far too short for `Invoice INV-2041 sent to Halden Studio`. The second message has 38 characters the eye must travel. The first has 19. One number cannot serve both.
+A fixed four seconds fits `Payment link copied` at 19 characters and cuts off `Invoice INV-2041 sent to Halden Studio` at 38. One number cannot serve both.
 
-My recommendation is a formula, not a constant. Reading short interface text runs at roughly 200 words per minute, slower than prose, because a toast is read once and then acted on. That works out to about 200 milliseconds per word, plus a floor.
+The formula is a recommendation: 300 milliseconds per word, six characters per word with a space, so 50 per character. The reading speed is an estimate.
 
 ```
-duration = max(4000, 200 * words + 3000)
+duration = min(10000, max(4000, 3000 + 50 * characters))
 ```
 
-Two words land at 4 seconds, six words at 4.2, twelve words at 5.4, and a two-line message of twenty words at 7 seconds. Cap the result at 10 seconds, because past that the message has stopped being transient and should be a banner instead.
+19 characters get 4.0 seconds, 38 get 4.9, 100 get 8.0. Past 140 the message hits the cap, having stopped being transient.
 
-![Three toasts on a timeline showing how long each stays on screen](/blog/assets/toast-ui-design/toast-duration-timeline.webp)
+![Toast duration timeline at 4.0, 4.9 and 8.0 seconds](/blog/assets/toast-ui-design/05.webp "2048x1152")
 
-The number is a recommendation, and I label it as one deliberately. No platform spec publishes a duration for toast text, so any figure you find is somebody's default rather than a standard. Libraries ship values shorter than long copy needs, which is why the formula matters more than the library setting.
+☞ The floor and ceiling are not arbitrary. Material 3 snackbars auto-dismiss after 4 to 10 seconds, and Material Components for the web exposes the range as `timeoutMs`, 4000 to 10000 with a default of 5000.
 
-What does the standard say? [WCAG 2.2.1 Timing Adjustable](https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html) requires that a time limit on content can be switched off or extended, with narrow exceptions for real-time events. A toast timer is not a classic time limit on a task, and the criterion was not written with floating messages in mind. Read it as the spirit behind the rule: if a message must be read, the user needs enough time or a way to hold it. The pause below is that way.
+[WCAG 2.2.1 Timing Adjustable](https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html) is Level A. Its Understanding document uses this case: a mail client whose toast vanishes after five seconds, allowed because the same text sits in the inbox. With no other route, the criterion breaks.
 
 ### Pause on hover and focus
 
-A timer that keeps running while the user is reading is a timer that punishes reading. The fix costs one event listener: while the pointer rests on the toast, or the keyboard focus is inside it, freeze the remaining time and resume when it leaves.
-
-![Toast timer paused while the pointer rests on it](/blog/assets/toast-ui-design/toast-pause-on-hover.webp)
-
-The minimum working version, which also handles the reduced-motion case and cleans up after itself:
+The fix is a timer that waits while the pointer rests, focus sits inside, or the tab hides.
 
 ```js
 function scheduleDismiss(el, duration, onClose) {
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let remaining = duration;
-  let started = Date.now();
-  let timer = null;
+  let remaining = duration, startedAt = 0, timer = null;
+  let hovered = false, focused = false;
 
-  const start = () => {
-    started = Date.now();
+  const run = () => {
+    if (hovered || focused || document.hidden) return;
+    startedAt = Date.now();
     timer = window.setTimeout(onClose, remaining);
   };
-  const pause = () => {
+
+  const stop = () => {
     if (timer === null) return;
     window.clearTimeout(timer);
     timer = null;
-    remaining -= Date.now() - started;
-  };
-  const resume = () => {
-    if (timer !== null || remaining <= 0) return;
-    start();
+    remaining -= Date.now() - startedAt;
   };
 
-  el.addEventListener("pointerenter", pause);
-  el.addEventListener("pointerleave", resume);
-  el.addEventListener("focusin", pause);
-  el.addEventListener("focusout", resume);
+  const release = () => {
+    if (hovered || focused || document.hidden || timer !== null) return;
+    if (remaining <= 0) { onClose(); return; }
+    run();
+  };
 
-  if (reduce) {
-    // Still time out, but let the user control it.
-    return () => {};
-  }
-  start();
+  const onVisibility = () => (document.hidden ? stop() : release());
+  const bindings: Array<[EventTarget, string, EventListener]> = [
+    [el, "pointerenter", () => { hovered = true; stop(); }],
+    [el, "pointerleave", () => { hovered = false; release(); }],
+    [el, "focusin", () => { focused = true; stop(); }],
+    [el, "focusout", (e) => {
+      const next = (e as FocusEvent).relatedTarget as Node | null;
+      if (next && el.contains(next)) return;
+      focused = false;
+      release();
+    }],
+    [document, "visibilitychange", onVisibility],
+  ];
+  bindings.forEach(([t, type, fn]) => t.addEventListener(type, fn));
+  run();
 
   return () => {
-    if (timer !== null) window.clearTimeout(timer);
-    el.removeEventListener("pointerenter", pause);
-    el.removeEventListener("pointerleave", resume);
-    el.removeEventListener("focusin", pause);
-    el.removeEventListener("focusout", resume);
+    stop();
+    bindings.forEach(([t, type, fn]) => t.removeEventListener(type, fn));
   };
 }
 ```
 
-Two details matter more than the code. The remaining time is measured, not assumed, so a toast paused at 60% resumes with 60% left. And focus pauses the timer as well as hover, because a keyboard user tabbing toward the action needs the same protection. Touch is the third case: a tap cannot hover, so pause on tap or skip the auto-dismiss when the toast carries an action.
+![Toast timer paused on hover with a running one beside it](/blog/assets/toast-ui-design/06.webp "float-right 1536x1536")
 
-### What never closes itself
+Remaining time is measured, so a toast paused at 60% resumes with 60% left. Hover and focus are separate flags, because releasing the pointer while focus stays inside must not restart the clock, and `focusout` checks `relatedTarget` so moving between two buttons is not leaving.
 
-Four categories stay until dismissed.
+Touch is the gap JS cannot close. A tap fires `pointerenter` and then `pointerleave` on release, so it pauses the timer for the length of the press and hands it straight back. The tap protects nothing. On `pointer: coarse` a toast with an action never starts its timer, which is the touch row in the table.
 
-- Errors, because the action inside them is the point
-- Toasts with an undo, because the window to undo is the whole value
-- Messages the user must read before continuing, such as a partial import that skipped rows
-- Anything the product treats as a legal notice
+### Which toasts close themselves
 
-The line: if closing the message loses information the user cannot get back, the timer must not close it.
+The rule narrows the list: a toast may close on a timer only when the same information stays reachable after it goes.
 
-## Placement
+| Type | Closes itself | Duration | Close control |
+|---|---|---|---|
+| Success, info | yes, unless the result lives only in the toast | formula, 4 to 10 seconds | optional |
+| Success with an action, touch screen | no, the timer never starts on a coarse pointer | none | yes |
+| Warning | yes, when it repeats a persistent state | formula, 4 to 10 seconds | yes |
+| Error | no, unless Retry or the failed row stays | none | yes |
+| Undo | no, while the action stays possible elsewhere | none | yes |
+| Progress | no, it ends when the job ends | none | no |
 
-A toast sits in a corner or at an edge, and the choice is about what it covers.
+Undo needs one decision held everywhere. Sonner applies its 4000-millisecond default to a toast with an action as well, so keeping undo open there means passing `duration: Infinity`, while Material 3 holds a snackbar with an action until the user acts. This guide takes the Material 3 answer: no timer, plus a cross.
+
+## Where to place a toast
 
 ### Desktop corners
 
-Six positions are possible and two are sensible. Bottom right and top right, because the eye already goes there for status and those corners rarely hold the primary control.
+Choose the corner where the primary action is absent. Northbill keeps `Send invoice` top right, so the toast lives bottom right.
 
-![Six toast positions on a desktop screen with one covering the primary button](/blog/assets/toast-ui-design/toast-position-desktop.webp)
+![Six desktop toast positions, top right covering Send invoice](/blog/assets/toast-ui-design/07.webp "2048x1152")
 
-The screenshot shows the failure that decides the question. A toast in the top right sits exactly where Northbill keeps `Send invoice`, so a success message from the previous send covers the button for the next one. The same slot in the bottom right is empty. Pick the corner by looking at what the product puts there. Bottom right also survives a growing message better, because the stack builds upward and away from the edge, which reads as a queue.
-
-Avoid the centre and the bottom left. The centre covers the work, and the bottom left is where side navigation tends to live.
+The screenshot breaks the rule: a top-right toast sits where `Send invoice` lives, so the previous success covers the next send. Avoid the centre and the bottom left, since one covers the work and the other holds navigation.
 
 ### Mobile above the navigation
 
-On a phone the constraint moves to the bottom of the screen, where the navigation lives.
+![Phone toast above the bottom navigation and safe area](/blog/assets/toast-ui-design/08.webp "float-right 1344x1792")
 
-![Toast placed above the bottom navigation on a phone](/blog/assets/toast-ui-design/toast-position-mobile.webp "float-right 576x576")
+On a phone the constraint moves to the bottom edge, where the navigation bar sits.
 
-The toast sits above the bar, not over it. The bar is the way out of the screen, so covering it costs the user a tap they wanted. Keep a gap of 12 to 16 pixels and add the device safe area, or the message sits under the home indicator.
+The bar is the way out, so covering it costs a tap on the way back. Keep 12 to 16 pixels plus the safe area, or the message sits under the home indicator. The keyboard is the other half, since a bottom-anchored confirmation is invisible while it is open.
 
-The keyboard is the other half. A confirmation placed at the bottom of the viewport while the keyboard is open is invisible. Lift the toast above the keyboard, or move the confirmation into the field area.
+A swipe to dismiss runs the direction the toast would leave, so a bottom-anchored toast takes a downwards drag and the stack closes the gap during it. Sonner and react-hot-toast both ship it, and a thumb reaching the bottom of a phone is a shorter trip than a pointer travelling to a corner.
 
-## Stacking
+A bottom sheet breaks the rule: it covers the bottom half, so a bottom-anchored toast lands behind it. Raise the toast above the sheet.
 
-Second promise of the title. One toast is a design decision. Six at once is an engineering one.
+## How to stack multiple toasts
 
 ### Three models
 
-Three ways to handle a second message while the first is still visible.
+![Expanded, collapsed and queued toast stacks side by side](/blog/assets/toast-ui-design/09.webp "2048x1152")
 
-![Three toast stacking models compared](/blog/assets/toast-ui-design/toast-stacking-models.webp)
+**Expanded.** Every toast gets its own row and the stack grows upward. It works at two or three and falls apart at five, where it covers a third of the screen.
 
-**Expanded.** Every toast gets its own row and the stack grows upward. Nothing is hidden. It works at two or three and falls apart at five, where the stack covers a third of the screen.
+**Collapsed.** One row with a count, opened on hover or tap. This model survives volume: three archived invoices become `3 invoices archived` with one `Undo`, at the cost of a click.
 
-**Collapsed.** One row with a count, opened on hover or tap. This is the model that survives volume: three archiving actions become `3 notifications` instead of three lines. The cost is one click to see the detail.
+**Queued.** One message at a time, the calmest model and the worst for errors, because an error waits behind two successes.
 
-**Queued.** One message at a time, the next appears when the current one leaves. The calmest model and the worst for errors, because an error can wait behind two successes. Use it only where every message weighs the same.
-
-My default is expanded up to three, then collapsed for the rest.
+My default is expanded to three, then collapsed.
 
 ### The visible limit
 
-Three visible, from measurement rather than taste: three rows of a two-line toast at 360 pixels wide and 56 tall fill roughly 180 pixels of a corner, which leaves the interface readable. The fourth row starts covering content.
+![Three toasts plus a four more counter in the stack](/blog/assets/toast-ui-design/10.webp "float-right 1248x1872")
 
-![A stack of three toasts with a counter for the hidden ones](/blog/assets/toast-ui-design/toast-stack-limit.webp "float-right 576x720")
+Three visible matches Sonner's `visibleToasts` default. Measured in Chromium at 360 pixels wide: a one-line toast is 58 pixels tall, a two-line toast 82, so three two-line toasts take 270 and start covering a working list.
 
-Overflow needs a signal, or a queue that drops messages silently looks like a bug. Show `4 more` above the top row and let it open the full list. When the oldest toast leaves, the next one moves up. A counter that never moves is one the user stops trusting.
+Overflow needs a signal, or a queue that drops messages silently looks like a bug: show `4 more` above the top row, opening the full list.
 
-Order follows direction. Newest at the bottom when the stack grows upward from a bottom-right anchor, because the newest message sits nearest the eye.
+Order follows insertion, and the direction catches people out. With `flex-direction: column-reverse` anchored to the bottom, the first child sits at the bottom edge, so prepend the newest toast. A stack growing the wrong way looks correct in code.
 
-The CSS is short. Anchor the container to the corner and reverse the column:
+☛ The region needs a `max-height` once a fourth row may exist. Leave `overflow-y: auto` off in the expanded model: a scroll container inside the fixed region swallows the wheel over the corner, and the page stops scrolling where the user expects it to. It belongs to the collapsed model, where the open list is a panel the user asked for.
 
 ```css
 .toast-region {
@@ -303,184 +288,232 @@ The CSS is short. Anchor the container to the corner and reverse the column:
   gap: 12px;
   width: 360px;
   max-width: calc(100vw - 48px);
+  max-height: calc(100vh - 120px);
   z-index: 60;
   pointer-events: none;
+}
+
+/* Collapsed model only: the opened list is a panel, so it may scroll. */
+.toast-region.is-collapsed {
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .toast-region > * {
   pointer-events: auto;
 }
 
+:root {
+  /* Height of the product's bottom navigation plus its own offset. */
+  --bottom-nav-height: 56px;
+}
+
 @media (pointer: coarse) and (max-width: 991px) {
   .toast-region {
     right: 12px;
-    bottom: calc(72px + env(safe-area-inset-bottom));
+    bottom: calc(var(--bottom-nav-height) + 16px + env(safe-area-inset-bottom));
     left: 12px;
     width: auto;
   }
 }
 ```
 
-`pointer-events: none` on the region and `auto` on the children saves an afternoon. Without it, an empty fixed container swallows clicks across the corner, including the button the toast covered two seconds ago.
+`pointer-events: none` on the region and `auto` on the children saves an afternoon, since an empty fixed container swallows clicks.
 
 ### Error priority
 
-An error never waits behind a success. When the region is full and an error arrives, the oldest success leaves early to make room. The user reads one success less and reads the error that matters.
-
-Inside the collapsed model the same rule applies. If the stack holds only successes and an error arrives, the stack expands or the error takes its own row. A counter hiding an error is the worst version of the component. One exception: an error the user caused deliberately may keep its position, because prioritisation exists for errors that arrive without warning.
+An error never waits behind a success. When the region is full, the oldest success leaves early to make room. Inside the collapsed model the error takes its own row, since a counter hiding an error is the worst version of the component.
 
 ## Grouping duplicate toasts
 
-A bulk action that fires one toast per row is how a corner becomes unusable in four seconds.
+One toast per row makes a corner unusable in four seconds.
 
-![Three duplicate toasts merged into one grouped toast](/blog/assets/toast-ui-design/toast-grouping.webp "float-right 576x576")
+![Three identical toasts merged into one grouped toast](/blog/assets/toast-ui-design/11.webp "float-right 1536x1536")
 
-Group by the action and the outcome, not by the object. `3 invoices archived` with one `Undo` is one message and one undo path. Three separate `Invoice archived` toasts force the user to press undo three times for one intention.
+Group by the action and the outcome. `3 invoices archived` with one `Undo` is one message and one undo path, while three separate `Invoice archived` toasts force three undo presses for one intention. Bulk selection in a [data table](/blog/data-table-ui-design) pays for it.
 
-Group only when the messages are interchangeable. Different clients, different amounts, different severities keep their own message. `Payment of $2,480.00 received` and `Payment of $12,900.00 received` are two events the user wants separately.
+Group only when the messages are interchangeable. Different amounts keep their own, since `Payment of $2,480.00 received` and `Payment of $12,900.00 received` are events the user wants separately.
 
-The grouping window is short, because a group that keeps growing stops being transient. Two seconds catches a bulk action while the user is still on the same screen. If a delete leaves an empty table, an [empty state with a clear next step](/blog/empty-state-ui-design) does more work than a floating line.
+The window is short, because a group that keeps growing stops being transient. Two seconds catches a bulk action while the user is still on the screen. If a delete leaves an empty table, an [empty state](/blog/empty-state-ui-design) does more.
 
 ## Actions and undo
 
-Undo is the best argument for the toast existing. It lets an action run immediately and offers a way back for a few seconds, faster than a confirmation dialog.
+![Undo toast under an invoice table after a row is deleted](/blog/assets/toast-ui-design/12.webp "float-right 896x1200")
 
-![Undo toast shown after an invoice row is deleted](/blog/assets/toast-ui-design/toast-undo-action.webp "float-right 576x720")
+Undo is the best argument for the toast: the action runs at once and the way back is faster than a dialog.
 
-The undo window matches the toast duration, so the action never disappears while the message promising it stays. Five to ten seconds is long enough to notice a destructive mistake.
+A timed undo only works when the deleted record is recoverable elsewhere, and then the toast is a shortcut. One action only, because `Undo` and `View` together means the user picks the wrong one under pressure.
 
-One action only. `Undo` and `View` in one toast means the user picks the wrong one under pressure.
+Keyboard access gets skipped. The action must be a real button reachable by Tab, and focus must not move into the toast when it appears. A toast at the end of the DOM sits after everything else, so a keyboard user reaches it last. Give the region a landmark and a hotkey: Radix Viewport defaults to `F8` with the label `Notifications ({hotkey})`, Sonner to `Alt+T`.
 
-Keyboard access gets skipped. The action must be a real button reachable by Tab, and focus must not move into the toast when it appears. The live region already announces the message, and moving focus interrupts whatever the user was typing.
+The undo itself must be safe: a restored row comes back with its position and links intact, and a broken copy teaches distrust.
 
-The undo itself must be safe. A restored row comes back with its position and its links intact. An undo that restores a broken copy teaches the user that the offer is unreliable.
+## Writing the toast message
 
-## Writing the message
+![Vague toasts above specific rewrites with named records](/blog/assets/toast-ui-design/13.webp "float-right 1248x1872")
 
-The copy decides whether the toast works, and the rules are short.
+Start with the outcome. `Invoice INV-2041 sent to Halden Studio` tells the user what happened and to whom, while `Success!` says the system is pleased with itself. Name the object when it is not obvious: sending one of forty invoices needs the number.
 
-![Three vague toast messages rewritten as specific ones](/blog/assets/toast-ui-design/toast-copy-before-after.webp "float-right 576x864")
+Put the verb first, since `Retry` beats `Try again`. Skip the exclamation mark, which reads as a cheer and makes an error feel sarcastic when the template is reused.
 
-Start with the outcome, not the feeling. `Invoice INV-2041 sent to Halden Studio` tells the user what happened and to whom. `Success!` tells them the system is pleased with itself.
+An error message has two halves, what failed and what the user can do about it. `Couldn't send INV-2044` names the record, `Retry` names the move; drop either half and the line becomes a status report.
 
-Name the object when it is not obvious. Sending one of forty invoices needs the number.
+Length is set by the container, and the container is measurable. In a 360-pixel toast at 16 pixels of text with a 20-pixel icon and a `View` action, 28 characters fit on one line, 34 without the action.
 
-Put the verb first in an instruction. `Retry` beats `Try again`, and `Undo` beats `Revert the last action`. Skip the exclamation mark, which reads as a cheer and makes an error feel sarcastic when the template is reused.
-
-Keep the message under six words for narrow layouts. Six words is where the text stays on one line at 16 pixels in a 288-pixel float. Longer copy wraps and pushes the action down.
-
-Localisation is the last trap. A formula built on English word counts breaks in German, where the same message runs 30% longer. Count characters, or let the layout grow to two lines.
+Localisation is the last trap, and the second reason the formula counts characters: German compounds and Russian case endings stretch the line, so let the layout grow to two.
 
 ## Toasts for slow work
 
-A toast that reports progress is a different component from a toast that reports a result.
+A progress toast is a different component from a result toast.
 
-![Export toast moving from loading to success or failure](/blog/assets/toast-ui-design/toast-loading-to-result.webp)
+![Export toast at loading, ready and failed states](/blog/assets/toast-ui-design/14.webp "2048x1152")
 
-A long operation needs three states. `Exporting 214 invoices…` while it runs, with no close control and no timer, because the user must not lose the message before the job ends. `Export ready` with a `Download` action when it finishes. `Couldn't export 214 invoices` with `Retry` when it fails.
+A long operation needs three states: `Exporting 214 invoices…` while it runs, with no close control and no timer; `Export ready` with `Download` when it finishes; `Couldn't export 214 invoices` with `Retry` on failure.
 
-The middle state is where implementations cheat. A toast that claims to be exporting but disappears after five seconds tells the user the job stopped. If the operation can outlast the toast, progress belongs in a persistent element and the toast reports only the end.
+The middle state is where implementations cheat: a toast that says it is exporting and disappears after five seconds tells the user the job died. If the job outlasts the toast, progress belongs on the page.
 
-## Motion
+## Toast animation, enter and exit
 
-Motion explains where the message came from and where it went. Two hundred milliseconds in, two hundred out, and the toast travels less than a finger's width.
+Motion explains where the message came from and where it goes: enter in 200 milliseconds with a short slide and a fade from the anchored edge, exit in 140 with a fade.
 
-![Toast enter and exit motion with durations marked](/blog/assets/toast-ui-design/toast-motion.webp "float-right 576x576")
+![Toast enter and exit motion with 200 and 140 ms](/blog/assets/toast-ui-design/15.webp "float-right 1024x1024")
 
-Enter with a short slide and a fade from the anchored edge. Exit with a faster fade, because the user is no longer reading. Anything slower than 400 milliseconds in total feels sticky, and bounce makes a confirmation feel playful in a product that handles money.
+The asymmetry is the point. A long entrance draws the eye to a message nobody asked for, and a long exit keeps a dead element on screen. Bounce reads as playful, which is wrong in a product that handles money.
 
-Under `prefers-reduced-motion: reduce`, drop the movement and keep the fade. The timer line is motion too, so pause it with the timer or remove it.
+Leaving is also a layout event. When a toast in the middle of a stack closes, the ones below move up, and that shift needs its own short transition or the stack jumps. Animate the offset, never the height.
 
-## Accessibility
+Under `prefers-reduced-motion: reduce`, drop the movement and keep the fade. The timer line is motion too, so pause it with the timer. Reduced motion belongs in CSS, never in the dismiss timer, because turning off animation must not turn off the countdown.
 
-A visual-only toast reaches the users who happen to be looking.
+## Toast accessibility and ARIA live regions
 
-![Screen reader announcement and focus order on a toast](/blog/assets/toast-ui-design/toast-screen-reader-focus.webp "float-right 576x720")
+A visual-only toast reaches whoever happens to be looking.
 
-`role="status"` is the polite channel. It carries an implicit `aria-live="polite"`, so the screen reader finishes the current sentence before announcing. Use it for success and info.
+Two regions cover every toast, and both belong in the initial HTML. [MDN's guide to live regions](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions) found that markup present on load is the most reliable setup, since a region injected with its text is often missed.
 
-`role="alert"` is the assertive channel, with an implicit `aria-live="assertive"` and `aria-atomic="true"`. It interrupts. Use it for errors, sparingly, because every assertive announcement cuts off whatever the user was hearing. [MDN's guide to ARIA live regions](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/ARIA_Live_Regions) documents both, along with the trap of setting `aria-live` on a region that already has the role.
+```html
+<div id="toast-region" role="region" aria-label="Notifications">
+  <div id="toast-polite" role="status" aria-live="polite"></div>
+  <div id="toast-assertive" role="alert"></div>
+</div>
 
-[WCAG 4.1.3 Status Messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) is the requirement behind the pattern. A status message must be programmatically determinable, so assistive technology can present it without the message receiving focus. It is Level AA.
+<template id="toast-template">
+  <div class="toast" role="group" aria-label="Notification">
+    <span class="toast-icon" aria-hidden="true"></span>
+    <p class="toast-message"></p>
+    <button type="button" class="toast-action" aria-label="{actionLabel}">Undo</button>
+    <button type="button" class="toast-close" aria-label="Dismiss notification">Close</button>
+  </div>
+</template>
 
-Three rules follow.
+<!-- aria-label values for the action button, by message:
+     "Undo deleting invoice INV-2039"
+     "Undo archiving 3 invoices" -->
+```
 
-- The live region must exist in the DOM before the message arrives, or the announcement is lost.
-- The message must be text inside the region. An icon with an `aria-label` and no text announces nothing.
-- Focus stays where it was, unless the toast holds the single recovery action in a blocking flow.
+![Keyboard focus on the undo button with its spoken label](/blog/assets/toast-ui-design/16.webp "float-right 1248x1872")
 
-The action needs its own label. `Undo` reads clearly in context and poorly out of it, so a bare `Undo` later means nothing. `aria-label="Undo deleting invoice INV-2039"` fixes it without changing the visible text.
+`role="status"` carries an implicit polite value, and MDN still recommends the redundant `aria-live="polite"` for compatibility. `role="alert"` is the opposite case: skip `aria-live="assertive"`, because the pair double-speaks in VoiceOver on iOS. Alerts also announce when the region arrives filled, the one exception to the load-first rule.
 
-## Dark theme
+[WCAG 4.1.3 Status Messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) is the requirement behind the pattern: a status message must be programmatically determinable, so assistive technology presents it without focus. Level AA.
 
-A toast in dark mode fails for a boring reason: the surface and the page are close in value, so the message stops floating.
+Three rules follow. Fill the region with text, because a button inside is read as a plain label. Keep the message short enough to speak in one breath. Leave focus where it was.
 
-![The same toast on light and dark themes](/blog/assets/toast-ui-design/toast-light-dark.webp "float-right 576x576")
+The action needs its own label: a bare `Undo` later means nothing. For a single record that is `Undo deleting invoice INV-2039`, for a grouped action `Undo archiving 3 invoices`. The visible text stays `Undo`.
 
-Colour is only one of three changes. Raise the surface a few steps above the page background. Add a one-pixel border, because the shadow that separated the toast on light does almost nothing on dark. Keep text contrast above the light version rather than matching it.
+The container earns `role="region"` because a live region alone is not a landmark. The toast gets `role="group"`, or no role at all; never `role="alert"` on the element, or every toast speaks twice.
 
-The accent stays. A purple action on a dark toast still reads as the product's accent, and inverting it to white loses the brand for no gain. What changes is brightness, not hue.
+## Toasts in dark mode
 
-One dark-only bug: a semi-transparent white overlay turns into a grey wash on dark. Use an opaque surface token per theme instead of one translucent value.
+A toast in dark mode fails for a boring reason: surface and page sit close in value, so it stops floating.
 
-## Sizes and tokens
+![The same payment toast in light and dark themes](/blog/assets/toast-ui-design/17.webp "float-right 1536x1536")
 
-Four numbers set the geometry.
+The border does the work the shadow did. On a light page a toast floats because it drops a soft shadow onto a brighter surface; on a dark one the shadow disappears and the edge has to be drawn. Draw it one pixel in a lighter tint and leave the shadow out: a dark shadow on a dark page is invisible weight, and a light glow turns the toast into a lamp.
 
-![Toast geometry tokens with their values](/blog/assets/toast-ui-design/toast-spec.webp "float-right 576x576")
+Body text needs a higher ratio on dark, because the same luminance difference reads weaker against a dark surround. The message sits a step brighter than in light mode, and the accent keeps its hue while moving on brightness alone: `#7c4dff` becomes a lifted tint.
+
+One dark-only bug: a semi-transparent white overlay turns into a grey wash. Use an opaque surface token.
+
+## Toast size and spacing tokens
+
+Geometry is what a design file settles before engineering. Four numbers carry the component.
+
+The width decides how many characters fit on one line, whether the message wraps, and whether three toasts still fit the corner. That chain is why the set stays at four values: separate mobile and desktop widths would double the duration formula.
+
+<div class="blog-fit-table">
 
 | Token | Value | Why |
 |---|---|---|
-| Width | 360 | fits a 38-character message on one line at 16 pixels |
+| Width | 360 | fits 34 characters on one line with an icon, 28 with an icon and an action |
 | Padding | 16 | matches the button inside, so the action aligns with the text |
 | Radius | 12 | follows the card scale in the same product |
 | Edge offset | 24 | clears the safe area and keeps the toast off the border |
 
-The icon sits at 20 pixels with a 12-pixel gap to the text. The timer line is 2 pixels at the bottom edge, inset by the radius.
+</div>
 
-These are my values and a recommendation rather than a spec. What matters is that the set is small and applied everywhere. A product with three toast widths has three toasts, and the user notices before the designer does. Starting from a kit that already has the scale saves the argument, which is why I keep the [Material X UI kit](/templates/material-x) open for this kind of component.
+![Toast geometry with width, padding, radius and edge offset](/blog/assets/toast-ui-design/18.webp "float-right 1536x1536")
 
-## Anti-patterns
+The icon is 20 pixels wide, with a 12-pixel gap to the message, and the timer line runs exactly 2 pixels tall along the bottom edge, inset by the radius. That inset is what keeps the line from poking out of the two rounded corners.
 
-Six failures, all visible in real products.
+These are my values, a recommendation rather than a spec. What matters is that the set stays small and applies everywhere: a product with three toast widths has three toasts, and the user notices before the designer does. Two kits skip the argument, since the [React UI kit](/templates/react-ui-kit) ships a toast section and the [Material You kit](/templates/material-you) ships snackbars.
 
-![Six toast design mistakes shown on real screens](/blog/assets/toast-ui-design/toast-anti-patterns.webp)
+## Six toast mistakes from real products
 
-**Blocks the primary action.** The toast sits where `Send invoice` lives and covers it for six seconds. Placement is a decision about what the toast must never hide.
+![Six toast mistakes including blocking the action and no limit](/blog/assets/toast-ui-design/19.webp "1872x1248")
+
+**Blocks the primary action.** The toast sits where `Send invoice` lives.
 
 **Says nothing.** `Success!` over a screen where nothing visibly changed. The user learns nothing and the next toast is ignored.
 
-**No limit.** Five toasts pile up because each one was "important". Three visible, then a counter, always.
+**No limit.** Five toasts pile up because each one was "important". Three visible, then a counter.
 
 **Dead centre.** A toast in the middle covers the work and reads as a modal without the blocking.
 
 **Dead end.** An error with no action and no close control. It names a problem, offers no way forward, then leaves on a timer.
 
-**Low contrast.** Grey text on a grey surface, usually a translucent overlay that shipped from light into dark.
+**Low contrast.** Grey text on grey, usually a translucent overlay that shipped from light into dark.
 
-The seventh does not photograph well: a toast on every navigation. Three pages in, the corner is wallpaper. Restraint is the expensive one.
+A seventh does not photograph well: a toast on every navigation turns the corner into wallpaper in three pages.
 
-## Ship checklist
+The [AI inspiration gallery](https://app.setproduct.com) collects more live examples, good and bad.
 
-Ten lines before release.
+## Toast library defaults compared
 
-→ Duration comes from the message length, not a fixed constant
+| Library | Duration | Visible limit | Position | Hotkey |
+|---|---|---|---|---|
+| [Material 3](https://m3.material.io/components/snackbar/guidelines) | 4 to 10 seconds, none when the snackbar has an action | one snackbar at a time, one action plus an optional Dismiss | bottom | none |
+| [Sonner](https://sonner.emilkowal.ski/toast) | 4000 for everything, including a toast with an action; pass `duration: Infinity` to opt out | 3 | bottom right | Alt+T |
+| [Radix Toast](https://www.radix-ui.com/primitives/docs/components/toast) | 5000 | not specified | not specified | F8 |
+| [react-hot-toast](https://react-hot-toast.com/docs/toaster) | 4000, success 2000 | 20, all rendered | top centre | none |
+| [MUI Snackbar](https://mui.com/material-ui/react-snackbar/) | none by default, set `autoHideDuration` | not specified | bottom centre | none |
 
-→ The timer pauses on pointer and on focus
+Three models sit behind the numbers. Material 3 is a queue of one, where the next snackbar replaces the current. react-hot-toast is a stack of twenty, and its `Toaster` renders all. Sonner sits at three.
 
-→ Errors and undo toasts never auto-dismiss
+## Toast checklist before you ship
 
-→ The toast sits where it cannot cover the primary action
+Twelve lines before release.
 
-→ On mobile it sits above the navigation and above the keyboard
+→ Duration comes from the character count and lands between 4 and 10 seconds
+
+→ The timer pauses on hover, on focus and on a hidden tab
+
+→ Every toast that skips the timer has its content reachable somewhere else
+
+→ Error and undo toasts stay until dismissed and carry a close control
+
+→ The toast sits in the corner without the primary action
+
+→ On mobile it sits above the navigation, above the keyboard and above an open bottom sheet
 
 → Three visible maximum, with a counter for the rest
 
 → Errors take priority over successes in the stack
 
-→ The live region exists before the message and uses `status` or `alert`
+→ Both live regions exist in the initial HTML, `status` with `aria-live` and `alert` without
 
 → The action is a real button with a label that makes sense out of context
+
+→ A hotkey and a landmark label make the region reachable from the keyboard
 
 → Contrast and the border hold in dark mode
 
@@ -488,34 +521,34 @@ Ten lines before release.
 
 ### ❶ Is a toast the same as a snackbar?
 
-Yes, they describe the same pattern. A snackbar is the name Material Design gives to a short message at the bottom of the screen that reports the result of an action and disappears on its own. The behaviour is identical, so pick one word for your product and use it in the design file and the code.
+Yes. Material Design calls the pattern snackbar: a short message at the bottom of the screen that reports the result of an action and leaves. Other systems say toast. The behaviour is identical, so pick one term for the file.
 
 ### ❷ What makes a success toast feel like spam?
 
-Three things. It confirms something the user can already see. It appears for an action nobody needed confirming, like switching a tab. Or it fires so often that the corner becomes wallpaper. A success toast earns its interruption only when the outcome is invisible without it, such as a background send.
+It confirms something already visible, or fires for an action nobody needed confirmed. A success toast earns the interruption only when the outcome is invisible without it.
 
 ### ❸ How many toasts can show at once?
 
-Three is the practical ceiling. Past three the oldest message is unreadable and the corner covers real content. Show the newest three and collapse the rest into a counter. When the third toast leaves, the queue moves up one. An error always takes a slot ahead of a success.
+Three visible is the practical ceiling, and Sonner ships three as its default. Past three the corner covers working content. Collapse the rest into a counter and give errors a slot first.
 
 ### ❹ Should an error toast close on its own?
 
-No. An error asks the user to act, so removing it on a timer removes the action with it. Keep it until the user dismisses it or retries successfully, and keep the retry reachable by keyboard.
+Only when the message and its action stay reachable after the toast leaves, for example in a row that keeps a Retry button. Otherwise keep it until the user dismisses or retries. WCAG 2.2.1 allows a time limit only when the information stays elsewhere.
 
 ### ❺ Where should a toast appear on a phone?
 
-Above the bottom navigation, not on top of it. The navigation is the way out of the screen, so covering it traps the user. Leave a gap of 12 to 16 pixels and respect the safe area. When the keyboard is open, lift the toast above it.
+Above the bottom navigation, never over it, because the bar is the way out. Leave 12 to 16 pixels plus the safe area. With the keyboard open, lift the toast into the field area.
 
 ### ❻ How do I make a toast readable for screen readers?
 
-Put the toast in a live region. Use role status for confirmations, which announces politely, and role alert only for errors that need attention now. Both carry an implicit aria-live value, so you do not set it twice. Keep the message as text and do not move focus into the toast.
+Render both regions in the initial HTML, inside a labelled region. Use role status with a redundant aria-live polite for confirmations, and a separate role alert region without aria-live, because the duplicate double-speaks in VoiceOver on iOS. Fill it with text, since a button inside is announced as plain text.
 
 ### ❼ What is the difference between a toast and an inline message?
 
-An inline message sits next to the thing it describes and stays. A field error belongs under the field, because that is where the user is looking and where the fix happens. Use inline for anything tied to a specific input or row, and save the toast for the outcome of a finished action.
+An inline message sits next to the thing it describes and stays. A field error belongs under the field, where the fix happens. A toast floats and leaves, so it carries the outcome of a finished action.
 
 ## Closing thought
 
-The toast is the cheapest component in the library and the one that spends the most of the user's patience. Every extra confirmation costs a glance, and glances are the only currency a floating message has.
+Timing decides whether a toast is read at all. A good line that leaves at three seconds, or sits for twelve, never gets the chance to be judged on its words.
 
-Every rule here is a version of one rule. Say something the screen cannot say on its own, give the user enough time to read it, and get out of the way. When a toast follows that, it disappears without anyone noticing. That is the goal.
+So the last check is not about phrasing. It is whether the toast had to exist: the one that fires where the screen already answered, with the switch already purple and the row already gone, and holds there exactly long enough to be dismissed without being read.
