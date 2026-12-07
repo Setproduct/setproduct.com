@@ -6,10 +6,11 @@ date: "2026-12-07"
 author: Roman Kamushken
 category: Startups & SaaS
 coverImage: /blog/covers/floot-client-portal-cursor-hero.webp
-coverImageAlt: "Floot homepage with the headline build apps in Cursor, get it live in minutes"
+coverImageAlt: "Floot homepage with the build apps in Cursor headline"
 thumbImage: /blog/covers/thumbs/floot-client-portal-cursor-hero.webp
 canonical: "https://www.setproduct.com/blog/floot-client-portal-cursor"
 subtitle: "A build log from one prompt to a live portal, including the access bug our first version shipped, the fix, and what the code actually enforces"
+readingTimeText: "18 min read"
 metaTitle: "Build a client portal with Cursor, no backend to wire"
 cardDescription: "An agency client portal built inside Cursor on top of Floot, including the access bug our first build shipped and the query-level fix."
 relatedSlugs:
@@ -27,9 +28,9 @@ faq:
   - question: "How long does it take to build a portal like this?"
     answer: "Our first version came back from one prompt, and we spent the rest of the session on clients, records, files and the access fix. The fix alone took 9 minutes 50 seconds across roughly 41 tool calls. A portal with two working rooms is an afternoon, not a week."
   - question: "Can I export the code and run it elsewhere?"
-    answer: "Floot documents code and database export, and the result is meant to run on your own infrastructure. We did not exercise export on this project, so treat the exact contents as unverified. Ask for the current terms in writing before you move client work onto it."
+    answer: "Export is a paid-tier option and the result is meant to run on your own infrastructure. We did not exercise export on this project, so treat the exact contents as unverified. Ask for the current terms in writing before you move client work onto it."
   - question: "How much does it cost to run a portal on Floot?"
-    answer: "Published pricing starts at $0 with a daily cap on build actions and no hosting credit. Pro is $25 a month with 1,000 actions, $10 toward hosting and a custom domain. Power is $100 a month. For a portal with real clients, the free tier runs out fast."
+    answer: "Published pricing starts at $0 with 100 building actions a day and no hosting credit. Pro is $25 a month with 1,000 actions a day, $10 toward hosting and a custom domain. Power is $100 a month. For real clients, the free tier runs out fast."
   - question: "Is Floot suitable for real client data?"
     answer: "Our portal keeps records and files per client and enforces that inside the request handlers, which we read and tested with two accounts. Whether that fits your own compliance arrangements is your decision. Read the access code, test it after every change, and keep the studio panel restricted to people you trust."
   - question: "What breaks most often when an agent builds this?"
@@ -52,33 +53,33 @@ Everything here comes from one project, `Agency Client Portal`, run for a studio
 
 That distinction matters when something breaks. An MCP server exposes tools the agent can call, and Floot reports its inventory after connecting: `64 tools, 16 resources enabled`. Those tools cover project creation, schema changes, storage, accounts and publishing.
 
-Connecting takes one visit to the [Floot integrations page](https://floot.com/integrations/mcp) and one browser approval, and the tool list shows up in the editor. That is the whole setup step, and the only time in this build you leave Cursor.
+Connecting takes one visit to the [Floot integrations page](https://floot.com/integrations/mcp) and one browser approval, and the tool list shows up in the editor. That is the whole setup step, and the only time you leave Cursor.
 
-The product sums itself up as no git, no terminal, no build credits. That reads like a slogan until you notice there is no repository and no package to install. The project exists from the first message, and the file tree appears as a consequence of the prompt.
+The product sums itself up as no git, no terminal, no build credits. That reads like a slogan until you notice there is no repository and no package to install. The project exists from the first message, and the file tree follows the prompt.
 
-Two rooms are visible before any data exists, and the placeholder under them explains the model in the product's own words, one room per client. Small piece of interface work, large effect on comprehension: the shape of the product is legible before anyone signs in.
+Two rooms are visible before any data exists, and the placeholder under them explains the model in the product's own words, one room per client. The shape of the product is legible before anyone signs in.
 
 What Floot is not matters too. It is not a visual builder where you drag blocks, and it does not replace your judgment. The agent still writes the handlers, which is why the access section exists.
 
-<p className="blog-figcaption">The studio desk in the editor, with two client rooms listed and Harbor Labs still empty.</p>
+<p class="blog-figcaption">The studio desk in the editor, with two client rooms listed and Harbor Labs still empty.</p>
 
 ## What we are building
 
 The brief was deliberately small. An agency owner signs in, creates a client, and each client sees a private room with their records and files. No public signup, no email, no payments, no mobile app.
 
-That shape forces the interesting question early. One user never asks who may see what. Two clients ask it on the first screen, and the answer decides whether this is a portal or a shared folder with extra steps.
+That shape forces the interesting question early. One user never asks who may see what. Two clients ask it on the first screen, and the answer decides whether this is a portal or a shared folder.
 
-The new client modal shows how the product frames the job. The room is private, you share the credentials yourself, and the portal does not send email. At the bottom of the modal sits a line most tools would bury in settings: the password is shown in clear text so you can copy it to the client, and stored only as a hash. The field holds a demo password on purpose, so a reader can check the separation without asking for a login.
+The new client modal shows how the product frames the job. The room is private, you share the credentials yourself, and the portal does not send email. At the bottom sits a line most tools would bury in settings, the password is shown in clear text so you can copy it, and stored only as a hash. The field holds a demo password on purpose, so a reader can check the separation without a login.
 
 ![New client modal with client name, sign-in email, password and a scope line](/blog/assets/floot-client-portal/new-client-modal.webp)
 
-<p className="blog-figcaption">The new client modal, with the password shown once and the scope field that names the work in plain language.</p>
+<p class="blog-figcaption">The new client modal, with the password shown once and the scope field that names the work in plain language.</p>
 
-Four fields, one button and one paragraph of explanation. No settings tree behind it, no invitation template to configure and no role matrix to learn. The scope field earns its place because a room called `Harbor Labs` says less than `Interface design for clinical trial software`.
+Four fields, one button and one paragraph of explanation. No settings tree behind it, no invitation template to configure and no role matrix to learn. The scope field earns its place, because `Harbor Labs` says less than `Interface design for clinical trial software`.
 
 ## One prompt, one project
 
-The whole build started with a single message. The first line is Floot's requirement rather than our idea: `get_guides("floot-overview")` loads the platform's own build guide before the agent touches anything.
+The whole build started with one message. The first line is Floot's requirement rather than our idea: `get_guides("floot-overview")` loads the platform's build guide before the agent touches anything.
 
 Then the actual ask:
 
@@ -91,15 +92,15 @@ and their own uploaded files. Use Floot for sign-in, database, storage
 and hosting. No email, no Stripe, no mobile.
 ```
 
-Three parts do the work. The guide call hands the agent the platform's conventions. The sentence about who sees what states the access model before any code exists. The last line removes scope.
+Three parts do the work. The guide call hands the agent the platform's conventions, the sentence about who sees what states the access model before any code exists, and the last line removes scope.
 
-The reply loaded the guide, created the project, then moved to sign-in and private storage. No stage involved creating a database afterwards. That is the difference from a hand-built stack, and not about typing speed. The seam between interface and data is not there.
+The reply loaded the guide, created the project, then moved to sign-in and private storage. No stage involved creating a database afterwards. That is not about typing speed. It is the difference from a hand-built stack. The seam between interface and data is not there.
 
 ![Cursor chat with the single build prompt](/blog/assets/floot-client-portal/chat-first-prompt.webp)
 
-<p className="blog-figcaption">The single prompt at the top of the session and the agent's first moves, starting with the platform guide.</p>
+<p class="blog-figcaption">The single prompt at the top of the session and the agent's first moves, starting with the platform guide.</p>
 
-No repository to initialise, no environment file to fill, no deploy target to add. For someone who has watched projects stall at configuration, that absence is strange for ten minutes and then normal.
+No repository to initialise, no environment file to fill, no deploy target to add. For someone who has watched projects stall at configuration, the absence is strange for ten minutes and then normal.
 
 ## Data before pixels
 
@@ -113,13 +114,13 @@ client. Seed two sample clients, Northwind Studio and Harbor Labs, with two
 records and one file each. Do not add email sending, payments or mobile builds.
 ```
 
-Naming the columns is the difference between a schema you can read six weeks later and one you reverse engineer from the screens. `role` on `profiles` later decides who may request a room, and `client_id` on `files` is the line the access fix depends on. Seeding two clients was a decision about testing. One client proves nothing about isolation.
+Naming the columns is the difference between a schema you can read six weeks later and one you reverse engineer from the screens. `role` on `profiles` decides who may request a room, and `client_id` on `files` is the line the access fix depends on. Seeding two clients was a decision about testing, because one client proves nothing about isolation.
 
 ![Prompt listing the four tables and the two seed clients](/blog/assets/floot-client-portal/chat-schema-prompt.webp)
 
-<p className="blog-figcaption">The schema prompt, where the four tables and the two seeded clients are named before any styling happens.</p>
+<p class="blog-figcaption">The schema prompt, where the four tables and the two seeded clients are named before any styling happens.</p>
 
-Typography and spacing came after the data model, the order I defend and lay out in the [UI kit foundation guide](/blog/how-to-design-a-ui-kit-foundation). When the model is wrong, no amount of polish rescues the flows.
+Typography and spacing came after the data model, the order I defend in the [UI kit foundation guide](/blog/how-to-design-a-ui-kit-foundation). When the model is wrong, no amount of polish rescues the flows.
 
 ## The design pass
 
@@ -129,9 +130,11 @@ What surprised me was elsewhere. After years of designing products and handing s
 
 ![Cursor chat where the agent reports the studio look and the rooms going into the database](/blog/assets/floot-client-portal/chat-build-progress.webp)
 
-<p className="blog-figcaption">The design pass in progress, with the studio look in place before the client desk is wired to real data.</p>
+<p class="blog-figcaption">The design pass in progress, with the studio look in place before the client desk is wired to real data.</p>
 
-The agent also wrote its plan in the chat, naming what it would do next and why, so review was possible without reading every diff.
+The agent also wrote its plan in the chat, so review was possible without reading every diff.
+
+Halfway through, the free Cursor tier hit its request limit. The build continued on Pro and nothing about the project changed except the wait. Start on Free, but budget the Cursor seat too, and upgrade before a client deadline rather than during one.
 
 ## Sign-in that behaves like a product
 
@@ -141,19 +144,19 @@ Here the form validates before it submits. Leaving the email blank turns the fie
 
 ![Login form with the email required error](/blog/assets/floot-client-portal/login-validation.webp)
 
-<p className="blog-figcaption">The login form after an empty submit, with the error attached to the email field and the password left alone.</p>
+<p class="blog-figcaption">The login form after an empty submit, with the error attached to the email field and the password left alone.</p>
 
-The recovery flow is the more interesting artifact. The screen says that if an account exists, a code is on its way and expires in 15 minutes. It also refuses to confirm whether the account exists, the right answer for a portal holding client names.
+![Set password screen with the code field and button](/blog/assets/floot-client-portal/set-password.webp "float-right 1012x1468")
 
-![Set password screen with the code field and button](/blog/assets/floot-client-portal/set-password.webp)
+The recovery flow is the more interesting artifact. The screen says that if an account exists, a code is on its way and expires in 15 minutes. It also refuses to confirm whether the account exists, with the same answer for a real or invented address. That is right for a portal holding client names, because a friendlier error would turn the sign-in form into a directory of your clients, and your client list is the one thing this product cannot leak. The link to request a new code sits on the same screen, so a client who mistyped an address does not start over from a marketing page. Two password fields with a repeat, and nothing clever beyond that. On a screen used once a year, boring is the feature.
 
-<p className="blog-figcaption">The set password screen, one code, two password fields and a fifteen minute window.</p>
+The line underneath repeats the model, the studio opens your room and no one registers themselves.
 
-The set password screen asks for the code, the new password and a repeat, with a link to resend and a link back to sign-in. The line underneath repeats the model: the studio opens your room and gives you a sign-in, and no one registers themselves.
+Public registration would mean defending against strangers creating rooms in your workspace and bots testing addresses. Turning it off removes that surface.
 
-Public registration would mean defending against strangers creating rooms in your workspace, and against bots testing addresses. Turning it off removes that surface and a support queue at once.
+We ran the reset path once. The code arrived, the field accepted it, the new password worked first time. No email template editor, no DNS record to configure.
 
-We ran the reset path once, end to end. The code arrived, the field accepted it, the new password worked first time. No email template editor, no DNS record, which usually eats the afternoon.
+<p class="blog-figcaption">The set password screen, one code, two password fields and a fifteen minute window.</p>
 
 ## The access rule that leaked
 
@@ -171,24 +174,13 @@ It then named the route. A file goes through `/_api/files/open?fileId=…`, and 
 
 ![Transcript of the access rule fix and its explanation](/blog/assets/floot-client-portal/chat-access-fix.webp)
 
-<p className="blog-figcaption">The fix in the transcript, with the request described first and the query-level change named after it.</p>
+<p class="blog-figcaption">The fix in the transcript, with the request described first and the query-level change named after it.</p>
 
 ### Where the rule lives now
 
-The rule sits in request handlers, not in the interface. `helpers/portalAccess.tsx` resolves the room for the current user, `endpoints/records_GET.ts` and `endpoints/files_GET.ts` add the client filter to their queries, and `endpoints/clients_GET.ts` limits the client list to the signed-in account unless the role is admin. `endpoints/files/download_POST.ts` does the same on the download path.
+The rule sits in request handlers, not in the interface. The assistant put it in a shared helper that resolves the room for the current user, and called it from each records and files endpoint, including the download path. The client list follows the same idea, adding the owner condition for anyone whose role is not admin.
 
-The core of `resolveClientId` is short enough to read in a review:
-
-```ts
-if (user.role !== "admin") {
-  if (requested != null && requested !== user.id) {
-    return { ok: false as const, status: 404, error: "That room is not yours." };
-  }
-  return { ok: true as const, clientUserId: user.id };
-}
-```
-
-A list query repeats the idea in one line, adding the owner condition for people who are not admins. Hiding a row in the interface would look identical and leave the URL wide open, which is why the fix touched queries, not components.
+A list query repeats that in one line. Hiding a row in the interface would look identical and leave the URL wide open, which is why the fix touched queries, not components.
 
 One more detail. The assistant confirmed that the app connects to Postgres as `neondb_owner`, a role with `BYPASSRLS`, so <a href="https://supabase.com/docs/guides/database/postgres/row-level-security" rel="nofollow noopener noreferrer">row level security</a> would not apply here even if switched on. The isolation lives in code an agent wrote, and that cuts both ways. It is readable, which is good, and editable by the next prompt, which is what to guard against.
 
@@ -198,67 +190,85 @@ Compare that with the stack guide we published earlier. In [that setup](/blog/so
 
 ## Rooms in practice
 
-The sidebar lists both clients with a count and a one-line description of the work, friendlier than a table of email addresses. The active room gets a solid rust edge, and the client name sits in a serif that carries through every screen of the portal.
+The sidebar lists both clients with a count and a one-line description of the work, friendlier than a table of email addresses. The active room gets a solid rust edge and a serif client name.
 
 Harbor Labs shows the trial dashboard record with a status pill, the uploaded `post-dashboard-00-min.jpeg` at 140 KB, and a dashed drop zone that takes PDFs, images and office files up to 100 MB.
 
 ![Harbor room with one record and one file](/blog/assets/floot-client-portal/room-harbor.webp)
 
-<p className="blog-figcaption">Harbor Labs with its own record, its own file and the same drop zone every room carries.</p>
+<p class="blog-figcaption">Harbor Labs with its own record, its own file and the same drop zone every room carries.</p>
 
-Northwind Studio shows a different record and file, a 25 KB PDF. Nothing from the other room appears in either view, and the two screenshots are the plainest proof.
+Northwind Studio shows a different record and file, a 25 KB PDF, and nothing from the other room appears in either view.
 
 ![Northwind room with a different record and file](/blog/assets/floot-client-portal/room-northwind.webp)
 
-<p className="blog-figcaption">Northwind Studio, same layout, different record and file, which is the whole point of a room.</p>
+<p class="blog-figcaption">Northwind Studio, same layout, different record and file, which is the whole point of a room.</p>
 
-Both rooms also accept new records from the client side. This is no read-only dashboard. A client can add a note to their own room, the studio sees it on the next visit, and the access rule has to cover that write path too.
+Both rooms also accept new records from the client side, so this is no read-only dashboard. A client can add a note to their own room and the access rule covers that write path too.
 
 ## Publish
 
-Publishing is a two-step screen. First the code check reports no errors found, with a passed mark beside it. Then the web target builds and shows a percentage.
+Publishing is a two-step screen. The code check reports no errors found with a passed mark beside it, then the web target builds and shows a percentage.
 
-The line above the progress bar says publishing continues in the background and you can close the tab. Small promise, large difference. A build that pins a tab is a build you sit and watch instead of working.
+The line above the progress bar says publishing continues in the background and you can close the tab. Small promise, large difference.
 
 ![Publish screen with a passed code check and progress](/blog/assets/floot-client-portal/publish-gate.webp)
 
-<p className="blog-figcaption">The publish screen with the code check already passed and the build running in the background.</p>
+<p class="blog-figcaption">The publish screen with the code check already passed and the build running in the background.</p>
 
-The result is a live address on a `floot.app` subdomain, and the portal is finished at that point. Nothing in the publish step asked for a domain registrar or a certificate.
+The result is a live address on a `floot.app` subdomain. No registrar, no certificate.
 
 ## Where the data lives
 
-The Services panel makes the project inspectable without reading code. It holds Data, Storage, Integrations and Analytics, and Data opens a table browser over the project database.
+The Services panel makes the project inspectable without reading code. It holds Data, Storage, Integrations and Analytics, and Data opens a table browser.
 
 The `client_files` table shows the columns you would expect, `id`, `client_user_id`, `storage_key`, `original_name`, `content_type`, `size_bytes`, `uploaded_by`, and the storage keys are grouped by room. One client's uploads sit under `rooms/5/...` and the other's under `rooms/6/...`.
 
 ![Data table showing storage keys per room](/blog/assets/floot-client-portal/storage-keys-table.webp)
 
-<p className="blog-figcaption">The client_files table, with storage keys split by room and the uploader recorded per row.</p>
+<p class="blog-figcaption">The client_files table, with storage keys split by room and the uploader recorded per row.</p>
 
-That grouping is a design decision. Files for different clients never share a folder, so guessing a path does not walk you into another room. It does not replace the ownership check, and the two work as one system.
+That grouping is a design decision. Different clients never share a folder, so guessing a path does not walk you into another room. It does not replace the ownership check, and the two work as one system.
 
-The same panel edits rows by hand, including `client_user_id`. Read that again. Whoever can open Services can reassign a file to another client. That is fine while the only person with access is you, and worth writing into your runbook before anyone else joins.
+The same panel edits rows by hand, including `client_user_id`. Whoever can open Services can reassign a file to another client. That is fine while the only person with access is you, and worth writing into your runbook before anyone else joins.
 
 ## What we could not confirm about hosting and export
 
-Two questions stayed open, and guessing at them would be worse than leaving them blank. The daily hosting limit and the terms of code export were not verified in this session. Both decide whether a portal like this stays cheap and whether it can leave the platform later, so they belong in your own evaluation rather than in a paragraph written from optimism. [DATA NEEDED: дневной лимит хостинга, условия экспорта кода]
+Two questions stayed open. The daily hosting limit and the terms of code export were not verified in this session. Both decide whether a portal like this stays cheap and whether it can leave the platform later, so they belong in your own evaluation.
 
 ## What it costs
 
-Published pricing at the time of writing has three tiers. Free is $0 with a daily cap on build actions and no hosting credit. Pro is $25 a month with 1,000 actions, $10 toward hosting, 5,000 AI credits and a custom domain. Power is $100 a month with 5,000 actions and $25 toward hosting.
+Published pricing at the time of writing has three tiers. Free is $0 with 100 building actions a day and no hosting credit. Pro is $25 a month with 1,000 actions a day, $10 toward hosting, 5,000 AI credits a month and a custom domain. Power is $100 a month with 5,000 actions a day and $25 toward hosting. An action is any edit, read or test the assistant runs, and failed actions do not count.
 
-Both room screenshots also carry the made with Floot badge in the bottom right corner. It stays there until the project moves to a paid tier. Some studio owners remove it on day one, some do not care.
+<div class="blog-fit-table">
+
+| Tier | Actions a day | Hosting credit | Custom domain | Badge removed |
+|---|---|---|---|---|
+| Free, $0 | 100 | none | no | no |
+| Pro, $25 a month | 1,000 | $10 a month | yes | yes |
+| Power, $100 a month | 5,000 | $25 a month | yes | yes |
+
+</div>
+
+Both room screenshots also carry the made with Floot badge in the bottom right corner. Some studio owners remove it on day one, some do not care.
 
 For a portal with two real clients, the free tier is a trial rather than a home. Pro is the tier we would run this on, and the $10 toward hosting covers a small internal tool.
 
-The comparison is with a hand-built stack. There you pay a host, a database and a mail provider separately, and pay again in hours at the seams. Here the bill arrives in one line and the seams do not exist. Neither wins in every case, and the guide linked above lays out the other one.
+The comparison is with a hand-built stack. There you pay a host, a database and a mail provider separately, and pay again in hours at the seams. Here the bill arrives in one line. Neither wins in every case.
 
 If you are still deciding what to pay for and when, the [zero-investment launch path](/blog/launching-saas-with-zero-investments) is the better frame.
 
+## The verdict, for a designer
+
+The parts I would normally fix were already right. States existed, the recovery flow refused to confirm whether an account existed, and publishing ran a code check before it handed out a URL. That is more than most handoffs reach, and it is the reason this took an afternoon.
+
+It is not for everyone. There is no SSO, no mobile build, and no database-level enforcement, so a team that will not read the handlers is trusting code nobody reviews. If your clients need single sign-on, or the portal has to work from a phone first, wait.
+
+Would I hand this to a paying client? Yes, with the isolation test written into the runbook.
+
 ## What I would change before the first real client
 
-Four things, in the order they would bite.
+Five things, in the order they would bite.
 
 ❶ Share passwords through a manager rather than a message. The modal shows the password once and stores only a hash, which puts delivery on you.
 
@@ -268,36 +278,38 @@ Four things, in the order they would bite.
 
 ❹ Write the access rule down. The handlers are the specification, and one sentence saying where the filter lives saves an hour later.
 
+❺ There is no mobile build, and the drop zone expects a desktop browser.
+
 ## Frequently asked questions
 
 ### Can I build a client portal without Cursor?
 
-Yes. Floot exposes a remote MCP server, so Claude, ChatGPT, VS Code and Zed can drive the same project. Cursor was the choice here because it shows a diff before you accept it, and reviewing changes is what a designer needs. The portal code is the same whichever client writes it.
+Yes. Floot exposes a remote MCP server, so Claude, ChatGPT, VS Code and Zed can drive the same project. Cursor was the choice because it shows a diff before you accept it.
 
 ### How long does it take to build a portal like this?
 
-The first version came back from one prompt, and the rest of the session went into clients, records, files and the access fix. That fix alone took 9 minutes 50 seconds across roughly 41 tool calls. A portal with two working rooms is an afternoon, not a week.
+The first version came back from one prompt, and the rest of the session went into clients, records, files and the access fix. That fix alone took 9 minutes 50 seconds. Two working rooms is an afternoon, not a week.
 
 ### Can I export the code and run it elsewhere?
 
-Floot documents code and database export, and the result is meant to run on your own infrastructure. Export was not exercised on this project, so treat the exact contents as unverified. Ask for the current terms in writing before you move client work.
+Export is a paid-tier option and the result is meant to run on your own infrastructure. Export was not exercised on this project, so treat the exact contents as unverified. Ask for the current terms in writing before you move client work.
 
 ### How much does it cost to run a portal on Floot?
 
-Published pricing starts at $0 with a daily cap on build actions and no hosting credit. Pro is $25 a month with 1,000 actions, $10 toward hosting and a custom domain. Power is $100 a month. For real clients, the free tier runs out fast.
+Published pricing starts at $0 with 100 building actions a day and no hosting credit. Pro is $25 a month with 1,000 actions a day, $10 toward hosting and a custom domain. Power is $100 a month. For real clients the free tier runs out fast.
 
 ### Is Floot suitable for real client data?
 
-This portal keeps records and files per client and enforces that inside the request handlers, which were read and tested with two accounts. Whether that fits your own compliance arrangements is your decision. Read the access code, test it after every change, and keep the studio panel small.
+This portal keeps records and files per client and enforces that inside the request handlers. Whether that fits your compliance arrangements is your decision. Read the access code and test it after every change.
 
 ### What breaks most often when an agent builds this?
 
-Access checks. The first build loaded a file by id and checked ownership afterwards, so another client could open it from a copied URL. Anything that filters a list or a file is worth testing by hand after every large prompt, because a later edit can quietly remove a filter.
+Access checks. The first build loaded a file by id and checked ownership afterwards, so another client could open it from a copied URL. Anything filtering a list or a file is worth testing by hand after every large prompt.
 
 ## Try it
 
-The demo runs at [DEMO URL], with two client accounts that see their own rooms. The accounts are shared and public, and anyone can upload a file, so treat it as a sandbox. Check the boring thing first: sign in as one client, copy a file address, sign in as the other and paste it. That action is the whole argument for a portal over a shared drive.
+The demo runs at [DEMO URL], with two client accounts that see their own rooms. The accounts are shared and public, so treat it as a sandbox. Check the boring thing first: sign in as one client, copy a file address, sign in as the other and paste it. That action is the whole argument for a portal over a shared drive.
 
-For the shorter version, lift the visual system from a template instead of prompting it from scratch. I wrote about [making a template readable by an agent](/blog/ai-editable-landing-template-case-study), and the same discipline applies here.
+For the shorter version, lift the visual system from a template instead of prompting it from scratch. [Making a template readable by an agent](/blog/ai-editable-landing-template-case-study) applies the same discipline.
 
 Floot gave us Pro access for this build. Everything else in this log, including the bug, came out of our own session.
