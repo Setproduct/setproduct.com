@@ -42,7 +42,7 @@ Every AI build hits the same wall, and the interface is the easy part. The agent
 
 This build skipped that wall. What follows is a log of the session, including the part where our first version opened one client's file for another client.
 
-Everything here comes from one project, `Agency Client Portal`, run for a studio called `Hearth Studio`, with two seeded clients, `Northwind Studio` and `Harbor Labs`. Screenshots are from that session, and the demo is linked at the end.
+Everything here comes from one project, `Agency Client Portal`, run for a studio called `Hearth Studio`, with two seeded clients, `Northwind Studio` and `Harbor Labs`. Screenshots are from that session, and the demo sits at the end.
 
 ## What Floot brings to Cursor
 
@@ -149,7 +149,7 @@ The recovery flow is the more interesting artifact. The screen says that if an a
 
 <p className="blog-figcaption">The set password screen, one code, two password fields and a fifteen minute window.</p>
 
-The set password screen asks for the code, the new password and a repeat, with a link to resend and a link back to sign-in. The line underneath repeats the model: the studio opens your room and gives you a sign-in.
+The set password screen asks for the code, the new password and a repeat, with a link to resend and a link back to sign-in. The line underneath repeats the model: the studio opens your room and gives you a sign-in, and no one registers themselves.
 
 Public registration would mean defending against strangers creating rooms in your workspace, and against bots testing addresses. Turning it off removes that surface and a support queue at once.
 
@@ -202,9 +202,9 @@ Compare that with the stack guide we published earlier. In [that setup](/blog/so
 
 <p className="blog-figcaption">The sidebar with both rooms and their scope lines, with the active one marked by a solid edge.</p>
 
-The sidebar lists both clients with a count and a one-line description of the work, friendlier than a table of email addresses. The active room gets a solid left edge.
+The sidebar lists both clients with a count and a one-line description of the work, friendlier than a table of email addresses. The active room gets a solid edge.
 
-Harbor Labs shows the trial dashboard record with a status pill, the uploaded `post-dashboard-00-min.jpeg` at 140 KB, and a dashed drop zone that accepts PDFs, images and office files up to 100 MB.
+Harbor Labs shows the trial dashboard record with a status pill, the uploaded `post-dashboard-00-min.jpeg` at 140 KB, and a dashed drop zone that takes PDFs, images and office files up to 100 MB.
 
 ![Harbor room with one record and one file](/blog/assets/floot-client-portal/room-harbor.webp)
 
@@ -216,7 +216,7 @@ Northwind Studio shows a different record and file, a 25 KB PDF. Nothing from th
 
 <p className="blog-figcaption">Northwind Studio, same layout, different record and file, which is the whole point of a room.</p>
 
-Both rooms also accept new records from the client side. This is no read-only dashboard. A client can add a note to their own room, the studio sees it on the next visit, and the access rule has to cover that write path as well as the read.
+Both rooms also accept new records from the client side. This is no read-only dashboard. A client can add a note to their own room, the studio sees it on the next visit, and the access rule has to cover that write path too.
 
 ## Publish
 
@@ -256,7 +256,7 @@ Published pricing at the time of writing has three tiers. Free is $0 with a dail
 
 <p className="blog-figcaption">The badge that sits in the corner of a published app until the project moves to a paid tier.</p>
 
-The badge sits in the same corner of every client room until the project moves to a paid tier. Some studio owners remove it on day one, some do not care, and both are reasonable.
+The badge sits in the corner of every client room until the project moves to a paid tier. Some studio owners remove it on day one, some do not care.
 
 For a portal with two real clients, the free tier is a trial rather than a home. Pro is the tier we would run this on, and the $10 toward hosting covers a small internal tool.
 
@@ -308,4 +308,4 @@ The demo runs at [DEMO URL], with two client accounts that see their own rooms. 
 
 For the shorter version, lift the visual system from a template instead of prompting it from scratch. I wrote about [making a template readable by an agent](/blog/ai-editable-landing-template-case-study), and the same discipline applies here.
 
-Floot gave us Pro access for this build. The portal, the prompts and the bug are ours.
+Floot gave us Pro access for this build. Everything else in this log, including the bug, came out of our own session.
