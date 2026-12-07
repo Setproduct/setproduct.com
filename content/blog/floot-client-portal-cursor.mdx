@@ -1,6 +1,6 @@
 ---
-title: "Build a client portal with Cursor, no backend to wire"
-description: "Build an agency client portal inside Cursor while Floot holds the database, sign-in, files and hosting. A build log with prompts, screenshots and a live demo."
+title: "Build a client portal in Cursor with Floot, no backend to wire"
+description: "Build an agency client portal in Cursor while Floot holds the database, sign-in, files and hosting. A build log with prompts, screenshots, FAQ and a live demo."
 slug: floot-client-portal-cursor
 date: "2026-12-07"
 author: Roman Kamushken
@@ -9,9 +9,9 @@ coverImage: /blog/covers/floot-client-portal-cursor-hero.webp
 coverImageAlt: "Floot homepage with the build apps in Cursor headline"
 thumbImage: /blog/covers/thumbs/floot-client-portal-cursor-hero.webp
 canonical: "https://www.setproduct.com/blog/floot-client-portal-cursor"
-subtitle: "A build log from one prompt to a live portal, including the access bug our first version shipped, the fix, and what the code actually enforces"
+subtitle: "A build log from one prompt to a live portal, including the access bug our first version shipped and what the code actually enforces after the fix"
 readingTimeText: "18 min read"
-metaTitle: "Build a client portal with Cursor, no backend to wire"
+metaTitle: "Build a client portal in Cursor with Floot, no backend to wire"
 cardDescription: "An agency client portal built inside Cursor on top of Floot, including the access bug our first build shipped and the query-level fix."
 relatedSlugs:
   - solo-founder-tech-stack-2026
@@ -32,7 +32,7 @@ faq:
   - question: "How much does it cost to run a portal on Floot?"
     answer: "Published pricing starts at $0 with 100 building actions a day and no hosting credit. Pro is $25 a month with 1,000 actions a day, $10 toward hosting and a custom domain. Power is $100 a month. For real clients, the free tier runs out fast."
   - question: "Is Floot suitable for real client data?"
-    answer: "Our portal keeps records and files per client and enforces that inside the request handlers, which we read and tested with two accounts. Whether that fits your own compliance arrangements is your decision. Read the access code, test it after every change, and keep the studio panel restricted to people you trust."
+    answer: "Our portal keeps records and files per client and enforces that inside the request handlers, which we tested with two accounts. Whether that fits your own compliance arrangements is your decision. Read the access code, test it after every change, and keep the studio panel restricted to people you trust."
   - question: "What breaks most often when an agent builds this?"
     answer: "Access checks, in our experience. The first build loaded a file by id and checked ownership afterwards, so another client could open it from a copied URL. Anything that filters a list or a file is worth testing by hand after every large prompt, because a follow-up edit can quietly remove a filter."
 ---
@@ -100,7 +100,7 @@ The reply loaded the guide, created the project, then moved to sign-in and priva
 
 <p class="blog-figcaption">The single prompt at the top of the session and the agent's first moves, starting with the platform guide.</p>
 
-No repository to initialise, no environment file to fill, no deploy target to add. For someone who has watched projects stall at configuration, the absence is strange for ten minutes and then normal.
+No repository to initialise, and nothing to fill before the first deploy. For someone who has watched projects stall at configuration, the absence is strange for ten minutes and then normal.
 
 ## Data before pixels
 
@@ -208,7 +208,7 @@ Both rooms also accept records from the client side, so this is no read-only das
 
 ## Publish
 
-Publishing is a two-step screen. The code check reports no errors found with a passed mark beside it, then the web target builds and shows a percentage.
+Publishing takes two steps. The code check reports no errors found, then the web target builds and shows a percentage.
 
 The line above the progress bar says publishing continues in the background and you can close the tab. Small promise, large difference.
 
@@ -220,7 +220,7 @@ The result is [a live address on a floot.app subdomain](https://agency-clients-p
 
 ## Where the data lives
 
-The Services panel makes the project inspectable without reading code. It holds Data, Storage, Integrations and Analytics, and Data opens a table browser.
+The Services panel inspects the project without reading code. It holds Data, Storage, Integrations and Analytics, and Data opens a table browser.
 
 The `client_files` table shows the columns you would expect, `id`, `client_user_id`, `storage_key`, `original_name`, `content_type`, `size_bytes`, `uploaded_by`, and the storage keys are grouped by room. One client's uploads sit under `rooms/5/...` and the other's under `rooms/6/...`.
 
@@ -243,7 +243,7 @@ Published pricing at the time of writing has three tiers. Free is $0 with 100 bu
 <div class="blog-fit-table">
 
 | Tier | Actions a day | Hosting credit | Custom domain | Badge removed |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | Free, $0 | 100 | none | no | no |
 | Pro, $25 a month | 1,000 | $10 a month | yes | yes |
 | Power, $100 a month | 5,000 | $25 a month | yes | yes |
@@ -254,15 +254,15 @@ Both room screenshots also carry the made with Floot badge in the bottom right c
 
 For a portal with two real clients, the free tier is a trial rather than a home. Pro is the tier we would run this on, and the $10 toward hosting covers a small internal tool.
 
-The comparison is with a hand-built stack. There you pay a host, a database and a mail provider separately, and pay again in hours at the seams. Here the bill arrives in one line. Neither wins in every case.
+The comparison is with a hand-built stack. There you pay each piece separately, and pay again in hours at the seams. Here the bill arrives in one line.
 
 If you are still deciding what to pay for and when, the [zero-investment launch path](/blog/launching-saas-with-zero-investments) is the better frame.
 
 ## The verdict, for a designer
 
-The parts I would normally fix were already right. States existed, the recovery flow refused to confirm whether an account existed, and publishing ran a code check before it handed out a URL. That is more than most handoffs reach, and it is the reason this took an afternoon.
+The parts I would normally fix were already right. States existed, and the recovery flow refused to confirm whether an account existed. Publishing ran a code check before it handed out a URL. That is more than most handoffs reach, and it is the reason this took an afternoon.
 
-It is not for everyone. There is no SSO, no mobile build, and no database-level enforcement, so a team that will not read the handlers is trusting code nobody reviews. If your clients need single sign-on, or the portal has to work from a phone first, wait.
+It is not for everyone. There is no SSO and no database-level enforcement, so a team that will not read the handlers is trusting code nobody reviews. If your clients need single sign-on, or the portal has to work from a phone first, wait.
 
 Would I hand this to a paying client? Yes, with the isolation test written into the runbook.
 
@@ -292,15 +292,15 @@ The first version came back from one prompt, and the rest of the session went in
 
 ### Can I export the code and run it elsewhere?
 
-Export is a paid-tier option and the result is meant to run on your own infrastructure. Export was not exercised on this project, so treat the exact contents as unverified. Ask for the current terms in writing before you move client work.
+Export is a paid-tier option and the result is meant to run on your own infrastructure. We did not exercise it here, so treat the contents as unverified. Ask for the current terms in writing before you move client work.
 
 ### How much does it cost to run a portal on Floot?
 
-Published pricing starts at $0 with 100 building actions a day and no hosting credit. Pro is $25 a month with 1,000 actions a day, $10 toward hosting and a custom domain. Power is $100 a month. For real clients the free tier runs out fast.
+Published pricing starts at $0 with 100 building actions a day and no hosting credit. Pro is $25 a month with 1,000 actions a day, $10 toward hosting and a custom domain. Power is $100 a month. For real clients, the free tier runs out fast.
 
 ### Is Floot suitable for real client data?
 
-This portal keeps records and files per client and enforces that inside the request handlers. Whether that fits your compliance arrangements is your decision. Read the access code and test it after every change.
+This portal keeps records and files per client and enforces that inside the request handlers, which we tested with two accounts. Whether that fits your compliance arrangements is your decision. Read the access code and test it after every change.
 
 ### What breaks most often when an agent builds this?
 
@@ -310,6 +310,6 @@ Access checks. The first build loaded a file by id and checked ownership afterwa
 
 The demo runs at [agency-clients-portal.floot.app](https://agency-clients-portal.floot.app), with two client accounts that see their own rooms. The accounts are shared and public, so treat it as a sandbox. Check the boring thing first: sign in as one client, copy a file address, sign in as the other and paste it. That action is the whole argument for a portal over a shared drive.
 
-For the shorter version, lift the visual system from a template instead of prompting it from scratch. [Making a template readable by an agent](/blog/ai-editable-landing-template-case-study) applies the same discipline.
+For the shorter version, [lift the visual system from a landing template](/templates/landing) instead of prompting it from scratch. [Making a template readable by an agent](/blog/ai-editable-landing-template-case-study) applies the same discipline, and the [AI gallery](https://app.setproduct.com) shows how other products solve that screen.
 
 Floot gave us Pro access for this build. Everything else in this log, including the bug, came out of our own session.
