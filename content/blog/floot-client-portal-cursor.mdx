@@ -54,9 +54,9 @@ Connecting takes one visit to the [Floot integrations page](https://floot.com/in
 
 The product sums itself up as no git, no terminal, no build credits. That reads like a slogan until you notice there is no repository and no package to install. The project exists from the first message, and the file tree appears as a consequence of the prompt.
 
-![Empty studio desk with two client rooms listed](/blog/assets/floot-client-portal/studio-empty-state.webp)
+![Studio desk with two client rooms and Harbor Labs showing no records yet](/blog/assets/floot-client-portal/studio-empty-state.webp)
 
-<p className="blog-figcaption">The starting studio desk, with two client rooms in the sidebar and nothing filed inside them yet.</p>
+<p className="blog-figcaption">The studio desk in the editor, with two client rooms listed and Harbor Labs still empty.</p>
 
 Two rooms are visible before any data exists, and the placeholder under them explains the model in the product's own words, one room per client. Small piece of interface work, large effect on comprehension: the shape of the product is legible before anyone signs in.
 
@@ -68,9 +68,9 @@ The brief was deliberately small. An agency owner signs in, creates a client, an
 
 That shape forces the interesting question early. One user never asks who may see what. Two clients ask it on the first screen, and the answer decides whether this is a portal or a shared folder with extra steps.
 
-The new client modal shows how the product frames the job. The room is private, you share the credentials yourself, and the portal does not send email. Under the password field sits a line most tools would bury in settings: the password is shown in clear text so you can copy it to the client, and stored only as a hash. The field holds a demo password on purpose, so a reader can check the separation without asking for a login.
+The new client modal shows how the product frames the job. The room is private, you share the credentials yourself, and the portal does not send email. At the bottom of the modal sits a line most tools would bury in settings: the password is shown in clear text so you can copy it to the client, and stored only as a hash. The field holds a demo password on purpose, so a reader can check the separation without asking for a login.
 
-![New client modal with name, email, password and scope fields](/blog/assets/floot-client-portal/new-client-modal.webp)
+![New client modal with client name, sign-in email, password and a scope line](/blog/assets/floot-client-portal/new-client-modal.webp)
 
 <p className="blog-figcaption">The new client modal, with the password shown once and the scope field that names the work in plain language.</p>
 
@@ -127,7 +127,7 @@ The agent then styled the thing. Warm cream paper, a serif for client names, a r
 
 What surprised me was elsewhere. After years of designing products and handing specifications to developers, I expected the states to be missing and had already planned to spend the afternoon writing empty copy. They were there. The empty room explains the model rather than the system: nothing filed yet, add the first note, they will see it in their own room. The file area says the file stays with this client and nobody else. Those two lines do more for comprehension than a help article would, and the [agent UI patterns](/blog/ai-agent-ui-design-patterns) post collects more of that kind of screen.
 
-![Agent working through the design pass](/blog/assets/floot-client-portal/chat-build-progress.webp)
+![Cursor chat where the agent reports the studio look and the rooms going into the database](/blog/assets/floot-client-portal/chat-build-progress.webp)
 
 <p className="blog-figcaption">The design pass in progress, with the studio look in place before the client desk is wired to real data.</p>
 
@@ -248,7 +248,7 @@ Two questions stayed open, and guessing at them would be worse than leaving them
 
 Published pricing at the time of writing has three tiers. Free is $0 with a daily cap on build actions and no hosting credit. Pro is $25 a month with 1,000 actions, $10 toward hosting, 5,000 AI credits and a custom domain. Power is $100 a month with 5,000 actions and $25 toward hosting.
 
-In the same screenshot, bottom right, sits the made with Floot badge. It stays in the corner of every client room until the project moves to a paid tier. Some studio owners remove it on day one, some do not care.
+Both room screenshots also carry the made with Floot badge in the bottom right corner. It stays there until the project moves to a paid tier. Some studio owners remove it on day one, some do not care.
 
 For a portal with two real clients, the free tier is a trial rather than a home. Pro is the tier we would run this on, and the $10 toward hosting covers a small internal tool.
 
