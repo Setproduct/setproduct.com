@@ -142,9 +142,12 @@ export function getAllBlogPostsMeta(): BlogPostMeta[] {
       try {
         const raw = fs.readFileSync(filePath, "utf8");
         const { data, content } = matter(raw);
+        const frontmatter = data as BlogFrontmatter;
+        // Drafts never surface as "related", "read next" or popularity filler.
+        if (frontmatter.draft) return null;
         const { text } = computeReadingTime(content);
         return {
-          frontmatter: data as BlogFrontmatter,
+          frontmatter,
           readingTimeText: text,
         };
       } catch {
@@ -191,8 +194,12 @@ export function getBlogPostsMetaBySlugs(slugs: string[]): BlogPostMeta[] {
     const filePath = path.join(BLOG_DIR, `${slug}.mdx`);
     if (!fs.existsSync(filePath)) continue;
     const { data, content } = matter(fs.readFileSync(filePath, "utf8"));
+    const frontmatter = data as BlogFrontmatter;
+    // Curated `relatedPosts` lists must not leak a draft into a published
+    // page, even when someone names the slug by hand.
+    if (frontmatter.draft) continue;
     result.push({
-      frontmatter: data as BlogFrontmatter,
+      frontmatter,
       readingTimeText: computeReadingTime(content).text,
     });
   }

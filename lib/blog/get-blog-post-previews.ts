@@ -7,12 +7,19 @@ import { getAuthor } from "./authors";
 
 const BLOG_DIR = path.join(process.cwd(), "content", "blog");
 
-type FrontmatterWithDate = BlogFrontmatter & { date?: string };
+type FrontmatterWithDate = BlogFrontmatter & { date?: string; draft?: boolean };
 
 type GetBlogPostPreviewsOptions = {
   maxPerCategory?: number;
   /** When set, only posts whose author resolves to this registered slug are returned. */
   authorSlug?: string;
+  /**
+   * Include posts marked `draft: true`. Off by default, because every caller
+   * here feeds a public surface: the blog listing, the home feed, the mega
+   * menu, search, the author page. Only the article route itself opts in, so a
+   * draft can still be opened by URL.
+   */
+  includeDrafts?: boolean;
 };
 
 export function getBlogPostPreviews(options: GetBlogPostPreviewsOptions = {}): BlogPostPreview[] {
@@ -29,6 +36,8 @@ export function getBlogPostPreviews(options: GetBlogPostPreviewsOptions = {}): B
       const raw = fs.readFileSync(filePath, "utf8");
       const { data } = matter(raw);
       const frontmatter = data as FrontmatterWithDate;
+
+      if (frontmatter.draft && !options.includeDrafts) continue;
 
       const slug = frontmatter.slug ?? fallbackSlug;
       const category = frontmatter.category ?? "Blog";

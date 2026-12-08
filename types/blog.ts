@@ -65,6 +65,13 @@ export type BlogFrontmatter = {
   howTo?: HowTo;
   /** ISO date 'YYYY-MM' or 'YYYY-MM-DD' of the last content refresh. Drives the freshness signal in BlogHero/BlogMeta (rendering TODO Wave 5). */
   lastUpdated?: string;
+  /**
+   * Work in progress, shown to one reviewer instead of the whole audience.
+   * The page is still built and reachable at its URL, but it disappears from
+   * the blog listing, the home feed, the mega menu, search, related posts and
+   * the sitemap, and it carries `noindex`. Remove the flag to publish.
+   */
+  draft?: boolean;
 };
 
 export type BlogHeading = {

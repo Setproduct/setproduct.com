@@ -92,7 +92,11 @@ export default function BlogPostLayout({ post, relatedPosts, postUrl, navData }:
       <Head>
         <title>{`${frontmatter.metaTitle ?? frontmatter.title} | Setproduct Blog`}</title>
         <meta name="description" content={frontmatter.description} />
-        <link rel="canonical" href={canonical} />
+        {/* A draft is reachable by URL but must not enter the index, so it
+            ships `noindex, follow` and skips the canonical signal: pointing a
+            canonical at a page we are asking Google to drop is contradictory. */}
+        {frontmatter.draft ? null : <link rel="canonical" href={canonical} />}
+        {frontmatter.draft ? <meta name="robots" content="noindex, follow" /> : null}
         <meta property="og:type" content="article" />
         <meta property="og:title" content={frontmatter.metaTitle ?? frontmatter.title} />
         <meta property="og:description" content={frontmatter.description} />

@@ -42,6 +42,20 @@ function toIsoDay(value: unknown): string | undefined {
   return Number.isNaN(d.getTime()) ? undefined : d.toISOString().slice(0, 10);
 }
 
+/**
+ * Drafts are deliberately absent from the sitemap. They are reachable by URL
+ * and carry `noindex`, so submitting them would only create a "crawled but
+ * not indexed" entry in Search Console for a page nobody is meant to find.
+ */
+function isDraftPost(filePath: string): boolean {
+  try {
+    const { data } = matter(fs.readFileSync(filePath, "utf8"));
+    return Boolean((data as { draft?: unknown }).draft);
+  } catch {
+    return false;
+  }
+}
+
 function readPostLastmod(filePath: string): string | undefined {
   try {
     const { data } = matter(fs.readFileSync(filePath, "utf8"));
@@ -62,7 +76,9 @@ function readBlogEntries(): Entry[] {
   for (const file of fs.readdirSync(dir)) {
     if (!file.endsWith(".mdx")) continue;
     const slug = file.replace(/\.mdx$/, "");
-    entries.push({ loc: `${SITE_URL}/blog/${slug}`, lastmod: readPostLastmod(path.join(dir, file)) });
+    const fullPath = path.join(dir, file);
+    if (isDraftPost(fullPath)) continue;
+    entries.push({ loc: `${SITE_URL}/blog/${slug}`, lastmod: readPostLastmod(fullPath) });
   }
   return entries;
 }
