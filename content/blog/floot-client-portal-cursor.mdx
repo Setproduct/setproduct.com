@@ -172,6 +172,14 @@ We ran the reset path once. The code arrived, the field accepted it, the new pas
 
 ## The access rule that leaked
 
+<figure class="blog-float-fig">
+
+![Transcript of the access rule fix and its explanation](/blog/assets/floot-client-portal/chat-access-fix.webp "1282x1282")
+
+<figcaption>The fix in the transcript, with the request described first and the query-level change named after it.</figcaption>
+
+</figure>
+
 Read this section if you plan to put client data into a portal an agent wrote.
 
 Our first build had a bug, and a test found it. A signed-in client could open another client's record and file by pasting a direct URL. Nobody reached it by accident. We tried it on purpose, because a curious client will try it within a week.
@@ -183,10 +191,6 @@ The agent worked for 9 minutes 50 seconds and made around 41 tool calls. The exp
 "The file link was loaded by id first, and only then checked. A client could open another client's file from that URL. The lookup itself will now require the signed-in room."
 
 It then named the route. A file goes through `/_api/files/open?fileId=…`, and the query selects it only when `client_user_id` matches the signed-in client. A request from Harbor for the Northwind PDF comes back with "That file is not in your room."
-
-![Transcript of the access rule fix and its explanation](/blog/assets/floot-client-portal/chat-access-fix.webp)
-
-<p class="blog-figcaption">The fix in the transcript, with the request described first and the query-level change named after it.</p>
 
 ### Where the rule lives now
 
