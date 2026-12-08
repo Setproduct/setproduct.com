@@ -2,47 +2,51 @@
 // position with its current choice, keeps them in sync with the pickers inside
 // the article, and copies the final set to the clipboard so the variants can be
 // applied in one message.
-import { useCallback, useEffect, useState } from "react";
-import { M3E_FILES, M3E_REVIEW } from "./m3e-review";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { REVIEW_SETS } from "./registry";
 import { clearSelection, loadSelection, saveChoice } from "./store";
 
-const initial = (): Record<string, string> => {
-  const saved = loadSelection();
-  const out: Record<string, string> = {};
-  M3E_FILES.forEach((file) => {
-    const e = M3E_REVIEW[file];
-    out[file] = saved[e.pos] && e.variants.includes(saved[e.pos]) ? saved[e.pos] : e.current;
-  });
-  return out;
-};
+type Props = { slug: string };
 
-const ROWS = [...M3E_FILES].sort((a, b) =>
-  M3E_REVIEW[a].pos.localeCompare(M3E_REVIEW[b].pos)
-);
+export default function ReviewPanel({ slug }: Props) {
+  const REVIEW = useMemo(() => REVIEW_SETS[slug]?.entries ?? {}, [slug]);
+  const FILES = useMemo(() => Object.keys(REVIEW), [REVIEW]);
+  const ROWS = useMemo(
+    () => [...FILES].sort((a, b) => REVIEW[a].pos.localeCompare(REVIEW[b].pos)),
+    [FILES, REVIEW]
+  );
+  const initial = useCallback((): Record<string, string> => {
+    const saved = loadSelection(slug);
+    const out: Record<string, string> = {};
+    FILES.forEach((file) => {
+      const e = REVIEW[file];
+      out[file] = saved[e.pos] && e.variants.includes(saved[e.pos]) ? saved[e.pos] : e.current;
+    });
+    return out;
+  }, [slug, FILES, REVIEW]);
 
-export default function ReviewPanel() {
   const [sel, setSel] = useState<Record<string, string>>({});
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
 
   // Fill after mount: the server render has no localStorage.
-  useEffect(() => setSel(initial()), []);
+  useEffect(() => setSel(initial()), [initial]);
 
   useEffect(() => {
     const onSelect = (e: Event) => {
       const d = (e as CustomEvent<{ pos: string; variant: string }>).detail;
       if (!d) return;
-      const file = M3E_FILES.find((f) => M3E_REVIEW[f].pos === d.pos);
+      const file = FILES.find((f) => REVIEW[f].pos === d.pos);
       if (file) setSel((prev) => ({ ...prev, [file]: d.variant }));
     };
     window.addEventListener("m3e-review-select", onSelect);
     return () => window.removeEventListener("m3e-review-select", onSelect);
-  }, []);
+  }, [FILES, REVIEW]);
 
   const choose = (file: string, variant: string) => {
     setSel((prev) => ({ ...prev, [file]: variant }));
-    const e = M3E_REVIEW[file];
-    saveChoice(e.pos, variant);
+    const e = REVIEW[file];
+    saveChoice(slug, e.pos, variant);
     // Drive the picker in the article from the panel as well.
     window.dispatchEvent(
       new CustomEvent("m3e-review-inline", { detail: { pos: e.pos, variant } })
@@ -51,7 +55,7 @@ export default function ReviewPanel() {
 
   const copy = useCallback(async () => {
     const lines = ROWS.map((file) => {
-      const e = M3E_REVIEW[file];
+      const e = REVIEW[file];
       return `${e.pos} = ${sel[file] ?? e.current}  (${file})`;
     });
     const body = lines.join("\n");
@@ -62,9 +66,9 @@ export default function ReviewPanel() {
     } catch {
       window.prompt("Скопируйте список", body);
     }
-  }, [sel]);
+  }, [sel, ROWS, REVIEW]);
 
-  const changed = ROWS.filter((f) => sel[f] && sel[f] !== M3E_REVIEW[f].current).length;
+  const changed = ROWS.filter((f) => sel[f] && sel[f] !== REVIEW[f].current).length;
 
   const btn = (active: boolean) => ({
     cursor: "pointer",
@@ -135,7 +139,7 @@ export default function ReviewPanel() {
 
       <div style={{ marginTop: 8, borderTop: "1px solid #ece6f0", paddingTop: 8 }}>
         {ROWS.map((file) => {
-          const e = M3E_REVIEW[file];
+          const e = REVIEW[file];
           return (
             <div
               key={file}
@@ -212,7 +216,7 @@ export default function ReviewPanel() {
       <button
         type="button"
         onClick={() => {
-          clearSelection();
+          clearSelection(slug);
           setSel(initial());
         }}
         style={{

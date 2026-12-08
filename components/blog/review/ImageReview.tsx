@@ -3,38 +3,38 @@
 // The chosen variant is persisted and announced, so the floating panel stays
 // in sync.
 import { useEffect, useState } from "react";
-import type { ReviewEntry } from "./m3e-review";
+import type { ResolvedEntry } from "./registry";
 import { loadSelection, saveChoice } from "./store";
 
 type Props = {
-  entry: ReviewEntry & { name: string };
+  entry: ResolvedEntry;
   alt?: string;
   width?: number;
   height?: number;
   float?: "right" | "left";
 };
 
-export function reviewSrc(entry: ReviewEntry & { name: string }, variant: string) {
+export function reviewSrc(entry: ResolvedEntry, variant: string) {
   const base = entry.name.replace(/\.webp$/, "");
-  return `/_review/m3e/${base}-${variant}.webp`;
+  return `/_review/${entry.dir}/${base}-${variant}.webp`;
 }
 
 export default function ImageReview({ entry, alt = "", width, height, float }: Props) {
   // The picker mounts only after the page is interactive, so reading storage
   // in the initialiser cannot disagree with a server render.
   const [variant, setVariant] = useState<string>(() => {
-    const saved = loadSelection()[entry.pos];
+    const saved = loadSelection(entry.slug)[entry.pos];
     return saved && entry.variants.includes(saved) ? saved : entry.current;
   });
   const floating = float === "right" || float === "left";
   const anchor = `m3e-pos-${entry.pos}`;
 
   useEffect(() => {
-    saveChoice(entry.pos, variant);
+    saveChoice(entry.slug, entry.pos, variant);
     window.dispatchEvent(
       new CustomEvent("m3e-review-select", { detail: { pos: entry.pos, variant } })
     );
-  }, [entry.pos, variant]);
+  }, [entry.slug, entry.pos, variant]);
 
   // The panel can drive the article as well, so a pick from the list swaps the
   // frame in place.
@@ -138,7 +138,14 @@ export default function ImageReview({ entry, alt = "", width, height, float }: P
           : undefined
       }
       data-m3e-review={entry.pos}
-      style={floating ? undefined : { display: "block", scrollMarginTop: 120 }}
+      // A code block right after a float has `position: relative` on its
+      // wrapper, so its box slides under the float and paints on top of it,
+      // swallowing clicks on the variant buttons. Lift the picker above it.
+      style={
+        floating
+          ? { position: "relative", zIndex: 3 }
+          : { display: "block", scrollMarginTop: 120, position: "relative", zIndex: 3 }
+      }
     >
       {img}
       {bar}

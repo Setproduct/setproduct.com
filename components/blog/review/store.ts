@@ -5,14 +5,20 @@
 // Keys are plan positions ("04", "12"), not array indexes, so a renumbering of
 // the article cannot silently move a saved choice onto another image.
 
-const KEY = "m3e-review-selection-v2";
+// One key per post: positions restart at "01" in every article. The M3E key
+// keeps its old name so the author's saved picks survive the generalisation.
+function keyFor(slug: string) {
+  return slug === "material-3-expressive-guide"
+    ? "m3e-review-selection-v2"
+    : `review-selection-${slug}`;
+}
 
 export type Selection = Record<string, string>;
 
-function read(): Selection {
+function read(slug: string): Selection {
   if (typeof window === "undefined") return {};
   try {
-    const raw = window.localStorage.getItem(KEY);
+    const raw = window.localStorage.getItem(keyFor(slug));
     if (!raw) return {};
     const parsed = JSON.parse(raw);
     if (!parsed || typeof parsed !== "object") return {};
@@ -26,29 +32,29 @@ function read(): Selection {
   }
 }
 
-function write(sel: Selection) {
+function write(slug: string, sel: Selection) {
   if (typeof window === "undefined") return;
   try {
-    window.localStorage.setItem(KEY, JSON.stringify(sel));
+    window.localStorage.setItem(keyFor(slug), JSON.stringify(sel));
   } catch {
     /* private mode, ignore */
   }
 }
 
-export function loadSelection(): Selection {
-  return read();
+export function loadSelection(slug: string): Selection {
+  return read(slug);
 }
 
-export function saveChoice(pos: string, variant: string) {
-  const sel = read();
+export function saveChoice(slug: string, pos: string, variant: string) {
+  const sel = read(slug);
   sel[pos] = variant;
-  write(sel);
+  write(slug, sel);
 }
 
-export function clearSelection() {
+export function clearSelection(slug: string) {
   if (typeof window === "undefined") return;
   try {
-    window.localStorage.removeItem(KEY);
+    window.localStorage.removeItem(keyFor(slug));
   } catch {
     /* ignore */
   }

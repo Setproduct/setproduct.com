@@ -32,6 +32,9 @@ const KEY = process.env.VENICE_API_KEY;
 const BASE = (process.env.VENICE_BASE_URL || "https://api.venice.ai/api/v1").replace(/\/+$/, "");
 const MODEL = modelArg || process.env.VENICE_IMAGE_MODEL || "ideogram-v4";
 const ASPECT = aspectArg || "16:9";
+// Optional: VENICE_STYLE="Minimalist", VENICE_RESOLUTION="2K", VENICE_OUT_NAME=<stem>.
+const STYLE = process.env.VENICE_STYLE || "";
+const RESOLUTION = process.env.VENICE_RESOLUTION || "";
 
 if (!KEY) {
   console.error("VENICE_API_KEY is missing. Run with --env-file=.env.local and check that file.");
@@ -68,6 +71,8 @@ const res = await fetch(`${BASE}/image/generate`, {
     aspect_ratio: ASPECT,
     hide_watermark: true,
     safe_mode: false,
+    ...(STYLE ? { style_preset: STYLE } : {}),
+    ...(RESOLUTION ? { resolution: RESOLUTION } : {}),
   }),
 });
 
@@ -132,7 +137,7 @@ await mkdir(OUT_DIR, { recursive: true });
 
 const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\..+/, "");
 const safeModel = MODEL.replace(/[^a-z0-9-]/gi, "-");
-const stem = `${name}-${safeModel}-${stamp}`;
+const stem = process.env.VENICE_OUT_NAME || `${name}-${safeModel}-${stamp}`;
 
 const rawPath = path.join(OUT_DIR, `${stem}.png`);
 const webpPath = path.join(OUT_DIR, `${stem}.webp`);

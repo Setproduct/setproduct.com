@@ -1,7 +1,7 @@
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import AppLightbox, { preloadLightbox } from "../ui/AppLightbox";
-import { reviewForSrc } from "./review/m3e-review";
+import { reviewForSrc } from "./review/registry";
 import { useReviewMode } from "./review/useReviewMode";
 
 // Review mode is a local-only tool. The ternary is folded at build time, so
@@ -32,8 +32,8 @@ export default function MDXImage({
   float,
 }: MDXImageProps) {
   const [open, setOpen] = useState(false);
-  const reviewOn = useReviewMode();
   const reviewEntry = REVIEW_BUILD ? reviewForSrc(src) : null;
+  const reviewOn = useReviewMode(reviewEntry?.slug);
 
   if (!src) return null;
 

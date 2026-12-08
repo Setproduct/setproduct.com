@@ -3,6 +3,7 @@
 // Reading it after mount keeps the prerendered markup identical to the
 // hydrated tree.
 import { useEffect, useState } from "react";
+import { REVIEW_SETS } from "./registry";
 
 const DEV = process.env.NODE_ENV !== "production";
 
@@ -11,13 +12,14 @@ const DEV = process.env.NODE_ENV !== "production";
 // (screen recording, screenshots) or the query gets stripped by a proxy.
 const FORCED = process.env.NEXT_PUBLIC_M3E_REVIEW_FORCE === "1";
 
-export function useReviewMode(): boolean {
+export function useReviewMode(slug?: string): boolean {
   const [on, setOn] = useState(false);
 
   // `NEXT_PUBLIC_*` is inlined at build time, so the forced flag can be read
   // during render without asking the browser anything. That keeps the pickers
   // in the very first client render, before hydration settles.
-  const forced = DEV && FORCED;
+  // A post marked `autoOn` in the registry is always in review mode locally.
+  const forced = DEV && (FORCED || Boolean(slug && REVIEW_SETS[slug]?.autoOn));
 
   useEffect(() => {
     if (!DEV) return;

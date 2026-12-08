@@ -68,14 +68,4 @@ export const M3E_REVIEW: Record<string, ReviewEntry> = {
   },
 };
 
-export const M3E_FILES = Object.keys(M3E_REVIEW);
-
-const ASSET_RE = /\/blog\/assets\/material-3-expressive-guide\/([a-z0-9-]+\.webp)/;
-
-export function reviewForSrc(src?: string): (ReviewEntry & { name: string }) | null {
-  if (!src) return null;
-  const m = src.match(ASSET_RE);
-  if (!m) return null;
-  const entry = M3E_REVIEW[m[1]];
-  return entry ? { ...entry, name: m[1] } : null;
-}
+// Lookup by image src lives in ./registry, which serves every reviewed post.
