@@ -47,7 +47,13 @@ Everything here comes from one project, `Agency Client Portal`, run for a studio
 
 ## What Floot brings to Cursor
 
-![Studio desk with two client rooms and Harbor Labs showing no records yet](/blog/assets/floot-client-portal/studio-empty-state.webp "float-right 1768x1266")
+<figure class="blog-float-fig">
+
+![Studio desk with two client rooms and Harbor Labs showing no records yet](/blog/assets/floot-client-portal/studio-empty-state.webp "1768x1266")
+
+<figcaption>The studio desk in the editor, with two client rooms listed and Harbor Labs still empty.</figcaption>
+
+</figure>
 
 <a href="https://cursor.com" rel="nofollow noopener noreferrer">Cursor</a> already writes applications. What it cannot do alone is keep a database alive between sessions, send a password reset, hold an uploaded PDF and serve the result from a public address. Floot covers those four and connects as a remote MCP server, not a plugin that builds inside Cursor.
 
@@ -60,8 +66,6 @@ The product sums itself up as no git, no terminal, no build credits. That reads 
 Two rooms are visible before any data exists, and the placeholder under them explains the model in the product's own words, one room per client. The shape of the product is legible before anyone signs in.
 
 What Floot is not matters too. It is not a visual builder where you drag blocks, and it does not replace your judgment. The agent still writes the handlers, which is why the access section exists.
-
-<p class="blog-figcaption">The studio desk in the editor, with two client rooms listed and Harbor Labs still empty.</p>
 
 ## What we are building
 
@@ -114,13 +118,17 @@ client. Seed two sample clients, Northwind Studio and Harbor Labs, with two
 records and one file each. Do not add email sending, payments or mobile builds.
 ```
 
-![Prompt listing the four tables and the two seed clients](/blog/assets/floot-client-portal/chat-schema-prompt.webp "float-right 1358x568")
+<figure class="blog-float-fig">
+
+![Prompt listing the four tables and the two seed clients](/blog/assets/floot-client-portal/chat-schema-prompt.webp "1358x568")
+
+<figcaption>The schema prompt, where the four tables and the two seeded clients are named before any styling happens.</figcaption>
+
+</figure>
 
 Naming the columns is the difference between a schema you can read six weeks later and one you reverse engineer from the screens. `role` on `profiles` decides who may request a room, and `client_id` on `files` is the line the access fix depends on. Seeding two clients was a decision about testing, because one client proves nothing about isolation.
 
 Typography and spacing came after the data model, the order I defend in the [UI kit foundation guide](/blog/how-to-design-a-ui-kit-foundation). When the model is wrong, no amount of polish rescues the flows.
-
-<p class="blog-figcaption">The schema prompt, where the four tables and the two seeded clients are named before any styling happens.</p>
 
 ## The design pass
 
@@ -146,7 +154,13 @@ Here the form validates before it submits. Leaving the email blank turns the fie
 
 <p class="blog-figcaption">The login form after an empty submit, with the error attached to the email field and the password left alone.</p>
 
-![Set password screen with the code field and button](/blog/assets/floot-client-portal/set-password.webp "float-right 1012x1468")
+<figure class="blog-float-fig">
+
+![Set password screen with the code field and button](/blog/assets/floot-client-portal/set-password.webp "1012x1468")
+
+<figcaption>The set password screen, one code, two password fields and a fifteen minute window.</figcaption>
+
+</figure>
 
 The recovery flow is the more interesting artifact. The screen says that if an account exists, a code is on its way and expires in 15 minutes. It also refuses to confirm whether the account exists, with the same answer for a real or invented address. That is right for a portal holding client names, because a friendlier error would turn the sign-in form into a directory of your clients, and your client list is the one thing this product cannot leak. The link to request a new code sits on the same screen, so a client who mistyped an address does not start over from a marketing page. Two password fields with a repeat, and nothing clever beyond that. On a screen used once a year, boring is the feature.
 
@@ -155,8 +169,6 @@ The line underneath repeats the model, the studio opens your room and no one reg
 Public registration would mean defending against strangers creating rooms in your workspace and bots testing addresses. Turning it off removes that surface.
 
 We ran the reset path once. The code arrived, the field accepted it, the new password worked first time. No email template editor, no DNS record to configure.
-
-<p class="blog-figcaption">The set password screen, one code, two password fields and a fifteen minute window.</p>
 
 ## The access rule that leaked
 

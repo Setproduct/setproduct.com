@@ -773,29 +773,78 @@ body:has(.navbar.is-mobile-open) .blog-reading-progress {
 }
 
 /*
- * Floot build log: three screenshots float right, each at the top of its own
- * section, so the section text wraps around them. The caption that closes each
- * block has to span the full column under the wrapped text instead of
- * squeezing into the strip beside a still-floating image.
+ * Floated figure that carries its own caption.
+ *
+ * The `float-right` markdown marker puts the image alone inside a span, so a
+ * separate `blog-figcaption` paragraph cannot stay attached to it. The caption
+ * either squeezes into the narrow strip beside the float or, with
+ * `clear: both`, gets pushed to the end of the section and reads as an orphan
+ * under unrelated paragraphs. Wrapping the image AND the caption in one figure
+ * and floating the figure keeps the pair together at any text length.
+ *
+ * Written as <figure class="blog-float-fig"> with a blank line before and after
+ * the markdown image, the same shape as the blog-fit-table wrapper, so MDX
+ * still parses the image as markdown and it keeps its lightbox.
  */
-.rich-text-18[data-post="floot-client-portal-cursor"] p.blog-figcaption {
-  clear: both;
+.rich-text-18 .blog-float-fig {
+  float: right;
+  width: 40%;
+  /*
+   * The article body is `<div class="rich-text-18 w-richtext">`, so Webflow
+   * styles every figure inside it. Its own rules would fight this block:
+   * `.w-richtext figure { max-width: 60% }` caps the mobile full-width stack
+   * at 60% of the column, and `.rich-text-18 figure` adds `display: flex`,
+   * `clear: right`, `margin-left: 16em` and `margin-bottom: 32em`. Reset the
+   * ones the float cannot absorb, so the width we set is the width we get.
+   */
+  max-width: none;
+  clear: none;
+  display: block;
+  margin: 0.25rem 0 1.25rem 1.75rem;
+}
+
+.rich-text-18 .blog-float-fig > p {
+  margin: 0 !important;
+}
+
+.rich-text-18 .blog-float-fig > p > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.rich-text-18 .blog-float-fig figcaption {
+  text-align: center;
+  font-style: italic;
+  color: #6b7280;
+  font-size: 15em;
+  line-height: 150%;
+  margin-top: 0.8em;
+}
+
+/* Mobile: drop the float, the figure spans the full column width. */
+@media (max-width: 767px) {
+  .rich-text-18 .blog-float-fig {
+    float: none;
+    width: 100%;
+    margin: 1.25rem 0;
+  }
 }
 
 /*
- * The Cursor chat screenshot is 1358x568, which at the default 40% renders
- * 393x164 in the 982px column and the prompt text inside it stops being
- * readable. 55% brings it to roughly 540x226, where the four table names in
- * the message are still legible. Scoped per image so the two other floats in
+ * The Cursor chat screenshot inside its float is 1358x568, which at the default
+ * 40% renders 393x164 in the 982px column and the prompt text inside it stops
+ * being readable. 55% brings it to roughly 540x226, where the four table names
+ * in the message are still legible. Scoped per image so the two other floats in
  * this post keep the default width.
  *
  * Must stay inside min-width: 768px. This selector is more specific than the
- * base `.blog-img-float--right` mobile reset, so an unscoped width would also
- * apply under 768px and cancel the full-width stacking.
+ * mobile reset above, so an unscoped width would also apply under 768px and
+ * cancel the full-width stacking.
  */
 @media (min-width: 768px) {
   .rich-text-18[data-post="floot-client-portal-cursor"]
-    .blog-img-float--right:has(img[src*="chat-schema-prompt"]) {
+    .blog-float-fig:has(img[src*="chat-schema-prompt"]) {
     width: 55%;
   }
 }
