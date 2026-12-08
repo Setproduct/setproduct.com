@@ -3,7 +3,7 @@
 // Reading it after mount keeps the prerendered markup identical to the
 // hydrated tree.
 import { useEffect, useState } from "react";
-import { REVIEW_SETS } from "./registry";
+import { REVIEW_SETS, hasReview } from "./registry";
 
 const DEV = process.env.NODE_ENV !== "production";
 
@@ -19,7 +19,8 @@ export function useReviewMode(slug?: string): boolean {
   // during render without asking the browser anything. That keeps the pickers
   // in the very first client render, before hydration settles.
   // A post marked `autoOn` in the registry is always in review mode locally.
-  const forced = DEV && (FORCED || Boolean(slug && REVIEW_SETS[slug]?.autoOn));
+  const forced =
+    DEV && hasReview(slug) && (FORCED || Boolean(slug && REVIEW_SETS[slug]?.autoOn));
 
   useEffect(() => {
     if (!DEV) return;

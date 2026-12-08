@@ -15,13 +15,17 @@ export type ReviewSet = {
 
 export type ResolvedEntry = ReviewEntry & { name: string; slug: string; dir: string };
 
+// TVC review is finished (all 17 images approved), so it no longer turns on by
+// itself. Set `autoOn: true` again only while a new batch is under review.
 export const REVIEW_SETS: Record<string, ReviewSet> = {
   [M3E_REVIEW_SLUG]: { dir: "m3e", entries: M3E_REVIEW },
-  [TVC_REVIEW_SLUG]: { dir: "tvc", entries: TVC_REVIEW, autoOn: true },
+  [TVC_REVIEW_SLUG]: { dir: "tvc", entries: TVC_REVIEW },
 };
 
+/** A post has a review mode only while at least one image awaits a choice. */
 export function hasReview(slug?: string): boolean {
-  return Boolean(slug && REVIEW_SETS[slug]);
+  const set = slug ? REVIEW_SETS[slug] : undefined;
+  return Boolean(set && Object.keys(set.entries).length > 0);
 }
 
 const ASSET_RE = /\/blog\/assets\/([a-z0-9-]+)\/([a-z0-9-]+\.webp)/;
