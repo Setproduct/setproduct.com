@@ -19,6 +19,7 @@ export type UiGuideGroupKey =
   | "data-display"
   | "feedback"
   | "screens"
+  | "comparisons"
   | "visual-styles";
 
 export type UiGuide = {
@@ -41,6 +42,7 @@ export const UI_GUIDE_GROUPS: UiGuideGroup[] = [
   { key: "data-display", title: "Data display" },
   { key: "feedback", title: "Feedback" },
   { key: "screens", title: "Screens" },
+  { key: "comparisons", title: "Comparisons" },
   { key: "visual-styles", title: "Visual styles" },
 ];
 
@@ -93,6 +95,13 @@ export const UI_GUIDES: UiGuide[] = [
   { slug: "dashboard-ui-design", label: "Dashboard", group: "screens" },
   { slug: "pricing-ui-design", label: "Pricing page", group: "screens" },
   { slug: "settings-ui-design", label: "Settings", group: "screens" },
+
+  // Comparisons
+  {
+    slug: "tabs-vs-segmented-control-vs-chips",
+    label: "Tabs vs segmented control vs chips",
+    group: "comparisons",
+  },
 
   // Visual styles
   { slug: "bento-grid-layout-design-guide", label: "Bento grid", group: "visual-styles" },
