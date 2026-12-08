@@ -1,6 +1,6 @@
 ---
 title: "Tabs vs segmented control vs chips, how to pick the right one"
-description: "Three controls that look alike and break in different ways. A decision table, ARIA for each component and iOS vs Material rules to pick the right one."
+description: "Tabs, segmented control or chips? A three-question rule, a decision table, ARIA markup for each and the iOS and Material 3 limits behind the choice."
 slug: tabs-vs-segmented-control-vs-chips
 date: "2026-12-08"
 author: Roman Kamushken
@@ -10,7 +10,7 @@ thumbImage: /blog/covers/thumbs/tabs-vs-segmented-control-vs-chips.webp
 tags: []
 canonical: "https://www.setproduct.com/blog/tabs-vs-segmented-control-vs-chips"
 category: UI Design
-subtitle: "Three controls that look alike on a screen. One question about the panel, one about the count, one about the data decides which to ship."
+subtitle: "Three controls that look alike on a screen. Three questions asked in order decide which one to ship, and the shape of the row is not one of them."
 metaTitle: "Tabs vs segmented control vs chips, how to pick the right one"
 cardDescription: "A three-question rule for picking tabs, a segmented control or chips, with iOS and Material examples."
 relatedSlugs:
@@ -20,31 +20,30 @@ relatedSlugs:
 faq:
   - question: Is a segmented control the same as tabs?
     answer: >-
-      They look alike and do different jobs. Tabs switch panels with
-      different content, and each tab is usually its own URL. A segmented control
-      switches the view or mode of the same data, like Day and Week on one
-      chart. If the content changes, use tabs. If only the layout changes, use a
+      They look alike and do different jobs. Tabs switch panels with different
+      content on the same page. A segmented control switches the view of the
+      same data, like Day and Week on one chart. Ask what changes after the
+      click. New content means tabs, the same records in a new layout mean a
       segmented control.
   - question: Can chips be used as tabs?
     answer: >-
       They can look like tabs, and many feeds do it, with a row of topic pills
-      where exactly one is selected and the feed below changes. Visually that
+      where exactly one is selected and the feed below changes. The pill shape
       is fine. The markup must follow the behavior, so give the row tab
-      semantics and write the choice to the URL. One chip must always stay
-      selected.
+      semantics and keep one chip selected at all times.
   - question: How many options can a segmented control have?
     answer: >-
-      Two to five, with one-word labels. Apple's guidance keeps iPhone segmented
-      controls to about five segments, and Material 3 segmented buttons support
-      two to five options. On a phone, four is the practical limit because each
-      segment needs room for its label. Past five options, switch to tabs or a
-      select.
+      Two to five, with one-word labels. Apple keeps iPhone segmented controls
+      to about five segments, and Material 3 segmented buttons support two to
+      five options. On a 393-point phone, five segments get about 72 points
+      each, so four is the practical limit for two-word labels. Past five, use
+      tabs or a select.
   - question: Should tabs change the URL?
     answer: >-
-      Yes, when each tab is a real section that people might bookmark or share.
-      Write the tab to a path or a query parameter, and use pushState so the
-      back button returns to the previous tab. Tabs inside a small widget, like
-      a card with two short views, can stay in component state.
+      Yes, when each tab is a section people might bookmark or share. If the
+      tabs swap panels on one page, keep a tablist and sync a parameter like
+      ?tab=billing. If each tab has its own path, such as /settings/billing,
+      build navigation links with aria-current instead of tab roles.
   - question: What is the difference between filter chips and filter tabs?
     answer: >-
       Filter tabs allow one choice at a time, such as All, Unread and Archived
@@ -58,17 +57,17 @@ faq:
       selection. A multi-select version, like Material 3 segmented buttons, is a
       group of toggle buttons with aria-pressed. A plain button group stores no
       value and only fires actions.
-  - question: What does a pill tab do?
+  - question: Should I use a switch or a segmented control for two options?
     answer: >-
-      A pill tab is a tab drawn as a rounded filled shape instead of an
-      underline. It still switches the panel below, and it still needs tablist
-      and tab roles. The pill shape makes it look like a chip or a segmented
-      control, so decide the markup by what changes after the click.
+      Use a switch for one setting that is on or off and applies at once, like
+      dark mode. Use a segmented control when both options are named states of
+      equal weight, like Monthly and Annual on a pricing page. A yes or no
+      question gets a switch. Two nouns get a segmented control.
 ---
 
 <span class="blog_big-paragraph">Tabs switch the content of a panel, so each tab shows a different set of information. A segmented control switches the view or mode of the same data, or sets one option out of two to five short choices. Chips filter or pick items from a set, often several at once, and that set can grow while people use the screen.</span>
 
-Three questions decide which one you need. Does the content under the control change, or only its layout? Can people pick one option or several? Is the set of options fixed, or does it grow with the data? Answer them in that order and the choice usually makes itself.
+Three questions decide which one you need, asked in this order. What changes after the click, the content or only its view? Can people turn on several options, or none? Do two to five one-word labels cover every option? A set of options that grows with the data is one more sign you need chips.
 
 <div class="blog-fit-table">
 
@@ -78,18 +77,18 @@ Three questions decide which one you need. Does the content under the control ch
 | How many can be on | One | One (Material 3 also allows several) | Any number |
 | Comfortable option count | 2 to 6 on one row | 2 to 5 short labels | No hard cap, wrap or scroll |
 | Options fixed or dynamic | Fixed | Fixed | Either |
-| Usually written to the URL | Yes | Rarely | Yes, as filter parameters |
+| Usually written to the URL | Yes, as a parameter, or as links when each tab is a page | Rarely | Yes, as filter parameters |
 | ARIA pattern | `tablist`, `tab`, `tabpanel` | `radiogroup` or `aria-pressed` | `aria-pressed` or `checkbox` |
 
 </div>
 
 ![The same day, week and month options shown as tabs, a segmented control and chips](/blog/assets/tabs-vs-segmented-control-vs-chips/same-options-three-controls.webp)
 
-In design reviews the mix-up I see most often is a row of pills that looks like chips and behaves like tabs. Nobody notices until a screen reader user hears "button, pressed" on something that just replaced half the page. The sections below take the three questions one at a time. After that come the platform rules and the hybrids that blur the line.
+In design reviews the mix-up I see most often is a row of pills that looks like chips and behaves like tabs. Nobody notices until a screen reader user hears "button, pressed" on something that just replaced half the page.
 
 ## What each component actually does
 
-All three are rows of short labels. The difference sits in what happens after the click, and in what the row promises about the area below it.
+All three are rows of short labels. They differ in what the row promises about the area below it.
 
 ### Tabs change the panel
 
@@ -99,29 +98,31 @@ A tab set splits one page into peer sections. On an account settings screen, Pro
 
 That is the test. If you could print each panel as its own page and nobody would miss the others, you are looking at tabs.
 
-Tabs also hold their own state. Someone who fills half a form under Team, jumps to Billing and comes back expects the half-filled form to still be there. People read tabs as places, and places keep what you left in them.
+Tabs also hold their own state. Someone who fills half a form under Team, jumps to Billing and comes back expects the form to still be there. People read tabs as places, and places keep what you left in them.
 
-Placement follows the same logic. The tab row sits directly above the panel it controls, and the active indicator touches that panel, so the layout itself says that this row owns what sits below. For indicators, label widths and all seven states, see my guide to [tab anatomy and states](/blog/tabs-ui-design).
+The tab row sits directly above its panel, and the active indicator touches that panel, so the layout says this row owns what sits below. For indicators, label widths and all seven states, see my guide to [tab anatomy and states](/blog/tabs-ui-design).
 
 ### Segmented controls change the view
 
 A segmented control is a row of two to five joined segments where exactly one stays pressed. Think Grid and List in a file browser, or Day and Week on a calendar.
 
-The data under it stays the same. Twelve files are twelve files whether you see them as thumbnails or rows. The control changes how you look at them, and sometimes it sets one value, like map type or temperature units.
+The data under it stays the same. Twelve files stay twelve files as thumbnails or as rows. Sometimes the control sets one value instead, like map type or temperature units.
 
-Under the hood it is a close relative of [button groups](/blog/button-group-guide) that behave as a single choice. It borrows a button's shape and a radio's logic. Segments share one track, usually share one width, and keep labels to one or two words. Once a label needs three words, the segment is asking to become a tab or a select.
+It is a close relative of [button groups](/blog/button-group-guide) that behave as a single choice: a button's shape with a radio's logic. Segments share one track and one width.
+
+The joined shape also resembles action button groups. An Undo / Redo pair fires an action and keeps no state, which is the territory of [action button groups and their toolbar rules](/blog/button-group-guide). A segmented control holds a value until someone changes it.
 
 ### Chips narrow the set
 
 Chips are separate pills, each with its own on and off state. In a flight search, Nonstop, Under €150 and Carry-on included can all be on at once, and each one cuts the list further.
 
-The set is often dynamic. A recipe app can suggest chips from what is already in your pantry, and an email field turns typed addresses into chips. Tabs and segmented controls never do this, because their options are fixed by the designer.
+The set is often dynamic. A recipe app can suggest chips from your pantry, and an email field turns typed addresses into chips. Tabs and segmented controls never do this, because the designer fixes their options.
 
-Chips also report what is applied right now. A row of selected filter chips doubles as a summary of the query, which is why it usually ships with a Clear all action. Material 3 splits chips into four types (assist, filter, input and suggestion), and only filter chips compete with the other two controls in this post. Container, label and close icon details live in the guide to [chip anatomy and its five states](/blog/chip-ui-design).
+A row of selected filter chips doubles as a summary of the query, which is why it usually ships with a Clear all action. Of the four Material 3 chip types, only filter chips compete with the other two controls in this post. Container, label and close icon details live in the guide to [chip anatomy and its five states](/blog/chip-ui-design).
 
 ## Content swap or view switch, the first question
 
-Most confusion between tabs and segmented controls starts here, because both select exactly one option from a short fixed row. The visual difference is cosmetic. What matters is what sits under the control after the click.
+Most confusion between tabs and segmented controls starts here, because both select exactly one option from a short fixed row. What sits under the control after the click decides it, and the row can look either way.
 
 ![Tabs replace the project content while a segmented control rearranges the same tasks](/blog/assets/tabs-vs-segmented-control-vs-chips/tabs-swap-vs-segmented-view.webp)
 
@@ -129,7 +130,7 @@ Ask one question. After the click, do you see the same records arranged differen
 
 A project page makes it concrete. Overview, Tasks and Files are tabs, because the Files panel shares nothing with the summary except the project name. Inside Tasks, a List and Board switch is a segmented control: the same four tasks move from rows into columns, and the count stays four.
 
-Getting it wrong costs you later. A segmented control over different content hides the new panel from screen reader users, because radio semantics announce a choice and say nothing about a region of the page changing. Tabs over a layout switch add weight the task doesn't need, like an underline and a URL entry for something people treat as a preference.
+Getting it wrong costs you later. A segmented control over different content hides the new panel from screen reader users, because radio semantics announce a choice and say nothing about the page changing. Tabs over a layout switch add a URL entry for something people treat as a preference.
 
 ### Revenue range, same data in three views
 
@@ -137,15 +138,15 @@ Getting it wrong costs you later. A segmented control over different content hid
 
 A revenue card with Day, Week and Month is the textbook case. Every option shows the same metric for the same account. Only the time grain changes, so the totals must reconcile: six months of daily bars add up to the same $282.5k as six monthly points.
 
-That reconciliation test works well in reviews. If switching the option changes what the numbers mean, the switch is changing content, and you need tabs or separate cards. If the numbers only regroup, a segmented control is right.
+If switching the option changes what the numbers mean, you need tabs or separate cards. If the numbers only regroup, a segmented control is right.
 
-Two details keep it honest. The selected segment should persist when the user leaves and comes back, since it is a preference. And the control sits inside the card it affects, right above the chart, so nobody wonders whether Month also changes the table further down the page.
+Keep the control inside the card it affects, right above the chart, so nobody wonders whether Month also changes the table further down.
 
 ☞ Tabs answer "what am I looking at". A segmented control answers "how am I looking at it".
 
 ## One choice or many, and how many options fit
 
-The second question separates segmented controls from chips. Both can sit in the same toolbar and both can be short pills, so people swap them freely. They make opposite promises about selection.
+The second question separates segmented controls from chips. Both can be short pills in one toolbar, yet they make opposite promises about selection.
 
 ![A segmented control for one delivery speed next to chips with three recipe filters](/blog/assets/tabs-vs-segmented-control-vs-chips/pick-one-vs-pick-several.webp)
 
@@ -153,21 +154,31 @@ A segmented control always has exactly one segment on. Tapping Express turns Sta
 
 Chips allow any combination, including none. Vegetarian plus Under 30 min plus Gluten-free is a valid query, and so is an empty row that shows every recipe. Once two options can be true together, a segmented control is out.
 
-Option count is the second filter. A segmented control holds two to five short labels before segments start truncating, and each segment gets an equal share of the track. Chips size to their labels and wrap or scroll, so twelve job filters are fine. Tabs sit in between, with about six on a desktop row before you need scrolling.
+Option count is the next filter. A segmented control holds two to five short labels before segments truncate. Chips size to their labels and wrap or scroll, so ten job filters are fine. Tabs sit in between, with about six on a desktop row before you need scrolling.
 
-Label length tightens all of it. A segment label should be one word, two at most. If your options read "Shipped in the last 30 days", you are looking at chips or a select, whatever the count.
+A segment label should be one word, two at most. If your options read "Shipped in the last 30 days", you are looking at chips or a select, whatever the count.
+
+### Switch or segmented control for two options
+
+With exactly two options, a segmented control competes with a switch. They mean different things.
+
+A switch controls one setting that is on or off, and it applies at once. Dark mode, email alerts, autoplay. The label names the setting, and the switch answers yes or no.
+
+A segmented control picks between two named states of equal weight. Monthly and Annual on a pricing page is the classic case, and neither one means off.
+
+The test I use takes five seconds. If the question reads as yes or no about one thing, use a switch. If the answer is one of two nouns, use a segmented control. "Show weekends?" is a switch. "Monthly or Annual?" is a segmented control.
+
+The [switch guide](/blog/toggle-switch-ui-design) covers labels and the instant-apply rule. For billing periods specifically, see how the [monthly and annual toggle on pricing pages](/blog/pricing-ui-design) changes which plan people pick.
 
 ### Flight filters, where multi-select wins
 
 ![Flight search with three filter chips selected and nine matching flights](/blog/assets/tabs-vs-segmented-control-vs-chips/flight-search-filter-chips.webp "float-right")
 
-A flight search from Berlin to Lisbon shows why chips own filtering. Nonstop, Under €150 and Carry-on included are independent conditions. Each one removes flights, and the footer reports what is left: 9 flights match 3 filters.
+A Berlin to Lisbon flight search shows why chips own filtering. Nonstop, Under €150 and Carry-on included are independent conditions. Each one removes flights, and the footer reports what is left: 9 flights match 3 filters. Every chip answers its own yes-or-no question about a flight.
 
-Try the same screen with a segmented control and it breaks at once. Nonstop / Under €150 / Carry-on would force people to pick one condition, so nobody could ask for a cheap nonstop flight. The control would also need a fake "Any" segment to represent no filter.
+Try the same screen with a segmented control and it breaks at once. Picking Nonstop would switch off Under €150, so nobody could ask for a cheap nonstop flight. The control would also need a fake "Any" segment to represent no filter.
 
-Chips handle the other side of filtering too. Each selected chip shows the applied condition, and one tap removes it. A Clear all action at the end of the row resets the query in one move, which matters once four or five chips are on.
-
-When the list of conditions grows past one or two rows, chips stop being enough on their own. Price ranges want sliders, airlines want a checklist with search. That is where [filter layouts for long option lists](/blog/filter-ui-design) take over, and the chip row turns into a summary of what the panel applied.
+When the conditions grow past one or two rows, chips stop being enough. Price ranges want sliders, airlines want a checklist with search. That is where [filter layouts for long option lists](/blog/filter-ui-design) take over, and the chip row turns into a summary of what the panel applied.
 
 ## The three-question rule in practice
 
@@ -175,11 +186,11 @@ When the list of conditions grows past one or two rows, chips stop being enough 
 
 Here is the rule as a sequence you can run in a design review:
 
-❶ Does the content under the control change? If yes, use tabs. Stop here.
+❶ What changes after the click, the content or only its view? Content means tabs. Stop here.
 
-❷ Can more than one option be on at a time, or none? If yes, use chips. Stop here.
+❷ Can people turn on several options, or none? Yes means chips. A set that grows with the data points the same way. Stop here.
 
-❸ Are there two to five options with one-word labels? If yes, use a segmented control. If no, use a select or a radio list.
+❸ Do two to five one-word labels cover every option? Yes means a segmented control. No means a select or a radio list, and the [dropdown guide](/blog/dropdown-ui-design) covers when a select beats a list of radios.
 
 The order matters. Question one goes first because a content swap needs tab semantics no matter how many options there are. Question two goes before the count, because a multi-select row of three short options is still chips.
 
@@ -191,11 +202,11 @@ Three cases I get asked about most often:
 
 → **Remote / Full-time / Senior on a job board.** All three can be true together, and the list of conditions grows with the data. Chips.
 
-The rule has one honest gap. A single-select row of topic pills above a feed changes the content, so question one says tabs, while the visual language says chips. That hybrid gets its own section further down.
+The rule has one honest gap: a single-select row of topic pills above a feed. That hybrid gets its own section below.
 
 ## How iOS and Material 3 draw the line
 
-Both platforms agree on the split between tabs and chips. They differ on segmented controls, and that difference explains most cross-platform arguments in design reviews.
+Both platforms separate navigation from selection in the same way. They differ in what a segmented control can do, and only Material ships a chip component.
 
 ![The same forecast switch drawn as an iOS segmented control and Material 3 segmented buttons](/blog/assets/tabs-vs-segmented-control-vs-chips/ios-and-material-segmented.webp)
 
@@ -203,19 +214,17 @@ Both platforms agree on the split between tabs and chips. They differ on segment
 
 On Apple platforms the segmented control is a first-class component with strict single selection. [Apple's guidance on segmented controls](https://developer.apple.com/design/human-interface-guidelines/segmented-controls) asks for no more than about five segments on iPhone, and keeps segment widths consistent so no option looks more important than another.
 
-Apple uses it for views and modes: Hourly and 10-day in a forecast, Standard and Satellite in a map. Navigation between app sections goes to the tab bar at the bottom, which is a different component with a different job. Touch targets follow the general HIG minimum of 44 by 44 points.
+Apple uses it for views of the same data. Health puts D, W, M, 6M and Y above one chart, and Calendar on iPad switches between Day, Week, Month and Year. Navigation between app sections goes to the tab bar at the bottom, which is a different component with a different job.
 
-iOS has no native chip. Filter rows in Apple's own apps tend to be plain buttons or menus, so a chip row on iOS is your design decision and needs your own accessibility work.
+iOS has no native chip. A chip row on iOS is a custom component, so its accessibility is your job.
 
 ### Material 3 tabs, segmented buttons and chips
 
 Material 3 has all three. Tabs come in primary and secondary variants, and they switch between related content panels. Chips come in four types, with filter chips covering multi-select.
 
-The segmented control is where Material differs. Its segmented buttons allow two to five options and support multi-select, so a Material segmented row can have several segments on. That blurs the second question, and I treat multi-select segmented buttons as a compact chip row with a joined shape. With the 2025 expressive update, Google moved this role to connected button groups, which I covered in the [Material 3 Expressive guide](/blog/material-3-expressive-guide).
+The segmented control is where Material differs. Its [segmented buttons](https://m3.material.io/components/segmented-buttons/overview) allow two to five options and support multi-select, so a Material segmented row can have several segments on. That blurs the second question, and I treat multi-select segmented buttons as a compact chip row with a joined shape. M3 Expressive introduced connected button groups for the same role, which I covered in the [Material 3 Expressive guide](/blog/material-3-expressive-guide).
 
-Touch targets are 48 by 48 dp in Material, while a Material chip is only 32 dp tall. The chip needs invisible padding around it to stay tappable, and that padding belongs inside the component, or every screen ends up adding it by hand. The tab and chip sets in [Material X](/templates/material-x) show how the visible shape and the touch area separate.
-
-The joined shape also sits close to grouped buttons for actions rather than choices, and the distinction matters. An Undo / Redo pair fires an action and keeps no state. A segmented control holds a value until someone changes it.
+Touch targets are 48 by 48 dp in Material, while a Material chip is only 32 dp tall. The chip needs invisible padding around it to stay tappable, and that padding belongs inside the component, or every screen ends up adding it by hand. [Material X](/templates/material-x) ships tabs, chips and segmented controls as separate component sets, which makes it easy to compare their sizes side by side.
 
 ## State, URL and back button behavior
 
@@ -223,27 +232,25 @@ Each control stores its selection in a different place. Get that wrong and the b
 
 ![Billing tab written into the URL while the view switch stays in user settings](/blog/assets/tabs-vs-segmented-control-vs-chips/tab-state-in-url.webp)
 
-**Tabs belong in the URL.** A tab is a place, so `/settings?tab=billing` or `/settings/billing` should open Billing directly. People bookmark tabs, paste them into Slack and land on them from support articles. If the tab lives only in component state, every shared link opens on the first tab.
+**Tabs belong in the URL.** A tab is a place, and people bookmark tabs and paste them into Slack. If the tab lives only in component state, every shared link opens on the first tab.
 
-**A segmented control belongs in user settings.** Grid or List is a preference. Store it per user or per device, and leave the URL alone. Writing it to the URL creates pointless history entries and makes two people see different layouts from the same link.
+The two URL shapes mean different things. `/settings?tab=billing` keeps one page and swaps a panel, so it stays a `tablist` that reads and writes the parameter. `/settings/billing` is its own page with its own route, so the row is navigation, and each item is a link. Pick the shape first, and the markup follows from it.
 
-**Filter chips belong in query parameters.** `?status=paid&region=eu` lets people share a filtered list, and it lets the back button undo the last filter. The detail I check in every review is browser history. Use `replaceState` for each chip toggle, or one Back press will step through seven filter changes before leaving the page.
+**A segmented control belongs in user settings.** Grid or List is a preference. Store it per user or per device, and leave the URL alone. Writing it to the URL overrides the preference of whoever opens the link and adds history entries nobody needs. The exception is a view that is part of what you share, like a specific week in a calendar or a report sent to a manager.
 
-Tab switches follow the same logic in reverse. When each tab is a real section, `pushState` is right, and Back returns to the previous tab. GitHub repository tabs work this way, and nobody finds it strange.
+**Filter chips belong in query parameters.** `?status=paid&region=eu` lets people share a filtered list, and the filters survive a reload. The detail I check in every review is browser history. Use `replaceState` for each chip toggle, or one Back press will step through seven filter changes before leaving the page.
 
 ☛ A quick review test: copy the URL, open it in a private window, and check that you land on the same tab with the same filters. The view mode may reset. Nothing else should.
 
 ## Why each one gets different ARIA
 
-The three controls can look identical in a mockup, and each needs a different role. Screen readers announce the role, and the role tells people what will happen after they press Enter. Tabs promise a new panel. A radio group promises one value. A toggle button promises on or off.
+The three controls can look identical in a mockup, and each needs a different role. Screen readers announce the role, and the role tells people what will happen after they press Enter.
 
 ### Tabs with tablist and arrow keys
 
-![Tab row with a visible focus ring and arrow keys moving between tabs](/blog/assets/tabs-vs-segmented-control-vs-chips/tab-row-arrow-key-focus.webp "float-right")
-
 Tabs follow [the WAI-ARIA tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/). The row is a `tablist`, each tab is a `tab` linked to its `tabpanel`, and only the selected tab sits in the Tab key order. Arrow keys move between tabs, Home and End jump to the ends.
 
-That last part surprises people coming from buttons. Tab moves focus from the tab row into the panel, so a keyboard user can reach the content in two presses instead of six.
+Tab moves focus from the tab row into the panel, so a keyboard user reaches the content in two presses instead of six.
 
 ```html
 <div role="tablist" aria-label="Account settings">
@@ -252,10 +259,25 @@ That last part surprises people coming from buttons. Tab moves focus from the ta
   <button role="tab" id="t-team" aria-selected="false"
     aria-controls="p-team" tabindex="-1">Team</button>
 </div>
-<div role="tabpanel" id="p-billing" aria-labelledby="t-billing">…</div>
+<div role="tabpanel" id="p-billing" aria-labelledby="t-billing"
+  tabindex="0">…</div>
 ```
 
-Select on arrow key or on Enter? The APG allows both. Select on arrow when panels load instantly, and wait for Enter when each panel triggers a network request.
+![Tab row with a visible focus ring and arrow keys moving between tabs](/blog/assets/tabs-vs-segmented-control-vs-chips/tab-row-arrow-key-focus.webp "float-right")
+
+The `tabindex="0"` on the panel matters when the panel holds only text. Without it, Tab skips past the panel to the next link on the page, and a keyboard user never lands on the content they just selected. If the panel starts with a button or a field, leave it out.
+
+Select on arrow key or on Enter? The APG allows both. Automatic activation selects a tab the moment focus lands on it, which feels instant when panels are already in the page. Manual activation waits for Enter or Space. Use it when each panel triggers a network request, or a person arrowing past four tabs fires four requests nobody asked for.
+
+### When tabs are really links
+
+The tab pattern covers panels inside one page. Many rows that look like tabs are navigation between pages, and those need different markup.
+
+The test is the address. If `?tab=billing` swaps a panel while the page stays the same, that is a `tablist`, with the parameter kept in sync. If every item has its own path, like `/issues`, `/pulls` or `/settings/billing`, and people open those paths directly, the row is a set of links.
+
+Mark it up as `<nav aria-label="Repository">` with plain `<a>` elements, and put `aria-current="page"` on the current one. Skip the arrow keys. Each link is a normal Tab stop, and Back works the same way as between any two pages.
+
+Putting `role="tab"` on those links promises a panel that never appears, because the whole page reloads instead.
 
 ### Segmented control as a radio group
 
@@ -273,7 +295,7 @@ Material 3 multi-select segmented buttons are a different case. There each segme
 
 ### Chips as toggle buttons or checkboxes
 
-A filter chip is a toggle. A `button` with `aria-pressed` announces "Nonstop, toggle button, pressed", which is exactly what happens. Inside a form, a set of chips works better as `checkbox` inputs in a `group`, because the values get submitted with the form.
+A filter chip is a toggle. A `button` with `aria-pressed` is announced as a toggle button in the pressed state, which matches what happens. Inside a form, a set of chips works better as `checkbox` inputs in a `group`, because the values get submitted with the form.
 
 ```html
 <div role="group" aria-label="Flight filters">
@@ -288,37 +310,37 @@ Removable input chips need two controls. The chip label is text, and the close i
 
 ![Mobile shop page with a scrolling tab row above a scrolling chip row](/blog/assets/tabs-vs-segmented-control-vs-chips/mobile-shop-tabs-chips.webp "float-right")
 
-On a phone the three controls fight for the same 390 points of width, and each one degrades differently.
+On a phone the three controls fight for the same 393 points of width, and each one degrades differently.
 
-Tabs scroll and never wrap. A second row of tabs breaks the idea of one active place, and people lose track of which row owns the panel. Let the last tab peek past the edge so the scroll is obvious. The tricky detail is keeping the selected tab in view after a deep link, which I covered under [scrollable tabs that keep the selection visible](/blog/tabs-ui-design#scrollable-tabs).
+Tabs scroll and never wrap, because a second row breaks the idea of one active place. Let the last tab peek past the edge so the scroll is obvious. Keeping the selected tab in view after a deep link is the tricky part, covered in the guide to [scrollable tabs that keep the selection visible](/blog/tabs-ui-design).
 
-A segmented control stretches to full width, with up to four segments on a phone. Past four, a 390-point screen leaves each segment under 90 points, and longer labels start truncating. A truncated segment fails the one-word rule anyway.
+A segmented control stretches to full width. With 16-point margins on a 393-point screen, four segments get about 90 points each and five get about 72. A two-word label like "Last week" in 15-point text needs roughly 75 points plus padding, so it fits four segments and truncates at five. Plan for four segments on a phone if any label has two words.
 
-Chips go into one horizontal scrolling row, the same way as tabs, or into a bottom sheet once the filter count grows. Wrapping chips into three rows pushes the results below the fold, which defeats the purpose of filtering.
+Chips go into one scrolling row, or into a bottom sheet once the filter count grows. Three rows of wrapped chips push the results below the fold.
 
-Touch targets matter more here than anywhere: 44 by 44 points on iOS and 48 by 48 dp on Android. Stack a tab row and a chip row with no gap between them and every mis-tap swaps the page instead of adding a filter. Keep at least 8 points of space between the two rows. If you design native-first, the segmented controls in the [iOS UI kit](/templates/ios-ui-kit) follow the platform sizes out of the box.
+Touch targets are 44 by 44 points on iOS and 48 by 48 dp on Android. Stack a tab row and a chip row with no gap and every mis-tap swaps the page instead of adding a filter, so keep at least 8 points between them. The [iOS UI kit](/templates/ios-ui-kit) has tab bars and segmented tabs as separate components, a handy reference when you size both.
 
 ## Hybrids and gray zones
 
-Real products bend the rule all the time, and some of the bends are fine. Four cases come up in almost every audit I run.
+Real products bend the rule, and some bends are fine. Four cases come up in almost every audit I run.
 
 ![A feed topic row that looks like chips but behaves like tabs](/blog/assets/tabs-vs-segmented-control-vs-chips/feed-chips-like-tabs.webp)
 
-**Chips that behave like tabs.** A topic row above a feed, with All, Design, Podcasts and Live, looks like chips. Exactly one is on, and the feed below changes. By behavior that is a tab set. I accept the pill shape as a visual choice. Announcing the row as toggle buttons is a bug, because a screen reader user hears "pressed" and never learns that the content below was replaced.
+**Chips that behave like tabs.** A topic row above a feed looks like chips, yet exactly one is on and the feed below changes. By behavior that is a tab set. Announcing the row as toggle buttons is a bug, because a screen reader user hears "pressed" and never learns the content was replaced.
 
-**Filter tabs.** All / Unread / Archived in an inbox is single-select and always has a value, so it works as tabs or as a segmented control. Trouble starts when the product adds an option that should combine with the others, like Starred. Once two options need to be on together, the row has become chips, and patching it with a second tab row makes things worse.
+**Filter tabs.** All / Unread / Archived in an inbox is single-select and always has a value, so tabs or a segmented control both work. Once the product adds an option that combines with the others, like Starred, the row has become chips.
 
-**Pill tabs.** Many design systems draw tabs as filled pills on a track, and they look exactly like a segmented control. That is fine as long as the markup and the URL follow the tab rules. Decide by what changes under the row, and treat the shape as a brand choice.
+**Pill tabs.** Many design systems draw tabs as filled pills on a track that look exactly like a segmented control. That is fine as long as the markup and the URL follow the tab rules.
 
-**A segmented control inside a tab.** This hybrid is healthy. Tabs pick the section, and a segmented control inside the panel picks how to show it. Keep them visually apart, an underline on the tabs and a filled track on the segments, so nobody reads them as two levels of navigation. Two stacked rows of tabs are the version to avoid.
+**A segmented control inside a tab.** This hybrid is healthy. Tabs pick the section, and the segmented control inside the panel picks how to show it. Keep them visually apart, an underline on the tabs and a filled track on the segments.
 
-If your real question is whether a pill is a chip or a badge, that line is drawn elsewhere, in [how a chip differs from a tag or a badge](/blog/chip-ui-design#chip-vs-tag-vs-badge-vs-pill). In this post the shape never decides. Behavior does.
+If your real question is whether a pill is a chip or a badge, that line is drawn elsewhere, in [how a chip differs from a tag or a badge](/blog/chip-ui-design). In this post the decision comes from behavior, and the shape follows it.
 
 ## Three components in one CRM screen
 
 ![CRM deal page with tabs, a list or timeline switch and activity type chips](/blog/assets/tabs-vs-segmented-control-vs-chips/crm-deal-three-controls.webp)
 
-A CRM deal page is where all three meet, and each one earns its spot.
+A CRM deal page is where all three meet.
 
 ❶ **Tabs** pick what you look at: Overview, Emails, Files and Notes. Each tab is a different panel with its own URL, so a manager can send a link straight to the files of one deal.
 
@@ -326,21 +348,29 @@ A CRM deal page is where all three meet, and each one earns its spot.
 
 ❸ **Chips** pick which events you see. Calls and Emails are on, Meetings is off, and the selection resets when you open another deal.
 
-The test I run on screens like this is one short sentence per control, starting with a verb. Here the tabs "pick the panel" and the chips "narrow the events". If two controls get the same sentence, one of them is the wrong component.
+The test I run on screens like this is one short sentence per control, starting with a verb. Here the tabs "pick the panel", the segmented control "switches the layout" and the chips "narrow the events". If two controls get the same sentence, one of them is the wrong component.
 
 ## How real products split the job
 
-Two products show the clean version and the hybrid version of the same rule.
+Three products show the rule from different sides.
 
-### GitHub keeps every tab in the URL
+### GitHub draws links that look like tabs
 
 ![GitHub repository tabs, each tab is its own URL](/blog/assets/tabs-vs-segmented-control-vs-chips/github-issues-tab-row.webp)
 
 Recreation of the github.com Issues layout, December 2026
 
-A GitHub repository is the cleanest tab set I know. Code, Issues and Pull requests are separate panels, and each one has its own path, `/issues` or `/pulls`. Paste a link to the Issues tab and it opens on Issues. The back button walks through tabs the same way it walks through pages.
+A GitHub repository row is navigation that wears the tab look, and it is done right. Code, Issues and Pull requests each have their own path, `/issues` or `/pulls`, and each opens directly from a bookmark. Back moves between them the same way it moves between any two pages.
 
-Inside Issues, the Open and Closed counts above the list work as a filter, and the choice is written into the search query. GitHub uses tabs for places and query filters for narrowing. That split is the whole rule of this post in one screen.
+Inside Issues, the Open and Closed counts above the list work as a filter, and the choice is written into the search query. GitHub uses paths for places and query filters for narrowing. That split is the whole rule of this post in one screen.
+
+### Apple Health puts five ranges over one chart
+
+Open steps or heart rate in Health on an iPhone, and a segmented control sits above the chart: D, W, M, 6M and Y. Every segment shows the same metric for the same person at a different zoom level. Nothing else on the screen changes, and the control sits right above the chart it affects.
+
+It also shows why short labels matter. "Day / Week / Month / 6 months / Year" would never fit five segments on a phone, so Apple shortened the labels instead of dropping a range.
+
+Run it through the three questions and it passes each one: the same data, one range at a time, five labels of one or two characters.
 
 ### YouTube topic chips that act like tabs
 
@@ -352,9 +382,9 @@ The YouTube home page puts a row of topic chips above the feed. Only one chip is
 
 It works because the feed is the whole page and the row sits right on top of it, so cause and effect are obvious. The same row would fail on a search results page, where people expect to combine topics.
 
-When I need fresh examples of chip rows and tab bars, I browse the [AI inspiration gallery](https://app.setproduct.com) and sort screens by what changes after the click. A few dozen screens sorted by that one question train the eye faster than any spec.
+For fresh examples of chip rows and tab bars, I browse the [AI inspiration gallery](https://app.setproduct.com) and sort the screens I save by hand, by what changes after the click.
 
-## Seven mistakes that mix them up
+## Eight mistakes that mix them up
 
 ![Four common mistakes when tabs, segmented controls and chips get mixed up](/blog/assets/tabs-vs-segmented-control-vs-chips/four-common-control-mistakes.webp)
 
@@ -372,6 +402,8 @@ When I need fresh examples of chip rows and tab bars, I browse the [AI inspirati
 
 ❼ **Chips marked up with `role="tab"`.** If more than one can be on, tab semantics misreport the behavior. Use `aria-pressed`.
 
+❽ **Navigation links marked up as a tablist.** Each item opens its own path, so arrow keys and tab roles promise a panel that never appears. Use `nav` with links and `aria-current="page"`.
+
 ## Release checklist
 
 ![Review task with a four-item checklist for tabs, segmented controls and chips](/blog/assets/tabs-vs-segmented-control-vs-chips/controls-review-checklist.webp "float-right")
@@ -384,13 +416,13 @@ Run this on every screen with a row of short options before it ships.
 
 ❸ The segmented control's value persists as a user preference.
 
-❹ Chips allow several options or none, and the on state shows more than a color change.
+❹ Chips allow several options or none, and the on state shows more than a color change, as [WCAG 1.4.1 Use of color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) requires.
 
 ❺ Filter chips get a Clear all action once two or more are on.
 
 ❻ Filter state lives in query parameters and uses `replaceState`.
 
-❼ Tabs use `tablist`, `tab` and `tabpanel`, with arrow keys between tabs.
+❼ Tabs that swap panels on one page use `tablist`, `tab` and `tabpanel` with arrow keys. Tabs that open their own pages use `nav`, links and `aria-current`.
 
 ❽ A single-select segmented control uses `radiogroup` and `radio`.
 
@@ -398,4 +430,4 @@ Run this on every screen with a row of short options before it ships.
 
 ❿ Tab rows and chip rows scroll on mobile and never wrap.
 
-Most arguments about these three controls end once someone asks what changes after the click. Different content means tabs. A different view of the same data means a segmented control. A narrower set means chips. The shape is a styling decision you can revisit next sprint, while the markup and the URL get much harder to change once people link to them.
+Most arguments about these three controls end once someone asks what changes after the click. The shape is a styling decision you can revisit next sprint. The markup and the URL get much harder to change once people link to them, so settle those first.
