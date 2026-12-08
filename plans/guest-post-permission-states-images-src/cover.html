@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+  /*
+   * Canvas 1920x1080, exported at 1x. Everything that carries meaning sits
+   * inside the central 1200x630 crop that generate-og-variants.mjs cuts for
+   * og:image (it loses about 3% from top and bottom).
+   */
+  body { position: relative; background: linear-gradient(135deg, #8a5cff 0%, #7c4dff 42%, #5426d1 100%); }
+  body::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(#ffffff2e 2px, transparent 2.5px); background-size: 44px 44px; }
+  .glow { position: absolute; border-radius: 50%; filter: blur(120px); }
+  .g1 { width: 760px; height: 760px; left: -180px; top: -260px; background: #b79bff; opacity: .55; }
+  .g2 { width: 820px; height: 820px; right: -220px; bottom: -340px; background: #2b00a3; opacity: .55; }
+
+  .card { position: absolute; background: #fff; border-radius: 40px; box-shadow: 0 50px 100px -30px #1a0a5c99, 0 12px 28px -12px #1a0a5c66; }
+
+  /* Left: a permission matrix. */
+  .matrix { left: 150px; top: 190px; width: 800px; height: 700px; transform: rotate(-3deg); padding: 44px 48px; display: flex; flex-direction: column; }
+  .bar { display: flex; align-items: center; gap: 12px; margin-bottom: 34px; }
+  .bar i { width: 20px; height: 20px; border-radius: 50%; background: #e3dcf7; }
+  .bar .url { margin-left: 18px; flex: 1; height: 38px; border-radius: 19px; background: #f3f0fb; }
+  .head { display: grid; grid-template-columns: 1fr 132px 132px 132px; font-size: 30px; font-weight: 700; color: var(--muted); padding: 0 0 16px; }
+  .head span:not(:first-child) { text-align: center; }
+  .row { display: grid; grid-template-columns: 1fr 132px 132px 132px; align-items: center; padding: 26px 0; border-top: 3px solid #f1edfb; }
+  .row span { font-size: 34px; font-weight: 600; }
+  .row .cell { display: flex; justify-content: center; }
+  .cell .dot { width: 34px; height: 34px; border-radius: 50%; }
+  .full { background: var(--brand); }
+  .half { background: var(--line); }
+  .none { border: 5px solid #e4e1ec; background: transparent; }
+  .foot { margin-top: auto; display: flex; align-items: center; gap: 16px; }
+  .foot .avatar { width: 62px; height: 62px; border-radius: 50%; background: linear-gradient(140deg, #b79bff, #7c4dff); }
+  .foot .txt { font-size: 30px; font-weight: 600; color: var(--muted); }
+
+  /* Right: a toolbar with one dimmed action and its reason. */
+  .toolbar { left: 1030px; top: 300px; width: 760px; height: 480px; transform: rotate(2.5deg); padding: 40px 44px; display: flex; flex-direction: column; }
+  .tools { display: flex; gap: 20px; align-items: center; }
+  .chip { height: 74px; border-radius: 22px; background: #f3f0fb; flex: 1; }
+  .chip.small { flex: 0 0 74px; }
+  .toolbar .divider { height: 3px; background: #f1edfb; margin: 34px 0; }
+  .btn { position: relative; align-self: flex-start; display: flex; align-items: center; gap: 16px; height: 92px; padding: 0 44px; border-radius: 26px; background: #f0ebff; border: 4px solid #e2d8ff; }
+  .btn .label { font-size: 38px; font-weight: 700; color: #b3a4d9; }
+  .btn .lock { width: 26px; height: 30px; border: 6px solid #b3a4d9; border-radius: 7px; position: relative; }
+  .btn .lock::before { content: ""; position: absolute; left: 50%; top: -23px; width: 20px; height: 23px; margin-left: -10px; border: 6px solid #b3a4d9; border-bottom: 0; border-radius: 12px 12px 0 0; }
+  .tip { position: relative; margin-top: 40px; align-self: flex-start; background: var(--ink); color: #fff; border-radius: 24px; padding: 26px 34px; font-size: 32px; line-height: 42px; font-weight: 600; max-width: 620px; }
+  .tip::before { content: ""; position: absolute; left: 58px; top: -12px; width: 26px; height: 26px; background: var(--ink); transform: rotate(45deg); border-radius: 5px; }
+  .tip b { color: #c9b6ff; }
+</style>
+</head>
+<body>
+  <div class="glow g1"></div>
+  <div class="glow g2"></div>
+
+  <div class="card matrix">
+    <div class="bar"><i></i><i></i><i></i><div class="url"></div></div>
+    <div class="head"><span>Action</span><span>Viewer</span><span>Editor</span><span>Admin</span></div>
+    <div class="row"><span>View report</span><div class="cell"><div class="dot full"></div></div><div class="cell"><div class="dot full"></div></div><div class="cell"><div class="dot full"></div></div></div>
+    <div class="row"><span>Edit shared report</span><div class="cell"><div class="dot none"></div></div><div class="cell"><div class="dot full"></div></div><div class="cell"><div class="dot full"></div></div></div>
+    <div class="row"><span>Export to CSV</span><div class="cell"><div class="dot none"></div></div><div class="cell"><div class="dot half"></div></div><div class="cell"><div class="dot full"></div></div></div>
+    <div class="row"><span>Manage billing</span><div class="cell"><div class="dot none"></div></div><div class="cell"><div class="dot none"></div></div><div class="cell"><div class="dot full"></div></div></div>
+    <div class="foot"><div class="avatar"></div><div class="txt">Signed in as Viewer</div></div>
+  </div>
+
+  <div class="card toolbar">
+    <div class="tools">
+      <div class="chip small"></div>
+      <div class="chip"></div>
+    </div>
+    <div class="divider"></div>
+    <div class="btn"><span class="lock"></span><span class="label">Export</span></div>
+    <div class="tip">Only <b>workspace admins</b> can export reports. Ask Dana Kim, or request access.</div>
+  </div>
+</body>
+</html>
