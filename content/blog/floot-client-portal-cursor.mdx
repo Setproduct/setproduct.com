@@ -29,7 +29,7 @@ faq:
   - question: "Can I build a client portal without Cursor?"
     answer: "Yes. Floot exposes a remote MCP server, so Claude, ChatGPT, VS Code and Zed can drive the same project. Cursor was our choice because it shows a diff before accepting it, and reviewing changes is the part a designer actually needs. The portal code is the same whichever client writes it."
   - question: "How long does it take to build a portal like this?"
-    answer: "Our first version came back from one prompt, and we spent the rest of the session on clients, records, files and the access fix. The fix alone took 9 minutes 50 seconds across roughly 41 tool calls. A portal with two working rooms is an afternoon, not a week."
+    answer: "Our first version came back from one prompt, and we spent the rest of the session on clients, records, files and the access fix. The fix alone took 9 minutes 50 seconds across roughly 41 tool calls. A portal with two working rooms takes an afternoon of prompting."
   - question: "Can I export the code and run it elsewhere?"
     answer: "Export is a paid-tier option and the result is meant to run on your own infrastructure. We did not exercise export on this project, so treat the exact contents as unverified. Ask for the current terms in writing before you move client work onto it."
   - question: "How much does it cost to run a portal on Floot?"
@@ -58,13 +58,13 @@ Everything here comes from one project, `Agency Client Portal`, run for a studio
 
 </figure>
 
-<a href="https://cursor.com" rel="nofollow noopener noreferrer">Cursor</a> already writes applications. What it cannot do alone is keep a database alive between sessions, send a password reset, hold an uploaded PDF and serve the result from a public address. Floot covers those four and connects as a remote MCP server, not a plugin that builds inside Cursor.
+<a href="https://cursor.com" rel="nofollow noopener noreferrer">Cursor</a> already writes applications. What it cannot do alone is keep a database alive between sessions, send a password reset, hold an uploaded PDF and serve the result from a public address. Floot covers those four and connects as a remote MCP server. It lives outside the editor, and Cursor calls its tools over a protocol.
 
 That distinction matters when something breaks. An MCP server exposes tools the agent can call, and Floot reports its inventory after connecting: `64 tools, 16 resources enabled`. Those tools cover project creation, schema changes, storage, accounts and publishing.
 
 Connecting takes one visit to the [Floot integrations page](https://floot.com/integrations/mcp) and one browser approval, and the tool list shows up in the editor. That is the whole setup step, and the only time you leave Cursor.
 
-The product sums itself up as no git, no terminal, no build credits. That reads like a slogan until you notice there is no repository and no package to install. The project exists from the first message, and the file tree follows the prompt.
+The product sells itself on skipping the usual setup: no repository to clone, no package to install. That reads like a slogan until the project exists from the first message, with the file tree following the prompt.
 
 Two rooms are visible before any data exists, and the placeholder under them explains the model in the product's own words, one room per client. The shape of the product is legible before anyone signs in.
 
@@ -72,7 +72,7 @@ What Floot is not matters too. It is not a visual builder where you drag blocks,
 
 ## What we are building
 
-The brief was deliberately small. An agency owner signs in, creates a client, and each client sees a private room with their records and files. No public signup, no email, no payments, no mobile app.
+The brief was deliberately small. An agency owner signs in, creates a client, and each client sees a private room with their records and files. Public signup is off, and email, payments and a mobile app sit outside the scope on purpose.
 
 That shape forces the interesting question early. One user never asks who may see what. Two clients ask it on the first screen, and the answer decides whether this is a portal or a shared folder.
 
@@ -82,11 +82,11 @@ The new client modal shows how the product frames the job. The room is private, 
 
 <p class="blog-figcaption">The new client modal, with the password shown once and the scope field that names the work in plain language.</p>
 
-Four fields, one button and one paragraph of explanation. No settings tree behind it, no invitation template to configure and no role matrix to learn. The scope field earns its place, because `Harbor Labs` says less than `Interface design for clinical trial software`.
+The form asks for four things and prints one line of explanation. There is no settings tree behind it, and the only decision is which room the client lands in. The scope field earns its place, because `Harbor Labs` says less than `Interface design for clinical trial software`.
 
 ## One prompt, one project
 
-The whole build started with one message. The first line is Floot's requirement rather than our idea: `get_guides("floot-overview")` loads the platform's build guide before the agent touches anything.
+The whole build started with one message. The first line comes from Floot's own instruction: `get_guides("floot-overview")` loads the platform's build guide before the agent touches anything.
 
 Then the actual ask:
 
@@ -101,7 +101,7 @@ and hosting. No email, no Stripe, no mobile.
 
 Three parts do the work. The guide call hands the agent the platform's conventions, the sentence about who sees what states the access model before any code exists, and the last line removes scope.
 
-The reply loaded the guide, created the project, then moved to sign-in and private storage. No stage involved creating a database afterwards. That is not about typing speed. It is the difference from a hand-built stack. The seam between interface and data is not there.
+The reply loaded the guide, created the project, then moved to sign-in and private storage. No stage involved creating a database afterwards. That is not about typing speed. It is the difference from a hand-built stack, where interface and data are two projects.
 
 ![Cursor chat with the single build prompt](/blog/assets/floot-client-portal/chat-first-prompt.webp)
 
@@ -135,9 +135,9 @@ Typography and spacing came after the data model, the order I defend in the [UI 
 
 ## The design pass
 
-The agent then styled the thing. Warm cream paper, a serif for client names, a rust accent on the primary button. Nobody specified a look, and the first visual pass read as a competent default rather than as our brand. Pleasant, consistent, one prompt away from being something else.
+The agent then styled the thing. Warm cream paper, a serif for client names, a rust accent on the primary button. Nobody specified a look, and the first visual pass read as a competent default. Pleasant, consistent, one prompt away from being something else.
 
-What surprised me was elsewhere. After years of designing products and handing specifications to developers, I expected the states to be missing and had already planned to spend the afternoon writing empty copy. They were there. The empty room explains the model rather than the system: nothing filed yet, add the first note, they will see it in their own room. The file area says the file stays with this client and nobody else. Those two lines do more for comprehension than a help article would, and the [agent UI patterns](/blog/ai-agent-ui-design-patterns) post collects more of that kind of screen.
+What surprised me was elsewhere. After years of designing products and handing specifications to developers, I expected the states to be missing and had already planned to spend the afternoon writing empty copy. They were there. The empty room explains the product model in plain words: nothing filed yet, add the first note, they will see it in their own room. The file area says the file stays with this client and nobody else. Those two lines do more for comprehension than a help article would, and the [agent UI patterns](/blog/ai-agent-ui-design-patterns) post collects more of that kind of screen.
 
 ![Cursor chat where the agent reports the studio look and the rooms going into the database](/blog/assets/floot-client-portal/chat-build-progress.webp)
 
@@ -145,13 +145,13 @@ What surprised me was elsewhere. After years of designing products and handing s
 
 The agent also wrote its plan in the chat, so review was possible without reading every diff.
 
-Halfway through, the free Cursor tier hit its request limit. The build continued on Pro and nothing about the project changed except the wait. Start on Free, but budget the Cursor seat too, and upgrade before a client deadline rather than during one.
+Halfway through, the free Cursor tier hit its request limit. The build continued on Pro and nothing about the project changed except the wait. Start on Free, but budget the Cursor seat too, and upgrade a week before a client deadline. Upgrades go badly in the middle of one.
 
 ## Sign-in that behaves like a product
 
 Sign-in is where quick builds fall apart, because authentication is the part an agent fakes with a password field and a redirect.
 
-Here the form validates before it submits. Leaving the email blank turns the field red and prints an email is required message underneath, while the password field stays untouched. Built as a form, not as a picture of one.
+Here the form validates before it submits. Leaving the email blank turns the field red and prints an email is required message underneath, while the password field stays untouched. Every state in the screenshot is a state the form can actually reach.
 
 ![Login form with the email required error](/blog/assets/floot-client-portal/login-validation.webp)
 
@@ -187,7 +187,7 @@ Read this section if you plan to put client data into a portal an agent wrote.
 
 Our first build had a bug, and a test found it. A signed-in client could open another client's record and file by pasting a direct URL. Nobody reached it by accident. We tried it on purpose, because a curious client will try it within a week.
 
-The report went into the chat as a sentence rather than a theory. Client A's record opened for client B at this URL, and the check had to move to the query level.
+The report went into the chat as a plain sentence. Client A's record opened for client B at this URL, and the check had to move to the query level.
 
 The agent worked for 9 minutes 50 seconds and made around 41 tool calls. The explanation is unusually precise for a chat window:
 
@@ -197,9 +197,9 @@ It then named the route. A file goes through `/_api/files/open?fileId=…`, and 
 
 ### Where the rule lives now
 
-The rule sits in request handlers, not in the interface. The assistant put it in a shared helper that resolves the room for the current user, and called it from each records and files endpoint, including the download path. The client list follows the same idea, adding the owner condition for anyone whose role is not admin.
+The rule sits in request handlers, one layer below the interface. The assistant put it in a shared helper that resolves the room for the current user, and called it from each records and files endpoint, including the download path. The client list follows the same idea, adding the owner condition for anyone whose role is not admin.
 
-A list query repeats that in one line. Hiding a row in the interface would look identical and leave the URL wide open, which is why the fix touched queries, not components.
+A list query repeats that in one line. Hiding a row in the interface would look identical and leave the URL wide open, which is why the fix touched queries and left the components alone.
 
 One more detail. The assistant confirmed that the app connects to Postgres as `neondb_owner`, a role with `BYPASSRLS`, so <a href="https://supabase.com/docs/guides/database/postgres/row-level-security" rel="nofollow noopener noreferrer">row level security</a> would not apply here even if switched on. The isolation lives in code an agent wrote, and that cuts both ways. It is readable, which is good, and editable by the next prompt, which is what to guard against.
 
@@ -275,7 +275,7 @@ Published pricing at the time of writing has three tiers. Free is $0 with 100 bu
 
 Both room screenshots also carry the made with Floot badge in the bottom right corner. Some studio owners remove it on day one, some do not care.
 
-For a portal with two real clients, the free tier is a trial rather than a home. Pro is the tier we would run this on, and the $10 toward hosting covers a small internal tool.
+For a portal with two real clients, the free tier works as a trial. Pro is the tier we would run this on, and the $10 toward hosting covers a small internal tool.
 
 The comparison is with a hand-built stack. There you pay each piece separately, and pay again in hours at the seams. Here the bill arrives in one line.
 
@@ -293,11 +293,11 @@ Would I hand this to a paying client? Yes, with the isolation test written into 
 
 Five things, in the order they would bite.
 
-❶ Share passwords through a manager rather than a message. The modal shows the password once and stores only a hash, which puts delivery on you.
+❶ Share passwords through a password manager, never through a chat message. The modal shows the password once and stores only a hash, which puts delivery on you.
 
 ❷ Repeat the isolation test after every large prompt. Two accounts, one copied record URL, one copied file URL. It takes a minute and it is the only check that caught a real problem in this build.
 
-❸ Keep Services access small. The table browser can rewrite ownership, so treat that panel as a database console rather than a settings page.
+❸ Keep Services access small. The table browser can rewrite ownership, so treat that panel the way you treat a database console.
 
 ❹ Write the access rule down. The handlers are the specification, and one sentence saying where the filter lives saves an hour later.
 
@@ -311,7 +311,7 @@ Yes. Floot exposes a remote MCP server, so Claude, ChatGPT, VS Code and Zed can 
 
 ### How long does it take to build a portal like this?
 
-The first version came back from one prompt, and the rest of the session went into clients, records, files and the access fix. That fix alone took 9 minutes 50 seconds. Two working rooms is an afternoon, not a week.
+The first version came back from one prompt, and the rest of the session went into clients, records, files and the access fix. That fix alone took 9 minutes 50 seconds. Two working rooms take an afternoon of prompting.
 
 ### Can I export the code and run it elsewhere?
 
@@ -333,6 +333,6 @@ Access checks. The first build loaded a file by id and checked ownership afterwa
 
 The demo runs at [agency-clients-portal.floot.app](https://agency-clients-portal.floot.app), with two client accounts that see their own rooms. The accounts are shared and public, so treat it as a sandbox. Check the boring thing first: sign in as one client, copy a file address, sign in as the other and paste it. That action is the whole argument for a portal over a shared drive.
 
-For the shorter version, lift the visual system from a template instead of prompting it from scratch. [Making a template readable by an agent](/blog/ai-editable-landing-template-case-study) applies the same discipline.
+For the shorter version, lift the visual system from a template. [Making a template readable by an agent](/blog/ai-editable-landing-template-case-study) applies the same discipline.
 
 Floot gave us Pro access for this build. Everything else in this log, including the bug, came out of our own session.
