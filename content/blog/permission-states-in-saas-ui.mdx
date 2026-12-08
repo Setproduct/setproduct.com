@@ -1,0 +1,81 @@
+---
+title: "Permission states in SaaS UI: How to explain a blocked action"
+description: "Why a gray Export button turns into a support ticket, and how every blocked action needs a state and a sentence that point to whoever can lift it."
+slug: permission-states-in-saas-ui
+date: "2026-12-08"
+author: Connor Patterson
+coverImage: /blog/covers/permission-states-in-saas-ui-four-states.webp
+coverImageAlt: Four flat neubrutalist cards showing the same Export button absent, disabled with a permission tooltip, enabled on Pro and blocked by a plan, over a pastel gradient
+thumbImage: /blog/covers/thumbs/permission-states-in-saas-ui-four-states-t1264.webp
+tags: []
+canonical: "https://www.setproduct.com/blog/permission-states-in-saas-ui"
+category: UI Design
+subtitle: "A blocked action has four different causes, and each one needs its own state and its own sentence before the user starts asking around."
+metaTitle: "Permission states in SaaS UI: How to explain a blocked action"
+cardDescription: "Four reasons an action gets blocked, which UI state fits each one, and the short copy that stops a gray button from turning into a support ticket."
+relatedSlugs:
+  - empty-state-ui-design
+  - toast-ui-design
+  - tabs-ui-design
+---
+
+A marketing manager opens a shared dashboard, clicks Export, and nothing happens. The button is suddenly gray, with no tooltip. Her next step is a Slack message asking what broke. Moments like this are the everyday side of SaaS permission UI design. Fixing them rarely needs a new feature, only the right state for the control and one honest sentence.
+
+## Why an action gets blocked in the first place
+
+Products usually store permissions as a yes-or-no flag, but users experience them as reasons. A gray Delete button means one thing to a Viewer and another to an admin viewing a paid invoice. Whether the UI is built in-house or by a [frontend development services company](https://sam-solutions.com/services/front-end-development-services/) working in React, Angular, or Vue.js, the team needs to know which block it's showing, since each has its own fix and its own person who can lift it. Most restrictions fall into four groups:
+
+* The role is too narrow, as when a Viewer tries to edit a shared report.  
+* The plan excludes the feature, as when version history sits on a higher tier.  
+* The object is locked, as when a project has been archived.  
+* A workspace policy applies, as when an admin has turned off exports.
+
+Frontend code often flattens all four into one flag like canExport: false, and the reason disppears. That's why the reason has to travel with the flag in the API response, so the user permissions interface can show "Admins only" instead of a silent gray box. These rules are easiest to agree on during discovery, while screens are still sketches. One test account per role in QA catches the gaps before release.a
+
+## Hide it, disable it, or let it explain itself
+
+Hiding is the quietest option. Disabling keeps the layout stable and shows that the feature exists. Some teams keep the button active and explain the limit after a click. A fourth state covers whole objects instead of single buttons, and the table below compares all four:
+
+<div class="blog-fit-table">
+
+| State | Good fit | What the user sees |
+| :---: | :---: | :---: |
+| Hidden | Actions a role never needs | Nothing |
+| Disabled with a reason | Actions an admin could grant | A dimmed control with a tooltip |
+| Active, explains on click | Features from another plan | A normal control that opens a message |
+| Read-only | Archived projects, paid invoices | Content with a read-only banner |
+
+</div>
+
+Hidden suits guests who will never manage billing. For anything a user might reasonably request, good disabled action UX keeps the control visible with the reason beside it. Click-to-explain fits plan limits: someone presses Export to CSV, and a small [dialog](/blog/how-to-design-dialogs) names the plan that includes it. GitHub covers the read-only case with a banner on archived repositories. In Figma, **one button component with [four documented states](/blog/button-ui-design)** keeps this consistent across screens.
+
+## Making disabled controls readable and reachable
+
+### Tooltips and helper text
+
+A [tooltip](/blog/tooltip-ui-design) is the usual way to explain a dimmed button, but the native `disabled` attribute removes the button from the tab order (the sequence focus follows when you press Tab). In many component libraries it also blocks the hover events a tooltip needs. A common workaround is `aria-disabled="true"`, an attribute that tells screen readers the control is unavailable while keeping it focusable. The click then has to be blocked in code. **If the reason matters, show it without hover**, for example as [helper text](/blog/form-controls-reference-2026) under the control, which also works on touch screens.
+
+![Three panels: a decision flow choosing native disabled or aria-disabled, bars comparing how a tooltip, helper text, dialog and banner deliver the reason, and an anatomy of a dimmed Export button with a focus ring and helper text](/blog/assets/permission-states-in-saas-ui/img-1.webp)
+
+### Keyboard and screen reader access
+
+Screen reader users find controls largely by moving focus, so a button outside the tab order can vanish for them. The W3C's <a href="https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/#focusabilityofdisabledcontrols" rel="nofollow noopener noreferrer" target="_blank">ARIA Authoring Practices Guide</a> covers this case. It suggests the standard `disabled` attribute when the control is easy to infer, like a Previous button on the first page of a grid. Menu items, [tabs](/blog/tabs-ui-design), and toolbar buttons such as Copy and Paste should stay focusable with `aria-disabled`. For permission-based UI design, that means a locked menu item stays in the menu, announced as unavailable.
+
+## What the explanation should actually say
+
+Copy like "You don't have permission" tells people nothing new. The dimmed button already said that. They need [enough context](/blog/how-to-replace-onboarding-with-contextual-help) to decide whether to ask someone or move on. A useful blocked action message covers four points:
+
+* Name the action in the words the button uses.  
+* State the reason in one short clause.  
+* Point to the role or person who can change it.  
+* Offer one next step, such as a Request access button.
+
+Combined, the copy might read: "Only admins can export reports. Ask Dana Kim or another admin, or request access." Check privacy before naming people, since some companies hide admin names from contractors. A role such as "your workspace admin" works too. For plan limits, **keep the tone factual and the upgrade link secondary**, or the button starts to feel pushy.
+
+## Full-page access screens and 403 errors
+
+Sometimes the block covers a whole page, usually after someone opens a shared link. A 401 response means the app doesn't know who you are yet, while a 403 means it knows and the answer is still no. Good [access denied UX](/blog/empty-state-ui-design) gives these two separate screens: one asks the user to sign in, the other explains the restriction. GitHub instead returns a 404 for private repositories you can't see, so outsiders can't confirm they exist, because **some resources are safer to hide than to explain**. Ordinary shared files are different. Google Docs shows a "You need access" page with a Request access button and the signed-in account, useful when someone used the wrong Google account.
+
+## A short rule set for locked actions
+
+Every locked action needs two decisions: a visual state and a sentence. Hide what a role will never use, disable what people could reasonably request, and let features from other plans explain themselves on click. Keep reasons in the API response, and make them readable without hover and reachable by keyboard. For whole pages, separate "sign in" from "no access." **A gray button with a clear reason** rarely becomes a support ticket.
