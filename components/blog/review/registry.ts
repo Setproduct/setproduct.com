@@ -15,8 +15,8 @@ export type ReviewSet = {
 
 export type ResolvedEntry = ReviewEntry & { name: string; slug: string; dir: string };
 
-// TVC review is finished (all 17 images approved), so it no longer turns on by
-// itself. Set `autoOn: true` again only while a new batch is under review.
+// TVC review is finished again (all 17 images approved), so it no longer turns
+// on by itself. Set `autoOn: true` again only while a new batch is under review.
 export const REVIEW_SETS: Record<string, ReviewSet> = {
   [M3E_REVIEW_SLUG]: { dir: "m3e", entries: M3E_REVIEW },
   [TVC_REVIEW_SLUG]: { dir: "tvc", entries: TVC_REVIEW },
