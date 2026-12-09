@@ -20,7 +20,9 @@ export default function ReviewPanel({ slug }: Props) {
     const out: Record<string, string> = {};
     FILES.forEach((file) => {
       const e = REVIEW[file];
-      out[file] = saved[e.pos] && e.variants.includes(saved[e.pos]) ? saved[e.pos] : e.current;
+      out[file] = saved[e.pos] && e.variants.includes(saved[e.pos])
+        ? saved[e.pos]
+        : e.current || e.variants[0];
     });
     return out;
   }, [slug, FILES, REVIEW]);

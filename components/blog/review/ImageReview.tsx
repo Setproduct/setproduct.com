@@ -24,7 +24,10 @@ export default function ImageReview({ entry, alt = "", width, height, float }: P
   // in the initialiser cannot disagree with a server render.
   const [variant, setVariant] = useState<string>(() => {
     const saved = loadSelection(entry.slug)[entry.pos];
-    return saved && entry.variants.includes(saved) ? saved : entry.current;
+    if (saved && entry.variants.includes(saved)) return saved;
+    // `current` is empty while a batch is still under review: nothing has been
+    // copied into the article yet, so there is no shipped frame to open on.
+    return entry.current || entry.variants[0];
   });
   const floating = float === "right" || float === "left";
   const anchor = `m3e-pos-${entry.pos}`;
@@ -84,11 +87,15 @@ export default function ImageReview({ entry, alt = "", width, height, float }: P
             }}
           >
             {v}
-            {v === entry.current ? " •" : ""}
+            {entry.current && v === entry.current ? " •" : ""}
           </button>
         );
       })}
-      {variant !== entry.current ? (
+      {!entry.current ? (
+        <span style={{ opacity: 0.6, textTransform: "none", letterSpacing: 0 }}>
+          выберите вариант
+        </span>
+      ) : variant !== entry.current ? (
         <button
           type="button"
           onClick={() => setVariant(entry.current)}

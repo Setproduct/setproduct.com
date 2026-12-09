@@ -4,6 +4,7 @@
 // panel and the storage pick it up by slug.
 
 import { M3E_REVIEW, M3E_REVIEW_SLUG, type ReviewEntry } from "./m3e-review";
+import { PI_REVIEW, PI_REVIEW_SLUG } from "./pi-review";
 import { TVC_REVIEW, TVC_REVIEW_SLUG } from "./tvc-review";
 
 export type ReviewSet = {
@@ -19,6 +20,7 @@ export type ResolvedEntry = ReviewEntry & { name: string; slug: string; dir: str
 // on by itself. Set `autoOn: true` again only while a new batch is under review.
 export const REVIEW_SETS: Record<string, ReviewSet> = {
   [M3E_REVIEW_SLUG]: { dir: "m3e", entries: M3E_REVIEW },
+  [PI_REVIEW_SLUG]: { dir: "prompt-input", entries: PI_REVIEW, autoOn: true },
   [TVC_REVIEW_SLUG]: { dir: "tvc", entries: TVC_REVIEW },
 };
 
