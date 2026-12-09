@@ -78,6 +78,10 @@ The demo runs on email and password with public signup off, and it works on the 
 
 That shape forces the interesting question early. One user never asks who may see what. Two clients ask it on the first screen, and the answer decides whether this is a portal or a shared folder.
 
+![Four steps of the copied URL test, ending in a refusal for Harbor](/blog/assets/floot-client-portal/isolation-four-steps.webp)
+
+<p class="blog-figcaption">The copied URL test in four steps: a Northwind file link goes into Harbor's browser and the answer comes back as a refusal, because the rule follows the signed-in room and ignores the address.</p>
+
 The new client modal shows how the product frames the job. The room is private, you share the credentials yourself, and the portal does not send email. At the bottom sits a line most tools would bury in settings, the password is shown in clear text so you can copy it, and stored only as a hash. The field holds a demo password on purpose, so a reader can check the separation without a login.
 
 ![New client modal with client name, sign-in email, password and a scope line](/blog/assets/floot-client-portal/new-client-modal.webp)
@@ -354,10 +358,6 @@ Harbor Labs records and files only
 ```
 
 The accounts are shared and public, so treat them as a sandbox. A screenshot can show a page that closed. It cannot show a URL that was refused, so the test is written out: sign in as one client, copy a file address, sign in as the other and paste it. That action is the whole argument for a portal over a shared drive, and it takes a minute to repeat.
-
-![Four steps of the copied URL test, ending in a refusal for Harbor](/blog/assets/floot-client-portal/isolation-four-steps.webp)
-
-<p class="blog-figcaption">The copied URL test in four steps: a Northwind file link goes into Harbor's browser and comes back as a refusal, so the answer depends on the signed-in room and not on the address.</p>
 
 For the shorter version, lift the visual system from a template. [Making a template readable by an agent](/blog/ai-editable-landing-template-case-study) applies the same discipline.
 
