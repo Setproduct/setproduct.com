@@ -78,10 +78,6 @@ The demo runs on email and password with public signup off, and it works on the 
 
 That shape forces the interesting question early. One user never asks who may see what. Two clients ask it on the first screen, and the answer decides whether this is a portal or a shared folder.
 
-![Four steps of the copied URL test, ending in a refusal for Harbor](/blog/assets/floot-client-portal/isolation-four-steps.webp)
-
-<p class="blog-figcaption">The copied URL test in four steps: a Northwind file link goes into Harbor's browser and the answer comes back as a refusal, because the rule follows the signed-in room and ignores the address.</p>
-
 The new client modal shows how the product frames the job. The room is private, you share the credentials yourself, and the portal does not send email. At the bottom sits a line most tools would bury in settings, the password is shown in clear text so you can copy it, and stored only as a hash. The field holds a demo password on purpose, so a reader can check the separation without a login.
 
 ![New client modal with client name, sign-in email, password and a scope line](/blog/assets/floot-client-portal/new-client-modal.webp)
@@ -212,6 +208,10 @@ Then came the second step. Floot's App login settings support <a href="https://s
 Compare that with the stack guide we published earlier. In [that setup](/blog/solo-founder-tech-stack-2026), the rule lives in the database as a policy from day one. Here it starts in handlers and gains the database layer when you switch the setting on. The gap between the two is one setting and one test run.
 
 ☞ If a portal filters anything by owner, keep the app login security setting on and test it with two accounts and a copied URL after each significant edit.
+
+![Four steps of the copied URL test, ending in a refusal for Harbor](/blog/assets/floot-client-portal/isolation-four-steps.webp)
+
+<p class="blog-figcaption">The copied URL test in four steps: a Northwind file link goes into Harbor's browser and the answer comes back as a refusal, because the rule follows the signed-in room and ignores the address.</p>
 
 ## Rooms in practice
 
