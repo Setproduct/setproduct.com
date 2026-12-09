@@ -25,6 +25,27 @@ export const FREEBIE_PRODUCTS: FreebieItem[] = [
   // mirrors the top of it for the home page. A new resource therefore goes
   // first here, not at the end.
   {
+    slug: "liquid-glass-ui",
+    title: "Liquid Glass UI, glass controls in WebGL",
+    description:
+      "Twenty React controls drawn in WebGL2. Buttons, tab bars, dialogs and date reels bend what sits behind them and move like springs. MIT, copied file by file.",
+    thumb: "/freebies/thumbs/freebie-liquid-glass-ui-4x3-q82.webp",
+    image: "/freebies/freebie-liquid-glass-ui.webp",
+    imageAlt:
+      "Glass button, segmented tab bar and slide to confirm track floating over a photograph, each edge bending the image behind it",
+    category: "UI components",
+    previewHref: "/freebies/liquid-glass-ui",
+    duplicateHref: "https://github.com/bilalgursen/liquid-glass",
+    isFree: true,
+    ctaLabel: "View on GitHub ★",
+    menuCtaLabel: "Get the code",
+    relatedPosts: [
+      "liquid-glass-design-explained-a-practical-guide",
+      "liquid-glass-vs-glassmorphism",
+      "depth-in-ios-design",
+    ],
+  },
+  {
     slug: "glisse",
     title: "Glisse, Apple Liquid Glass in React",
     description:
