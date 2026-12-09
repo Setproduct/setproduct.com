@@ -97,6 +97,7 @@ export const UI_GUIDES: UiGuide[] = [
   { slug: "settings-ui-design", label: "Settings", group: "screens" },
 
   // Comparisons
+  { slug: "liquid-glass-vs-glassmorphism", label: "Glass styles", group: "comparisons" },
   {
     slug: "tabs-vs-segmented-control-vs-chips",
     label: "Tabs vs segmented control vs chips",
@@ -108,7 +109,6 @@ export const UI_GUIDES: UiGuide[] = [
   { slug: "complete-guide-to-blueprint-grid-design", label: "Blueprint grid", group: "visual-styles" },
   { slug: "claymorphism-design-guide", label: "Claymorphism", group: "visual-styles" },
   { slug: "glassmorphism-design-guide", label: "Glassmorphism", group: "visual-styles" },
-  { slug: "liquid-glass-vs-glassmorphism", label: "Glass styles", group: "visual-styles" },
   { slug: "liquid-glass-design-explained-a-practical-guide", label: "Liquid glass", group: "visual-styles" },
   { slug: "material-3-expressive-guide", label: "Material 3 Expressive", group: "visual-styles" },
   { slug: "neumorphism-design-guide", label: "Neumorphism", group: "visual-styles" },
