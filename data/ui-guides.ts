@@ -94,6 +94,7 @@ export const UI_GUIDES: UiGuide[] = [
   { slug: "ai-chat-interface-ui-design", label: "AI chat interface", group: "screens" },
   { slug: "dashboard-ui-design", label: "Dashboard", group: "screens" },
   { slug: "pricing-ui-design", label: "Pricing page", group: "screens" },
+  { slug: "prompt-input-ui-design", label: "Prompt input", group: "screens" },
   { slug: "settings-ui-design", label: "Settings", group: "screens" },
 
   // Comparisons
