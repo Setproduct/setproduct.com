@@ -9,7 +9,13 @@ import { clearSelection, loadSelection, saveChoice } from "./store";
 type Props = { slug: string };
 
 export default function ReviewPanel({ slug }: Props) {
-  const REVIEW = useMemo(() => REVIEW_SETS[slug]?.entries ?? {}, [slug]);
+  // The cover is not in `entries` (it lives at a different path), so it is
+  // merged in here under its own key and sorts to the top by position "00".
+  const REVIEW = useMemo(() => {
+    const set = REVIEW_SETS[slug];
+    const inline = set?.entries ?? {};
+    return set?.cover ? { [set.cover.file]: set.cover, ...inline } : inline;
+  }, [slug]);
   const FILES = useMemo(() => Object.keys(REVIEW), [REVIEW]);
   const ROWS = useMemo(
     () => [...FILES].sort((a, b) => REVIEW[a].pos.localeCompare(REVIEW[b].pos)),
@@ -70,7 +76,11 @@ export default function ReviewPanel({ slug }: Props) {
     }
   }, [sel, ROWS, REVIEW]);
 
-  const changed = ROWS.filter((f) => sel[f] && sel[f] !== REVIEW[f].current).length;
+  // A frame with an empty `current` has no shipped file yet, so every variant
+  // counts as a change and the badge would sit at the full row count.
+  const changed = ROWS.filter(
+    (f) => REVIEW[f].current && sel[f] && sel[f] !== REVIEW[f].current
+  ).length;
 
   const btn = (active: boolean) => ({
     cursor: "pointer",

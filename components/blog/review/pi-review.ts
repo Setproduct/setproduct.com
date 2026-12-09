@@ -18,6 +18,19 @@ import type { ReviewEntry } from "./m3e-review";
 
 export const PI_REVIEW_SLUG = "prompt-input-ui-design";
 
+/**
+ * Cover slot. Not part of `PI_REVIEW`: that record is keyed by the file name
+ * inside `public/blog/assets/<slug>/`, and the cover lives at
+ * `/blog/covers/<slug>.webp`, so the two are matched by different rules.
+ */
+export const PI_REVIEW_COVER: ReviewEntry = {
+  pos: "00",
+  file: "prompt-input-cover.webp",
+  ratio: "16:9",
+  variants: ["A", "B", "C", "D"],
+  current: "",
+};
+
 export const PI_REVIEW: Record<string, ReviewEntry> = {
   "plain-input-vs-prompt-input.webp": {
     pos: "01",

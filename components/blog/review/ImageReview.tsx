@@ -3,8 +3,9 @@
 // The chosen variant is persisted and announced, so the floating panel stays
 // in sync.
 import { useEffect, useState } from "react";
-import type { ResolvedEntry } from "./registry";
+import { reviewSrc, type ResolvedEntry } from "./registry";
 import { loadSelection, saveChoice } from "./store";
+import VariantBar from "./VariantBar";
 
 type Props = {
   entry: ResolvedEntry;
@@ -13,11 +14,6 @@ type Props = {
   height?: number;
   float?: "right" | "left";
 };
-
-export function reviewSrc(entry: ResolvedEntry, variant: string) {
-  const base = entry.name.replace(/\.webp$/, "");
-  return `/_review/${entry.dir}/${base}-${variant}.webp`;
-}
 
 export default function ImageReview({ entry, alt = "", width, height, float }: Props) {
   // The picker mounts only after the page is interactive, so reading storage
@@ -51,74 +47,12 @@ export default function ImageReview({ entry, alt = "", width, height, float }: P
   }, [entry.pos, entry.variants]);
 
   const bar = (
-    <span
-      style={{
-        display: "flex",
-        alignItems: "center",
-        gap: 6,
-        flexWrap: "wrap",
-        margin: floating ? "6px 0 14px" : "8px 0 4px",
-        font: "500 11px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace",
-        letterSpacing: ".04em",
-        textTransform: "uppercase",
-        color: "#4F378B",
-      }}
-    >
-      <span style={{ opacity: 0.6 }}>
-        поз. {entry.pos} · {entry.ratio}
-      </span>
-      {entry.variants.map((v) => {
-        const active = v === variant;
-        return (
-          <button
-            key={v}
-            type="button"
-            onClick={() => setVariant(v)}
-            aria-pressed={active}
-            style={{
-              cursor: "pointer",
-              border: active ? "1px solid #6750A4" : "1px solid #d7ccfc",
-              background: active ? "#EADDFF" : "#fff",
-              color: active ? "#21005D" : "#4F378B",
-              borderRadius: 8,
-              padding: "3px 9px",
-              font: "inherit",
-              fontWeight: active ? 700 : 500,
-            }}
-          >
-            {v}
-            {entry.current && v === entry.current ? " •" : ""}
-          </button>
-        );
-      })}
-      {!entry.current ? (
-        <span style={{ opacity: 0.6, textTransform: "none", letterSpacing: 0 }}>
-          выберите вариант
-        </span>
-      ) : variant !== entry.current ? (
-        <button
-          type="button"
-          onClick={() => setVariant(entry.current)}
-          style={{
-            cursor: "pointer",
-            border: 0,
-            background: "none",
-            padding: "3px 2px",
-            font: "inherit",
-            textTransform: "none",
-            letterSpacing: 0,
-            color: "#6750A4",
-            textDecoration: "underline",
-          }}
-        >
-          вернуть {entry.current}
-        </button>
-      ) : (
-        <span style={{ opacity: 0.6, textTransform: "none", letterSpacing: 0 }}>
-          точка — сейчас в статье
-        </span>
-      )}
-    </span>
+    <VariantBar
+      entry={entry}
+      variant={variant}
+      onPick={setVariant}
+      margin={floating ? "6px 0 14px" : "8px 0 4px"}
+    />
   );
 
   const img = (

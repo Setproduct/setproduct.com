@@ -4,12 +4,18 @@
 // panel and the storage pick it up by slug.
 
 import { M3E_REVIEW, M3E_REVIEW_SLUG, type ReviewEntry } from "./m3e-review";
-import { PI_REVIEW, PI_REVIEW_SLUG } from "./pi-review";
+import { PI_REVIEW, PI_REVIEW_COVER, PI_REVIEW_SLUG } from "./pi-review";
 import { TVC_REVIEW, TVC_REVIEW_SLUG } from "./tvc-review";
 
 export type ReviewSet = {
   dir: string;
   entries: Record<string, ReviewEntry>;
+  /**
+   * Cover candidates. Inline frames live under `/blog/assets/<slug>/` and are
+   * matched by `reviewForSrc`; the cover lives at `/blog/covers/<slug>.webp`
+   * and is matched by `coverReviewForSrc`, so it needs its own slot.
+   */
+  cover?: ReviewEntry;
   /** Pickers show up in `npm run dev` without `?review` in the URL. */
   autoOn?: boolean;
 };
@@ -20,7 +26,12 @@ export type ResolvedEntry = ReviewEntry & { name: string; slug: string; dir: str
 // on by itself. Set `autoOn: true` again only while a new batch is under review.
 export const REVIEW_SETS: Record<string, ReviewSet> = {
   [M3E_REVIEW_SLUG]: { dir: "m3e", entries: M3E_REVIEW },
-  [PI_REVIEW_SLUG]: { dir: "prompt-input", entries: PI_REVIEW, autoOn: true },
+  [PI_REVIEW_SLUG]: {
+    dir: "prompt-input",
+    entries: PI_REVIEW,
+    cover: PI_REVIEW_COVER,
+    autoOn: true,
+  },
   [TVC_REVIEW_SLUG]: { dir: "tvc", entries: TVC_REVIEW },
 };
 
@@ -31,6 +42,7 @@ export function hasReview(slug?: string): boolean {
 }
 
 const ASSET_RE = /\/blog\/assets\/([a-z0-9-]+)\/([a-z0-9-]+\.webp)/;
+const COVER_RE = /\/blog\/covers\/([a-z0-9-]+)\.webp$/;
 
 export function reviewForSrc(src?: string): ResolvedEntry | null {
   if (!src) return null;
@@ -39,4 +51,20 @@ export function reviewForSrc(src?: string): ResolvedEntry | null {
   const set = REVIEW_SETS[m[1]];
   const entry = set?.entries[m[2]];
   return entry ? { ...entry, name: m[2], slug: m[1], dir: set.dir } : null;
+}
+
+/** Path of one candidate: `/_review/<dir>/<file-base>-<variant>.webp`. */
+export function reviewSrc(entry: ResolvedEntry, variant: string) {
+  const base = entry.name.replace(/\.webp$/, "");
+  return `/_review/${entry.dir}/${base}-${variant}.webp`;
+}
+
+/** Cover candidates for the hero, matched on `/blog/covers/<slug>.webp`. */
+export function coverReviewForSrc(src?: string): ResolvedEntry | null {
+  if (!src) return null;
+  const m = src.match(COVER_RE);
+  if (!m) return null;
+  const set = REVIEW_SETS[m[1]];
+  const entry = set?.cover;
+  return entry ? { ...entry, name: entry.file, slug: m[1], dir: set.dir } : null;
 }

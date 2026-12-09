@@ -1,9 +1,20 @@
 import { Fragment } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import { formatCategoryLabel } from "../../lib/search/format";
 import { blogCategoryHref } from "../../lib/blog/schema";
 import { BreadcrumbIcon } from "../icons/DecorativeIcons";
+import { coverReviewForSrc } from "./review/registry";
+import { useReviewMode } from "./review/useReviewMode";
+
+// Cover review is local-only. Same build-time fold as MDXImage: webpack drops
+// the branch in production, so the picker chunk is never emitted live.
+const REVIEW_BUILD = process.env.NODE_ENV !== "production";
+
+const CoverReview = REVIEW_BUILD
+  ? dynamic(() => import("./review/CoverReview"), { ssr: false })
+  : null;
 
 type BlogHeroProps = {
   title: string;
@@ -51,6 +62,9 @@ export default function BlogHero({
   category,
   lastUpdated,
 }: BlogHeroProps) {
+  const coverEntry = REVIEW_BUILD ? coverReviewForSrc(coverImage) : null;
+  const coverReviewOn = useReviewMode(coverEntry?.slug);
+
   return (
     <>
       <div style={{ height: "70px" }} />
@@ -66,7 +80,9 @@ export default function BlogHero({
                 </div>
               )}
             </div>
-            {coverImage ? (
+            {coverImage && CoverReview && coverReviewOn && coverEntry ? (
+              <CoverReview entry={coverEntry} alt={coverImageAlt ?? title} />
+            ) : coverImage ? (
               <div className="blogpost_hero-img-wr relative overflow-hidden">
                 <Image
                   src={coverImage}
