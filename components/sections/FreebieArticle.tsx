@@ -69,6 +69,17 @@ const ANIME_JS_HEADINGS: ArticleHeading[] = [
   { id: "why-it-belongs-anime-js", text: "Why it belongs in your stack" },
 ];
 
+const LIQUID_GLASS_UI_HEADINGS: ArticleHeading[] = [
+  { id: "what-liquid-glass-ui-does", text: "What Liquid Glass UI actually does" },
+  { id: "why-a-lens-beats-a-blur", text: "Why a lens reads as glass and a blur does not" },
+  { id: "how-webgl2-draws-it", text: "How WebGL2 draws a control" },
+  { id: "verbs-instead-of-names", text: "Twenty components, one verb each" },
+  { id: "cost-on-old-phones", text: "Where it gets slow, including old phones" },
+  { id: "install-with-shadcn", text: "Installing one component through shadcn" },
+  { id: "faq-liquid-glass-ui", text: "Frequently asked questions" },
+  { id: "why-it-belongs-liquid-glass-ui", text: "Why it belongs in your stack" },
+];
+
 const GLISSE_HEADINGS: ArticleHeading[] = [
   { id: "what-glisse-does", text: "What Glisse actually does" },
   { id: "why-glass-needs-a-backdrop", text: "Why glass needs something behind it" },
@@ -314,6 +325,7 @@ const ARTICLE_HEADINGS: Record<string, ArticleHeading[]> = {
   fsearch: FSEARCH_HEADINGS,
   rea: REA_HEADINGS,
   "liquid-glass": LIQUID_GLASS_HEADINGS,
+  "liquid-glass-ui": LIQUID_GLASS_UI_HEADINGS,
   glisse: GLISSE_HEADINGS,
   mailcheap: MAILCHEAP_HEADINGS,
   compositor: COMPOSITOR_HEADINGS,
@@ -2337,6 +2349,472 @@ export default function FreebieArticle({ slug }: Props) {
                   <Link href="/freebies">free Figma files</Link> and{" "}
                   <Link href="/code">design and code kits</Link> are built for
                   the same fast, solo-founder workflow.
+                </p>
+                  </>
+                )}
+
+                {slug === "liquid-glass-ui" && (
+                  <>
+                <p className="blog_big-paragraph">
+                  Glass in a browser usually means a translucent div and{" "}
+                  <code>backdrop-filter: blur(20px)</code>. It holds up in a
+                  screenshot and falls apart the moment something moves behind
+                  it, because a blur has no shape. Liquid Glass UI draws each
+                  control as a lens in WebGL2 instead. The edge bends the image,
+                  a highlight travels along the rim, and a press lands with
+                  spring physics. Twenty components, one file each, MIT.
+                </p>
+
+                <h2 id="what-liquid-glass-ui-does">
+                  What Liquid Glass UI actually does
+                </h2>
+                <p>
+                  It is a set of React components for projects on Tailwind CSS
+                  v4. You do not install it as a versioned package and fight it
+                  later. You run one shadcn command, the source lands in{" "}
+                  <code>components/liquid-glass/</code>, and from that moment the
+                  files are yours to edit. A control that needs different copy,
+                  a different spring, or a different radius is a text edit
+                  instead of a fork.
+                </p>
+                <p>
+                  The requirements are short. React 19, Tailwind CSS v4, and an{" "}
+                  <code>@/</code> path alias. Behaviour for the menus, dialogs,
+                  popovers and the date reel comes from UI SDK, so those
+                  components pull <code>@ui-sdk/core</code> and{" "}
+                  <code>@ui-sdk/react</code>, currently at{" "}
+                  <code>0.1.0-beta.13</code>. The rest carry no dependencies at
+                  all.
+                </p>
+                <p>
+                  The project is TypeScript under the MIT licence. The repository
+                  opened on 29 October 2026, passed 2,862 stars and 152 forks in
+                  six weeks, and took its last commit on 8 December 2026. Five
+                  issues sit open. The docs run in English and Turkish, and the
+                  site publishes an <code>llms.txt</code> plus an agent skill, so
+                  a coding assistant can read the component list before it writes
+                  an import.
+                </p>
+
+                <h2 id="why-a-lens-beats-a-blur">
+                  Why a lens reads as glass and a blur does not
+                </h2>
+                <p>
+                  <code>backdrop-filter</code> averages the pixels behind an
+                  element. Every part of the surface gets the same treatment, so
+                  the result has an even texture and no edge. Your eye reads that
+                  as frosted plastic, which is why so many glassmorphism
+                  interfaces look like tinted cardboard.
+                </p>
+                <p>
+                  A lens behaves differently. What sits near the rim is pulled
+                  inward, the pull weakens toward the middle, and the curve
+                  carries a thin line of light where the surface meets the
+                  background. That combination is what the eye interprets as
+                  thickness. Real glass also splits colour slightly along the
+                  bend, and the fringe at the edge of an iOS 26 control is the
+                  same effect at a smaller scale.
+                </p>
+                <p>
+                  ☞ A blur hides what is behind a control. A lens shows it
+                  displaced. The displacement is the entire illusion, and it only
+                  works when there is something worth displacing.
+                </p>
+                <p>
+                  That last point is the practical constraint. Put these controls
+                  over a plain white page and they read as thin outlines, because
+                  there is nothing behind them to bend. Put a button over a photo,
+                  a gradient, a video or a chart, and it becomes glass. The demo
+                  site leans on full-bleed imagery for exactly this reason, and
+                  the same rule decides whether the material works in your
+                  product.
+                </p>
+
+                <h2 id="how-webgl2-draws-it">
+                  How WebGL2 draws a control
+                </h2>
+                <p>
+                  Each control renders its glass face into a WebGL2 canvas, and
+                  your label, icon and children sit above it in the DOM. Shaders
+                  handle the displacement near the rim and the specular highlight
+                  along it. The state changes, meaning the swell under a pointer,
+                  the melt of an arrow into a button, the travel of a tab
+                  selection, run on UI SDK springs rather than CSS transitions.
+                </p>
+                <p>
+                  Nothing is screenshotted. The surface samples what is behind it
+                  on every frame, so a video keeps playing under the glass and a
+                  canvas keeps animating. That is the difference between a control
+                  that feels attached to the page and a still image pretending to
+                  be a window.
+                </p>
+                <p>
+                  The trade is that the work happens per frame and per canvas. A
+                  CSS blur is composited by the browser in one pass. Twenty
+                  WebGL2 surfaces are twenty GPU jobs that run again whenever
+                  anything under them moves. On a desktop with a discrete card
+                  nobody notices. On a four-year-old phone, the same screen is a
+                  different story, and the next section deals with it.
+                </p>
+
+                <h2 id="verbs-instead-of-names">
+                  Twenty components, one verb each
+                </h2>
+                <p>
+                  Naming is the part most component sets get wrong. This one gives
+                  every piece a verb that describes the motion, so picking the
+                  right one takes a second instead of a scroll through a gallery.
+                </p>
+                <ul>
+                  <li>
+                    → <strong>Press</strong>, <code>GlassButton</code>. A clear or
+                    tinted button that swells under the pointer. <code>asChild</code>{" "}
+                    puts it on your own <code>Link</code>.
+                  </li>
+                  <li>
+                    → <strong>Merge</strong>, <code>GlassActionButton</code>. Its
+                    arrow is a separate droplet that melts into the body and stays
+                    merged through Deploying and Deployed.
+                  </li>
+                  <li>
+                    → <strong>Travel</strong>, <code>GlassTabs</code>. A
+                    segmented control whose selection moves as a lens. Ships{" "}
+                    <code>GlassLens</code> for your own Radix tabs.
+                  </li>
+                  <li>
+                    → <strong>Flow</strong>, <code>GlassBadge</code>. A one-word
+                    badge whose text flows through the glass.
+                  </li>
+                  <li>
+                    → <strong>Drag</strong>, <code>GlassSlideToConfirm</code>. A
+                    thumb you pull to the end for one deliberate action, and a
+                    spring back if you let go early.
+                  </li>
+                  <li>
+                    → <strong>Hold</strong>, <code>GlassCard</code>. A frosted card
+                    whose rim bends what slides behind it, with a{" "}
+                    <code>live</code> mode for moving backdrops.
+                  </li>
+                  <li>
+                    → <strong>Share</strong>, <code>GlassButtonGroup</code>.
+                    Related actions in one body of glass, with one tab stop and
+                    arrow keys between items.
+                  </li>
+                  <li>
+                    → <strong>Open</strong>, <code>GlassDropdownMenu</code>. A menu
+                    that swells out of its button or out of a whole button group.
+                  </li>
+                  <li>
+                    → <strong>Unfold</strong>, <code>GlassPopover</code>. A small
+                    surface that unfolds where the button already sits.
+                  </li>
+                  <li>
+                    → <strong>Grow</strong>, <code>GlassMenu</code>. A menu with
+                    submenus, checkbox and radio items, groups and shortcuts.
+                  </li>
+                  <li>
+                    → <strong>Rise</strong>, <code>GlassDialog</code>. A pane that
+                    rises over the page while the page dims, plus an{" "}
+                    <code>alert</code> mode for a question that must be answered.
+                  </li>
+                  <li>
+                    → <strong>Part</strong>, <code>GlassAccordion</code>. Tiles
+                    that step aside so one can open, with the answer clearing from
+                    a blur.
+                  </li>
+                  <li>
+                    → <strong>Arrive</strong>, <code>GlassToaster</code>. Toasts
+                    that come up out of the page, pile behind the newest one, and
+                    swipe away.
+                  </li>
+                  <li>
+                    → <strong>Spin</strong>, <code>GlassDateReel</code>. Date and
+                    time wheels that turn like a drum and keep keyboard and form
+                    behaviour.
+                  </li>
+                  <li>
+                    → <strong>Turn</strong>, <code>sweepPage</code>. A whole page
+                    that turns behind a band of colour. A function, not a
+                    component.
+                  </li>
+                  <li>
+                    → <strong>Slide</strong>, <code>RangeSlider</code>. A pill that
+                    opens into a wide lens and bends the track while held.
+                  </li>
+                  <li>
+                    → <strong>Flip</strong>, <code>Switch</code>. A knob that
+                    swells into clear glass as it crosses the track.
+                  </li>
+                  <li>
+                    → <strong>Tick</strong>, <code>Checkbox</code>. A box under a
+                    cap of clear glass, at rest too.
+                  </li>
+                  <li>
+                    → <strong>Find</strong>, <code>GlassSearch</code>. A field
+                    whose layers bud off its end as droplets, then grows down into
+                    results.
+                  </li>
+                  <li>
+                    → <strong>Type</strong>, <code>GlassInput</code>. A text field
+                    whose clear button pinches off as a droplet, and whose error
+                    message rises in under it.
+                  </li>
+                  <li>
+                    → <strong>Stretch</strong>, <code>GlassSelect</code>. A list
+                    that swells out of its button on a neck that snaps.
+                  </li>
+                </ul>
+                <p>
+                  Every component has its own docs page with a live example, the
+                  exact demo source, a use-it-for and not-for note, the prop list
+                  and the install command. The full set sits at the{" "}
+                  <a
+                    href="https://liquidglass.onemorethink.dev/"
+                    target="_blank"
+                    rel="nofollow noopener noreferrer"
+                  >
+                    Liquid Glass UI documentation
+                  </a>
+                  , and reading a page there takes less time than guessing from a
+                  screenshot.
+                </p>
+
+                <h2 id="cost-on-old-phones">
+                  Where it gets slow, including old phones
+                </h2>
+                <p>
+                  This is the part a demo video cannot show, so it belongs in the
+                  open. Every glass surface is a live WebGL2 canvas, and canvases
+                  are not free. Browsers cap how many WebGL contexts a single page
+                  may hold and drop the oldest when a page goes over the limit. A
+                  screen with twenty lenses can therefore lose one without any
+                  error in the console. The control simply stops drawing.
+                </p>
+                <p>
+                  Mid-range hardware is where the budget bites. A 2018 phone or a
+                  current budget Android can hold one or two surfaces at a steady
+                  frame rate. It struggles once several lenses sit over moving
+                  content, because each one re-runs its shader whenever anything
+                  underneath changes. Text rendering is unaffected, since labels
+                  stay in the DOM, but the glass itself turns into the expensive
+                  part of the frame.
+                </p>
+                <p>
+                  The fallback is the bigger risk. When a device cannot give the
+                  page hardware acceleration, Chromium can rasterise WebGL in
+                  software through SwiftShader, and the browser on a locked-down
+                  corporate machine may refuse the context outright. On a software
+                  rasteriser a smooth warp becomes a slideshow, and the drop is
+                  steep because each pixel is computed on the CPU. Enterprise
+                  browsers often disable WebGL by policy, which leaves the page
+                  with empty rectangles where the controls should be.
+                </p>
+                <p>
+                  Heat and battery follow the same curve. A static lens costs
+                  almost nothing after its first frame, so a card that does not
+                  animate is cheap even on a weak chip. A lens that animates
+                  continuously over a video is the worst case, and it drains a
+                  phone faster than the rest of the page combined. The{" "}
+                  <a
+                    href="https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    WebGL best practices guide on MDN
+                  </a>{" "}
+                  covers the context limit and the cost of switching targets,
+                  which is exactly what a page full of small canvases does.
+                </p>
+                <p>
+                  Three rules keep it workable on a real device:
+                </p>
+                <ul>
+                  <li>
+                    → Spend the glass budget on a handful of elements. A bottom
+                    bar, a primary action, one hero card. Repeated rows, tables
+                    and long lists stay flat material.
+                  </li>
+                  <li>
+                    → Prefer rest over motion. A lens that only deforms on press
+                    costs nothing while the page is idle. Constant animation is
+                    where the battery goes.
+                  </li>
+                  <li>
+                    → Test on the cheapest phone your audience owns, with CPU
+                    throttling on and the device plugged into nothing. A desktop
+                    simulator hides this class of problem completely.
+                  </li>
+                </ul>
+                <p>
+                  ☛ The project ships no per-device performance table, and no
+                  capability gate of its own. You decide when to render a lens and
+                  when to fall back, and a check for{" "}
+                  <code>prefers-reduced-motion</code> plus a WebGL2 probe covers
+                  most of the ground.
+                </p>
+                <p>
+                  Motion raises an accessibility question alongside the
+                  performance one. The{" "}
+                  <a
+                    href="https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    animation from interactions rule in WCAG 2.2
+                  </a>{" "}
+                  asks that motion triggered by an interaction can be turned off.
+                  A lens that keeps wobbling after a tap, with no way to stop it,
+                  fails that rule for the people it matters to.
+                </p>
+
+                <h2 id="install-with-shadcn">
+                  Installing one component through shadcn
+                </h2>
+                <p>
+                  The registry route is one command. It writes the component
+                  source into your project and resolves the imports for you:
+                </p>
+                <ul>
+                  <li>
+                    <code>
+                      npx shadcn@4.24.1 add
+                      https://liquidglass.onemorethink.dev/r/liquid-glass.json
+                    </code>
+                  </li>
+                </ul>
+                <p>
+                  If you would rather stay off the network, copy{" "}
+                  <code>src/components/liquid-glass/</code> from the repository
+                  into <code>components/liquid-glass/</code>. Either way you end
+                  up with the same files, and the demo source on each docs page is
+                  the source of the file you just received, verbatim.
+                </p>
+                <p>
+                  Usage is plain React with a Tailwind class or two:
+                </p>
+                <ul>
+                  <li>
+                    <code>
+                      import &#123; GlassButton &#125; from
+                      "@/components/liquid-glass"
+                    </code>
+                  </li>
+                  <li>
+                    <code>{"<GlassButton>Get started</GlassButton>"}</code>
+                  </li>
+                  <li>
+                    <code>
+                      {"<GlassButton material=\"tinted\" className=\"bg-sky-500 text-white\">Save</GlassButton>"}
+                    </code>
+                  </li>
+                </ul>
+                <p>
+                  Two things catch people at this step. The alias has to be{" "}
+                  <code>@/</code>, because the registry writes imports against
+                  it. And the UI SDK packages ship at a beta version, so pin them
+                  in the lockfile before a deploy pulls a newer beta than the one
+                  you tested against.
+                </p>
+                <p>
+                  Agent workflows get a shortcut.{" "}
+                  <code>npx skills add bilalgursen/liquid-glass</code> installs a
+                  skill that tells a coding assistant which component to reach
+                  for, how to install it, and to copy the files instead of
+                  reimplementing the glass from description.
+                </p>
+
+                <h2 id="faq-liquid-glass-ui">
+                  Frequently asked questions
+                </h2>
+
+                <h3>What happens on a device without WebGL2?</h3>
+                <p>
+                  The surface has nothing to draw with, so plan a fallback before
+                  you ship. A probe for the context at mount, plus a plain
+                  translucent panel behind the same children, keeps the page
+                  usable where the GPU is unavailable. Budget phones and browsers
+                  with WebGL disabled by policy are the two cases that show up in
+                  practice.
+                </p>
+
+                <h3>Is it a package with versions I can pin?</h3>
+                <p>
+                  No. It is a shadcn registry, so the code arrives as files you
+                  own. That means no version to pin and no upgrade path handed to
+                  you either. You pull a newer component when you want one, and
+                  the diff is yours to review.
+                </p>
+
+                <h3>Can I use it in commercial work?</h3>
+                <p>
+                  Yes. The licence is MIT, so paid products, client projects and
+                  modified copies are all allowed. Keep the licence notice in the
+                  source. Nothing has to appear in your interface.
+                </p>
+
+                <h3>Does it work with Next.js server components?</h3>
+                <p>
+                  The controls are interactive by nature, so they belong in client
+                  components. Import them there, keep the page shell on the
+                  server, and the build stays clean. The registry resolves the{" "}
+                  <code>@/</code> alias during install, which is the only
+                  configuration step beyond React 19 and Tailwind v4.
+                </p>
+
+                <h2 id="why-it-belongs-liquid-glass-ui">
+                  Why it belongs in your stack
+                </h2>
+                <p>
+                  Writing this effect yourself means a shader for the rim, a
+                  displacement map, a spring model for the press, and a separate
+                  answer for every control that needs the same material. That is
+                  weeks of work before the first button looks right, and the
+                  projects that attempt it usually ship one hero card and stop.
+                </p>
+                <p>
+                  Here the material is already solved across twenty controls, and
+                  the source sits in your repository where you can change it. For
+                  a small team the saving is not the shader. It is the consistency
+                  that comes from every control sharing one lens model.
+                </p>
+                <p>
+                  It pairs with the reading on this site. The{" "}
+                  <Link href="/blog/liquid-glass-design-explained-a-practical-guide">
+                    practical guide to liquid glass
+                  </Link>{" "}
+                  covers where the language comes from, and the{" "}
+                  <Link href="/blog/liquid-glass-vs-glassmorphism">
+                    liquid glass and glassmorphism comparison
+                  </Link>{" "}
+                  explains why the plain blur falls short.{" "}
+                  <Link href="/freebies/glisse">Glisse</Link> takes the same idea
+                  through a React component API, so the two make a fair
+                  side-by-side, and{" "}
+                  <Link href="/blog/depth-in-ios-design">
+                    the notes on depth in iOS design
+                  </Link>{" "}
+                  cover why a floating surface reads as closer than the page.
+                </p>
+                <p>
+                  For the moment when the rest of the interface has to hold up
+                  next to a lens, the{" "}
+                  <Link href="/blog/glassmorphism-design-guide">
+                    glassmorphism guide
+                  </Link>{" "}
+                  covers the lighter material, and our{" "}
+                  <Link href="/freebies">open source resources</Link> and{" "}
+                  <Link href="/code">design and code kits</Link> follow the same
+                  ship-it-yourself pattern. Fresh screens over real photography
+                  live in the{" "}
+                  <a
+                    href="https://app.setproduct.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    AI inspiration gallery
+                  </a>
+                  , which is a good place to check a backdrop before you put glass
+                  on it.
                 </p>
                   </>
                 )}
