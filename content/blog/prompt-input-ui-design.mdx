@@ -2,21 +2,21 @@
 title: "Prompt input UI design for AI chat boxes, states and code"
 metaTitle: "Prompt input UI design for AI chat boxes, states and code"
 description: >-
-  AI chat input design with real upload limits from six products, IME-safe Enter,
+  AI chat input design with real upload limits from four products, IME-safe Enter,
   an accessible Send to Stop button and a pre-launch checklist.
 slug: prompt-input-ui-design
 date: "2026-12-09"
 author: Roman Kamushken
 category: UI Design
-readingTimeText: 23 min read
+readingTimeText: ~32 min read
 coverImage: /blog/covers/prompt-input-ui-design.webp
-thumbImage: /blog/covers/thumbs/prompt-input-ui-design.webp
+thumbImage: /blog/covers/thumbs/prompt-input-ui-design-t1264-v2.webp
 coverImageAlt: "A focused AI prompt input with a typing caret, an upload chip and a send button"
 canonical: https://www.setproduct.com/blog/prompt-input-ui-design
 subtitle: >-
   The prompt input is the field every AI session starts in. This guide covers its
-  anatomy and states with real upload limits from shipping products. It ends with
-  working code for auto-grow and IME-safe Enter.
+  anatomy and states with real upload limits from shipping products, with working
+  code for auto-grow and IME-safe Enter.
 cardDescription: >-
   How the field grows, what its nine states change, where upload limits break,
   and code you can paste.
@@ -28,7 +28,7 @@ inlineCta:
   title: "Prompt inputs already drawn for you"
   description: "Nocra is a Figma UI kit for AI products. Its prompt input widgets come in light and dark themes, with upload chips and generation controls."
   buttonText: "Get Nocra"
-  buttonLink: "https://www.setproduct.com/templates/nocra"
+  buttonLink: "/templates/nocra"
 faq:
   - question: How tall should an AI chat input box be?
     answer: >-
@@ -63,18 +63,21 @@ faq:
   - question: What is the difference between a prompt input and a search bar?
     answer: >-
       A search bar returns a list of results almost instantly. A prompt input
-      starts a run that streams an answer over several seconds or minutes, and the
-      person can stop it at any point. That is why it needs a stop state and room
-      for long text. An AI search box borrows parts of both.
+      starts a run that keeps streaming after the send, and the person can stop it
+      at any point. That is why it needs a stop state and room for long text. An
+      AI search box borrows parts of both.
   - question: How do you make a chat input accessible to screen readers?
     answer: >-
       Give the field a real label, even a visually hidden one. Give icon buttons
-      an aria-label that changes from Send to Stop. Announce the run through a
-      polite status region at the start and at the end only. Keep focus in the
-      field after sending, so keyboard users can type the next prompt.
+      an aria-label that reads "Send" at rest and "Stop" during a run. Announce
+      the run through a polite status region at the start and at the end only.
+      Keep focus in the field after sending, so keyboard users can type the next
+      prompt.
 ---
 
-A **prompt input** is the multiline field where a person writes a request to an AI model. It also holds attached files and context, and it starts a run that can last seconds or minutes. Products call it a composer or a chat input. Three things set it apart from a plain text field. It grows with the text. It carries more than text. Its send button turns into a stop button while the model works.
+A **prompt input** is the multiline field where a person writes a request to an AI model. It also holds attached files and context, and it starts a run that can last seconds or minutes. Products call it a composer or a chat input.
+
+Three things set it apart from a plain text field. It grows with the text. It carries more than text. Its send button turns into a stop button while the model works.
 
 I think it is the most used field in software right now, and it gets the least design attention. Teams spend weeks on the reply rendering and drop a textarea at the bottom. The thread around it lives in my [AI chat interface guide](/blog/ai-chat-interface-ui-design). This one is only about the field.
 
@@ -82,9 +85,11 @@ I think it is the most used field in software right now, and it gets the least d
 
 {/* SLOT 01 | plain input vs prompt input | 16:9 | full width | 2048×1152 2K | Nocra style | /blog/assets/prompt-input-ui-design/plain-input-vs-prompt-input.webp | alt: a one-line text input next to a four-line prompt input with an attachment card and a stop button */}
 
+![A one-line text input next to a four-line prompt input with an attachment card and a stop button](/blog/assets/prompt-input-ui-design/plain-input-vs-prompt-input.webp "1920x1080")
+
 ## What a prompt input is and why it needs its own rules
 
-A prompt input is a form field with a job queue attached. You send a message, and a process starts on a server that you can watch and cancel. A login field ends its life when you press Enter. A prompt input stays on screen and changes state for the whole run. Three rules break first.
+A prompt input is a form field with a job queue attached. You send a message, and a process starts on a server that you can watch and cancel. A login field ends its life when you press Enter. A prompt input stays on screen and changes state for the whole run. Three rules from the plain input field break first here.
 
 ❶ **Height.** A form field has a fixed height. A prompt can be one word or a pasted 300-line log, so the field grows and then stops growing.
 
@@ -100,17 +105,19 @@ A prompt input has six zones. Two are always on screen, the field and the send b
 
 {/* SLOT 02 | anatomy | 3:2 | full width | 2048×1365 2K | Nocra style | /blog/assets/prompt-input-ui-design/prompt-input-anatomy.webp | alt: a prompt input with six numbered zones, the field, attach button, attachment tray, mode pills, model picker and send button */}
 
-• **Text field.** A multiline textarea with a placeholder.
+![A prompt input with six numbered zones, the field, attach button, attachment tray, mode pills, model picker and send button](/blog/assets/prompt-input-ui-design/prompt-input-anatomy.webp "1920x1280")
 
-• **Attachment entry.** A plus button or a paperclip.
+**1. Text field.** A multiline textarea with a placeholder.
 
-• **Attachment tray.** File previews, above or inside the field.
+**2. Attachment entry.** A plus button or a paperclip.
 
-• **Mode controls.** Research or web search, behind the plus button.
+**3. Attachment tray.** File previews, above or inside the field.
 
-• **Model picker.** A chevron or a short model name.
+**4. Mode controls.** Research or web search, behind the plus button.
 
-• **Send button.** It turns into Stop during a run.
+**5. Model picker.** A chevron or a short model name.
+
+**6. Send button.** It turns into Stop during a run.
 
 The shipping products agree on the layout. ChatGPT puts a plus icon in the message box, with "Add photos & files" and "Deep research" behind it. Claude puts a "+" in the lower left corner. Grok Build (formerly Cursor) puts the model picker at the top of the chat input.
 
@@ -118,21 +125,31 @@ The shipping products agree on the layout. ChatGPT puts a plus icon in the messa
 
 {/* SLOT 03 | send target size | 1:1 | float right | 2048×2048 2K | Nocra style | /blog/assets/prompt-input-ui-design/prompt-input-send-target-size.webp | alt: a 40 pixel send button with a 24 by 24 frame overlaid and the label WCAG 2.2 minimum */}
 
+<div className="blog-img-float blog-img-float--right">
+
+![A 40 pixel send button with a 24 by 24 frame overlaid and the label WCAG 2.2 minimum](/blog/assets/prompt-input-ui-design/prompt-input-send-target-size.webp "1920x1920")
+
+</div>
+
 The field and the send button never leave the screen. The text needs two visible lines on desktop, so people see that the field accepts more than a sentence. The send button sits at the bottom right, aligned with the last line, so it stays next to the cursor as the field grows.
 
 Make it at least 24 by 24 CSS pixels, the minimum target in WCAG 2.2. I make it 36 on desktop and 44 on touch, with 8 pixels of clearance. On a phone that clearance is the difference between a send and a miss. A bigger button also reads as the primary action without any color trick.
 
+The gap matters as much as the size. Two buttons pushed together make one target that fires the wrong action, and a send button next to a stop button is exactly that case. Keep the clearance empty, including the corner radius. The circle of a round button has to fit inside the 24 pixel square entirely.
+
 ### Controls that sit inside the field
 
-Everything else goes behind two entry points, one plus button on the left and one model chevron on the right. Every product in this guide converged on that pattern. Perplexity removed its Focus mode from the search bar and moved Deep Research into the plus menu.
+Everything else goes behind two entry points, one plus button on the left and one model chevron on the right. Every product in this guide converged on that pattern.
 
-Teams that put five icons in a row under the field learn the same lesson a year later. People read a row of icons as a toolbar and stop reading the field as a field. Name these parts once. I used the names from the [composer panel naming](https://www.setproduct.com/blog/agent-ui-vocabulary-design-system) in our agent vocabulary post.
+Teams that put five icons in a row under the field learn the same lesson a year later. People read a row of icons as a toolbar and stop reading the field as a field. Name these parts once. I used the names from the [composer panel naming](/blog/agent-ui-vocabulary-design-system) in our agent vocabulary post.
 
 ## How tall the field should grow
 
 The field starts at one or two lines, grows with the text up to a cap, and then scrolls inside itself. That cap is the decision. I set it at about 40% of the viewport height on desktop, roughly eight to ten lines. Above that, the field pushes the last reply off screen, and the person loses the context they were answering.
 
 {/* SLOT 04 | auto grow | 16:9 | full width | 2048×1152 2K | Nocra style | /blog/assets/prompt-input-ui-design/prompt-input-auto-grow.webp | alt: the same prompt input at one line, four lines and at its height cap with a scrollbar */}
+
+![The same prompt input at one line, four lines and at its height cap with a scrollbar](/blog/assets/prompt-input-ui-design/prompt-input-auto-grow.webp "1920x1080")
 
 Grow the field upward when it is docked at the bottom. The send button and the cursor then stay in place while the text gets longer.
 
@@ -156,7 +173,10 @@ if (!CSS.supports("field-sizing", "content")) {
   const fit = () => {
     const max = window.innerHeight * 0.4;
     field.style.height = "auto";
-    const border = field.offsetHeight - field.clientHeight;
+    // offsetHeight - clientHeight also counts a scrollbar, so read the borders.
+    const styles = getComputedStyle(field);
+    const border =
+      parseFloat(styles.borderTopWidth) + parseFloat(styles.borderBottomWidth);
     const next = Math.min(field.scrollHeight + border, max);
     field.style.height = `${next}px`;
     field.style.overflowY = field.scrollHeight + border > max ? "auto" : "hidden";
@@ -167,15 +187,19 @@ if (!CSS.supports("field-sizing", "content")) {
 }
 ```
 
-The messaging section of the [input field guide](https://www.setproduct.com/blog/input-ui-design) covers auto-resizing comment boxes. The difference is the cap. A comment box grows until the page scrolls, while a prompt input lives in a fixed panel.
+The messaging section of the [input field guide](/blog/input-ui-design) covers auto-resizing comment boxes. The difference is the cap. A comment box grows until the page scrolls, while a prompt input lives in a fixed panel.
 
 ## Empty state and placeholder
 
 {/* SLOT 05 | empty state | 16:9 | full width | 2048×1152 2K | reconstruction: ChatGPT, Claude | /blog/assets/prompt-input-ui-design/prompt-input-empty-state.webp | caption: Recreated from the public interfaces of ChatGPT and Claude, December 2026 | alt: a centred prompt field with three starting suggestions next to a field docked at the bottom of an empty thread */}
 
+![A centred prompt field with three starting suggestions next to a field docked at the bottom of an empty thread](/blog/assets/prompt-input-ui-design/prompt-input-empty-state.webp "1920x1080")
+
+<p className="blog-figcaption">Recreated from the public interfaces of ChatGPT and Claude, December 2026</p>
+
 An empty screen is the only moment when you can teach. On a fresh chat the field sits in the middle, with the product name above it. After the first message it drops to the bottom and stays for the rest of the session. Both positions use the same widget, so build it once and move it with layout.
 
-Starting suggestions sit under the field on the empty screen. Three or four short examples of what the product does well, as buttons rather than decoration. A click fills the field and the person edits it. A grid of twelve reads as a menu of features, and nobody picks one.
+Starting suggestions sit under the field on the empty screen. Three or four short examples of what the product does well, written as buttons that do something. A click fills the field and the person edits it. A grid of twelve reads as a menu of features, and nobody picks one.
 
 The placeholder has a different job. It says what to type, in one line, and disappears on the first keystroke. Write "Ask anything about your data". Avoid an example prompt, because people read it as text they must delete. Never let the placeholder carry the only label of the field.
 
@@ -183,11 +207,21 @@ The placeholder has a different job. It says what to type, in one line, and disa
 
 {/* SLOT 06 | IME composition | 1:1 | float right | 2048×2048 2K | reconstruction: ChatGPT | /blog/assets/prompt-input-ui-design/prompt-input-ime-composition.webp | caption: Recreated from the public interface of ChatGPT, December 2026 | alt: a prompt field mid-composition with the Japanese candidate window open above the caret */}
 
+<div className="blog-img-float blog-img-float--right">
+
+![A prompt field mid-composition with the Japanese candidate window open above the caret](/blog/assets/prompt-input-ui-design/prompt-input-ime-composition.webp "1920x1920")
+
+<p className="blog-figcaption">Recreated from the public interface of ChatGPT, December 2026</p>
+
+</div>
+
 Enter sends and Shift+Enter adds a new line. In my daily use, ChatGPT and Claude both behave this way on the web, and users now expect it in every desktop chat. Grok Build keeps that pair and adds one shortcut on top, covered below.
 
 The trap is Enter in an input method editor (IME). People who type Japanese, Chinese or Korean press Enter to confirm a candidate word. If your handler sends on every Enter, it sends half-typed words. The browser marks these key presses with `KeyboardEvent.isComposing`, which stays true between `compositionstart` and `compositionend`.
 
 MDN still marks `isComposing` as limited availability, and some browsers report the confirming key with `keyCode` 229. Check both.
+
+Test it with a real IME. A faked keydown event proves nothing, because the browser sends a different sequence when a person types. Type a word in Japanese, press Enter to pick a candidate, and watch whether the field submits. A handler that looks correct in code can still send, because the confirming key arrives after `compositionend` in some builds, and the flag is already false by then.
 
 ```js
 const form = document.querySelector(".prompt");
@@ -210,28 +244,44 @@ field.addEventListener("keydown", (event) => {
 
 Products that use Enter for something else must say so in the interface. In Grok Build, Enter after a `/` skill attaches that skill to one message, and Option+Enter on Mac (Alt+Enter on Windows) turns it into a Custom Mode. That works because the menu is open and shows the keys.
 
-One attribute fixes the mobile keyboard label. `enterkeyhint="enter"` turns the return key caption into "enter" instead of "return", which matches what the key will do when the field is empty. It costs one line and removes a guess.
+One attribute fixes the mobile keyboard label. `enterkeyhint="enter"` changes the caption on the return key from "return" to "enter", which matches what the key will do when the field is empty. It costs one line and removes a guess.
 
 ## Attachments and context
 
 {/* SLOT 07 | drop zone | 1:1 | float right | 2048×2048 2K | reconstruction: Claude | /blog/assets/prompt-input-ui-design/prompt-input-drop-zone.webp | caption: Recreated from the public interface of Claude, December 2026 | alt: the whole input panel outlined as a drop zone while a file is dragged over it */}
 
+<div className="blog-img-float blog-img-float--right">
+
+![The whole input panel outlined as a drop zone while a file is dragged over it](/blog/assets/prompt-input-ui-design/prompt-input-drop-zone.webp "1920x1920")
+
+<p className="blog-figcaption">Recreated from the public interface of Claude, December 2026</p>
+
+</div>
+
 People add files in three ways, and a good prompt input accepts all three. They click the plus button, drag a file onto the field, or paste from the clipboard. Claude documents all three for its chat box. Grok Build accepts images by drag and drop, or by pasting with Cmd+V or Ctrl+V. Perplexity accepts dragged files and whole folders.
 
 The drop zone should be the whole input panel, and better still the whole chat area. A 40-pixel strip is too small a target when someone drags a file from another window. Highlight the zone on dragenter, and drop the highlight on drop or on Escape.
 
+Paste needs the same treatment as drag. A paste handler on the field catches a screenshot straight from the clipboard, which is how most people hand over an image. Without it, Ctrl+V into a prompt drops nothing and the person goes looking for a save dialog.
+
+Announce the drop. A short line above the field, "2 files attached", tells a screen reader user what arrived without moving focus.
+
 ### Upload limits in four products
 
-The limits differ by an order of magnitude, and your error copy has to name the right one. Here is what the help centres say as of December 2026.
+The limits differ by an order of magnitude, so the error message has to name the right one. Here is what the help centres say as of December 2026.
+
+<div class="blog-fit-table">
 
 | Product | Entry point | File size | File count | Limit message |
 |---|---|---|---|---|
-| ChatGPT | + in the message box, then "Add photos & files" | 512 MB per document, 20 MB per image | 80 files per 3 hours, 3 uploads a day on Free | "upload limit reached", sometimes with a retry time |
-| Claude | "+" in the lower left corner, then "Add files or photos" | 500MB per file | 20 files per chat | "Uploaded file is too large" |
-| Gemini | "Add Files", then "Deep Research" or "Files" | 2 GB for video, 100 MB for other files | 10 files per prompt | — |
-| Perplexity | "+ Attach" in the search bar | 40 MB | weekly allowance | a pop-up when the allowance runs out |
+| ChatGPT | + in the message box, then "Add photos & files" | 512 MB for audio, 50 MB for spreadsheets, 20 MB per image | 80 files per 3 hours, 3 uploads a day on Free | "upload limit reached", sometimes with a retry time |
+| Claude | "+" in the lower left corner, then "Add files or photos" | 500 MB per file, 30 MB inside a project | 20 files per chat | "Uploaded file is too large" |
+| Gemini | "Add Files" in the prompt bar | 2 GB for video, 100 MB for other files | 10 files per prompt | — |
+| Perplexity | "+ Attach" in the search bar | 25 MB on Free, 50 MB on Pro and Max, 200 MB on Computer | a weekly allowance that resets | a pop-up when the allowance runs out |
 
-Sources: [ChatGPT help](https://help.openai.com/en/articles/8555545-file-uploads-faq), [Claude help](https://support.anthropic.com/en/articles/8241126-what-kinds-of-documents-can-i-upload-to-claude-ai), [Gemini help](https://support.google.com/gemini/answer/14903178?hl=en), [Perplexity help](https://www.perplexity.ai/help-center/en/articles/10354807-file-uploads), checked December 2026.
+</div>
+
+Sources: [ChatGPT help](https://help.openai.com/en/articles/8555545-file-uploads-faq), [Claude help](https://support.claude.com/en/articles/8241126-upload-files-to-claude), [Gemini help](https://support.google.com/gemini/answer/14903178?hl=en), [Perplexity help](https://www.perplexity.ai/help-center/en/articles/10354807-file-uploads), checked December 2026.
 
 Two lessons come out of this table.
 
@@ -243,9 +293,17 @@ The second is wording. When a product has a rate limit as well as a size limit, 
 
 {/* SLOT 08 | file card states | 3:4 | float right | 1536×2048 2K | reconstruction: Claude | /blog/assets/prompt-input-ui-design/prompt-input-file-card-states.webp | caption: Recreated from the public interface of Claude, December 2026 | alt: four file cards in a prompt input, uploading, ready, failed and a PDF preview */}
 
+<div className="blog-img-float blog-img-float--right">
+
+![Four file cards in a prompt input, uploading, ready, failed and a PDF preview](/blog/assets/prompt-input-ui-design/prompt-input-file-card-states.webp "1440x1920")
+
+<p className="blog-figcaption">Recreated from the public interface of Claude, December 2026</p>
+
+</div>
+
 Every attached file gets a card above the text: a type icon, a short file name, the upload progress and a remove button. The person must see what the model will read before they press send. A card that shows only a generic paperclip tells them nothing about the file.
 
-The card needs four states. Uploading shows a progress ring, ready shows the icon, failed shows a red border with a retry, and removed animates away. The remove button follows my [chip removal rules](https://www.setproduct.com/blog/chip-ui-design). The cross stays visible and big enough to hit. After removal, focus moves to the next card.
+The card needs four states. Uploading shows a progress ring. Ready shows the icon. Failed shows a red border with a retry. Removed animates away. The remove button follows my [chip removal rules](/blog/chip-ui-design). The cross stays visible and big enough to hit. After removal, focus moves to the next card.
 
 A long document deserves a preview, and so does a PDF. Show the first page as a thumbnail and the page count. Claude reads PDFs up to 1000 pages but analyses visuals only on the first 100. That is exactly the fact a preview card should state.
 
@@ -253,19 +311,31 @@ A long document deserves a preview, and so does a PDF. Show the first page as a 
 
 {/* SLOT 09 | mention menu | 2:3 | float right | 1365×2048 2K | reconstruction: Grok Build | /blog/assets/prompt-input-ui-design/prompt-input-mention-menu.webp | caption: Recreated from the public interface of Grok Build, December 2026 | alt: an open @ menu in a Grok Build prompt input listing auth.ts, src/components, Terminals, Branch and Browser */}
 
+<div className="blog-img-float blog-img-float--right">
+
+![An open @ menu in a Grok Build prompt input listing auth.ts, src/components, Terminals, Branch and Browser](/blog/assets/prompt-input-ui-design/prompt-input-mention-menu.webp "1280x1920")
+
+<p className="blog-figcaption">Recreated from the public interface of Grok Build, December 2026</p>
+
+</div>
+
 Three typed triggers turn the prompt input into a command line: `@`, `/` and `#`. GitHub Copilot Chat uses all three in its "chat prompt box". The `/` opens slash commands such as `/explain` and `/fix`. The `@` opens chat participants. The `#` opens chat variables such as `#file` and `#codebase`.
 
 Grok Build documents a longer `@` list: `@auth.ts` for a file, `@src/components/` for a folder, plus `@Terminals`, `@Chats`, `@Commit (Diff of Working State)`, `@Branch (Diff with Main)` and `@Browser`. Each mention becomes a pill inside the text. A pill is one object: Backspace deletes it whole, and the arrow keys jump over it.
 
-The `@` mention is how a person sets the scope for an agent. The behaviour rules for that scope sit in the [scope chips for agents](https://www.setproduct.com/blog/ai-agent-ui-design-patterns) pattern. Here we only need the input mechanics. The menu opens under the caret, filters as you type, and closes on Escape without deleting what was typed.
+The `@` mention is how a person sets the scope for an agent. The behaviour rules for that scope sit in the [scope chips for agents](/blog/ai-agent-ui-design-patterns) pattern. Here we only need the input mechanics. The menu opens under the caret, filters as you type, and closes on Escape without deleting what was typed.
 
-The `/` menu has older roots. You can trace [where slash menus came from](https://www.setproduct.com/blog/command-palette-ui-design-guide) in the command palette guide. Inside a prompt input, the slash menu should only open at the start of a line or after a space. Otherwise every URL a person pastes opens a menu.
+The `/` menu has older roots. You can trace [where slash menus came from](/blog/command-palette-ui-design-guide) in the command palette guide. Inside a prompt input, the slash menu should only open at the start of a line or after a space. Otherwise every URL a person pastes opens a menu.
 
 ### The context meter
 
-Long conversations hit the context window. Claude supports up to 1M tokens and summarises earlier messages near the limit. Grok Build shows a ring next to the field that opens a breakdown by source.
+Long conversations hit the context window. Claude runs on 200K tokens by default and opens 1M on some models, and it summarises earlier messages near the limit. Grok Build shows a ring next to the field that opens a breakdown by source.
 
 {/* SLOT 10 | context ring | 16:9 | full width | 2048×1152 2K | reconstruction: Grok Build | /blog/assets/prompt-input-ui-design/prompt-input-context-ring.webp | caption: Recreated from the public interface of Grok Build, December 2026 | alt: the Grok Build context ring tray splitting a full window into system prompt, tools, rules, skills, MCP, subagents, summary and conversation */}
+
+![The Grok Build context ring tray splitting a full window into system prompt, tools, rules, skills, MCP, subagents, summary and conversation](/blog/assets/prompt-input-ui-design/prompt-input-context-ring.webp "1920x1080")
+
+<p className="blog-figcaption">Recreated from the public interface of Grok Build, December 2026</p>
 
 The ring works where people control the context. In a consumer chat, show it only when they can act on it by removing files or starting a new chat.
 
@@ -283,6 +353,10 @@ A mode changes what the next run does. Deep research is a mode, and so is web se
 
 {/* SLOT 11 | mode pill | 3:2 | full width | 2048×1365 2K | reconstruction: ChatGPT | /blog/assets/prompt-input-ui-design/prompt-input-mode-pill.webp | caption: Recreated from the public interface of ChatGPT, December 2026 | alt: three frames of one ChatGPT field, the plus menu open, an active Deep research pill with a cross, and the remaining task counter */}
 
+![Three frames of one ChatGPT field, the plus menu open, an active Deep research pill with a cross, and the remaining task counter](/blog/assets/prompt-input-ui-design/prompt-input-mode-pill.webp "1920x1280")
+
+<p className="blog-figcaption">Recreated from the public interface of ChatGPT, December 2026</p>
+
 The rule I take from them: hide the choice and show the result. A mode lives in a menu, and once it is on, it appears as a pill inside the field with a cross to turn it off. Claude's checkmark and blue indicator do this job. A mode that is on but invisible makes the next prompt behave in a way the person cannot explain.
 
 Show quotas before they run out. ChatGPT and Gemini both count the remaining research requests in the product. A counter that appears at 3 remaining is a kindness. A pop-up at zero is a punishment.
@@ -291,9 +365,17 @@ Show quotas before they run out. ChatGPT and Gemini both count the remaining res
 
 {/* SLOT 12 | model picker | 1:1 | float right | 2048×2048 2K | reconstruction: Grok Build | /blog/assets/prompt-input-ui-design/prompt-input-model-picker.webp | caption: Recreated from the public interface of Grok Build, December 2026 | alt: a Grok Build prompt input with the model menu open above it and five model names listed */}
 
+<div className="blog-img-float blog-img-float--right">
+
+![A Grok Build prompt input with the model menu open above it and five model names listed](/blog/assets/prompt-input-ui-design/prompt-input-model-picker.webp "1920x1920")
+
+<p className="blog-figcaption">Recreated from the public interface of Grok Build, December 2026</p>
+
+</div>
+
 The model picker is a second menu with a weaker claim on the screen than the plus button. Give it a short name and a chevron, and keep the full list behind the click.
 
-Grok Build puts the picker at the top of the chat input and also cycles models with Cmd / on Mac or Ctrl / elsewhere. Either way, the change applies to the current conversation from that point on, and the default model lives in settings rather than in the field. That split matters: a picker inside the field edits this chat, settings edit every chat.
+Grok Build puts the picker at the top of the chat input and also cycles models with Cmd / on Mac or Ctrl / elsewhere. Either way, the change applies to the current conversation from that point on, and the default model lives in settings. That split matters: a picker inside the field edits this chat, settings edit every chat.
 
 Keep the previous answers visible when someone switches mid-thread. If the model changes between two replies and nothing marks it, the reader compares two answers from different models without knowing. A small label on each reply does the job.
 
@@ -305,6 +387,10 @@ The prompt input moves through nine states. Draw all of them before you write co
 
 {/* SLOT 13 | nine states | 16:9 | full width | 2048×1152 2K | Nocra style | /blog/assets/prompt-input-ui-design/prompt-input-nine-states.webp | alt: nine prompt input states in a three by three grid, from default and focus to limit reached, error and disabled */}
 
+![Nine prompt input states in a three by three grid, from default and focus to limit reached, error and disabled](/blog/assets/prompt-input-ui-design/prompt-input-nine-states.webp "1920x1080")
+
+<div class="blog-fit-table">
+
 | State | Field | Main button | Line under the field |
 |---|---|---|---|
 | Default | empty, placeholder visible | Send, inactive | none |
@@ -315,9 +401,11 @@ The prompt input moves through nine states. Draw all of them before you write co
 | Stopped | editable | Send | "Stopped" with a retry |
 | Limit reached | dimmed | Send, inactive | the limit and the reset time |
 | Error | keeps the text | Send, active | what failed and what to do |
-| Disabled | dimmed, not focusable | hidden or inactive | the reason |
+| Disabled | dimmed and out of the tab order | hidden or inactive | the reason |
 
-The [Nocra prompt input widgets](https://www.setproduct.com/templates/nocra) mark the active state with a gradient border and keep the model name next to the upload chip in every state. That consistency is the point. The layout stays still, and the state shows only in the edges of the widget.
+</div>
+
+Keep the layout still and let the state show in the edges of the widget. A border or a ring that changes colour says "active" without moving anything else. A control that keeps its place in every state needs no second look. The model name is the usual example. That consistency is the point.
 
 ### Before sending
 
@@ -329,9 +417,17 @@ During Uploading the send button waits. If someone presses Enter mid-upload, que
 
 {/* SLOT 14 | send to stop | 1:1 | float right | 2048×2048 2K | Nocra style | /blog/assets/prompt-input-ui-design/prompt-input-send-to-stop.webp | alt: the same prompt input twice, first with an active send button, then generating with a stop button in the same place */}
 
+<div className="blog-img-float blog-img-float--right">
+
+![The same prompt input twice, first with an active send button, then generating with a stop button in the same place](/blog/assets/prompt-input-ui-design/prompt-input-send-to-stop.webp "1920x1920")
+
+</div>
+
 Generating is the state that separates a prompt input from a form. The send button becomes Stop in the same position and size, with a square icon and the label "Stop". The field stays editable, so people can draft the next prompt while the reply streams.
 
 Locking the field during a run looks like the safe default. I think it is wrong. People read the reply as it arrives and form the next question halfway through. A locked field makes them wait for an answer they already understood.
+
+Keep the draft out of the thread until the person sends it.
 
 Stopped returns the Send button and keeps the partial reply in the thread. Where the stop control sits in the thread belongs to the chat layout around the field.
 
@@ -343,48 +439,64 @@ Use the words people will see in the help centre. Claude says "Uploaded file is 
 
 ## Long runs, the stop button and screen readers
 
-A run can take seconds for a chat reply and several minutes for deep research. During that time the screen changes without any action from the user. Sighted users see the stream. Screen reader users hear nothing unless you announce it.
+A chat reply can land in seconds. A deep research report can run for ten minutes or more. During that time the screen changes without any action from the user. Sighted users see the stream. Screen reader users hear nothing unless you announce it.
 
 WCAG 2.2 covers this with [status messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html): a change of status must reach assistive technology without moving focus. A polite live region does exactly that. Announce twice, at the start and at the end. Announcing every streamed token makes the screen reader talk over itself.
 
 {/* SLOT 15 | voiceover status | 16:9 | full width | 2048×1152 2K | Nocra style | /blog/assets/prompt-input-ui-design/prompt-input-voiceover-status.webp | alt: a generating prompt input with the VoiceOver caption panel showing the text Generating response */}
 
+![A generating prompt input with the VoiceOver caption panel showing the text Generating response](/blog/assets/prompt-input-ui-design/prompt-input-voiceover-status.webp "1920x1080")
+
 ```html
 <form class="prompt" aria-label="Message">
   <label class="visually-hidden" for="prompt-field">Prompt</label>
   <textarea id="prompt-field" class="prompt-field" rows="2" enterkeyhint="enter"></textarea>
-  <button type="submit" class="prompt-send" aria-label="Send"></button>
+  <button type="button" class="prompt-send" aria-label="Send"></button>
 </form>
 <div id="run-status" class="visually-hidden" role="status" aria-live="polite"></div>
 ```
 
 ```js
+const form = document.querySelector(".prompt");
 const send = document.querySelector(".prompt-send");
 const status = document.getElementById("run-status");
-let running = false;
+let controller = null;
 
 function startRun() {
-  running = true;
+  controller = new AbortController();
   send.setAttribute("aria-label", "Stop");
   status.textContent = "Generating response";
+  // fetch(url, { method: "POST", body, signal: controller.signal })
 }
 
 function endRun({ stopped }) {
-  running = false;
+  controller = null;
   send.setAttribute("aria-label", "Send");
   status.textContent = stopped ? "Stopped" : "Response complete";
   document.getElementById("prompt-field").focus();
 }
 
+send.addEventListener("click", () => {
+  if (controller) {
+    controller.abort();
+    endRun({ stopped: true });
+    return;
+  }
+  form.requestSubmit();
+});
+
 // Escape stops a run, but never steals the key from an open menu.
 document.addEventListener("keydown", (event) => {
-  if (event.key !== "Escape" || !running || document.querySelector("[role=listbox]")) return;
+  if (event.key !== "Escape" || !controller || document.querySelector("[role=listbox]")) return;
   event.preventDefault();
+  controller.abort();
   endRun({ stopped: true });
 });
 ```
 
-Change the label on the same button instead of swapping in a new element. A new element breaks focus for keyboard users who were about to press Stop. Return focus to the field at the end, so the next prompt needs no mouse.
+Change the label on the same button. Swapping in a new element breaks focus for keyboard users who were about to press Stop. Return focus to the field at the end, so the next prompt needs no mouse.
+
+The label is the only thing the person sees. The handler underneath switches on the same element: it submits the form when no run is active and calls `AbortController` when one is. A button that changes its label but still submits is decorative, and the run keeps going after the click.
 
 ☛ Stop needs a keyboard shortcut. Escape is the common choice, but only when no menu is open. If the mention menu is open, Escape closes the menu first.
 
@@ -392,29 +504,47 @@ Change the label on the same button instead of swapping in a new element. A new 
 
 {/* SLOT 16 | dictation vs voice | 1:1 | float right | 2048×2048 2K | reconstruction: Claude | /blog/assets/prompt-input-ui-design/prompt-input-dictation-vs-voice.webp | caption: Recreated from the public interface of Claude, December 2026 | alt: a dictation microphone inside the field next to a sound wave button for voice mode */}
 
+<div className="blog-img-float blog-img-float--right">
+
+![A dictation microphone inside the field next to a sound wave button for voice mode](/blog/assets/prompt-input-ui-design/prompt-input-dictation-vs-voice.webp "1920x1920")
+
+<p className="blog-figcaption">Recreated from the public interface of Claude, December 2026</p>
+
+</div>
+
 Voice comes in two controls that look alike and do different jobs. Dictation turns speech into text inside the field, and you still press send. Voice mode is a spoken conversation that replaces the field.
 
 Claude separates them. A microphone in the field starts dictation, with an arrow to send and an X to cancel. A sound wave in the lower right starts voice mode, which has its own "Stop". Grok Build follows the same split: Cmd Shift Space for dictation, a waveform button for voice chat.
 
-Keep two different icons. While dictation runs, show the text as it is recognised.
+Keep two different icons. While dictation runs, show the text as it is recognised, so a wrong word is visible before it reaches the model. A red dot on the microphone is enough to say the recording is live. Dictation that fails silently is worse than no dictation, because the person keeps talking into a field that stopped listening a minute ago.
 
 ## Prompt input on mobile
 
 {/* SLOT 17 | mobile plus menu | 3:4 | float right | 1536×2048 2K | reconstruction: Claude | /blog/assets/prompt-input-ui-design/prompt-input-mobile-plus-menu.webp | caption: Recreated from the public interface of Claude, December 2026 | alt: the Claude iOS plus menu open above the keyboard with Camera, Photos and Files */}
 
-On a phone the prompt input competes with the keyboard for half the screen. Two things change, and both come from the smaller target area rather than from a design taste.
+<div className="blog-img-float blog-img-float--right">
+
+![The Claude iOS plus menu open above the keyboard with Camera, Photos and Files](/blog/assets/prompt-input-ui-design/prompt-input-mobile-plus-menu.webp "1440x1920")
+
+<p className="blog-figcaption">Recreated from the public interface of Claude, December 2026</p>
+
+</div>
+
+On a phone the prompt input competes with the keyboard for half the screen. Two things change, and both follow from the smaller target area.
 
 The plus menu adds the camera. In the Claude iOS app, "+" opens "Camera", "Photos" and "Files". On mobile, Claude moves Research under "More". Menus on a phone get one level deeper, and that is fine, because the field needs the width.
 
-A photo of a whiteboard or a receipt is the fastest way to give a model context on a phone, and most people never open a file picker to find it. Put the camera first in the menu, above Files. If a control has no room at 390 pixels, move it into that menu instead of shrinking it below 44.
+A photo of a whiteboard or a receipt is the fastest way to give a model context on a phone, and most people never open a file picker to find it. Put the camera first in the menu, above Files. If a control has no room at 390 pixels, move it into that menu. Shrinking it below 44 makes it unusable.
 
-The return key adds a line and the send button sends, as covered above. Make send and stop at least 44 pixels. Docking and safe areas around the keyboard are covered in [the full chat layout around it](https://www.setproduct.com/blog/ai-chat-interface-ui-design), so I won't repeat them here.
+The return key adds a line and the send button sends, as covered above. Make send and stop at least 44 pixels. Docking and safe areas around the keyboard are covered in [the full chat layout around it](/blog/ai-chat-interface-ui-design), so I won't repeat them here.
 
 ## Prompt input anti-patterns
 
 These six mistakes show up in AI products every month. Each one has a direct cost.
 
 {/* SLOT 18 | anti patterns | 3:2 | full width | 2048×1365 2K | Nocra style | /blog/assets/prompt-input-ui-design/prompt-input-anti-patterns.webp | alt: a six cell grid showing the six prompt input mistakes side by side on the same field */}
+
+![A six cell grid showing the six prompt input mistakes side by side on the same field](/blog/assets/prompt-input-ui-design/prompt-input-anti-patterns.webp "1920x1288")
 
 → **A field that never stops growing.** A pasted log pushes the conversation off screen, and the person loses their place.
 
@@ -430,7 +560,7 @@ These six mistakes show up in AI products every month. Each one has a direct cos
 
 ## Prompt input ship checklist
 
-Run through this before release. Each line is a yes or no question.
+Run through this before release. Each line is a yes or no check.
 
 → The field shows at least two lines and grows to a cap, then scrolls
 
@@ -480,8 +610,8 @@ Show nothing until the user is close to the limit. Then add a counter or a filli
 
 ### What is the difference between a prompt input and a search bar?
 
-A search bar returns a list of results almost instantly. A prompt input starts a run that streams an answer over several seconds or minutes, and the person can stop it at any point. That is why it needs a stop state and room for long text. An [AI search box](https://www.setproduct.com/blog/search-ui-design) borrows parts of both.
+A search bar returns a list of results almost instantly. A prompt input starts a run that keeps streaming after the send, and the person can stop it at any point. That is why it needs a stop state and room for long text. An [AI search box](/blog/search-ui-design) borrows parts of both.
 
 ### How do you make a chat input accessible to screen readers?
 
-Give the field a real label, even a visually hidden one. Give icon buttons an `aria-label` that changes from Send to Stop. Announce the run through a polite status region at the start and at the end only. Keep focus in the field after sending, so keyboard users can type the next prompt.
+Give the field a real label, even a visually hidden one. Give icon buttons an `aria-label` that reads "Send" at rest and "Stop" during a run. Announce the run through a polite status region at the start and at the end only. Keep focus in the field after sending, so keyboard users can type the next prompt.
