@@ -47,23 +47,23 @@ Hiding is the quietest option. Disabling keeps the layout stable and shows that 
 
 </div>
 
-Hidden suits guests who will never manage billing. For anything a user might reasonably request, good disabled action UX keeps the control visible with the reason beside it. Click-to-explain fits plan limits: someone presses Export to CSV, and a small [dialog](/blog/how-to-design-dialogs) names the plan that includes it. GitHub covers the read-only case with a banner on archived repositories. In Figma, **one button component with [four documented states](/blog/button-ui-design)** keeps this consistent across screens.
+Hidden suits guests who will never manage billing. For anything a user might reasonably request, good disabled action UX keeps the control visible with the reason beside it. Click-to-explain fits plan limits: someone presses Export to CSV, and a small dialog names the plan that includes it. GitHub covers the read-only case with a banner on archived repositories. In Figma, **one button component with four documented states** keeps this consistent across screens.
 
 ## Making disabled controls readable and reachable
 
 ### Tooltips and helper text
 
-A [tooltip](/blog/tooltip-ui-design) is the usual way to explain a dimmed button, but the native `disabled` attribute removes the button from the tab order (the sequence focus follows when you press Tab). In many component libraries it also blocks the hover events a tooltip needs. A common workaround is `aria-disabled="true"`, an attribute that tells screen readers the control is unavailable while keeping it focusable. The click then has to be blocked in code. **If the reason matters, show it without hover**, for example as [helper text](/blog/form-controls-reference-2026) under the control, which also works on touch screens.
+A tooltip is the usual way to explain a dimmed button, but the native `disabled` attribute removes the button from the tab order (the sequence focus follows when you press Tab). In many component libraries it also blocks the hover events a tooltip needs. A common workaround is `aria-disabled="true"`, an attribute that tells screen readers the control is unavailable while keeping it focusable. The click then has to be blocked in code. **If the reason matters, show it without hover**, for example as helper text under the control, which also works on touch screens.
 
 ![Three panels: a decision flow choosing native disabled or aria-disabled, bars comparing how a tooltip, helper text, dialog and banner deliver the reason, and an anatomy of a dimmed Export button with a focus ring and helper text](/blog/assets/permission-states-in-saas-ui/img-1.webp)
 
 ### Keyboard and screen reader access
 
-Screen reader users find controls largely by moving focus, so a button outside the tab order can vanish for them. The W3C's <a href="https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/#focusabilityofdisabledcontrols" rel="nofollow noopener noreferrer" target="_blank">ARIA Authoring Practices Guide</a> covers this case. It suggests the standard `disabled` attribute when the control is easy to infer, like a Previous button on the first page of a grid. Menu items, [tabs](/blog/tabs-ui-design), and toolbar buttons such as Copy and Paste should stay focusable with `aria-disabled`. For permission-based UI design, that means a locked menu item stays in the menu, announced as unavailable.
+Screen reader users find controls largely by moving focus, so a button outside the tab order can vanish for them. The W3C's <a href="https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/#focusabilityofdisabledcontrols" rel="nofollow noopener noreferrer" target="_blank">ARIA Authoring Practices Guide</a> covers this case. It suggests the standard `disabled` attribute when the control is easy to infer, like a Previous button on the first page of a grid. Menu items, tabs, and toolbar buttons such as Copy and Paste should stay focusable with `aria-disabled`. For permission-based UI design, that means a locked menu item stays in the menu, announced as unavailable.
 
 ## What the explanation should actually say
 
-Copy like "You don't have permission" tells people nothing new. The dimmed button already said that. They need [enough context](/blog/how-to-replace-onboarding-with-contextual-help) to decide whether to ask someone or move on. A useful blocked action message covers four points:
+Copy like "You don't have permission" tells people nothing new. The dimmed button already said that. They need enough context to decide whether to ask someone or move on. A useful blocked action message covers four points:
 
 * Name the action in the words the button uses.  
 * State the reason in one short clause.  
@@ -74,7 +74,7 @@ Combined, the copy might read: "Only admins can export reports. Ask Dana Kim or 
 
 ## Full-page access screens and 403 errors
 
-Sometimes the block covers a whole page, usually after someone opens a shared link. A 401 response means the app doesn't know who you are yet, while a 403 means it knows and the answer is still no. Good [access denied UX](/blog/empty-state-ui-design) gives these two separate screens: one asks the user to sign in, the other explains the restriction. GitHub instead returns a 404 for private repositories you can't see, so outsiders can't confirm they exist, because **some resources are safer to hide than to explain**. Ordinary shared files are different. Google Docs shows a "You need access" page with a Request access button and the signed-in account, useful when someone used the wrong Google account.
+Sometimes the block covers a whole page, usually after someone opens a shared link. A 401 response means the app doesn't know who you are yet, while a 403 means it knows and the answer is still no. Good access denied UX gives these two separate screens: one asks the user to sign in, the other explains the restriction. GitHub instead returns a 404 for private repositories you can't see, so outsiders can't confirm they exist, because **some resources are safer to hide than to explain**. Ordinary shared files are different. Google Docs shows a "You need access" page with a Request access button and the signed-in account, useful when someone used the wrong Google account.
 
 ## A short rule set for locked actions
 
