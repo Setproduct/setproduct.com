@@ -25,6 +25,27 @@ export const FREEBIE_PRODUCTS: FreebieItem[] = [
   // mirrors the top of it for the home page. A new resource therefore goes
   // first here, not at the end.
   {
+    slug: "openface",
+    title: "OpenFace, seed open AI models yourself",
+    description:
+      "Archive any open model or dataset as a SHA-256 verified torrent, then seed it from one Docker command. MIT licensed, no account, no central storage.",
+    thumb: "/freebies/thumbs/freebie-openface-4x3-q82.webp",
+    image: "/freebies/freebie-openface.webp",
+    imageAlt:
+      "OpenFace catalog showing rescue tiers, live swarm seeder counts and a storage pledge planner",
+    category: "Design and AI tools",
+    previewHref: "/freebies/openface",
+    duplicateHref: "https://github.com/openface-ai/openface",
+    isFree: true,
+    ctaLabel: "View on GitHub ★",
+    menuCtaLabel: "Get the code",
+    relatedPosts: [
+      "open-source-tools-digest-2026-10",
+      "chinese-ai-models-vs-american-2026",
+      "venice-ai-tool-private-uncensored",
+    ],
+  },
+  {
     slug: "liquid-glass-ui",
     title: "Liquid Glass UI, glass controls in WebGL",
     description:

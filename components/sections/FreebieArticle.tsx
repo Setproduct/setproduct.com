@@ -18,6 +18,33 @@ type ArticleHeading = {
   text: string;
 };
 
+const OPENFACE_HEADINGS: ArticleHeading[] = [
+  { id: "what-openface-does", text: "What OpenFace actually does" },
+  {
+    id: "why-a-model-link-is-not-an-archive",
+    text: "Why a saved link is not a copy",
+  },
+  {
+    id: "how-swarms-and-webseeds-work",
+    text: "How swarms and WebSeeds keep a download fast",
+  },
+  {
+    id: "running-a-seeder",
+    text: "Running a seeder with one Docker command",
+  },
+  {
+    id: "mirroring-the-catalog",
+    text: "Mirroring the catalog on your own domain",
+  },
+  {
+    id: "where-openface-gets-slow",
+    text: "Where it gets slow, including old phones",
+  },
+  { id: "use-cases-openface", text: "Use cases" },
+  { id: "faq-openface", text: "Frequently asked questions" },
+  { id: "why-it-belongs-openface", text: "Why it belongs in your stack" },
+];
+
 const OPENVECTOR_HEADINGS: ArticleHeading[] = [
   { id: "what-openvector-does", text: "What Openvector actually does" },
   { id: "why-tracing-matters", text: "Why tracing still matters" },
@@ -307,6 +334,7 @@ const USEANIMATIONS_HEADINGS: ArticleHeading[] = [
 ];
 
 const ARTICLE_HEADINGS: Record<string, ArticleHeading[]> = {
+  openface: OPENFACE_HEADINGS,
   openvector: OPENVECTOR_HEADINGS,
   "expandable-bottom-tabs": EXPANDABLE_TABS_HEADINGS,
   archify: ARCHIFY_HEADINGS,
@@ -1274,6 +1302,360 @@ export default function FreebieArticle({ slug }: Props) {
                   other <Link href="/freebies">free resources</Link> and{" "}
                   <Link href="/code">design and code kits</Link> are built for the
                   same ship-it-yourself workflow.
+                </p>
+                  </>
+                )}
+
+                {slug === "openface" && (
+                  <>
+                <p className="blog_big-paragraph">
+                  The download link in your README is a promise from somebody
+                  else's server. A repository gets renamed or gated, a file is
+                  deleted, and a checkpoint can be replaced under the same name
+                  without a notification. OpenFace keeps a copy of the file and a
+                  proof of what the file was, so a model you depend on survives
+                  the day the original page changes.
+                </p>
+
+                <h2 id="what-openface-does">What OpenFace actually does</h2>
+                <p>
+                  OpenFace is an archive for open source AI models and datasets.
+                  Volunteer nodes hash a public repository, verify every file
+                  against the upstream SHA-256 digests, sign the result with an
+                  Ed25519 witness key, and publish a torrent for it. The site
+                  itself stores manifests and <code>.torrent</code> metadata,
+                  which run in the kilobyte range. The weights live on the disks of
+                  whoever is seeding.
+                </p>
+                <p>
+                  At the time of writing the catalog held 198 repositories, 171
+                  models and 27 datasets, with 25.4 TB of files across them and
+                  261 active seeders. The project is MIT licensed, the client is
+                  open source on GitHub, and the whole catalog is downloadable as
+                  one JSONL file, so nothing here depends on a single company
+                  staying interested.
+                </p>
+                <p>
+                  The front page reads as a registry, with no pitch above the
+                  fold. Each row lists a repository with four facts: licence,
+                  size, rescue tier, live seeder count. Filters cover the format
+                  (GGUF, safetensors, parquet), the size band, the tier and the
+                  health, where <em>endangered</em> means fewer than three copies
+                  exist.
+                </p>
+
+                <h2 id="why-a-model-link-is-not-an-archive">
+                  Why a saved link is not a copy
+                </h2>
+                <p>
+                  Version control solves this for source code and never solved it
+                  for weights. Git stores a pointer to a file hosted elsewhere, so
+                  a clone today can produce a different set of bytes than a clone
+                  in 2023. Gated repositories add a second failure: the file exists
+                  and stays unreachable because a licence form did not get signed.
+                </p>
+                <p>
+                  An archive needs two things a link cannot offer: the bytes and a
+                  way to prove they are unchanged. OpenFace verifies every 16 KiB
+                  block against a SHA-256 Merkle tree before the data reaches
+                  disk, and a signed witness manifest records who checked it and
+                  when. That turns "I downloaded the model once" into a claim you
+                  can re-check years later.
+                </p>
+                <p>
+                  ☞ The proof is the part worth borrowing even if you never run a
+                  node. Publishing a digest next to a download is cheap, and it is
+                  the difference between a file you host and a file people can
+                  depend on.
+                </p>
+
+                <h2 id="how-swarms-and-webseeds-work">
+                  How swarms and WebSeeds keep a download fast
+                </h2>
+                <p>
+                  A cold torrent is slow, and that is why most archives never get
+                  used. OpenFace pairs BitTorrent v2 swarms with HTTP WebSeeds
+                  from the upstream hosts, so a first download runs at your link
+                  speed while peers join. Once enough peers hold a popular
+                  release, the load spreads across all of them and no single
+                  server carries it.
+                </p>
+                <ul>
+                  <li>
+                    → BEP-52 piece alignment lets a client pull{" "}
+                    <code>config.json</code> or a single shard without fetching
+                    the rest of a 40 GB repository.
+                  </li>
+                  <li>
+                    → WebSeed fallback keeps day-one downloads fast, before any
+                    volunteer has a copy.
+                  </li>
+                  <li>
+                    → DHT and an optional public UDP tracker remove the need for a
+                    central index to stay online.
+                  </li>
+                </ul>
+                <p>
+                  There is also a drop-in <code>HF_ENDPOINT</code> mode. Point
+                  your tools at the archive and existing code that calls the
+                  Hugging Face client library keeps working, with the mirror
+                  behind it. For a team that pins model revisions in production,
+                  that is the difference between a one-line change and a
+                  migration.
+                </p>
+
+                <h2 id="running-a-seeder">
+                  Running a seeder with one Docker command
+                </h2>
+                <p>
+                  A node is a single container with a disk budget, and it picks
+                  its own work. You give it a number, and it keeps the most
+                  endangered archives that fit inside it.
+                </p>
+                <ul>
+                  <li>
+                    <code>
+                      docker run -d --name openface-seeder --restart
+                      unless-stopped -v openface-data:/data -p 6881:6881/tcp -p
+                      6881:6881/udp -e STORAGE_BUDGET=250GB
+                      ghcr.io/openface-ai/openface-seeder:latest
+                    </code>
+                  </li>
+                </ul>
+                <p>
+                  Two ports need to be open, one for TCP and one for UDP, or the
+                  node seeds to nobody. For a smaller commitment, 50 GB covers a
+                  few quantised models. The catalog currently counts 163
+                  repositories with fewer than three copies, so a modest disk
+                  moves a real number.
+                </p>
+                <p>
+                  If you would rather let an agent do the setup, the site
+                  publishes <code>/agent-setup.txt</code>, a prompt you paste into
+                  Cursor, Codex or any terminal agent. The agent inspects free
+                  space, Docker availability and an existing Hugging Face cache,
+                  suggests a budget, then installs and verifies seeding.
+                </p>
+
+                <h2 id="mirroring-the-catalog">
+                  Mirroring the catalog on your own domain
+                </h2>
+                <p>
+                  Because the manifests are small, the entire index fits on a
+                  cheap VPS. A mirror container syncs the catalog and the verified
+                  torrent files, then serves them under your own domain, a
+                  university host, or a Tor address. The mirror is read only, and
+                  it keeps working if the main site goes away.
+                </p>
+                <p>
+                  This is the part that makes the word archive honest. A single
+                  operator can still be pressured or run out of money. Forty
+                  independent mirrors holding the same signed manifests cannot
+                  all be, which is why the project ships a mirror command before
+                  it ships a roadmap.
+                </p>
+
+                <h2 id="where-openface-gets-slow">
+                  Where it gets slow, including old phones
+                </h2>
+                <p>
+                  The interface is a dark terminal: monospace data columns, a
+                  sticky top bar, tier badges, live counters. It looks right for
+                  a developer registry, and it costs frames on weak hardware. What
+                  follows comes from the public stylesheet and the shipped
+                  bundle. I did not run a device lab, so take the direction as
+                  reliable and treat exact milliseconds as unmeasured.
+                </p>
+                <p>
+                  The expensive element is the top bar. It stays pinned with{" "}
+                  <code>position: sticky</code> and carries{" "}
+                  <code>backdrop-filter: blur(14px)</code>. Every scroll frame
+                  has to re-sample and blur whatever passes underneath, which is
+                  one of the heaviest things a mobile compositor can be asked to
+                  do on a loop. On a phone from 2019 to 2021 this usually shows up
+                  as a stutter at the start of each scroll and a warm back. A{" "}
+                  <code>@supports</code> guard that drops the blur to a solid
+                  background costs nothing and fixes it.
+                </p>
+                <p>
+                  Three more items add up on a slow device. The stylesheet is 41
+                  KB before compression and the script is 77 KB, about 20 KB
+                  gzipped, and the catalog is drawn on the client after a fetch,
+                  so the first screen shows an empty list and then fills. Two
+                  Google font families with seven weights are requested from
+                  another origin, which delays the first paint of text. Rows are
+                  drawn 25 at a time, which keeps layout cheap, so the list
+                  itself is not the problem.
+                </p>
+                <p>
+                  Typography is the quieter issue. Data cells use JetBrains Mono
+                  with letter spacing between 0.06 and 0.08 em at small sizes. On
+                  a 5-inch 720p screen that reads as grey texture, and a reader
+                  cannot tell a 1 from an l. The style is doing its job on a
+                  laptop and working against the reader on a bus.
+                </p>
+                <p>
+                  Reduced motion is not handled at all. The stylesheet has no{" "}
+                  <code>prefers-reduced-motion</code> block, so hover and width
+                  transitions keep running for people who asked the system to
+                  stop them. That is an accessibility gap before it is a
+                  performance one, and{" "}
+                  <a
+                    href="https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    WCAG 2.2 covers the rule
+                  </a>
+                  .
+                </p>
+                <p>
+                  ☛ If you are borrowing this look for a product aimed at
+                  consumers, keep the type and drop the sticky blur, self-host one
+                  font family, add the reduced-motion block, and render the first
+                  rows on the server. Download speed is untouched by any of this,
+                  since the transfer is P2P and HTTP and does not wait for the
+                  interface.
+                </p>
+
+                <h2 id="use-cases-openface">Use cases</h2>
+
+                <h3>For a founder</h3>
+                <ul>
+                  <li>
+                    → A product pins a fine-tuned model, and the upstream
+                    repository disappears before the next release. The archived
+                    torrent restores the exact revision the app was tested on.
+                  </li>
+                  <li>
+                    → A compliance review asks where model weights come from and
+                    whether they can change without notice. A signed manifest
+                    answers both questions in one file.
+                  </li>
+                  <li>
+                    → A team inside a restricted network cannot reach the original
+                    host. An internal mirror of the catalog serves the same signed
+                    metadata from the office.
+                  </li>
+                </ul>
+
+                <h3>For a designer</h3>
+                <ul>
+                  <li>
+                    → A registry screen needs to show trust. Tiers, seeder
+                    counts and verification state have to read at a glance. The
+                    catalog is a working reference for that density in a dark
+                    theme, with badges next to monospace values.
+                  </li>
+                  <li>
+                    → A dashboard mockup claims live numbers. Real counts, real
+                    formatting and a real empty state beat invented ones, and the
+                    site is honest about loading states.
+                  </li>
+                  <li>
+                    → The contrast between sans headings and mono values is a
+                    pattern worth copying into any technical product, as long as
+                    the values stay above 14 px.
+                  </li>
+                </ul>
+
+                <h3>For a coder</h3>
+                <ul>
+                  <li>
+                    → A CI job converts a model reference into a pinned artifact.
+                    The catalog JSONL and the node client both give you the digest
+                    without scraping a page.
+                  </li>
+                  <li>
+                    → An offline demo needs a GGUF file on a laptop with no
+                    internet. One pull command with seeding enabled covers the
+                    download and the next install.
+                  </li>
+                  <li>
+                    → A self-hosted app cannot phone home for weights. A local
+                    mirror with <code>HF_ENDPOINT</code> keeps the library calls
+                    unchanged.
+                  </li>
+                </ul>
+
+                <h2 id="faq-openface">Frequently asked questions</h2>
+
+                <h3>Do I need an account or a token?</h3>
+                <p>
+                  No. The catalog, the torrent files and the client are public.
+                  Downloading a verified archive needs no login, and running a
+                  seeder node needs no registration. A witness key is generated on
+                  your machine when you index a new repository.
+                </p>
+
+                <h3>Is archiving a model legal?</h3>
+                <p>
+                  The tool is MIT licensed, so the software is yours to run. The
+                  weights keep their own licence, which is listed per repository
+                  and often differs from the code that produced it. The project
+                  publishes a takedown policy, and a gated model stays gated.
+                </p>
+
+                <h3>How much disk does a node require?</h3>
+                <p>
+                  Whatever you set in <code>STORAGE_BUDGET</code>. 50 GB holds a
+                  7B model in a 4-bit quant with room to spare, 250 GB holds a
+                  useful slice of the endangered list, and the node refuses to
+                  grow past the cap. A full mirror is measured in terabytes.
+                </p>
+
+                <h3>Does it replace Hugging Face?</h3>
+                <p>
+                  It reads from it. Repositories are submitted by URL, hashed
+                  against the upstream digests, and republished as torrents. The
+                  archive is a backup and a transport layer, and the maintainers
+                  describe it as a complement with a takedown policy.
+                </p>
+
+                <h2 id="why-it-belongs-openface">
+                  Why it belongs in your stack
+                </h2>
+                <p>
+                  Any team that ships a model dependency has one silent risk: the
+                  bytes behind it can change or vanish, and nobody finds out until
+                  a build fails or a result drifts. Fixing that costs one
+                  container and a disk budget you already have.
+                </p>
+                <p>
+                  The rest of this section covers the neighbouring tools. The{" "}
+                  <Link href="/blog/chinese-ai-models-vs-american-2026">
+                    comparison of Chinese and American open models
+                  </Link>{" "}
+                  explains why weights move between hosts so often, the{" "}
+                  <Link href="/blog/open-source-tools-digest-2026-10">
+                    digest of open source design tools
+                  </Link>{" "}
+                  tracks what else is worth installing this month, and the{" "}
+                  <Link href="/blog/venice-ai-tool-private-uncensored">
+                    note on private inference
+                  </Link>{" "}
+                  covers the case where the model never leaves your machine.
+                </p>
+                <p>
+                  For screens that carry this kind of data, the{" "}
+                  <a
+                    href="https://app.setproduct.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    AI inspiration gallery
+                  </a>{" "}
+                  has working examples of live counters and status rows. When the
+                  page around that data starts from a template, the{" "}
+                  <Link href="/templates/orion">Orion dark dashboard kit</Link>{" "}
+                  already carries the tables and status rows, and the{" "}
+                  <Link href="/blog/dashboard-ui-design">
+                    dashboard layout guide
+                  </Link>{" "}
+                  covers where a counter belongs on the screen. The other{" "}
+                  <Link href="/freebies">free resources</Link> and{" "}
+                  <Link href="/code">design and code kits</Link> follow the same
+                  ship-it-yourself pattern.
                 </p>
                   </>
                 )}
