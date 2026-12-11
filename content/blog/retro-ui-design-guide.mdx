@@ -22,26 +22,26 @@ faq:
   - question: What is retromorphism in UI design?
     answer: >-
       Retromorphism is the design language where an interface behaves like a physical
-      device rather than borrowing an old palette. The name appeared in a repository in
-      February 2026 under an MIT licence. What you build is a moulded shell, a fixed
-      bevel, a status light and controls that shift by a set offset.
+      device. Reusing an old palette is its weaker version. The name appeared in a
+      repository in February 2026 under an MIT licence. What you build is a moulded
+      shell, a fixed bevel, a status light and controls that shift by a set offset.
   - question: Is retro UI the same as skeuomorphism?
     answer: >-
       No. Skeuomorphism imitates a material so the control explains itself, like a leather
-      calendar. Retro UI imitates a period interface, so its reference is a date rather
-      than an object. Retromorphism sits closest to skeuomorphism, because it restores
-      physical behaviour, yet the thing it rebuilds is a device rather than a material.
+      calendar. Retro UI imitates a period interface, so its reference is a date.
+      Retromorphism sits closest to skeuomorphism, because it restores physical behaviour,
+      yet what it rebuilds is a device.
   - question: How much retro UI is too much?
     answer: >-
       Past roughly one retro element per screen the interface stops reading as a style and
-      starts reading as a costume. Measure by area, not by count. One pixel icon and one
-      coloured link touch about 10% of the surface. A window frame around modern content
-      takes 40%. Beyond that it is a full commitment.
+      starts reading as a costume. Measure the area, and count second. One pixel icon and
+      one coloured link touch about 10% of the surface. A window frame around modern
+      content takes 40%. Beyond that it is a full commitment.
   - question: Can I use Windows 95 fonts and icons in my product?
     answer: >-
       The originals are proprietary. MS Sans Serif and the Windows 95 icon set ship with
       the operating system and are not licensed for redistribution. Use free equivalents
-      and keep the shape, which matters more than the file. Pixel Operator is CC0.
+      and keep the shape, which matters more than the file. Pixel Operator is CC0, and
       Silkscreen, VT323 and Press Start 2P are under the OFL.
   - question: What retro fonts stay readable?
     answer: >-
@@ -51,29 +51,29 @@ faq:
       200% zoom first.
   - question: Is retro UI accessible?
     answer: >-
-      It can be, if you treat the palette and the pixel grid as constraints rather than
-      excuses. Windows 9x passed 11.54:1 for black on silver, well above the 4.5:1 that
-      WCAG asks. Failures come from grey bevels used as labels, pixel faces set too small,
-      and buttons under 24 CSS pixels.
+      It can be, if you treat the palette and the pixel grid as fixed constraints. Windows
+      9x already passed 11.54:1 for black on silver, well above the 4.5:1 that WCAG asks
+      for body text. Failures come from grey bevels used as labels, pixel faces set too
+      small, and buttons under 24 CSS pixels.
   - question: Is retro UI a passing trend?
     answer: >-
       The landing-page wave will pass, the way the 2020 glass wave did. The material stays
       where it does a job, which means hardware-adjacent brands, developer tools, games and
-      anything sold on craft. Two things keep it alive. Component libraries already ship
-      it, and hardware makers keep releasing devices with visible pixels.
+      anything sold on craft. Component libraries already ship it, and hardware makers keep
+      releasing devices with visible pixels, so the reference keeps refreshing.
 ---
 
 Put the billing screen of a 1995 bank next to a 2026 SaaS product. The numbers differ. The layout barely does. Two columns, a total at the bottom, a button to pay. Somewhere around 2013 the industry removed the last of the texture, and around 2024 it started putting it back.
 
-Retromorphism is a design language where the interface behaves like a physical device, with a moulded shell and fixed bevels, instead of only reusing a palette from an old operating system.
+Retromorphism is a design language where the interface behaves like a physical device, with a moulded shell and fixed bevels. Borrowing a palette from an old operating system is the surface version of that idea.
 
-Below are six retro languages that differ in construction rather than mood, plus the anatomy of one bevelled control measured to the pixel. The closing sections cover the dose at which the look stops helping.
+Below are six retro languages, each built differently, plus the anatomy of one bevelled control measured to the pixel. The closing sections cover the dose at which the look stops helping.
 
 ## What retro UI and retromorphism actually mean
 
-Two terms cover this ground and they are not interchangeable.
+Two terms cover this ground, and they mean different things.
 
-Retro UI is the umbrella. It covers any interface that quotes an older period, be it terminal green or Aqua gel. Retromorphism is narrower and much newer. A public [repository](https://github.com/Yyunozor/retromorphism) published the name in February 2026, ships design tokens and carries the MIT licence. Its description is unusually literal: the interface behaves like a device. That means a moulded shell rather than a drawn panel, a bevel that never changes with state, one status light, and controls that shift by a fixed offset when pressed.
+Retro UI is the umbrella. It covers any interface that quotes an older period, be it terminal green or Aqua gel. Retromorphism is narrower and much newer. A public [repository](https://github.com/Yyunozor/retromorphism) published the name in February 2026, ships design tokens and carries the MIT licence. Its description is unusually literal: the interface behaves like a device. That means a moulded shell, a bevel that never changes with state, one status light, and controls that shift by a fixed offset when pressed.
 
 A React library using the joined spelling appeared in August 2025 and applies the same idea to components. Both spellings describe one style, the way glass morphism and glassmorphism did before designers settled on the shorter one.
 
@@ -87,7 +87,7 @@ Skeuomorphism imitates a material so the control explains itself. A leather cale
 
 [Brutalism](/blog/retro-brutalist-ui-design-2026) removes ornament and leaves the structure exposed. Its reference is engineering, and its common failure is deleting the affordance along with the decoration.
 
-Retro UI quotes a period interface. Its reference is a date. You can build a retro screen that is flat, and a skeuomorphic screen that belongs to no period. [Glassmorphism](/blog/glassmorphism-design-guide) and [neumorphism](/blog/neumorphism-design-guide) sit on the same shelf in most trend lists, though their reference is a material rather than a year.
+Retro UI quotes a period interface. Its reference is a date. You can build a retro screen that is flat, and a skeuomorphic screen that belongs to no period. [Glassmorphism](/blog/glassmorphism-design-guide) and [neumorphism](/blog/neumorphism-design-guide) sit on the same shelf in most trend lists. Both quote a material, so neither carries a date.
 
 ## The interfaces we are actually nostalgic for
 
@@ -101,7 +101,7 @@ Three dates carry almost all of the weight, and they sit inside twenty years of 
 
 ![Three stacked eras, 1984 monochrome, 1995 silver and 2001 pinstriped windows with gel buttons](/blog/assets/retro-ui-design-guide/02-chronology-three-eras.webp "float-right 1365x2048")
 
-These are not the only retro sources, though they are the ones with a working vocabulary and a designer has actually touched them. Someone aged 38 in 2026 met the first at school, the second at a first job, the third on a friend's desk.
+Three sources cover this ground, and each one has a working vocabulary a designer has actually touched. Someone aged 38 in 2026 met the first at school, the second at a first job, the third on a friend's desk.
 
 That also sets the ceiling. Few people feel anything about a 1978 Xerox Alto screen, and no consumer brand builds an audience on it. Nostalgia scales only where the original shipped in volume.
 
@@ -133,11 +133,11 @@ A flat rectangle with no fill reads the same whether it is clickable or not. In 
 
 The recovery started outside screens. Teenage Engineering sells synthesisers with segmented displays and a shell that curves where your hand lands. Nothing builds dot-matrix typography into a phone's identity. Panic's Playdate runs a 400 by 240 one-bit screen with no greys at all and sells out in batches. Analogue ships a handheld that plays cartridges on a modern panel.
 
-Those products proved that a visible pixel grid can carry a whole brand, and they gave interface designers a reference that was not a screenshot of Windows. The vocabulary of a moulded shell, a status diode and a fixed bevel comes from hardware photography, not from software archives.
+Those products proved that a visible pixel grid can carry a whole brand, and they gave interface designers a reference taken from hardware, which no screenshot of Windows had supplied. The vocabulary of a moulded shell, a status diode and a fixed bevel comes from hardware photography.
 
 Shot straight on, those products also supplied the lighting: one soft key light from above, and a highlight running along the top edge with a shadow of a few millimetres under it. Copy that and a flat panel starts to read as a solid object. Copy the palette alone and it reads as a theme.
 
-That is why the language travels into software so easily: a device has a small number of states, and a component library can enumerate them. A one-bit panel cannot shade a hover state, so a control on it has to differ in shape rather than in tone, and that constraint is what makes the look portable.
+That is why the language travels into software so easily: a device has a small number of states, and a component library can enumerate them. A one-bit panel cannot shade a hover state, so a control on it has to differ in shape. That constraint is what makes the look portable.
 
 ![A graphite handheld music device, off-white screen, moulded buttons, one red status light](/blog/assets/retro-ui-design-guide/03-tactile-hardware-player.webp "float-right 1536x2048")
 
@@ -157,7 +157,7 @@ No images, no nine-slice, no sprite sheet. The recipe survives at any size, in a
 
 ### Component libraries made it a download
 
-The community did the rest. A Windows 98 stylesheet collects 11,669 stars and was last pushed in September 2025. A Nintendo stylesheet has 21,879, a System 6 one 3,955, a Windows XP one 3,172. Those repositories are now the fastest way to make a product look dated on purpose, and their existence makes the look a dependency rather than a craft project.
+The community did the rest. A Windows 98 stylesheet collects 11,669 stars and was last pushed in September 2025. A Nintendo stylesheet has 21,879, a System 6 one 3,955, a Windows XP one 3,172. Those repositories are now the fastest way to make a product look dated on purpose, and their existence turns the look into a dependency.
 
 ### Generated UI made rounded cards the default
 
@@ -171,7 +171,7 @@ The pattern is old and boring. The 1950s revival landed in the 1970s. The 1980s 
 
 Most articles treat retro as one style with variants in colour. It is closer to six separate construction systems, and each one fails in a different way. A terminal screen and a Y2K shop share no palette, no font metric and no depth rule.
 
-The six are not equally supported. Two have component libraries and years of tutorials behind them. Two have almost nothing, which means you build from scratch. Four of the six get a frame below, because they are the ones you will ship. The other two get construction rules and a warning.
+The six vary in how well they are supported. Two have component libraries and years of tutorials behind them. Two have almost nothing, which means you build from scratch. Four of the six get a frame below, because they are the ones you will ship. The other two get construction rules and a warning.
 
 ![Six interface cells in different retro languages, terminal console to pixel tile screen](/blog/assets/retro-ui-design-guide/04-six-types-grid.webp)
 
@@ -201,7 +201,7 @@ The progress bar is where this family beats every modern alternative. A block th
 
 ### Pixel, the tile grid
 
-Pixel art is a rendering discipline, not a colour scheme. The constraint is the grid: every element aligns to a multiple of the base pixel size, usually 8 or 4 screen pixels at 1x, and nothing is anti-aliased.
+Pixel art is a rendering discipline with its own palette rules. The constraint is the grid: every element aligns to a multiple of the base pixel size, usually 8 or 4 screen pixels at 1x, and nothing is anti-aliased.
 
 Pick one base unit and never break it. Keep the palette to five values, which is what a 16-colour era screen actually spent on a UI. Use a pixel face for numbers and a normal sans for sentences. Check every diacritic in every locale you ship, because a pixel grid cannot hold a tall accent without a custom glyph.
 
@@ -209,13 +209,13 @@ Where it works: games, weather, fitness, anything with a score. Where it fails: 
 
 ![A pixel-art weather screen, cream panel, five-day forecast numerals and a yellow sun tile](/blog/assets/retro-ui-design-guide/07-type-pixel-weather.webp "float-right 1536x2048")
 
-Weather is the natural first project because the data is five numbers and one icon. The moment you add an hourly graph and a ten-day list, the grid stops being a style and becomes a layout problem, and the fix is fewer elements rather than more pixels.
+Weather is the natural first project because the data is five numbers and one icon. The moment you add an hourly graph and a ten-day list, the grid stops being a style and becomes a layout problem, and the fix is fewer elements.
 
 ### Y2K and Aqua, the gel surface
 
 The 2001 look already contained depth and gloss, which makes it the easiest of the six to keep accessible and the hardest to keep from looking like a 2007 template.
 
-Base at `#F0F0F0`, panels at `#D9E4F5`, action at `#4A90D9` used as fill rather than as text, because that blue measures only 2.93:1 on the light base. One gel highlight per button, from the top edge to the middle. Radius three pixels, never more. Pink and cyan only as accents on a single element.
+Base at `#F0F0F0`, panels at `#D9E4F5`, action at `#4A90D9` used as fill only, because that blue measures just 2.93:1 on the light base. One gel highlight per button, from the top edge to the middle. Radius three pixels, never more. Pink and cyan only as accents on a single element.
 
 Where it works: shops, music products, anything selling a mood. Where it fails: enterprise software, where gloss reads as unserious to a procurement team.
 
@@ -233,17 +233,17 @@ Where it works: one page, usually a joke, usually a portfolio. Where it fails: e
 
 ### Device chrome, the moulded shell
 
-This is the retromorphism branch proper, and the only one here defined by behaviour rather than era. The interface is a device: a shell with a fixed wall thickness, a screen inset into it, a row of physical controls and one status light.
+This is the retromorphism branch proper, and the only one here defined by behaviour. The interface is a device: a shell with a fixed wall thickness, a screen inset into it, a row of physical controls and one status light.
 
 Shell at `#2A2A2C`, screen at `#F4F1EA`, controls at `#3E3E42` with a `#D6D3CC` label, one red diode at `#E0453A`. The shell never changes state. The screen carries all feedback, which means the screen is the only thing that may move.
 
-Where it works: hardware brands, single-purpose tools, products with one job. Where it fails: anything that has to scale to a second feature, because a device holds a fixed number of controls and a software product does not.
+Where it works: hardware brands, single-purpose tools, products with one job. Where it fails: anything that has to scale to a second feature, because a device holds a fixed number of controls and a software product keeps growing.
 
 ## Who is shipping retro UI right now
 
 The list is short and it is mostly hardware, which tells you where the demand comes from.
 
-Teenage Engineering builds instruments whose interfaces are the product, and its web presence follows the same logic: few elements, large type, no decorative depth. Nothing puts a dot-matrix grid at the centre of a phone brand. Panic's Playdate ships a one-bit screen and a crank, and its storefront reads like a catalogue rather than a landing page. Poolsuite has run a 2000s beach aesthetic for years and kept it consistent across web and desktop.
+Teenage Engineering builds instruments whose interfaces are the product, and its web presence follows the same logic: few elements, large type, no decorative depth. Nothing puts a dot-matrix grid at the centre of a phone brand. Panic's Playdate ships a one-bit screen and a crank, and its storefront reads like a catalogue. Poolsuite has run a 2000s beach aesthetic for years and kept it consistent across web and desktop.
 
 None of those teams uses the label. They describe it as making a product that feels like an object.
 
@@ -251,13 +251,13 @@ I keep an eye on the [AI inspiration gallery](https://app.setproduct.com) for sh
 
 ![Four product screens, a silver window, a terminal, a pixel panel and a pinstriped window](/blog/assets/retro-ui-design-guide/09-who-ships-it-grid.webp)
 
-On the software side the library authors carry it, because a stylesheet with 11,669 stars distributes numbers rather than opinions. Someone who installs it gets the 2px bevel, the 8px hard shadow and the press offset on the first run, and every screen they build afterwards inherits that physics.
+On the software side the library authors carry it, because a stylesheet with 11,669 stars distributes numbers. Someone who installs it gets the 2px bevel, the 8px hard shadow and the press offset on the first run, and every screen they build afterwards inherits that physics.
 
 ## The anatomy of a retro interface
 
 Take one control apart and the whole language becomes visible. A single Windows 9x button carries six decisions, and each one has a number.
 
-❶ The outline is one pixel of pure black. It is not a shadow, and it does not soften at the corners.
+❶ The outline is one pixel of pure black. It never softens at the corners and casts nothing.
 
 ❷ The bevel is two pixels and it is directional. Light `#FFFFFF` sits on the top and left edges. Shade `#808080` sits on the bottom and right. Reverse the direction and the control reads as pressed, which is the only state feedback the language has.
 
@@ -291,7 +291,7 @@ Then there is a cost that has nothing to do with numbers. Retro interfaces make 
 
 ## Where retro works and where it breaks
 
-The pattern is density, not taste.
+The pattern is mostly about density.
 
 A landing page has six or seven elements on screen. Two bevels read as deliberate. A dashboard has eighty, and eighty bevels read as noise, because the eye processes eighty edges before it can find a number.
 
@@ -305,9 +305,9 @@ A third is content. Retro screens were built for Latin text at one size. The mom
 
 ## How much retro to use
 
-Three doses, and the choice is about area rather than commitment.
+Three doses, and the choice is about area.
 
-The accent dose touches roughly 10% of the surface, and it is usually one pixel icon plus one status diode. It works on any product, including a bank, because the reference reads as a personality rather than a theme.
+The accent dose touches roughly 10% of the surface, and it is usually one pixel icon plus one status diode. It works on any product, including a bank, because the reference reads as a personality.
 
 The layer dose touches about 40%. Content stays modern and flat, but it sits inside a period frame: a title bar, a sunken field, a scrollbar with a visible thumb. This is the safest dose for a working tool, because usability lives inside the frame and identity lives on it.
 
@@ -319,23 +319,23 @@ The whole dose touches everything. It needs the full construction system, the wh
 
 ## Is retro a fad, and what happens in 2027
 
-The landing page version is a fad. The material is not.
+The landing page version is a fad. The material itself keeps working.
 
-Search data supports the second half. Almost nobody types a 2027 retro query yet, so the demand is neither speculative nor built. The traffic sits on generic phrases people type when they want a reference rather than a solution.
+Search data supports the second half. Almost nobody types a 2027 retro query yet, so the demand is neither speculative nor built. The traffic sits on generic phrases people type when they want a reference.
 
-What changes in 2027 is packaging, not vocabulary. Retro will arrive as a theme inside component libraries, the way dark mode did, rather than as a separate aesthetic you defend in a design review. One or two hardware releases will push the moulded-shell branch further into software. Aqua will age fastest, because gloss reads as 2007 to anyone who did not use it.
+What changes in 2027 is packaging. Retro will arrive as a theme inside component libraries, the way dark mode did, and it will stop being a separate aesthetic you defend in a design review. One or two hardware releases will push the moulded-shell branch further into software. Aqua will age fastest, because gloss reads as 2007 to anyone who never used it.
 
-What does not change is the limit. Retro costs contrast, target size and hierarchy, and no amount of coverage moves those costs. A team that plans for them can ship retro for a decade. A team that treats it as a skin ships it once.
+The limit itself stays put. Retro costs contrast, target size and hierarchy, and no amount of coverage moves those costs. A team that plans for them can ship retro for a decade. A team that treats it as a skin ships it once.
 
 ## Before you ship
 
 Six checks, run in this order, catch almost every retro screen that will embarrass you later.
 
-❶ **Contrast on every text pair.** Black on silver passes at 11.54:1. Grey bevel on silver fails the 4.5:1 body minimum at 2.17:1 and must never carry words. Check the worst surface a label can land on, not the swatch in the design file.
+❶ **Contrast on every text pair.** Black on silver passes at 11.54:1. Grey bevel on silver fails the 4.5:1 body minimum at 2.17:1 and must never carry words. Check the worst surface a label can land on, and skip the swatch in the design file.
 
 ❷ **Target size.** 24 by 24 CSS pixels is the AA floor under WCAG 2.2, and 44 is the comfortable one. Keep the bevel, grow the box.
 
-❸ **Focus visible.** Two pixels, outside the outline, never removed. The dotted rectangle from 1995 is not enough at modern density.
+❸ **Focus visible.** Two pixels, outside the outline, never removed. The dotted rectangle from 1995 fails at modern density.
 
 ❹ **Pixel faces only above 16px.** Below that, use a normal sans and let the chrome do the work.
 
@@ -353,15 +353,15 @@ If retro has to live inside a larger system, the safest home is a [component kit
 
 ### What is retromorphism in UI design?
 
-Retromorphism is the design language where an interface behaves like a physical device rather than borrowing an old palette. The name appeared in a repository in February 2026 under an MIT licence. What you build is a moulded shell, a fixed bevel, a status light and controls that shift by a set offset.
+Retromorphism is the design language where an interface behaves like a physical device. Reusing an old palette is its weaker version. The name appeared in a repository in February 2026 under an MIT licence. What you build is a moulded shell, a fixed bevel, a status light and controls that shift by a set offset.
 
 ### Is retro UI the same as skeuomorphism?
 
-No. Skeuomorphism imitates a material so the control explains itself, like a leather calendar. Retro UI imitates a period interface, so its reference is a date rather than an object. Retromorphism sits closest to skeuomorphism, because it restores physical behaviour, yet the thing it rebuilds is a device rather than a material.
+No. Skeuomorphism imitates a material so the control explains itself, like a leather calendar. Retro UI imitates a period interface, so its reference is a date. Retromorphism sits closest to skeuomorphism, because it restores physical behaviour, yet what it rebuilds is a device.
 
 ### How much retro UI is too much?
 
-Past roughly one retro element per screen the interface stops reading as a style and starts reading as a costume. Measure by area, not by count. One pixel icon and one coloured link touch about 10% of the surface. A window frame around modern content takes 40%. Beyond that it is a full commitment.
+Past roughly one retro element per screen the interface stops reading as a style and starts reading as a costume. Measure the area, and count second. One pixel icon and one coloured link touch about 10% of the surface. A window frame around modern content takes 40%. Beyond that it is a full commitment.
 
 ### Can I use Windows 95 fonts and icons in my product?
 
@@ -373,7 +373,7 @@ Bitmap faces above 16px are the safe zone. Pixel Operator, Silkscreen and VT323 
 
 ### Is retro UI accessible?
 
-It can be, if you treat the palette and the pixel grid as constraints rather than excuses. Windows 9x already passed 11.54:1 for black on silver, well above the 4.5:1 that WCAG asks for body text. Failures come from grey bevels used as labels, pixel faces set too small, and buttons under 24 CSS pixels.
+It can be, if you treat the palette and the pixel grid as fixed constraints. Windows 9x already passed 11.54:1 for black on silver, well above the 4.5:1 that WCAG asks for body text. Failures come from grey bevels used as labels, pixel faces set too small, and buttons under 24 CSS pixels.
 
 ### Is retro UI a passing trend?
 
