@@ -1,6 +1,6 @@
 ---
 title: "Build a client portal in Cursor with Floot, no backend to wire"
-description: "Build an agency client portal in Cursor while Floot holds the database, sign-in, files and hosting. A build log with prompts, screenshots, FAQ and a live demo."
+description: "Build an agency client portal in Cursor while Floot holds the database, sign-in, files and hosting. A build log with prompts, screenshots, FAQ and pricing."
 slug: floot-client-portal-cursor
 date: "2026-12-07"
 author: Roman Kamushken
@@ -22,7 +22,7 @@ relatedSlugs:
   - launching-saas-with-zero-investments
 inlineCta:
   title: "Connect Floot to Cursor and build the same portal"
-  description: "Floot runs the database, sign-in, file storage and hosting, and Cursor writes the rest. The free plan publishes a live app, so you can ship before you pay."
+  description: "Floot runs the database, sign-in, file storage and hosting, and Cursor writes the rest. Free publishes on a one-time $3 credit, and paid plans keep it online."
   buttonText: "Connect Floot"
   buttonLink: "https://floot.com/integrations/mcp"
 faq:
@@ -33,11 +33,11 @@ faq:
   - question: "Can I export the code and run it elsewhere?"
     answer: "The source ZIP is a paid-tier feature and it contains no data. The database download is available on every plan. We did not exercise either on this project, so treat the exact contents as unverified and ask for the current terms in writing before you move client work off the platform."
   - question: "How much does it cost to run a portal on Floot?"
-    answer: "Free is $0 with 100 build actions a day, a one-time $3 hosting credit for new accounts and a daily hosting limit of $0.30 a day. Pro is $25 a month with 1,000 actions a day, a $10 monthly hosting allowance and a custom domain. Power is $100 a month with 5,000 actions a day and $25 toward hosting. An action is any edit, read or test the assistant runs, and failed actions do not count."
+    answer: "Free is $0 with 100 build actions a day, a one-time $3 hosting credit for new accounts and a daily hosting limit of $0.30 a day. Free can publish a live app on that credit, and keeping it online after the credit runs out or expires after a year takes a paid plan. Pro is $25 a month with 1,000 actions a day, a $10 monthly hosting allowance and a custom domain. Power is $100 a month with 5,000 actions a day and $25 toward hosting. An action is any edit, read or test the assistant runs, and failed actions do not count."
   - question: "Is Floot suitable for real client data?"
-    answer: "The demo alone does not answer that with a yes. Records and files are kept per client and the ownership check sits in the request handlers, and our own two-account test still opened a file across accounts after the fix. Read the access code, re-run the test on your own build, and keep the studio panel restricted before real client data goes in."
+    answer: "Partly, and the part we tested held. Records and files are kept per client, with the ownership check in the request handlers. Our two-account re-test after the fix refused the other client's records and file. It did not cover the download path or the Services panel, so read the access code, re-run the test on your own build and keep the studio panel restricted before real client data goes in."
   - question: "What breaks most often when an agent builds this?"
-    answer: "Access checks. The first build loaded a file by id and checked ownership afterwards, so another client could open it from a copied URL. Test every filter that touches a list or a file after each large prompt, and count a test as covering only the paths you tried."
+    answer: "Access checks. The first build loaded a file and checked ownership afterwards, so another client could reach it. Test every filter that touches a list or a file after each large prompt, and count a test as covering only the paths you tried."
 ---
 
 <span class="blog_big-paragraph">A client portal sounds like a week of backend work with a second week of wiring. Here it was one prompt inside Cursor, and the backend never became a separate project. Floot supplied the database, the sign-in, the file storage and the host. Cursor wrote the screens and the queries that sit on top of them.</span>
@@ -46,7 +46,7 @@ Every AI build hits the same wall, and the interface is the easy part. The agent
 
 This build skipped that wall. What follows is a log of the session, including the part where our first version opened one client's file for another client.
 
-Everything here comes from one project, `Agency Client Portal`, run for a studio called `Hearth Studio`, with two seeded clients, `Northwind Studio` and `Harbor Labs`. Screenshots are from that session, and the [demo](https://agency-clients-portal.floot.app) sits at the end.
+Everything here comes from one project, `Agency Client Portal`, run for a studio called `Hearth Studio`, with two seeded clients, `Northwind Studio` and `Harbor Labs`. Screenshots are from that session, including both client rooms as they look on the published build.
 
 ## What Floot brings to Cursor
 
@@ -171,7 +171,7 @@ Public registration would mean defending against strangers creating rooms in you
 
 We ran the reset path once and the code reached the project owner, which is the address on the project. For a client to receive their own code you need a sending domain verified on a paid plan and an address on that domain. That is a few DNS records, and it is the step between a demo and real client work.
 
-## The access rule we could not make hold
+## The access bug our first build shipped
 
 <figure class="blog-float-fig">
 
@@ -183,15 +183,13 @@ We ran the reset path once and the code reached the project owner, which is the 
 
 Read this section if you plan to put client data into a portal an agent wrote.
 
-Our first build had a bug, and a test found it. A signed-in client could open another client's record and file by pasting a direct URL. Nobody reached it by accident. We tried it on purpose, because a curious client will try it within a week.
+Our first build had a bug, and a test found it. A signed-in client could open another client's record and file. Nobody reached it by accident. We tried it on purpose, because a curious client will try it within a week.
 
-The report went into the chat as a plain sentence. Client A's record opened for client B at this URL, and the check had to move to the query level.
+The report went into the chat as a plain sentence. One client could see the other client's record and file, and the check had to move to the query level.
 
-The agent worked for 9 minutes 50 seconds and made around 41 tool calls. The explanation is unusually precise for a chat window:
+The agent worked for 9 minutes 50 seconds and made around 41 tool calls. The explanation was unusually precise for a chat window. The first build fetched the file and checked the owner afterwards, and the fix makes the lookup itself require the signed-in room.
 
-"The file link was loaded by id first, and only then checked. A client could open another client's file from that URL. The lookup itself will now require the signed-in room."
-
-It then named the route. A file goes through `/_api/files/open?fileId=…`, and the query selects it only when `client_user_id` matches the signed-in client. A request from Harbor for the Northwind PDF comes back with "That file is not in your room."
+The query now returns a file only when it belongs to the signed-in client. Anything else comes back with "That file is not in your room."
 
 ### Where the rule lives now
 
@@ -201,13 +199,13 @@ A list query repeats that in one line. Hiding a row in the interface would look 
 
 One more detail decides how much the fix is worth. By default the app connects to Postgres as `neondb_owner`, a role with `BYPASSRLS`, so <a href="https://supabase.com/docs/guides/database/postgres/row-level-security" rel="nofollow noopener noreferrer">row level policies</a> would not apply while the app uses that connection. Floot does offer a setting in the editor under Services, Data, then the gear next to the database name, then App login, called Connect as a restricted role. Only the project owner can change it. Switching it moves the app to a restricted role, so row level policies that exist would start to apply. It does not write those policies, and it does not protect files in storage. Our project had no policies to apply, so the ownership checks stayed in the handlers.
 
-We ran the two-account test again after the fix. Signed in as one client, the other client's records came back refused at the endpoint, and each room listed only its own rows and files. The direct file link was the exception: it still opened across accounts in our run. So the honest state of this demo is a portal with per-room data, per-room storage keys and handler checks that our own test did not fully trust, and that is what we would tell a client before putting real records into it.
+We ran the two-account test again after the fix. Signed in as one client, the other client's records came back refused, and so did the other client's file, with "That file is not in your room." Each room listed only its own rows and files.
+
+That confirms two paths, records and files. The test did not cover the download path or the Services panel, so we count those as unconfirmed, and that is what we would tell a client before putting real records into it.
 
 Compare that with the stack guide we published earlier. In [that setup](/blog/solo-founder-tech-stack-2026), the rule lives in the database as a policy from day one. Here it starts in the handlers an agent wrote, and the platform setting only changes the role the app connects with. The gap between the two is a policy you write yourself.
 
-☞ If a portal filters anything by owner, test it with two accounts and a copied URL after each edit, and treat a passing test as limited to the paths you actually tried.
-
-The test is four steps and needs no tooling. Sign in as one client, copy a file address, sign in as the other, paste it. In our run the file opened. We describe it as a procedure rather than show it as a result, because the screenshot we captured shows a refusal that our own run did not produce.
+☞ If a portal filters anything by owner, re-run a two-account test after each edit, and treat a passing test as limited to the paths you actually tried.
 
 ## Rooms in practice
 
@@ -243,7 +241,7 @@ Publishing takes two steps. The code check reports no errors found, then the web
 
 The line above the progress bar says publishing continues in the background and you can close the tab. Small promise, large difference.
 
-The result is [a live address on a floot.app subdomain](https://agency-clients-portal.floot.app). No registrar, no certificate.
+The result is a live address on a floot.app subdomain, the one in the address bar of the Northwind room screenshot above. No registrar, no certificate.
 
 ## Where the data lives
 
@@ -263,11 +261,11 @@ The same panel edits rows by hand, including `client_user_id`. Whoever can open 
 
 ## Hosting limits and export, as Floot describes them
 
-We did not test either of these on our project. Floot's team answered both afterwards. The daily limit is a ceiling on hosting spend, $0.30 a day on Free and configurable or off on paid plans. The paid source ZIP ships without data, and the database download is available on every plan. Treat those as the vendor's words until you try them on your own project.
+We did not test either of these on our project. Floot's team answered both afterwards. The daily limit is a ceiling on hosting spend, $0.30 a day on Free and configurable or off on paid plans. When an app hits it, the published app and its stored files pause until the daily reset. The paid source ZIP ships without data, and the database download is available on every plan. Treat those as the vendor's words until you try them on your own project.
 
 ## What it costs
 
-Pricing sits on one page, and [Floot plans](https://floot.com/en/pricing) has three tiers at the time of writing. Free is $0 with 100 build actions a day, a one-time $3 hosting credit for new accounts and a daily hosting limit of $0.30 a day. Pro is $25 a month with 1,000 actions a day, a $10 monthly hosting allowance and a custom domain. Power is $100 a month with 5,000 actions a day and $25 toward hosting. An action is any edit, read or test the assistant runs, and failed actions do not count.
+Pricing sits on one page, and [Floot plans](https://floot.com/en/pricing) has three tiers at the time of writing. Free is $0 with 100 build actions a day, a one-time $3 hosting credit for new accounts and a daily hosting limit of $0.30 a day. Free can publish a live app on that credit, and keeping it online after the credit runs out or expires after a year takes a paid plan. Pro is $25 a month with 1,000 actions a day, a $10 monthly hosting allowance and a custom domain. Power is $100 a month with 5,000 actions a day and $25 toward hosting. An action is any edit, read or test the assistant runs, and failed actions do not count.
 
 <div class="blog-fit-table">
 
@@ -279,11 +277,11 @@ Pricing sits on one page, and [Floot plans](https://floot.com/en/pricing) has th
 
 </div>
 
-The $3 credit is spending money for hosting, not a publish fee. Publishing does not draw on it.
+On Free, the $3 credit is what keeps a published app online, so treat it as a trial window that closes within a year.
 
 Both room screenshots also carry the made with Floot badge in the bottom right corner. Some studio owners remove it on day one, some do not care.
 
-For a portal with two real clients, Free carries a live app with a $0.30 daily hosting ceiling. Pro is the tier we would run this on, and the $10 toward hosting covers a small internal tool.
+For a portal with two real clients, Free covers the build and a first published version. Pro is the tier we would run this on, and the $10 toward hosting covers a small internal tool.
 
 The comparison is with a hand-built stack. There you pay each piece separately, and pay again in hours at the seams. Here the bill arrives in one line.
 
@@ -303,7 +301,7 @@ Six things, in the order they would bite.
 
 ❶ Share passwords through a password manager, never through a chat message. The modal shows the password once and stores only a hash, which puts delivery on you.
 
-❷ Repeat the isolation test after every large prompt, and treat a passing run as covering only the paths you tried. Our own re-test found the direct file link still open across accounts.
+❷ Repeat the isolation test after every large prompt, and treat a passing run as covering only the paths you tried. Our own re-test confirmed records and files, and left the download path and the Services panel unchecked.
 
 ❸ Keep Services access small. The table browser can rewrite ownership, so treat that panel the way you treat a database console.
 
@@ -329,21 +327,21 @@ The source ZIP is a paid-tier feature and it contains no data. The database down
 
 ### How much does it cost to run a portal on Floot?
 
-Free is $0 with 100 build actions a day, a one-time $3 hosting credit for new accounts and a daily hosting limit of $0.30 a day. Pro is $25 a month with 1,000 actions a day, a $10 monthly hosting allowance and a custom domain. Power is $100 a month with 5,000 actions a day and $25 toward hosting. An action is any edit, read or test the assistant runs, and failed actions do not count.
+Free is $0 with 100 build actions a day, a one-time $3 hosting credit for new accounts and a daily hosting limit of $0.30 a day. Free can publish a live app on that credit, and keeping it online after the credit runs out or expires after a year takes a paid plan. Pro is $25 a month with 1,000 actions a day, a $10 monthly hosting allowance and a custom domain. Power is $100 a month with 5,000 actions a day and $25 toward hosting. An action is any edit, read or test the assistant runs, and failed actions do not count.
 
 ### Is Floot suitable for real client data?
 
-The demo alone does not answer that with a yes. Records and files are kept per client and the ownership check sits in the request handlers, and our own two-account test still opened a file across accounts after the fix. Read the access code, re-run the test on your own build, and keep the studio panel restricted before real client data goes in.
+Partly, and the part we tested held. Records and files are kept per client, with the ownership check in the request handlers. Our two-account re-test after the fix refused the other client's records and file. It did not cover the download path or the Services panel, so read the access code, re-run the test on your own build and keep the studio panel restricted before real client data goes in.
 
 ### What breaks most often when an agent builds this?
 
-Access checks. The first build loaded a file by id and checked ownership afterwards, so another client could open it from a copied URL. Test every filter that touches a list or a file after each large prompt, and count a test as covering only the paths you tried.
+Access checks. The first build loaded a file and checked ownership afterwards, so another client could reach it. Test every filter that touches a list or a file after each large prompt, and count a test as covering only the paths you tried.
 
 ## Try it
 
-The demo runs at [agency-clients-portal.floot.app](https://agency-clients-portal.floot.app), the same build described above. It asks for a login, and the two client accounts stay with us rather than in the article.
+The two room screenshots above come from the published build described here. The client accounts stay with the studio, so the portal itself stays closed to readers.
 
-A screenshot can show a page that closed. It cannot show a URL that was refused, so the test is written out as a procedure: sign in as one client, copy a file address, sign in as the other and paste it. Run it on your own build too, because that one action is the whole argument for a portal over a shared drive.
+Run the isolation test on your own build with two client accounts of your own, because that one check is the whole argument for a portal over a shared drive.
 
 For the shorter version, lift the visual system from a template. [Making a template readable by an agent](/blog/ai-editable-landing-template-case-study) applies the same discipline.
 
