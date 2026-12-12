@@ -77,36 +77,32 @@
 | Куда класть | `blog/covers/retro-ui-design-guide.webp` |
 | Досье | [`01-cover.md`](01-cover.md:1) |
 
-Alt: a Windows 9x style music library window with bevelled buttons, a hard shadow and a pixel-aligned UI font
+Alt: three generations of a music app window stacked in depth on a pale field
 
 ```
-Straight-on orthographic screenshot of a retro desktop music library window, 16:9, 2048x1152 pixels, perfectly straight-on orthographic view, no perspective, no tilt, no device frame.
+High fidelity art direction of three application windows floating in depth, one behind another, for a design magazine cover. 16:9, 2048x1152 pixels. Subject: user interface software. Every object in the frame is a screen showing an application.
 
-Background: solid pale warm grey #F0EDE6 filling the frame edge to edge, nothing else on the canvas, no dark field anywhere.
+Background: solid warm bone #F4F1EA filling the frame, with a soft falloff of light from the upper left, no coloured gradient, no texture, no table, no props.
 
-Subject: one Windows 9x style application window, 78% of the frame width, centred, sitting slightly above the vertical middle.
+Scene: three windows of the same fictional music application, receding along a diagonal, each rotated slightly differently so no edges are parallel.
 
-The window is built from these stacked bands, top to bottom:
+Front window, 1180 by 740 pixels, top left corner at x=110, y=250, rotated 6 degrees clockwise, in sharp focus, the hero object. Its corner radius is 14 pixels. It casts a soft shadow 26 pixels down and right at 18 percent opacity, blurred 20 pixels, and a thin 1 pixel light line of 12 percent white runs along its top edge, reading as a glass highlight.
 
-Band 1, 8% of the window height: solid navy #000080 title bar. At its left, in white pixel-aligned bitmap UI type, the word "Parlor" replaced by exactly "Parlor". At its right, three small square buttons of 22x18 pixels with 1 px white top-left bevel and 1 px black bottom-right bevel, showing an underscore, a square and an x.
+Front window content, a 2027 product. A 64 pixel navigation rail on the left with three 20 pixel monochrome icons, the active one marked by a 2 pixel #000080 bar. To its right a smooth neutral grotesque heading "Library" at 34 pixels in #111114. Below it three list rows 56 pixels tall, separated by 1 pixel #ECECEF lines, each row carrying a title in #232326 at 20 pixels and a duration in #6A6862 right aligned: "Slow Dance" and "3:58", "Night Bus" and "4:12", "Paper Moon" and "2:47". Under the rows, one button 132 by 44 pixels filled #D8D3C8 with a 1 pixel bevel, #FFFFFF along the top and left, #6B6B66 along the bottom and right, a hard 2 pixel shadow at its lower right, and the word "Play" centred in #232326. Beside the rows, a 4 pixel progress bar filled 38 percent with solid #000080.
 
-Band 2, 7%: #C0C0C0 menu strip with the words "File", "Edit", "View" in black bitmap UI type, 24 pixels apart, no borders around them.
+A diagonal specular band crosses the front window glass at 8 percent white, from upper left to lower right, and the pixels of the interface stay crisp under it.
 
-Band 3, 11%: #C0C0C0 toolbar with two bevelled buttons 76x26 pixels, each raised 2 pixels with #ffffff on top and left edges and #808080 on bottom and right edges. Left button reads "Play" and has a dotted focus rectangle just inside its edge. Right button reads "Stop", not focused.
+Middle window, 780 by 520 pixels, top left corner at x=880, y=110, rotated 5 degrees counter clockwise, overlapping the front window and partly hidden behind it, sharp but slightly less contrasty. This is the 1997 version of the same app: face #C0C0C0, a 2 pixel raised bevel, a solid #000080 title bar 26 pixels tall with three small square buttons on its right, a vertical 16 pixel scrollbar on the right edge with a #C0C0C0 thumb outlined in #000080, and a short list of the same three titles in black bitmap sans. It casts a soft shadow 18 pixels at 14 percent.
 
-Band 4, 62%: two columns split 46/54 by a 2 px vertical #808080 divider.
-Left column header reads "Library" in black bitmap UI type on #C0C0C0. Below it three rows of 30 px height separated by 1 px #808080 lines. Row 1, selected, is filled solid #000080 with white text: "Slow Dance" on the left and "3:58" right-aligned. Row 2, plain #C0C0C0 with black text: "Night Bus" and "4:12". Row 3, plain: "Paper Moon" and "2:47".
-Right column on #C0C0C0: header "Now playing" in black, then the track title "Slow Dance" in black at twice the body size, then the counter "01:02 of 03:58" in black, then a plain progress bar 8 pixels tall, full width of the column, 1 px #808080 inset border, filled to 26% with solid teal #008080 and no gradient, with a rectangular 12x16 pixel thumb at the fill edge.
+Back window, 620 by 420 pixels, top left corner at x=1170, y=430, rotated 4 degrees clockwise, blurred by 6 pixels, the 1984 version: face #F5F2EA, four short lines of monospaced text at 9 pixels, a solid block cursor, 1 pixel scanlines every 4 pixels, a 1 pixel #C8C2B4 frame.
 
-Band 5, 12%: #C0C0C0 status strip split into two cells by a 2 px #808080 divider. Left cell reads "Volume". Right cell reads "3 tracks". Both in black bitmap UI type.
+Optical treatment: the front window is razor sharp, the middle window is slightly softer, the back window is out of focus. A faint reflection of the front window glass sits over the middle window, at 6 percent.
 
-Material and light: every surface matte and untextured, zero gradients, zero gloss, zero anti-aliased softness. One hard drop shadow of the whole window, offset 12 pixels right and 12 pixels down, pure #000000 at 55% opacity, completely unblurred, sharp edge.
+Colour: bone, white, warm grey, charcoal, navy. Nothing saturated beyond #000080. No purple, no indigo, no neon.
 
-Type: all interface text is a bitmap UI sans with squared stroke terminals, aligned to a 2 px pixel grid, no anti-aliasing on glyph edges, no letter-spacing tricks. Two sizes only: body and the larger track title.
+Mood: a design tool hero shot, editorial and expensive, three generations of one product in one depth stack.
 
-Palette strictly: #F0EDE6, #C0C0C0, #FFFFFF, #808080, #000000, #000080, #008080. No other colours.
-
-Avoid: garbled text, lorem ipsum, extra UI elements not listed, watermarks, real brand logos, perspective distortion, blur on readable text, inconsistent numbers, purple, indigo, violet, glass blur, soft modern shadows, gradient mesh, rounded corners, icons other than the three window buttons, photographs, hands, devices, near-black or dark background, dark frame field.
+Avoid: table surfaces, wood, metal plates, paper props, hands, faces, phones, laptops, monitors standing on desks, cables, floating icons without windows, orthographic elevation, symmetric grid, dark background, glow, bloom, bokeh balls, gradient mesh, glassmorphism blur, text other than the strings listed, watermarks, purple, indigo, violet.
 ```
 
 ---
