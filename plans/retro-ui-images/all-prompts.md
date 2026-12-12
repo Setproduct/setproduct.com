@@ -185,7 +185,7 @@ Avoid: garbled text, lorem ipsum, extra windows or elements not listed, watermar
 | Куда класть | `blog/assets/retro-ui-design-guide/03-tactile-hardware-player.webp` |
 | Досье | [`04-tactile-hardware-player.md`](04-tactile-hardware-player.md:1) |
 
-Alt: a phone held upright showing a synth app with a moulded bezel, hardware knob, status diode and small-caps mono labels
+Alt: light handheld synth device, recessed screen, knob seated in a round recess, red diode
 
 ```
 Product shot of a phone-shaped synthesiser app, 3:4, 1536x2048 pixels, straight-on frontal view, no perspective, no tilt, no hands, no reflections on the surface.
