@@ -35,7 +35,7 @@ faq:
   - question: "How much does it cost to run a portal on Floot?"
     answer: "Free is $0 with 100 build actions a day, a one-time $3 hosting credit for new accounts and a daily hosting limit of $0.30 a day. Free can publish a live app on that credit, and keeping it online after the credit runs out or expires after a year takes a paid plan. Pro is $25 a month with 1,000 actions a day, a $10 monthly hosting allowance and a custom domain. Power is $100 a month with 5,000 actions a day and $25 toward hosting. An action is any edit, read or test the assistant runs, and failed actions do not count."
   - question: "Is Floot suitable for real client data?"
-    answer: "Partly, and the part we tested held. Records and files are kept per client, with the ownership check in the request handlers. Our two-account re-test after the fix refused the other client's records and file. It did not cover the download path or the Services panel, so read the access code, re-run the test on your own build and keep the studio panel restricted before real client data goes in."
+    answer: "For records our test says yes, and for files it is still open. Records and files are kept per client, with the ownership check in the request handlers. Our two-account re-test after the fix refused the other client's records, and it did not confirm file access, the download path or the Services panel. Read the access code, re-run the test on your own build and keep the studio panel restricted before real client data goes in."
   - question: "What breaks most often when an agent builds this?"
     answer: "Access checks. The first build loaded a file and checked ownership afterwards, so another client could reach it. Test every filter that touches a list or a file after each large prompt, and count a test as covering only the paths you tried."
 ---
@@ -189,7 +189,7 @@ The report went into the chat as a plain sentence. One client could see the othe
 
 The agent worked for 9 minutes 50 seconds and made around 41 tool calls. The explanation was unusually precise for a chat window. The first build fetched the file and checked the owner afterwards, and the fix makes the lookup itself require the signed-in room.
 
-The query now returns a file only when it belongs to the signed-in client. Anything else comes back with "That file is not in your room."
+That is what the fix is meant to do: return a file only when it belongs to the signed-in client, and answer anything else with "That file is not in your room."
 
 ### Where the rule lives now
 
@@ -199,9 +199,9 @@ A list query repeats that in one line. Hiding a row in the interface would look 
 
 One more detail decides how much the fix is worth. By default the app connects to Postgres as `neondb_owner`, a role with `BYPASSRLS`, so <a href="https://supabase.com/docs/guides/database/postgres/row-level-security" rel="nofollow noopener noreferrer">row level policies</a> would not apply while the app uses that connection. Floot does offer a setting in the editor under Services, Data, then the gear next to the database name, then App login, called Connect as a restricted role. Only the project owner can change it. Switching it moves the app to a restricted role, so row level policies that exist would start to apply. It does not write those policies, and it does not protect files in storage. Our project had no policies to apply, so the ownership checks stayed in the handlers.
 
-We ran the two-account test again after the fix. Signed in as one client, the other client's records came back refused, and so did the other client's file, with "That file is not in your room." Each room listed only its own rows and files.
+We ran the two-account test again after the fix. Signed in as one client, the other client's records came back refused, and each room listed only its own rows and files.
 
-That confirms two paths, records and files. The test did not cover the download path or the Services panel, so we count those as unconfirmed, and that is what we would tell a client before putting real records into it.
+That confirms one path, records. The test did not confirm file access, the download path or the Services panel, so we count those as unconfirmed, and that is what we would tell a client before putting real records into it.
 
 Compare that with the stack guide we published earlier. In [that setup](/blog/solo-founder-tech-stack-2026), the rule lives in the database as a policy from day one. Here it starts in the handlers an agent wrote, and the platform setting only changes the role the app connects with. The gap between the two is a policy you write yourself.
 
@@ -223,7 +223,7 @@ Northwind Studio shows a different record and file, a 25 KB PDF, and nothing fro
 
 <p class="blog-figcaption">Northwind Studio, same layout, different record and file, which is the whole point of a room.</p>
 
-Both rooms also accept records from the client side, so this is no read-only dashboard. A client can add a note to their own room and the access rule covers that path too.
+Both rooms also accept records from the client side, so this is no read-only dashboard. A client can add a note to their own room, a path our test did not cover.
 
 ## Publish
 
@@ -277,7 +277,7 @@ Pricing sits on one page, and [Floot plans](https://floot.com/en/pricing) has th
 
 </div>
 
-On Free, the $3 credit is what keeps a published app online, so treat it as a trial window that closes within a year.
+On Free, the $3 credit keeps a published app online until it runs out or a year passes, and after that the app needs a paid plan to stay up.
 
 Both room screenshots also carry the made with Floot badge in the bottom right corner. Some studio owners remove it on day one, some do not care.
 
@@ -301,7 +301,7 @@ Six things, in the order they would bite.
 
 ❶ Share passwords through a password manager, never through a chat message. The modal shows the password once and stores only a hash, which puts delivery on you.
 
-❷ Repeat the isolation test after every large prompt, and treat a passing run as covering only the paths you tried. Our own re-test confirmed records and files, and left the download path and the Services panel unchecked.
+❷ Repeat the isolation test after every large prompt, and treat a passing run as covering only the paths you tried. Our own re-test confirmed records and left file access, the download path and the Services panel unconfirmed.
 
 ❸ Keep Services access small. The table browser can rewrite ownership, so treat that panel the way you treat a database console.
 
@@ -331,7 +331,7 @@ Free is $0 with 100 build actions a day, a one-time $3 hosting credit for new ac
 
 ### Is Floot suitable for real client data?
 
-Partly, and the part we tested held. Records and files are kept per client, with the ownership check in the request handlers. Our two-account re-test after the fix refused the other client's records and file. It did not cover the download path or the Services panel, so read the access code, re-run the test on your own build and keep the studio panel restricted before real client data goes in.
+For records our test says yes, and for files it is still open. Records and files are kept per client, with the ownership check in the request handlers. Our two-account re-test after the fix refused the other client's records, and it did not confirm file access, the download path or the Services panel. Read the access code, re-run the test on your own build and keep the studio panel restricted before real client data goes in.
 
 ### What breaks most often when an agent builds this?
 
