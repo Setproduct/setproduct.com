@@ -1319,7 +1319,14 @@ export default function FreebieArticle({ slug }: Props) {
 
                 <h2 id="what-openface-does">What OpenFace actually does</h2>
                 <p>
-                  OpenFace is an archive for open source AI models and datasets.
+                  <a
+                    href="https://openface.co/"
+                    target="_blank"
+                    rel="nofollow noopener noreferrer"
+                  >
+                    OpenFace
+                  </a>{" "}
+                  is an archive for open source AI models and datasets.
                   Volunteer nodes hash a public repository, verify every file
                   against the upstream SHA-256 digests, sign the result with an
                   Ed25519 witness key, and publish a torrent for it. The site
