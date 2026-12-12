@@ -1,0 +1,635 @@
+# Промпты картинок, retro UI design guide
+
+Все 15 кадров гайда: обложка и 14 картинок в теле поста
+[`content/blog/retro-ui-design-guide.mdx`](../../content/blog/retro-ui-design-guide.mdx:1).
+Тексты промптов перенесены из досье без правок. Сценарий, ресёрч образцов, сетка
+и обоснование решений остались в досье — здесь только то, что нужно генератору.
+
+## Как пользоваться
+
+1. Взять кадр из таблицы, скопировать текст промпта целиком, сгенерировать в 2K.
+2. Оригинал положить в `plans/retro-ui-images/originals/` под именем из колонки «Файл».
+3. Сверить результат с чек-листом приёмки из досье этого кадра.
+4. Принятый кадр сжать в WebP q80 до 250 КБ и положить по указанному пути.
+5. Когда разложены все кадры: `npm run thumbs:blog`, затем `node check_images.js`.
+
+## Общие правила
+
+Мастер всегда 2K по длинной стороне, даунскейл запрещён.
+Публикация: WebP q80, до 250 КБ.
+
+| Формат | Мастер | Публикация |
+|---|---|---|
+| 16:9 | 2048×1152 | WebP q80 |
+| 3:2 | 2048×1365 | WebP q80 |
+| 1:1 | 2048×2048 | WebP q80 |
+| 3:4 | 1536×2048 | WebP q80 |
+| 2:3 | 1365×2048 | WebP q80 |
+
+Обложка идёт в `public/blog/covers/retro-ui-design-guide.webp`, превью для листинга
+делает `npm run thumbs:blog`. Остальные 14 кадров — в
+`public/blog/assets/retro-ui-design-guide/`.
+
+Запрещено во всех кадрах: реальные логотипы, фиолетовый и индиго
+(`#7C3AED`, `#8B5CF6`, `#A78BFA`, `#6366F1`, `#4F46E5`), стеклянное размытие,
+мягкие современные тени, градиентные сетки, фотографии людей и устройств,
+нечитаемый текст.
+
+Замена файла — только под новым именем. Перезапись по тому же пути запрещена:
+браузер, CDN Vercel и кеш оптимизатора Next держат старые байты по неизменному адресу.
+
+## Состав
+
+| № | Кадр | Формат | Файл |
+|---|---|---|---|
+| обложка | Обложка | 16:9 | `blog/covers/retro-ui-design-guide.webp` |
+| 01 | один экран в двух системах координат | 16:9, полная ширина | `blog/assets/retro-ui-design-guide/01-definition-same-screen.webp` |
+| 02 | три эпохи стопкой | 2:3, плавающий 40% | `blog/assets/retro-ui-design-guide/02-chronology-three-eras.webp` |
+| 03 | мобильный экран в духе прибора | 3:4, плавающий 40% | `blog/assets/retro-ui-design-guide/03-tactile-hardware-player.webp` |
+| 04 | шесть типов в одной сетке | 16:9, полная ширина | `blog/assets/retro-ui-design-guide/04-six-types-grid.webp` |
+| 05 | тип «system», банк в стиле Windows 9x | 3:4, плавающий 40% | `blog/assets/retro-ui-design-guide/05-type-system-bank.webp` |
+| 06 | тип «terminal», деплой-инструмент | 3:4, плавающий 40% | `blog/assets/retro-ui-design-guide/06-type-terminal-devtool.webp` |
+| 07 | тип «pixel», погода | 3:4, плавающий 40% | `blog/assets/retro-ui-design-guide/07-type-pixel-weather.webp` |
+| 08 | тип «Y2K», магазин | 3:4, плавающий 40% | `blog/assets/retro-ui-design-guide/08-type-y2k-shop.webp` |
+| 09 | кто уже так делает | 3:2, полная ширина | `blog/assets/retro-ui-design-guide/09-who-ships-it-grid.webp` |
+| 10 | анатомия одного контрола | 1:1, плавающий 40% | `blog/assets/retro-ui-design-guide/10-anatomy-one-control.webp` |
+| 11 | цена в удобстве | 3:4, плавающий 40% | `blog/assets/retro-ui-design-guide/11-usability-cost-contrast.webp` |
+| 12 | где ретро работает, а где ломается | 16:9, полная ширина | `blog/assets/retro-ui-design-guide/12-where-it-breaks-split.webp` |
+| 13 | сколько ретро можно взять | 16:9, полная ширина | `blog/assets/retro-ui-design-guide/13-dosing-three-levels.webp` |
+| 14 | перед публикацией | 3:4, плавающий 40% | `blog/assets/retro-ui-design-guide/14-ship-checklist-window.webp` |
+
+---
+
+## Обложка
+
+| Параметр | Значение |
+|---|---|
+| Раздел поста | обложка статьи |
+| Формат | 16:9 |
+| Мастер | 2048×1152 |
+| Куда класть | `blog/covers/retro-ui-design-guide.webp` |
+| Досье | [`01-cover.md`](01-cover.md:1) |
+
+Alt: a Windows 9x style music library window with bevelled buttons, a hard shadow and a pixel-aligned UI font
+
+```
+Flat interface screenshot of a retro desktop music library window, 16:9, 2048x1152 pixels, perfectly straight-on orthographic view, no perspective, no tilt, no device frame.
+
+Background: solid near-black #141416 filling the frame edge to edge, nothing else on the canvas.
+
+Subject: one Windows 9x style application window, 78% of the frame width, centred, sitting slightly above the vertical middle.
+
+The window is built from these stacked bands, top to bottom:
+
+Band 1, 8% of the window height: solid navy #000080 title bar. At its left, in white pixel-aligned bitmap UI type, the word "Parlor" replaced by exactly "Parlor". At its right, three small square buttons of 22x18 pixels with 1 px white top-left bevel and 1 px black bottom-right bevel, showing an underscore, a square and an x.
+
+Band 2, 7%: #C0C0C0 menu strip with the words "File", "Edit", "View" in black bitmap UI type, 24 pixels apart, no borders around them.
+
+Band 3, 11%: #C0C0C0 toolbar with two bevelled buttons 76x26 pixels, each raised 2 pixels with #ffffff on top and left edges and #808080 on bottom and right edges. Left button reads "Play" and has a dotted focus rectangle just inside its edge. Right button reads "Stop", not focused.
+
+Band 4, 62%: two columns split 46/54 by a 2 px vertical #808080 divider.
+Left column header reads "Library" in black bitmap UI type on #C0C0C0. Below it three rows of 30 px height separated by 1 px #808080 lines. Row 1, selected, is filled solid #000080 with white text: "Slow Dance" on the left and "3:58" right-aligned. Row 2, plain #C0C0C0 with black text: "Night Bus" and "4:12". Row 3, plain: "Paper Moon" and "2:47".
+Right column on #C0C0C0: header "Now playing" in black, then the track title "Slow Dance" in black at twice the body size, then the counter "01:02 of 03:58" in black, then a flat progress bar 8 pixels tall, full width of the column, 1 px #808080 inset border, filled to 26% with solid teal #008080 and no gradient, with a rectangular 12x16 pixel thumb at the fill edge.
+
+Band 5, 12%: #C0C0C0 status strip split into two cells by a 2 px #808080 divider. Left cell reads "Volume". Right cell reads "3 tracks". Both in black bitmap UI type.
+
+Material and light: every surface flat and matte, zero gradients, zero gloss, zero anti-aliased softness. One hard drop shadow of the whole window, offset 12 pixels right and 12 pixels down, pure #000000 at 55% opacity, completely unblurred, sharp edge.
+
+Type: all interface text is a bitmap UI sans with squared stroke terminals, aligned to a 2 px pixel grid, no anti-aliasing on glyph edges, no letter-spacing tricks. Two sizes only: body and the larger track title.
+
+Palette strictly: #141416, #C0C0C0, #FFFFFF, #808080, #000000, #000080, #008080. No other colours.
+
+Avoid: garbled text, lorem ipsum, extra UI elements not listed, watermarks, real brand logos, perspective distortion, blur on readable text, inconsistent numbers, purple, indigo, violet, glass blur, soft modern shadows, gradient mesh, rounded corners, icons other than the three window buttons, photographs, hands, devices.
+```
+
+---
+
+## 01 — один экран в двух системах координат
+
+| Параметр | Значение |
+|---|---|
+| Раздел поста | What retro UI and retromorphism actually mean |
+| Формат | 16:9, полная ширина |
+| Мастер | 2048×1152 |
+| Куда класть | `blog/assets/retro-ui-design-guide/01-definition-same-screen.webp` |
+| Досье | [`02-definition-same-screen.md`](02-definition-same-screen.md:1) |
+
+Alt: the same music library screen twice, once in a flat modern layout and once in a bevelled Windows 9x layout
+
+```
+Side-by-side comparison of one music library screen rendered twice, flat interface, 16:9, 2048x1152 pixels, straight-on view, no perspective, no device frames, no tilt.
+
+Background: pure white #FFFFFF.
+
+Layout: two panels of exactly equal width, each 46% of the frame, separated by a gap of 8% of the frame width, both vertically centred. Above each panel, left-aligned to the panel edge, a small caption. Left caption reads "2026", right caption reads "1995", both in the same neutral grotesque, 28 pixels, medium grey #6B6B73.
+
+Left panel, the modern one: surface #F7F7F8 with 14 pixel corner radius and one soft shadow falling 24 pixels down and 48 pixels wide at 8% opacity. Content stacked with generous spacing. Heading "Library" in a geometric grotesque, 32 pixels, weight 600, colour #111114. Below it three list rows 44 pixels tall, separated by 1 pixel #E8E8EC lines. Row 1 appears selected with an #EDEDF1 rounded 10 pixel background. Each row has a track name on the left and a duration right-aligned in 15 pixel #6B6B73 type: "Slow Dance" / "3:58", "Night Bus" / "4:12", "Paper Moon" / "2:47". After a 36 pixel gap, a label "Now playing" in 15 pixel #6B6B73, then the track title "Slow Dance" in 40 pixel #111114, then "01:02 of 03:58" in 15 pixel #6B6B73.
+
+Right panel, the Windows 9x one: surface #C0C0C0, zero corner radius, one hard unblurred drop shadow offset 10 pixels right and 10 pixels down at 55% black. Content in a bitmap UI sans with squared stroke terminals, pixel-aligned, no anti-aliasing. Heading "Library" in black. Three list rows 30 pixels tall separated by 1 pixel #808080 lines. Row 1 selected: solid #000080 fill with white text "Slow Dance" left and "3:58" right. Row 2 on #C0C0C0 with black text "Night Bus" and "4:12". Row 3 "Paper Moon" and "2:47". Below, a group with a 2 pixel bevel (white top and left, #808080 bottom and right) containing the label "Now playing", then "Slow Dance", then "01:02 of 03:58", all in black bitmap type, second size slightly larger.
+
+The two panels must show identical data, identical track names and identical durations, character for character.
+
+Light and material: the left panel matte with one soft shadow as described; the right panel entirely flat, hard-edged, matte, with the single hard shadow. No gloss anywhere.
+
+Palette strictly: #FFFFFF, #F7F7F8, #EDEDF1, #E8E8EC, #111114, #6B6B73, #C0C0C0, #808080, #000000, #000080. No other colours.
+
+Avoid: garbled text, lorem ipsum, extra UI elements not listed, watermarks, real brand logos, perspective distortion, blur on readable text, inconsistent numbers, purple, indigo, violet, glass blur, gradient mesh, photographs, hands, devices, arrows or annotation lines between the panels.
+```
+
+---
+
+## 02 — три эпохи стопкой
+
+| Параметр | Значение |
+|---|---|
+| Раздел поста | The interfaces we are actually nostalgic for |
+| Формат | 2:3, плавающий 40% |
+| Мастер | 1365×2048 |
+| Куда класть | `blog/assets/retro-ui-design-guide/02-chronology-three-eras.webp` |
+| Досье | [`03-chronology-three-eras.md`](03-chronology-three-eras.md:1) |
+
+Alt: three stacked screens from 1984, 1995 and 2001, each a music player in the style of its era
+
+```
+Three app windows stacked vertically, flat interface rendering, 2:3, 1365x2048 pixels, straight-on view, no perspective, no tilt, no device frames, white background #FFFFFF.
+
+Layout: three panels, each 84% of the frame width, centred, each 30% of the frame height, with 5% of the frame height as gaps between them. Each panel is one application window. Above the content of each window, no captions: the year sits inside the window title bar.
+
+Top window, 1984 monochrome: 1 pixel solid black border, zero radius. Title bar filled with six alternating 1 pixel horizontal black and white stripes, with the year "1984" at the left in a black bitmap monospace serif, 6 pixel stroke, and one small square close box at the right. Body: white, three list rows 22 pixels tall separated by 1 pixel black lines, each row with a grey dithered 50% block on the left in place of an icon and two thin grey bars in place of text. One rectangular button 60x20 pixels with a 1 pixel black border and a 1 pixel inner offset line.
+
+Middle window, 1995 Windows style: surface #C0C0C0, zero radius, title bar solid #000080 with the year "1995" in white bitmap UI sans at the left and three small square buttons at the right, each with a 1 pixel white top-left bevel and 1 pixel black bottom-right bevel. Body: three list rows 26 pixels tall separated by 1 pixel #808080 lines; row 1 inverted with #000080 fill. Two bevelled buttons 64x22 pixels, raised 2 pixels with #FFFFFF on top and left and #808080 on bottom and right. One hard unblurred shadow offset 6 pixels right and 6 pixels down at 50% black.
+
+Bottom window, 2001 Aqua style: surface #F0F0F0, 6 pixel radius, title bar in #D9E4F5 with three round traffic-light buttons at the left in red-magenta #FF66CC, grey #C0C0C0 and blue #4A90D9, and the year "2001" centred in a smooth grotesque, 11 pixels, weight 500, dark grey. A 1 pixel white inner highlight line along the top edge of the window. Under the title bar, one translucent horizontal strip. Body: three list rows 28 pixels tall with alternating #FFFFFF and #EDEDF0 backgrounds and 1 pixel #D8D8DC separators. One pill button 72x24 pixels in #4A90D9 with white text replaced by a single white triangle glyph.
+
+All three windows must be the same width and show the same three-row list structure, so the viewer compares form, not content.
+
+Material: flat, matte, no gloss. Only the middle window casts a shadow, and it is hard and unblurred.
+
+Palette strictly: #FFFFFF, #000000, #C0C0C0, #808080, #000080, #F0F0F0, #D9E4F5, #4A90D9, #FF66CC, #D8D8DC. No other colours.
+
+Avoid: garbled text, lorem ipsum, extra windows or elements not listed, watermarks, real brand logos, perspective distortion, blur on readable text, inconsistent numbers, purple, indigo, violet, glass blur, soft modern shadows, gradient mesh, real mac or windows logos, cursor arrows, photographs.
+```
+
+---
+
+## 03 — мобильный экран в духе прибора
+
+| Параметр | Значение |
+|---|---|
+| Раздел поста | Why retro UI came back → Hardware went tactile again |
+| Формат | 3:4, плавающий 40% |
+| Мастер | 1536×2048 |
+| Куда класть | `blog/assets/retro-ui-design-guide/03-tactile-hardware-player.webp` |
+| Досье | [`04-tactile-hardware-player.md`](04-tactile-hardware-player.md:1) |
+
+Alt: a phone held upright showing a synth app with a moulded bezel, hardware knob, status diode and small-caps mono labels
+
+```
+Product shot of a phone-shaped synthesiser app, 3:4, 1536x2048 pixels, straight-on frontal view, no perspective, no tilt, no hands, no reflections on the surface.
+
+Background: warm off-white #F4F1EA, seamless, no gradient.
+
+Subject: one dark device body centred, occupying 62% of the frame height, with rounded 28 pixel corners. The body is graphite #2A2A2C with a 2 pixel lighter edge highlight #3E3E42 along the outer contour. Inside it, inset by a 26 pixel thick wall, sits a screen of near-black #1A1A1C. A thin 2 pixel light line #D6D3CC runs along the inner edge of the wall where it meets the screen, reading as a bead of the moulded shell.
+
+On the screen, top to bottom:
+
+Header row: at the left a 10 pixel red diode #E0453A, then the word "PARLOR" in small-caps monospace, 13 pixels, colour #D6D3CC, letter-spaced. At the right a grey block in place of text.
+
+Main zone, about 40% of the screen height: a waveform graph drawn as a 3 pixel #D6D3CC polyline on the dark field, no fill, no grid, no axis labels.
+
+Parameter block: two rows, each with a small-caps monospace label at the left in #8A8880 at 13 pixels and a right-aligned monospace value at 18 pixels in #D6D3CC. Row 1 label "CUTOFF", value "2.4kHz". Row 2 label "RESONANCE", value "0.42". Under each row a 10 pixel tall track in #3E3E42 with a square 18x22 pixel thumb in #D6D3CC; the first thumb sits at 55% of the track, the second at 30%.
+
+Keyboard: four keys in a row, each 84x60 pixels, 6 pixel radius, separated by 8 pixels. The first key is lit: filled #D6D3CC with a dark label. The other three are #2A2A2C with a 1 pixel #3E3E42 outline and a grey block in place of a label.
+
+A physical knob outside the screen, on the right side of the body, a circle 96 pixels across in #3E3E42 with twelve thin radial tick marks around it and one short red #E0453A pointer at the two o'clock position.
+
+Material and light: the body reads as matte moulded plastic, one soft contact shadow where the screen sits inside the shell, no glossy highlights, no screen glare, no reflection of the environment.
+
+Palette strictly: #F4F1EA, #2A2A2C, #3E3E42, #1A1A1C, #D6D3CC, #8A8880, #E0453A. No other colours.
+
+Avoid: garbled text, lorem ipsum, extra controls not listed, watermarks, real brand logos, perspective distortion, blur on readable text, inconsistent numbers, purple, indigo, violet, glass blur, gradient mesh, photographs of hands, cables, screens reflecting a room.
+```
+
+---
+
+## 04 — шесть типов в одной сетке
+
+| Параметр | Значение |
+|---|---|
+| Раздел поста | The six types that differ in practice |
+| Формат | 16:9, полная ширина |
+| Мастер | 2048×1152 |
+| Куда класть | `blog/assets/retro-ui-design-guide/04-six-types-grid.webp` |
+| Досье | [`05-six-types-grid.md`](05-six-types-grid.md:1) |
+
+Alt: six small screens in a three by two grid, each a music player in a different retro style, labelled terminal, system, classic, early web, aqua and pixel
+
+```
+Grid of six small application windows, flat interface rendering, 16:9, 2048x1152 pixels, straight-on view, no perspective, no tilt, no device frames.
+
+Background: pure white #FFFFFF.
+
+Layout: three columns and two rows. Each cell 28% of the frame width and 38% of the frame height, horizontal gaps 4%, vertical gaps 6%. Under each window, centred and 24 pixels below it, one caption in a neutral grotesque, 26 pixels, medium grey #6B6B73, reading exactly: "Terminal", "System", "Classic", "Early web", "Aqua", "Pixel".
+
+Cell 1, Terminal: pure black #0A0A0A window, no border radius, thin 1 pixel #1A1A1A outer frame. Inside, monospace text in #33FF66 at 10 pixels: one header line "TRACK 01" and below it two grey bars. A solid green block cursor after the header. One 1 pixel amber #FFB000 vertical scrollbar on the right. Faint 1 pixel horizontal scanlines every 3 pixels across the whole cell, low contrast.
+
+Cell 2, System: #C0C0C0 surface, zero radius, #000080 title bar with a white pixel-aligned label replaced by a grey bar, three small square window buttons with 1 pixel white top-left and black bottom-right bevels. Two rows separated by 1 pixel #808080 lines. One row filled #000080. One bevelled button 56x20 pixels raised 2 pixels with #FFFFFF top-left and #808080 bottom-right. Text "Track 01" in black bitmap UI sans at 8 pixels.
+
+Cell 3, Classic: white body with a 1 pixel black border, zero radius. Title bar filled with five alternating 1 pixel black and white stripes. Inside, a bitmap monospace serif at 8 pixels in black reading "Track 01", one grey dithered 50% block, and a button 52x18 pixels with a double 1 pixel black border.
+
+Cell 4, Early web: body #FFFFCC with a 1 pixel #003366 border. Inside, a small table with 1 pixel #003366 grid lines, header row in #003366 at 10 pixels reading "Track 01", one row of grey bars below. Under the table one underlined #CC3300 link-style label at 10 pixels. No radius anywhere.
+
+Cell 5, Aqua: body #F0F0F0, 6 pixel radius, title bar #D9E4F5 with three round buttons at the left: #FF66CC, #C0C0C0, #4A90D9. One 1 pixel white inner highlight along the top. Under the title bar a translucent #D9E4F5 strip. Body text "Track 01" in a smooth grotesque at 9 pixels, dark grey #333333. One pill button 60x20 pixels filled #4A90D9 with a white triangle glyph.
+
+Cell 6, Pixel: body #1A1A1A with a chunky 8 pixel stepped border built from #F2EFE6 squares, zero anti-aliasing. Inside, a pixel font at a size that is a multiple of 8, in #F2EFE6, reading "TRACK 01". Below, two rows of #4A6B5D blocks and one key 48x20 pixels in #FFCC00 with a black stepped triangle.
+
+Each cell shows the same three-row list structure and one action control, so the viewer compares style, not content.
+
+Material: everything flat and matte, zero gloss, zero gradients. No shadows anywhere, no drop shadows between cells.
+
+Palette per cell strictly as described. No colour from one cell may appear in another.
+
+Avoid: garbled text, lorem ipsum, extra windows or elements not listed, watermarks, real brand logos, perspective distortion, blur on readable text, inconsistent numbers, purple, indigo, violet, glass blur, soft modern shadows, gradient mesh, real operating system logos, cursors other than the terminal block.
+```
+
+---
+
+## 05 — тип «system», банк в стиле Windows 9x
+
+| Параметр | Значение |
+|---|---|
+| Раздел поста | The six types that differ in practice → System |
+| Формат | 3:4, плавающий 40% |
+| Мастер | 1536×2048 |
+| Куда класть | `blog/assets/retro-ui-design-guide/05-type-system-bank.webp` |
+| Досье | [`06-type-system-bank.md`](06-type-system-bank.md:1) |
+
+Alt: a personal finance window in the Windows 95 style with three accounts, a total and a transfer button
+
+```
+Flat interface screenshot of a personal finance window in the Windows 95 style, 3:4, 1536x2048 pixels, straight-on view, no perspective, no tilt, no device frame.
+
+Background: pure white #FFFFFF.
+
+Subject: one window centred, 90% of the frame width, surface #C0C0C0, zero corner radius, 1 pixel #808080 outer border, one hard unblurred drop shadow offset 10 pixels right and 10 pixels down at 55% black.
+
+Title bar: solid navy #000080, 8% of the window height, with the word "Ledger" in white pixel-aligned bitmap UI sans at 7 pixels at the left, and three small square buttons at the right, each 20x16 pixels, each with 1 pixel white top-left bevel and 1 pixel #000000 bottom-right bevel, showing an underscore, a square and an x.
+
+Body, top to bottom, with 24 pixel side padding:
+
+Three account rows, each 30 pixels tall, separated by 1 pixel #808080 lines. Account name at the left in black bitmap UI sans at 7 pixels, amount right-aligned in the same bitmap UI sans with tabular figures, also black:
+Row 1: "Checking" and "2,416.80"
+Row 2: "Savings" and "8,050.00"
+Row 3: "Card" and a true minus sign with "412.35", rendered as "-412.35"
+
+A thick divider: 1 pixel #808080 line, a 2 pixel gap, then a 1 pixel #FFFFFF highlight line.
+
+One total row 34 pixels tall: "Total" at the left and "10,054.45" at the right, both in black bitmap UI sans at 9 pixels, bold.
+
+One button 92x24 pixels at the lower left, raised 2 pixels with #FFFFFF on the top and left edges and #808080 on the bottom and right edges, 1 pixel dotted focus rectangle just inside the edge, label "Transfer" in black bitmap UI sans at 7 pixels.
+
+The arithmetic must be exact: 2,416.80 plus 8,050.00 minus 412.35 equals 10,054.45.
+
+Material: flat, matte, zero gradients, zero gloss, no anti-aliasing on type or edges, every border aligned to whole pixels.
+
+Palette strictly: #FFFFFF, #C0C0C0, #808080, #000000, #000080. No other colours.
+
+Avoid: garbled text, lorem ipsum, extra rows or buttons not listed, watermarks, real brand logos, perspective distortion, blur on readable text, inconsistent numbers, purple, indigo, violet, glass blur, soft modern shadows, gradient mesh, Windows or Microsoft logos, charts, real account numbers, green or red amounts.
+```
+
+---
+
+## 06 — тип «terminal», деплой-инструмент
+
+| Параметр | Значение |
+|---|---|
+| Раздел поста | The six types that differ in practice → Terminal |
+| Формат | 3:4, плавающий 40% |
+| Мастер | 1536×2048 |
+| Куда класть | `blog/assets/retro-ui-design-guide/06-type-terminal-devtool.webp` |
+| Досье | [`07-type-terminal-devtool.md`](07-type-terminal-devtool.md:1) |
+
+Alt: a deployment tool running in a green on black terminal with build steps, a progress bar and a success line
+
+```
+Flat screenshot of a deployment tool running in a terminal window, 3:4, 1536x2048 pixels, straight-on, no perspective, no device frame.
+
+Background: pure white #FFFFFF.
+
+Subject: one terminal window centred, 88% of the frame width, filled near-black #0A0A0A, zero corner radius, 2 pixel #1A1A1A border. Across the whole window, faint horizontal scanlines 1 pixel tall every 3 pixels, only 4% contrast.
+
+Content, monospace text in the style of IBM Plex Mono, 10 pixels, line height 16 pixels, left-aligned with 28 pixel padding, top to bottom:
+
+Line 1: a solid green #33FF66 block cursor glyph, then a space, then the command "relay deploy --prod" in #C8C8C8.
+
+Lines 2 to 4, completed steps: a green #33FF66 check mark, a space, the step name in #C8C8C8, then the duration right-aligned in amber #FFB000:
+"Build image" with "12.4s"
+"Push registry" with "3.1s"
+"Migrate database" with "0.8s"
+
+Line 5, the running step: an amber #FFB000 right-pointing triangle, a space, the name "Restart workers" in green #33FF66.
+
+Line 6: an indented progress bar built from fourteen block characters inside square brackets. The first six blocks are filled solid #33FF66, the remaining eight are #1A1A1A. After the bracket, two spaces, then "41%" in #C8C8C8.
+
+After a two-line gap, a final line: one solid green #33FF66 block cursor at the far left, nothing after it.
+
+Material: flat, matte, no glow, no bloom around the green, no reflection, no glass, no rounded corners anywhere.
+
+Palette strictly: #FFFFFF, #0A0A0A, #1A1A1A, #C8C8C8, #33FF66, #FFB000. No other colours.
+
+Avoid: garbled text, lorem ipsum, extra lines or panes not listed, watermarks, real brand logos, perspective distortion, blur on readable text, inconsistent numbers, purple, indigo, violet, glass blur, soft modern shadows, gradient mesh, glowing CRT bloom, window chrome, tabs, skyscraper ASCII art.
+```
+
+---
+
+## 07 — тип «pixel», погода
+
+| Параметр | Значение |
+|---|---|
+| Раздел поста | The six types that differ in practice → Pixel |
+| Формат | 3:4, плавающий 40% |
+| Мастер | 1536×2048 |
+| Куда класть | `blog/assets/retro-ui-design-guide/07-type-pixel-weather.webp` |
+| Досье | [`08-type-pixel-weather.md`](08-type-pixel-weather.md:1) |
+
+Alt: a pixel art weather screen showing a five day forecast with temperatures, drawn on a chunky pixel grid
+
+```
+Pixel art weather interface, 3:4, 1536x2048 pixels, straight-on, no perspective, no device frame, no anti-aliasing anywhere.
+
+Background: pure white #FFFFFF.
+
+Subject: one rectangular screen centred, 86% of the frame width, filled #1A1A1A, framed by a 4 pixel stepped border built from square blocks of #F2EFE6 with notched corners, like a classic pixel game UI. Every edge of every element sits on an 8 pixel grid.
+
+Content, all type set in a pixel font in the style of Silkscreen, no smoothing, sizes that are exact multiples of 8 pixels:
+
+Header row: "FIELDNOTE" at the left in #F2EFE6 at 16 pixels, "DEC 11" at the right in #F2EFE6 at 16 pixels.
+
+Centre block, the current day: a weather icon drawn as a 12 by 5 pixel sun at 8x scale, so 96 by 40 pixels, filled solid #FFCC00 with no outline. To its right the temperature "18°" in #F2EFE6 at 24 pixels. Below the icon, a single line of #F2EFE6 at 16 pixels reading "CLEAR".
+
+Forecast list, four rows, each with a three-letter day at the left in #F2EFE6 at 16 pixels, a small 4 by 4 pixel weather glyph in the middle, and two temperatures at the right in #F2EFE6 at 16 pixels separated by a slash:
+"Fri" with "14°" and "6°"
+"Sat" with "11°" and "5°"
+"Sun" with "13°" and "7°"
+"Mon" with "9°" and "2°"
+
+The first two forecast rows are bright and fully legible. The bottom two rows are dimmed to 40% opacity so they read as secondary.
+
+Lower half of the forecast block uses the muted green #4A6B5D only as small filled glyphs, never as text.
+
+Material: flat, matte, hard pixel edges, zero gradients, zero shadows, zero glow.
+
+Palette strictly: #FFFFFF, #1A1A1A, #F2EFE6, #FFCC00, #4A6B5D, #C24B3A. No other colours.
+
+Avoid: garbled text, lorem ipsum, extra rows or icons not listed, watermarks, real brand logos, perspective distortion, blur on readable text, inconsistent numbers, purple, indigo, violet, glass blur, soft modern shadows, gradient mesh, smooth vector curves, rounded corners, realistic weather photography.
+```
+
+---
+
+## 08 — тип «Y2K», магазин
+
+| Параметр | Значение |
+|---|---|
+| Раздел поста | The six types that differ in practice → Y2K |
+| Формат | 3:4, плавающий 40% |
+| Мастер | 1536×2048 |
+| Куда класть | `blog/assets/retro-ui-design-guide/08-type-y2k-shop.webp` |
+| Досье | [`09-type-y2k-shop.md`](09-type-y2k-shop.md:1) |
+
+Alt: a shop window in the Aqua and Y2K style with three product tiles, a price badge and a glossy search bar
+
+```
+Flat interface screenshot of an online shop window in the early 2000s Aqua and Y2K style, 3:4, 1536x2048 pixels, straight-on, no perspective, no device frame.
+
+Background: pure white #FFFFFF.
+
+Subject: one window centred, 88% of the frame width, surface #F0F0F0, 8 pixel corner radius, one thin #C0C0C0 outline, one soft shadow falling 8 pixels down and 16 pixels wide at 10% opacity.
+
+Title bar: #D9E4F5 band, 9% of the window height, with three round buttons at the left, 12 pixels across, filled #FF66CC, #C0C0C0 and #4A90D9 in that order, each with a 1 pixel white highlight along its top. At the right, the word "Aero" in a smooth grotesque at 17 pixels, weight 600, colour #333333. One 1 pixel white inner highlight line runs the full width just under the title bar.
+
+Search row: a white pill 10% of the height, 20 pixel radius, with a 1 pixel #D9E4F5 inner outline, the placeholder "Search" at the left in 13 pixel #8A8A8A grotesque, and a small magnifier glyph at the right in #4A90D9.
+
+Product row: three tiles side by side, each 28% of the window width, 8 pixel radius, filled #FFFFFF with a 1 pixel #E4E4E8 outline and a soft 6 pixel shadow. Inside each tile, a simple flat silhouette in #C8CCD4 instead of a photo: a desk, a lamp, a mug. Under each tile one product name in 13 pixel #333333 grotesque, and under the name one price in 13 pixel #333333 grotesque: "Desk" and "49", "Lamp" and "39", "Mug" and "19".
+
+Bottom row: one pill button 46% of the window width, 24 pixel radius, filled #4A90D9, with a glossy lighter band across its top half at 25% white and the label "Add to bag" in white at 15 pixels, weight 600. No price or total anywhere in the frame.
+
+Material: flat with one glossy accent only on the button, one soft shadow per tile, no glass blur, no frosted panels, no gradient mesh.
+
+Palette strictly: #FFFFFF, #F0F0F0, #D9E4F5, #C0C0C0, #E4E4E8, #C8CCD4, #8A8A8A, #333333, #4A90D9, #FF66CC. No other colours.
+
+Avoid: garbled text, lorem ipsum, extra tiles or buttons not listed, watermarks, real brand logos, perspective distortion, blur on readable text, inconsistent numbers, any basket total, purple, indigo, violet, glass blur, gradient mesh, photographs of real products, shopping cart icons, star ratings.
+```
+
+---
+
+## 09 — кто уже так делает
+
+| Параметр | Значение |
+|---|---|
+| Раздел поста | Who is shipping retro UI right now |
+| Формат | 3:2, полная ширина |
+| Мастер | 2048×1365 |
+| Куда класть | `blog/assets/retro-ui-design-guide/09-who-ships-it-grid.webp` |
+| Досье | [`10-who-ships-it-grid.md`](10-who-ships-it-grid.md:1) |
+
+Alt: four app screens in a two by two grid, a music player, a banking app, a deploy tool and a weather app, each in a different retro style
+
+```
+Grid of four app windows in a two by two layout, flat interface rendering, 3:2, 2048x1365 pixels, straight-on, no perspective, no tilt, no device frames.
+
+Background: pure white #FFFFFF.
+
+Layout: two columns and two rows, each cell 44% of the frame width and 40% of the frame height, gaps 4% horizontally and 6% vertically. Each cell is a complete small app window with its own title bar.
+
+Cell 1, top left, a music player in the Windows 95 style: surface #C0C0C0, zero radius, title bar #000080 with the word "Parlor" in white bitmap UI sans at 8 pixels, three small bevelled window buttons at the right. Inside, three list rows 22 pixels tall separated by 1 pixel #808080 lines, the first row inverted with #000080 fill. All row text replaced by grey bars.
+
+Cell 2, top right, a banking app in the Mac OS Classic style: surface #DDDDDD, zero radius, 1 pixel black border, title bar filled with five alternating 1 pixel black and white stripes with the word "Ledger" in black bitmap monospace serif at 8 pixels. Inside, three rows of grey bars with right-aligned grey blocks where numbers would be, and one row separated by a double 1 pixel rule.
+
+Cell 3, bottom left, a deploy tool in the terminal style: near-black #0A0A0A surface, zero radius, no title bar, faint 1 pixel scanlines every 3 pixels. Inside, one green #33FF66 block cursor, then four lines: a green check mark followed by grey bars on three of them, and an amber #FFB000 triangle followed by grey bars on the last. The word "Relay" appears once at the top left in #C8C8C8 monospace at 10 pixels.
+
+Cell 4, bottom right, a weather app in the pixel style: #1A1A1A surface with a 4 pixel stepped #F2EFE6 border made of square blocks. Header line "Fieldnote" in a pixel font at 16 pixels in #F2EFE6. Below it a #FFCC00 pixel sun glyph and three rows of pixel day labels replaced by #F2EFE6 blocks.
+
+Each cell must sit strictly inside its own rectangle, no element overflowing, no overlap between cells.
+
+Material: flat, matte, zero gradients, zero gloss. Only two cells carry a hard shadow (cells 1 and 2) and those shadows are unblurred, 6 pixel offset, 50% black. Cells 3 and 4 have no shadow.
+
+Palette per cell strictly as described. No colour may cross from one cell into another.
+
+Avoid: garbled text, lorem ipsum, extra windows or elements not listed, watermarks, real brand logos, perspective distortion, blur on readable text, inconsistent numbers, purple, indigo, violet, glass blur, soft modern shadows, gradient mesh, photographs, devices, app store badges.
+```
+
+---
+
+## 10 — анатомия одного контрола
+
+| Параметр | Значение |
+|---|---|
+| Раздел поста | The anatomy of a retro interface |
+| Формат | 1:1, плавающий 40% |
+| Мастер | 2048×2048 |
+| Куда класть | `blog/assets/retro-ui-design-guide/10-anatomy-one-control.webp` |
+| Досье | [`11-anatomy-one-control.md`](11-anatomy-one-control.md:1) |
+
+Alt: a close-up of one Windows 95 button with numbered callouts pointing to its bevel, hard shadow, pixel type and focus rectangle
+
+```
+Extreme close-up technical diagram of a single Windows 95 style button, flat rendering, 1:1, 2048x2048 pixels, straight-on, no perspective.
+
+Background: pure white #FFFFFF.
+
+Subject: one rectangular button centred, 40% of the frame width, height equal to about one third of its width, filled flat #C0C0C0, zero corner radius. The button reads "OK" in black bitmap UI sans at a size that shows hard pixel edges, centred.
+
+Bevel construction, four distinct 1 pixel inset lines, all clearly visible at this scale: top and left first an outer line in #FFFFFF, then a second inner line in #DFDFDF; bottom and right first an outer line in #0A0A0A, then a second inner line in #808080. The four layers must read as four separate lines, not as gradients.
+
+Outside the bevel, along the bottom and right edges only, a 2 pixel solid #000000 shadow with a perfectly hard edge, no blur, no spread.
+
+Inside the button face, 3 pixels in from the bevel, a 1 pixel dotted focus rectangle made of alternating black and transparent pixel segments, complete on all four sides.
+
+Annotations: six thin black 2 pixel leader lines with small filled black dots on the button, each ending in a bold black label in the same bitmap UI sans, set outside the button, sizes large enough to read. Labels, exactly: "Bevel" pointing to the top-left bevel layers, "Shadow" pointing to the bottom-right hard shadow, "Type" pointing to the letterforms of "OK", "Grid" pointing to the pixel alignment of the bevel corner, "Focus" pointing to the dotted inner rectangle.
+
+Material: flat, matte, greyscale only, zero gradients, zero anti-aliasing on any edge or glyph.
+
+Palette strictly: #FFFFFF, #C0C0C0, #DFDFDF, #808080, #0A0A0A, #000000. No other colour, no colour at all.
+
+Avoid: garbled text, lorem ipsum, extra labels or elements not listed, watermarks, real brand logos, perspective distortion, blur on readable text, purple, indigo, violet, glass blur, soft shadows, gradient mesh, rounded corners, glossy highlights, drop shadow blur, arrows instead of leader lines.
+```
+
+---
+
+## 11 — цена в удобстве
+
+| Параметр | Значение |
+|---|---|
+| Раздел поста | What retro costs in usability |
+| Формат | 3:4, плавающий 40% |
+| Мастер | 1536×2048 |
+| Куда класть | `blog/assets/retro-ui-design-guide/11-usability-cost-contrast.webp` |
+| Досье | [`12-usability-cost-contrast.md`](12-usability-cost-contrast.md:1) |
+
+Alt: one form screen shown twice, once with low contrast retro colours and once with corrected contrast, the second readable
+
+```
+Two stacked form panels comparing a failing and a fixed retro input, flat rendering, 3:4, 1536x2048 pixels, straight-on, no perspective, white background #FFFFFF.
+
+Layout: two panels of equal width, 86% of the frame width, centred, the top one 44% of the frame height and the bottom one 44%, separated by a 4% gap. Both panels use the same Windows 95 visual language: #C0C0C0 surface, 2 pixel bevels, zero corner radius, bitmap UI sans with squared terminals.
+
+Top panel, the failing version: a small cross mark in #C24B3A at the top left. A label "Email" in #808080 at 9 pixels. A field 1 pixel #808080 border, white inside, with the placeholder "you@example.com" in #808080 at 9 pixels. A button 64x20 pixels with a 2 pixel bevel and the label "Send" in #808080 at 9 pixels. Everything in this panel uses the same low-contrast grey on grey, about 2 to 1, deliberately hard to read.
+
+Bottom panel, the fixed version: a check mark in #1A6B3A at the top left. The same label "Email" but now in #000000 at 14 pixels. The same field with a 1 pixel #000000 border, white inside, placeholder "you@example.com" in #000000 at 14 pixels. The same button, now 96x44 pixels, 2 pixel bevel, label "Send" in #000000 at 14 pixels. This panel is fully readable.
+
+Both panels keep identical retro construction: same bevel thickness, same flat material, same pixel-aligned type. Only size and contrast change between them.
+
+Material: flat, matte, no gradients, no gloss, no shadows.
+
+Palette strictly: #FFFFFF, #C0C0C0, #808080, #000000, #C24B3A, #1A6B3A. No other colours.
+
+Avoid: garbled text, lorem ipsum, extra fields or labels not listed, watermarks, real brand logos, perspective distortion, blur on readable text, inconsistent wording between the two panels, purple, indigo, violet, glass blur, soft modern shadows, gradient mesh, annotations, arrows, percentage badges.
+```
+
+---
+
+## 12 — где ретро работает, а где ломается
+
+| Параметр | Значение |
+|---|---|
+| Раздел поста | Where retro works and where it breaks |
+| Формат | 16:9, полная ширина |
+| Мастер | 2048×1152 |
+| Куда класть | `blog/assets/retro-ui-design-guide/12-where-it-breaks-split.webp` |
+| Досье | [`13-where-it-breaks-split.md`](13-where-it-breaks-split.md:1) |
+
+Alt: a retro landing screen on the left and a dense analytics dashboard in the same retro style on the right, the dashboard visibly crowded
+
+```
+Split-screen comparison, flat interface rendering, 16:9, 2048x1152 pixels, straight-on, no perspective, no device frames.
+
+Background: pure white #FFFFFF.
+
+Layout: two halves of equal width, each 46% of the frame, separated by a gap of 8% of the frame width, both the same height, vertically centred.
+
+Left half, retro done right: a #C0C0C0 surface with a 1 pixel #808080 outline, zero radius. Generous empty space. At the top a #000080 title band with one grey bar in place of a title. In the body, two short grey bars as body copy with large margins, then one bevelled button 96x28 pixels with the label "Start" in black bitmap UI sans at 7 pixels. Only three elements carry a bevel and the screen breathes.
+
+Right half, retro done wrong: the same #C0C0C0 surface, the same bevels, the same 7 pixel bitmap UI sans, but packed. At the top a #000080 title band. Under it four small tiles in a row, each 56x36 pixels with a 2 pixel bevel and a black bold label at 7 pixels: "Revenue", "Churn", "MRR", "Users". Under the tiles a grid of six small chart frames, each 60x44 pixels with a 2 pixel bevel, each containing a tiny grey line or bar chart with no labels. Under the charts a table of eight rows separated by 1 pixel #808080 lines, every cell a grey bar, no numbers. At the bottom a filter row with two small bevelled dropdowns and three small bevelled pagination buttons. Every single element is bevelled, so the screen reads as noise: roughly twenty bevels competing inside one rectangle.
+
+The two halves must use identical materials and identical type sizes. The only difference is density.
+
+Material: flat, matte, zero gradients, zero gloss. One hard unblurred shadow per half, 8 pixels offset, 50% black.
+
+Palette strictly: #FFFFFF, #C0C0C0, #808080, #000000, #000080. No other colours.
+
+Avoid: garbled text, lorem ipsum, extra elements not listed, watermarks, real brand logos, perspective distortion, blur on readable text, inconsistent numbers, purple, indigo, violet, glass blur, soft modern shadows, gradient mesh, arrows, labels saying good or bad, check marks, crosses.
+```
+
+---
+
+## 13 — сколько ретро можно взять
+
+| Параметр | Значение |
+|---|---|
+| Раздел поста | How much retro to use |
+| Формат | 16:9, полная ширина |
+| Мастер | 2048×1152 |
+| Куда класть | `blog/assets/retro-ui-design-guide/13-dosing-three-levels.webp` |
+| Досье | [`14-dosing-three-levels.md`](14-dosing-three-levels.md:1) |
+
+Alt: the same billing screen shown at three retro doses, a flat panel with one retro icon, a panel wrapped in a retro window frame, and a fully bevelled panel
+
+```
+Flat interface rendering, three panels side by side, 16:9, 2048x1152 pixels, straight-on, no perspective, no device frames, no browser chrome.
+
+Background: pure white #FFFFFF.
+
+Layout: three equal panels, each 28% of the frame width, separated by gaps of 4% of the frame width, all three aligned at the top of their content area, with 4% margin left and right. Above each panel, one caption in black bitmap UI sans at 11 pixels, left aligned to the panel edge: "Accent", "Layer", "Whole".
+
+All three panels show the same billing summary with the same five strings, in this order: the label "Seats", the value "12" on the next line, the label "Total", the value "$228.00" on the next line, and one action labelled "Save". Labels are bitmap UI sans at 7 pixels in #000000, values are bitmap UI sans at 9 pixels in #000000, left aligned, 8 pixels between rows. No other text anywhere in the frame. Secondary lines that would normally sit under a label are 3 pixel tall grey bars in #808080, never letters.
+
+Panel one, the accent dose: a flat #FFFFFF surface with a 1 pixel #808080 outline, zero radius, generous padding of 24 pixels. The rows are flat, hairline separated, no bevels. A single retro element sits in the top right corner: a 24x24 pixel-art floppy disk icon built on a 4 pixel grid in solid #000080, hard edges, no anti-aliasing, no bevel. The action is a plain text link in #000080, no border, no fill.
+
+Panel two, the layer dose: a #C0C0C0 window body with a 28 pixel tall #000080 title bar across the top; inside the title bar one grey bar in place of a title, no letters. The content sits in a sunken field: #FFFFFF fill with a 1 pixel #808080 outline, inset by 6 pixels from the window edges. Inside that field the five strings stay flat and hairline separated, no bevels on rows. The action is a flat #C0C0C0 button 72x24 pixels with a 1 pixel #000000 outline and no bevel, label "Save" in #000000 at 7 pixels.
+
+Panel three, the whole dose: the same window and the same five strings, but every element is bevelled. 2 pixel bevels, light on top and left, #808080 on bottom and right. Rows are separated by 1 pixel #808080 rules and each row sits on #C0C0C0. The action is a raised button 72x24 pixels with a 2 pixel bevel and "Save" 1 pixel lower than centre. The whole window casts one hard unblurred shadow 8 pixels to the right and down at 50% black; no blur anywhere.
+
+The three panels must share identical typography, identical row heights and identical string positions. Nothing except the amount of bevel, the title bar and the icon differs.
+
+Material: flat, matte, zero gradients, zero gloss, zero rounded corners.
+
+Palette strictly: #FFFFFF, #C0C0C0, #808080, #000000, #000080. No other colours, no tints, no alpha blends of these colours except the 50% black shadow.
+
+Avoid: garbled text, lorem ipsum, extra elements not listed, watermarks, real brand logos, perspective distortion, blur on readable text, inconsistent numbers, purple, indigo, violet, glass blur, soft modern shadows, gradient mesh, arrows, percentage labels, captions inside the panels, drop shadows on panels one and two.
+```
+
+---
+
+## 14 — перед публикацией
+
+| Параметр | Значение |
+|---|---|
+| Раздел поста | Before you ship |
+| Формат | 3:4, 40% плавающий |
+| Мастер | 1536×2048 |
+| Куда класть | `blog/assets/retro-ui-design-guide/14-ship-checklist-window.webp` |
+| Досье | [`15-ship-checklist-window.md`](15-ship-checklist-window.md:1) |
+
+Alt: a small greyscale retro dialogue window with a five-item pre-ship checklist and five empty checkboxes
+
+```
+Single interface window on a desktop, flat rendering, 3:4 portrait, 1536x2048 pixels, straight-on, no perspective, no device frame, no browser chrome.
+
+Background: a #DDDDDD desktop field, that is #DDDDDD, with a sparse dot grid of 1 pixel #AAAAAA dots every 8 pixels, calm and even, no gradient.
+
+Window: 84% of the frame width and 56% of the frame height, centred both horizontally and vertically, leaving roughly 22% of empty desktop above and below. #DDDDDD body, 1 pixel #000000 outline, zero radius, one hard unblurred shadow 6 pixels to the right and down at 50% black. No other shadow, no glow.
+
+Title bar: 56 pixels tall, #FFFFFF fill with horizontal 1 pixel #AAAAAA pinstripes at a 2 pixel period. At the left end a 12x12 close box with a 1 pixel #000000 outline and #FFFFFF fill. The title "Ship checklist" centred, black bitmap UI sans at 11 pixels, no anti-aliasing, no drop shadow. No zoom box on the right.
+
+Body: #FFFFFF, 32 pixels inner padding. Five rows, each 96 pixels apart, top aligned. Each row begins with an 11x11 checkbox, 1 pixel #000000 outline, #FFFFFF fill, completely empty, no tick, no inner shadow. 12 pixels to the right of the checkbox a label in black bitmap UI sans at 10 pixels, left aligned, in this order from top: "Color limits", "Contrast pass", "Target size", "Focus rings", "Motion off". Under each label a #AAAAAA bar 3 pixels tall covering 55-70% of the row width, standing in for secondary text, never letters.
+
+Right edge of the body: a vertical scrollbar 16 pixels wide, full body height, #DDDDDD track with a 1 pixel #000000 outline, and a #FFFFFF thumb with a 1 pixel #000000 outline occupying the top 60% of the track, so it reads as more content below.
+
+Bottom right corner of the window: a resize grip made of three diagonal 1 pixel #000000 lines.
+
+Material: flat, matte, zero gradients, zero gloss, zero rounded corners, no anti-aliasing on any edge, no colour anywhere except pure greyscale.
+
+Palette strictly: #DDDDDD, #FFFFFF, #AAAAAA, #000000. Nothing else. No blue, no purple, no accent colour.
+
+Avoid: garbled text, lorem ipsum, extra elements not listed, watermarks, real brand logos, perspective distortion, blur on readable text, inconsistent numbers, purple, indigo, violet, glass blur, soft modern shadows, gradient mesh, ticks inside the checkboxes, coloured rows, menu bar at the top of the screen.
+```
