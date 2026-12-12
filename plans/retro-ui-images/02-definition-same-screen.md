@@ -39,7 +39,7 @@
 
 ```
 ┌────────────────────┐   ┌────────────────────┐
-│ 2026               │   │ 1995               │
+│ 2027               │   │ 1995               │
 │                    │   │                    │
 │ Library            │   │ Library            │
 │ Slow Dance   3:58  │   │ Slow Dance   3:58  │
@@ -109,7 +109,7 @@
 
 | Зона | Строка |
 |---|---|
-| Подпись левой панели | `2026` |
+| Подпись левой панели | `2027` |
 | Подпись правой панели | `1995` |
 | Заголовок левой | `Library` |
 | Строка 1 левой | `Slow Dance` `3:58` |
@@ -135,7 +135,7 @@ Side-by-side comparison of one music library screen rendered twice, straight-on 
 
 Background: pure white #FFFFFF.
 
-Layout: two panels of exactly equal width, each 46% of the frame, separated by a gap of 8% of the frame width, both vertically centred. Above each panel, left-aligned to the panel edge, a small caption. Left caption reads "2026", right caption reads "1995", both in the same neutral grotesque, 28 pixels, medium grey #6B6B73.
+Layout: two panels of exactly equal width, each 46% of the frame, separated by a gap of 8% of the frame width, both vertically centred. Above each panel, left-aligned to the panel edge, a small caption. Left caption reads "2027", right caption reads "1995", both in the same neutral grotesque, 28 pixels, medium grey #6B6B73.
 
 Left panel, the modern one: surface #F7F7F8 with 14 pixel corner radius and one soft shadow falling 24 pixels down and 48 pixels wide at 8% opacity. Content stacked with generous spacing. Heading "Library" in a geometric grotesque, 32 pixels, weight 600, colour #111114. Below it three list rows 44 pixels tall, separated by 1 pixel #E8E8EC lines. Row 1 appears selected with an #EDEDF1 rounded 10 pixel background. Each row has a track name on the left and a duration right-aligned in 15 pixel #6B6B73 type: "Slow Dance" / "3:58", "Night Bus" / "4:12", "Paper Moon" / "2:47". After a 36 pixel gap, a label "Now playing" in 15 pixel #6B6B73, then the track title "Slow Dance" in 40 pixel #111114, then "01:02 of 03:58" in 15 pixel #6B6B73.
 
