@@ -7,7 +7,7 @@
 | Формат | 16:9, полная ширина |
 | Мастер | 2048×1152 |
 | Файл | `public/blog/assets/retro-ui-design-guide/04-six-types-grid.webp` |
-| Alt | six small screens in a three by two grid, each a music player in a different retro style, labelled terminal, system, classic, early web, aqua and pixel |
+| Alt | six small music players in a three by two grid, each labelled by retro style |
 | Подпись | не требуется: вымышленный бренд |
 | Модель | nano-banana-2-1 |
 

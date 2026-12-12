@@ -225,7 +225,7 @@ Avoid: garbled text, lorem ipsum, extra controls not listed, watermarks, real br
 | Куда класть | `blog/assets/retro-ui-design-guide/04-six-types-grid.webp` |
 | Досье | [`05-six-types-grid.md`](05-six-types-grid.md:1) |
 
-Alt: six small screens in a three by two grid, each a music player in a different retro style, labelled terminal, system, classic, early web, aqua and pixel
+Alt: six small music players in a three by two grid, each labelled by retro style
 
 ```
 Grid of six small application windows, straight-on orthographic rendering, 16:9, 2048x1152 pixels, straight-on view, no perspective, no tilt, no device frames.
