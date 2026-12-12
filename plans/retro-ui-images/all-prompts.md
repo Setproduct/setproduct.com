@@ -204,13 +204,13 @@ Parameter block: two rows, each with a small-caps monospace label at the left in
 
 Keyboard: four keys in a row, each 84x60 pixels, 6 pixel radius, separated by 8 pixels. The first key is lit: filled #232326 with a light label. The other three are #C9C4B6 with a 1 pixel #B5AFA3 outline and a grey block in place of a label.
 
-A physical knob outside the screen, on the right side of the body, a circle 96 pixels across in #C9C4B6 with twelve thin radial tick marks around it and one short red #E0453A pointer at the two o'clock position.
+A physical knob seated in a round recess on the right side of the body, fully surrounded by body material, never touching the outer contour of the body. The recess is a 112 pixel circle sunk 6 pixels into the shell, its rim outlined by a 2 pixel #B5AFA3 edge, with a soft shadow inside the recess falling from its top left. Seated inside the recess, clear of its rim by 8 pixels, the knob itself is a 96 pixel circle in #C9C4B6 with twelve thin radial tick marks around it and one short red #E0453A pointer at the two o'clock position. At least 40 pixels of solid body material separate the outer edge of the recess from the outer contour of the body, so the knob reads as a part mounted into the shell, not as a shape placed beside it.
 
 Material and light: the body reads as matte moulded plastic, one soft contact shadow where the screen sits inside the shell, no glossy highlights, no screen glare, no reflection of the environment.
 
 Palette strictly: #F4F1EA, #D8D3C8, #B5AFA3, #F7F4EC, #232326, #6A6862, #E0453A. No other colours.
 
-Avoid: garbled text, lorem ipsum, extra controls not listed, watermarks, real brand logos, perspective distortion, blur on readable text, inconsistent numbers, purple, indigo, violet, glass blur, gradient mesh, photographs of hands, cables, screens reflecting a room, dark device body, near-black screen.
+Avoid: garbled text, lorem ipsum, extra controls not listed, watermarks, real brand logos, perspective distortion, blur on readable text, inconsistent numbers, purple, indigo, violet, glass blur, gradient mesh, photographs of hands, cables, screens reflecting a room, dark device body, near-black screen, a knob that touches or crosses the outer edge of the body, a knob cut by the frame, a knob floating outside the body without a recess, a knob overlapping the screen bezel.
 ```
 
 ---

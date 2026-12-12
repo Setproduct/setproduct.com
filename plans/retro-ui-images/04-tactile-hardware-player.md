@@ -57,10 +57,17 @@
 ├─────────────────────┤
 │  C3  D3  E3  G3     │  четыре клавиши
 └─────────────────────┘
-        ╭───╮
-        │ ◜ │  физическая ручка справа от корпуса
-        ╰───╯
+                    ╭─╮
+                ╭───┤◜├───╮
+                │   ╰─╯   │  гнездо ручки внутри корпуса
+                ╰─────────╯
 ```
+
+Ручка не висит рядом с прибором и не касается его края. Она посажена в круглое
+гнездо, вырезанное в правой части корпуса, и целиком окружена материалом корпуса.
+Между внешним краем гнезда и внешним контуром корпуса остаётся не меньше 40 px
+материала. Гнездо шире ручки на 8 px, поэтому вокруг ручки видна тёмная кромка
+и мягкая тень, уходящая в глубину гнезда.
 
 ## 4. Компоненты
 
@@ -71,7 +78,10 @@
 ❺ График волны: ломаная 3 px по тёмному полю, без заливки.
 ❻ Два параметра: подпись малыми капителями слева, значение моноширинным справа, под ними слайдеры высотой 10 px с квадратным бегунком 18×22 px.
 ❼ Четыре клавиши: прямоугольники 84×60 px, между ними 8 px, у нажатой светлая заливка.
-❽ Ручка справа: круг 96 px, 12 рисок вокруг, указатель на 2 часа.
+❽ Ручка справа: круг 96 px, 12 рисок вокруг, указатель на 2 часа. Ручка сидит
+в круглом гнезде диаметром 112 px, гнездо утоплено в корпус на 6 px и обведено
+кромкой `#B5AFA3` 2 px. От внешнего края гнезда до внешнего контура корпуса —
+40 px материала корпуса. Внутри гнезда мягкая тень от верхнего левого края.
 
 ## 5. Палитра
 
@@ -153,13 +163,13 @@ Parameter block: two rows, each with a small-caps monospace label at the left in
 
 Keyboard: four keys in a row, each 84x60 pixels, 6 pixel radius, separated by 8 pixels. The first key is lit: filled #232326 with a light label. The other three are #C9C4B6 with a 1 pixel #B5AFA3 outline and a grey block in place of a label.
 
-A physical knob outside the screen, on the right side of the body, a circle 96 pixels across in #C9C4B6 with twelve thin radial tick marks around it and one short red #E0453A pointer at the two o'clock position.
+A physical knob seated in a round recess on the right side of the body, fully surrounded by body material, never touching the outer contour of the body. The recess is a 112 pixel circle sunk 6 pixels into the shell, its rim outlined by a 2 pixel #B5AFA3 edge, with a soft shadow inside the recess falling from its top left. Seated inside the recess, clear of its rim by 8 pixels, the knob itself is a 96 pixel circle in #C9C4B6 with twelve thin radial tick marks around it and one short red #E0453A pointer at the two o'clock position. At least 40 pixels of solid body material separate the outer edge of the recess from the outer contour of the body, so the knob reads as a part mounted into the shell, not as a shape placed beside it.
 
 Material and light: the body reads as matte moulded plastic, one soft contact shadow where the screen sits inside the shell, no glossy highlights, no screen glare, no reflection of the environment.
 
 Palette strictly: #F4F1EA, #D8D3C8, #B5AFA3, #F7F4EC, #232326, #6A6862, #E0453A. No other colours.
 
-Avoid: garbled text, lorem ipsum, extra controls not listed, watermarks, real brand logos, perspective distortion, blur on readable text, inconsistent numbers, purple, indigo, violet, glass blur, gradient mesh, photographs of hands, cables, screens reflecting a room, dark device body, near-black screen.
+Avoid: garbled text, lorem ipsum, extra controls not listed, watermarks, real brand logos, perspective distortion, blur on readable text, inconsistent numbers, purple, indigo, violet, glass blur, gradient mesh, photographs of hands, cables, screens reflecting a room, dark device body, near-black screen, a knob that touches or crosses the outer edge of the body, a knob cut by the frame, a knob floating outside the body without a recess, a knob overlapping the screen bezel.
 ```
 
 ## 10. Чек-лист приёмки
@@ -169,5 +179,7 @@ Avoid: garbled text, lorem ipsum, extra controls not listed, watermarks, real br
 → читаемых единиц не больше шести;
 → `CUTOFF` и `RESONANCE` набраны малыми капителями;
 → ручка вне экрана, справа;
+→ ручка сидит в гнезде и целиком окружена материалом корпуса;
+→ между гнездом ручки и внешним контуром корпуса виден запас материала;
 → нет бликов и отражений;
 → красный только на диоде и указателе.
