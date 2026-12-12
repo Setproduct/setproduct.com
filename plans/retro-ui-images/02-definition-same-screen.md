@@ -7,7 +7,7 @@
 | Формат | 16:9, полная ширина |
 | Мастер | 2048×1152 |
 | Файл | `public/blog/assets/retro-ui-design-guide/01-definition-same-screen.webp` |
-| Alt | the same music library screen twice, once in a contemporary minimal layout and once in a bevelled Windows 9x layout |
+| Alt | the same music library twice, a 2027 minimal layout beside a 1995 bevelled one |
 | Подпись | не требуется: вымышленный бренд |
 | Модель | nano-banana-2-1 |
 

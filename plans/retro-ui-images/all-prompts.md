@@ -117,7 +117,7 @@ Avoid: table surfaces, wood, metal plates, paper props, hands, faces, phones, la
 | Куда класть | `blog/assets/retro-ui-design-guide/01-definition-same-screen.webp` |
 | Досье | [`02-definition-same-screen.md`](02-definition-same-screen.md:1) |
 
-Alt: the same music library screen twice, once in a contemporary minimal layout and once in a bevelled Windows 9x layout
+Alt: the same music library twice, a 2027 minimal layout beside a 1995 bevelled one
 
 ```
 Side-by-side comparison of one music library screen rendered twice, straight-on orthographic rendering, 16:9, 2048x1152 pixels, straight-on view, no perspective, no device frames, no tilt.
