@@ -1,22 +1,30 @@
 # Обложка, три концепции на выбор
 
-## Что было не так с предыдущей попыткой
+## Где я ошибся дважды
 
-Первая обложка (окно музыкальной библиотеки) и три концепции из первой версии этого файла
-провалились по одной причине: промпты были написаны языком схемы. В них стояло
-«orthographic», «straight-on», «zero gradients», «symmetric grid», «matte and untextured».
-Модель честно нарисовала то, что просили: ровную векторную раскладку при равномерном свете.
-Такая картинка читается как техническая иллюстрация, а не как кадр, на который хочется
-нажать.
+**Первая обложка** показывала окно музыкальной библиотеки. В 400 px это читается как скриншот
+старой программы, и тезис статьи такая картинка не аргументирует.
 
-Кликабельность дают другие вещи:
+**Вторая попытка** (три концепции с верстаком, стопкой плит и панелями у стены) исправила
+оптику, но сохранила главную ошибку: во всех трёх кадрах был только прошлый век. Вещи,
+плиты, эпохи. Смотрящий видел музей, а статья про то, почему приём вернулся **сейчас** и
+что он делает в продукте 2027 года.
 
-→ глубина: объекты стоят в пространстве, а не лежат на плоскости;
-→ свет: один направленный источник, длинные читаемые тени, а не заливка;
-→ материал: ворс бумаги, шлифовка металла, пыль, отпечаток пальца, скол краски;
-→ ось: диагональ вместо симметрии, кадр срезан по краю;
-→ оптика: макро, малая глубина резкости, размытие дальнего плана;
-→ действие: кнопка нажата, ползунок сдвинут, прогресс на середине.
+## Что статья утверждает про «сейчас»
+
+Раздел «Why retro UI came back» перечисляет семь причин, и каждая сегодняшняя:
+
+→ в 2013 году плоский дизайн убрал последнюю текстуру, и глубина исчезла как сигнал клика;
+→ плотные экраны сделали плоскую кнопку двусмысленной, а ошибка в сорока строках настроек
+стоит дорого;
+→ железо вернуло пиксель раньше экранов: карманные устройства с одноразрядным дисплеем
+доказали, что видимая пиксельная сетка несёт бренд;
+→ фаска рисуется двумя строками CSS, а не спрайтом и не nine-slice;
+→ сообщество собрало готовые библиотеки с десятками тысяч звёзд, и вид стал зависимостью;
+→ генераторы интерфейсов выдают один и тот же объект: белая карточка, радиус 16, тень 8%;
+→ ностальгия идёт с задержкой в 25 лет, поэтому 2001 год попадает ровно в текущий момент.
+
+Обложка должна показывать один из этих механизмов в действии, а не предмет из прошлого.
 
 ## Общая техническая рамка для всех трёх
 
@@ -24,324 +32,299 @@
 |---|---|
 | Формат | 16:9, мастер 2048×1152 |
 | Файл | `public/blog/covers/retro-ui-design-guide.webp` |
-| Оптика | макро или короткий телеобъектив, 3/4 сверху, наклон 30–38° |
-| Свет | один направленный источник сверху слева, тени вправо вниз, слабая подсветка в тенях |
-| Глубина | ближний объект резкий, дальний уходит в мягкое размытие |
-| Поверхность | тёплая бумага `#F4F1EA` с видимым ворсом и пылью |
+| Оптика | макро или 50–85 мм, 3/4, наклон 30–38°, ближний объект резкий |
+| Свет | один направленный источник, длинные читаемые тени, слабая подсветка в тенях |
+| Материал | видимый ворс бумаги, шлифовка, пыль, отпечаток, скол |
 | Композиция | диагональ, один объект выходит за край кадра |
-| Текст | не больше одного-двух слов, выгравированных или напечатанных |
+| Сюжет | сегодняшний продукт, в котором прошлое работает как материал |
+| Текст | одно-два слова, выгравированные или напечатанные |
 | Бренды | вымышленные, реальных логотипов нет |
-| Запрет | фиолетовый, индиго, неон, градиентные заливки, стеклянный блюр |
 
-Общий запрет для всех трёх промптов: ортогональная проекция, симметричная сетка, равномерный
-свет, чистый вектор. Именно они превращали прошлые кадры в диаграмму.
+Запрет для всех трёх: ортогональная проекция, симметричная сетка, равномерный свет, чистый
+вектор, фиолетовый, индиго, неон, градиентные заливки, стеклянный блюр. Плюс отдельный
+запрет: кадр не может состоять только из предметов прошлого века.
 
 ---
 
-# Концепция A. Верстак
+# Концепция A. Шов
 
 ## Идея
 
-Интерфейсные детали сделаны как настоящие железные вещи и сфотографированы на верстаке:
-кнопка `Save` выфрезерована из алюминиевого бруска, полоса прокрутки прикручена к столу
-как реальная рельса, полоса прогресса прорезана в бумажном блоке, пиксельная рамка собрана
-из керамических плиток.
+Одна панель интерфейса снята макро в момент превращения. Левая часть кадра это типичный
+продукт 2026 года: белая поверхность, радиус 16, мягкая тень 8%, гладкий гротеск. Правая
+часть той же панели уже переделана: поверхность приподнята на 1,5 мм, по кромке идёт фаска
+2 px, тень стала жёсткой, текст сел на пиксельную сетку.
 
-Это буквальное прочтение тезиса из FAQ: retromorphism это язык, в котором интерфейс ведёт
-себя как физический прибор. Кадр показывает, что будет, если приём довести до материала.
+Граница проходит по диагонали через весь кадр и выглядит как шов или как кромка, с которой
+сняли плёнку. По шву видно физическое ребро: 1,5 мм металла поднимаются над бумагой и дают
+собственную тень 1 мм.
 
 ## Что доказывает
 
-Ретро не про ностальгию по картинке. Оно про вес, фаску, шаг и щелчок. Дизайнер, который
-понимает, как ведёт себя настоящая фаска под косым светом, нарисует её правильно и на экране.
+Тренд существует в моменте перехода, а не в готовом виде. Читатель видит не «старый
+интерфейс», а «сегодняшний интерфейс, который получил глубину», и понимает, зачем это
+делают: справа кнопка читается как кнопка, слева она неотличима от подписи.
 
-Кадр цепляет не темой, а фактурой: шлифованный металл, ворс бумаги, стружка от карандаша.
-Это то, чего нет ни в одном скриншоте.
+Это причина номер два и номер шесть из раздела «Why retro UI came back» в одном кадре.
 
 ## Композиция
 
 | Элемент | Геометрия |
 |---|---|
-| Камера | 100 мм макро, f/5.6, 3/4, 34° над столом, точка съёмки справа снизу, крен 6° |
-| Свет | софтбокс сверху слева, 22° над плоскостью, длинные тени вправо вниз |
-| Подсветка | отражение справа, 8%, чтобы тени не проваливались в чёрное |
-| Стол | бумага `#F4F1EA`, ворс, пыль, бледное кольцо от стакана в правом верхнем углу |
-| Объект 1 | кнопка 340×110×26 мм, передний план слева, резкая |
-| Объект 2 | рельса прокрутки 46×420 мм, средний план слева, 60% размера |
-| Объект 3 | прогресс 300 мм, справа, мягкое размытие |
-| Объект 4 | керамические плитки 18 мм, дальний план, сильно размыты |
-| Мелочь | стружка карандаша, отпечаток на металле, алюминиевая пыль, скол синей краски |
-| Тень кнопки | 18 мм, край резкий |
-
-Фаска кнопки в кадре состоит из двух ступеней, и это главное: 3 мм светлая `#F2EFE8`
-с жёстким бликом по верхней и левой кромке, 3 мм тёмная `#6B6B66` по нижней и правой.
-Внутри углубление 4 мм с выгравированным словом.
+| Камера | 100 мм макро, f/5.6, 36° над плоскостью, крен 7°, точка съёмки справа снизу |
+| Свет | софтбокс сверху слева, 20°, длинные тени вправо вниз |
+| Подсветка | отражение справа 8%, тени не проваливаются |
+| Основа | бумага `#F4F1EA`, ворс, пыль, бледное кольцо от стакана в правом верхнем углу |
+| Шов | диагональ от x=1180 у верхнего края до x=760 у нижнего |
+| Левая зона | плоская панель, радиус 16, тень 24 px при 8%, гротеск сглажен |
+| Правая зона | панель поднята на 1,5 мм, фаска 2 px `#FFFFFF` и `#6B6B66`, тень 8 px `#232326` 70% |
+| Ребро | 1,5 мм, своя тень 1 мм вдоль шва |
+| Мелочь | отпечаток на правой части, стружка карандаша, две пылинки на левой |
+| Кнопка | `Save` в правой зоне, углубление 1 мм, гравировка `#232326` |
 
 ## Палитра
 
 | Роль | Hex | Контраст |
 |---|---|---|
-| Стол | `#F4F1EA` | — |
-| Блик на фаске | `#F2EFE8` | 1,02:1 к столу (декор) |
-| Шлифованный алюминий | `#D8D3C8` | — |
-| Тёмная фаска | `#6B6B66` | 4,75:1 к столу |
-| Чернила гравировки | `#232326` | 13,89:1 к столу, 10,50:1 к алюминию |
-| Краска ползунка | `#000080` | 14,19:1 к столу |
-| Латунь прогресса | `#A89878` | только заливка |
-| Тень | `#232326` при 70% | — |
-
-Насыщенных пятен два: синяя краска и латунь.
+| Бумага | `#F4F1EA` | — |
+| Панель слева | `#FFFFFF` | — |
+| Рамка слева | `#E2E2E6` | 1,29:1 к белому (декор) |
+| Панель справа | `#D8D3C8` | — |
+| Светлая фаска | `#FFFFFF` | 1,02:1 к бумаге (декор) |
+| Тёмная фаска | `#6B6B66` | 4,75:1 к бумаге |
+| Чернила | `#232326` | 13,89:1 к бумаге, 10,50:1 к `#D8D3C8` |
+| Акцент | `#000080` | 14,19:1 к бумаге |
+| Тень | `#232326` 70% | — |
 
 ## Промпт
 
 ```
-Editorial macro photograph of physical hardware versions of retro user interface parts, arranged on a workbench, shot for a design magazine. 16:9, 2048x1152 pixels.
+Editorial macro photograph of a single interface panel caught halfway through a change of surface treatment, shot for a design magazine. 16:9, 2048x1152 pixels.
 
-Camera: 100mm macro lens at f/5.6, three quarter view from 34 degrees above the tabletop, camera placed at the lower right of the scene looking up-table, with a 6 degree roll so all horizontals run slightly diagonal. The nearest object is razor sharp, the far edge of the scene dissolves into soft blur.
+Camera: 100mm macro at f/5.6, three quarter view from 36 degrees above the panel, camera placed at the lower right with a 7 degree roll so the seam runs on a diagonal. The seam is razor sharp; the far left and far right edges of the panel soften out of focus.
 
-Light: one large softbox high at the upper left, 22 degrees above the table plane, raking across the surface so that paper fibre and metal brushing both catch light. Long directional shadows fall to the lower right, their edges visible and crisp. A very dim bounce fill from the right at 8 percent keeps shadow interiors readable. No ambient evenness, no light from the camera.
+Light: one large softbox high at the upper left, 20 degrees above the panel plane, raking across the surface so paper fibre, dust and the raised metal edge all catch light. Long directional shadows fall to the lower right with visible crisp edges. A dim bounce fill from the right at 8 percent keeps the shadow interiors readable. Nothing is evenly lit.
 
-Surface: warm bone paper #F4F1EA with visible cold pressed fibre, a scatter of fine dust, one faint circular water ring ghost in the upper right corner, and the paper grain standing up under the raking light.
+Base: warm bone paper #F4F1EA with visible cold pressed fibre, a scatter of dust, and one faint circular water ring ghost in the upper right corner.
 
-Object 1, front left, largest and in sharp focus: a machined aluminium button, 340 by 110 by 26 millimetres, standing on the table. Its top face is brushed aluminium #D8D3C8 with fine horizontal brush lines. Around the top edge runs a two step bevel milled into the metal: a 3 millimetre bright chamfer #F2EFE8 holding one hard specular line along the top and left, and a 3 millimetre darker chamfer #6B6B66 on the bottom and right. In the centre sits a rectangular recess 4 millimetres deep, and inside it, laser etched in charcoal #232326, the word "Save" set in a squared pixel typeface. Two countersunk screws sit in the near edge. The button throws one hard shadow 18 millimetres long to the lower right.
+The panel: one rectangular surface 1500 by 900 millimetres, lying on the paper, divided by a diagonal seam that runs from the top edge at x=1180 down to the bottom edge at x=760. The two halves belong to the same interface, with the same layout, the same heading and the same one button, and only the surface language differs.
 
-Object 2, middle left, behind and above object 1 at 60 percent of its visual size: a scrollbar machined as a real rail. A brushed steel channel 46 millimetres wide and 420 millimetres long, screwed to the table with four visible slotted screws, carrying a knurled slider of #C0C0C0 aluminium about one third down its length. The slider is engraved with a 1 millimetre line of #000080 paint around its perimeter and three fine diagonal grip cuts on its lower face.
+Left of the seam, the present default: pure white #FFFFFF face, 16 millimetre corner radius, one soft shadow 24 millimetres wide at 8 percent opacity with no visible edge, a single 1 millimetre hairline border of #E2E2E6, a smooth neutral grotesque heading 40 millimetres tall in #232326, and below it one button that is only text on the same white with no fill and no border.
 
-Object 3, right side, mid ground, in soft focus: a progress bar cut as an inset channel into a block of the same bone paper, 300 millimetres long and 34 millimetres wide, filled exactly 41 percent with a solid brass plate #A89878. The brass edge is one clean vertical step. Fine milling marks run along the floor of the empty part of the channel.
+Right of the seam, the same content remade as a solid object: the face is now #D8D3C8 matte laminate, lifted 1.5 millimetres above the paper on a visible cut edge of bare aluminium, with zero corner radius. A 2 millimetre bevel runs around its perimeter, #FFFFFF catching a hard specular line along the top and left, #6B6B66 along the bottom and right. The heading is set in a squared pixel typeface on the same 40 millimetre cap height, and the button is now a 1 millimetre deep recess with the word "Save" laser etched inside it in #232326.
 
-Object 4, far back left, heavily out of focus: a short run of small glazed ceramic tiles 18 millimetres square, matte charcoal #232326, laid in an L shape, reading as a pixel border at close range.
+The seam itself: the aluminium edge stands 1.5 millimetres proud of the paper and casts its own 1 millimetre shadow along the full diagonal. A thin line of #000080 paint runs down the cut edge, as if the panel was masked before assembly. Along the seam the white laminate has lifted very slightly, showing a 0.5 millimetre lip, one hair of dust trapped underneath.
 
-Details at natural scale, scattered without arrangement: three 0.5 millimetre pencil shavings, one fingerprint smudge on the aluminium, a dusting of fine aluminium turnings, one small chip of blue-grey paint #000080.
+Details at natural scale: one fingerprint on the laminate near the right edge, two pencil shavings on the left half, fine aluminium dust along the cut, one small scuff where the corner was handled.
 
-Colour: everything lives between #F4F1EA and #232326. The only saturated accents are the engraved #000080 paint line and the brass. No purple, no indigo, no neon.
+Colour: bone, white, warm grey, charcoal, one line of #000080. No purple, no indigo, no neon.
 
-Mood: a toolmaker bench photographed for a print magazine. Weight, precision, real material, visible wear.
+Mood: a material sample photographed mid-assembly. The past arriving inside a product that already exists.
 
-Avoid: floating elements, symmetric layouts, straight on elevation views, isometric vector diagrams, even lighting with no shadow, gradients, glow, bokeh balls, hands, faces, screens, laptops, keyboards, text other than the single etched word, watermarks, purple, indigo, violet, glass blur, plastic toy look, cartoon shading, clean new objects with no wear.
+Avoid: screens, monitors, phones, floating elements, orthographic view, symmetric layout, even lighting with no shadow, gradients, glow, bokeh balls, hands, faces, text other than the heading and the single etched word, watermarks, purple, indigo, violet, glass blur, plastic toy look, retro desktop windows, vintage computers, museum objects.
 ```
 
-**Alt:** machined aluminium save button, steel scrollbar and brass progress bar on a workbench
+**Alt:** macro of one interface panel, half modern white and half bevelled metal
 
-**Сильная сторона.** Единственная концепция, которая переводит тему из «нарисовано» в
-«сделано». Макро с ворсом и стружкой невозможно спутать со скриншотом, и в 400 px остаётся
-крупная фактура металла и длинная тень.
+**Сильная сторона.** Единственная концепция, где тренд происходит на глазах. Шов и поднятое
+ребро дают движение без всякой перспективы, а два языка поверхностей рядом объясняют причину
+без подписи.
 
-**Риск.** Модель может сделать из этого продуктовый рендер на белом, с идеальными краями.
-Тогда кадр станет похож на рекламу гаджета. Лечится требованиями к износу, пыли и жёсткой
-тени, они в промпте прописаны отдельно.
+**Риск.** Модель может сделать шов ровным и симметричным, и кадр станет дидактичной
+картинкой «до и после». Спасают крен, диагональ и то, что шов не по центру.
 
 ---
 
-# Концепция B. Стопка эпох в глубину
+# Концепция B. Один из тысячи
 
 ## Идея
 
-Пять интерфейсных панелей существуют как толстые плиты 22 мм с видимым срезом и стоят
-стопкой в изометрической глубине. Каждая плита сдвинута назад и вверх, между ними воздух
-и падающая тень, ближняя срезана краем кадра.
-
-Срез плиты слоистый, как у фанеры или акрила: видно, что эпоха это слой материала, который
-лежит на предыдущем. Это прямая метафора наслоения стилей.
+Огромный лист с плотной сеткой одинаковых карточек уходит в глубину кадра под косым светом:
+ряды белых плашек с радиусом 16 и мягкой тенью 8%, десятки штук, к дальнему краю размываются.
+В переднем плане одна карточка заменена металлической плитой с фаской 2 px и жёсткой тенью.
+Она стоит на 2 мм выше листа и физически загораживает три соседние.
 
 ## Что доказывает
 
-Ретро-языки не сменяют друг друга, они накапливаются. Дизайнер 2027 года работает со всеми
-шестью сразу и выбирает, какой слой поднять. Раздел «The six types that differ in practice»
-и вся логика дозировки.
+Причину номер шесть: генераторы выдают один и тот же объект, и на этом фоне фаска становится
+самым дешёвым способом выглядеть рукотворным. Кадр показывает не приём, а ситуацию, в которой
+приём получил цену.
 
-Глубина и перспектива дают то, чего не было в сетке 3×2: движение взгляда по диагонали
-вглубь кадра.
+Повтор и глубина дают динамику: взгляд идёт по рядам вглубь и натыкается на единственную
+вещь, которая не повторяется.
 
 ## Композиция
 
 | Элемент | Геометрия |
 |---|---|
-| Камера | 85 мм, f/4, угол 32° над плоскостью, точка съёмки справа, диагональ стопки уходит влево вверх |
-| Плиты | 22 мм толщиной, 620×400 мм лицевая сторона |
-| Смещение | каждая следующая на 120 мм назад и 92 мм вверх |
-| Поворот | каждая следующая повёрнута на 7° против часовой |
-| Ближняя плита | срезана правым и нижним краем кадра |
-| Свет | жёсткий, сверху справа, тени падают влево вниз на стол и на соседнюю плиту |
-| Срез | слоистый: 1 мм светлый, 2 мм тёмный через каждые 4 мм, как у фанеры |
-| Стол | `#F4F1EA`, ворс, длинная тень всей стопки уходит за кадр |
-
-Слои по порядку от ближнего:
-
-| № | Эпоха | Лицо плиты |
-|---|---|---|
-| 1 | 2027 | белая панель, крупный гладкий заголовок, две линии фаски по краю |
-| 2 | 2001 | гель, полупрозрачные вертикальные полосы, скругление 12 мм |
-| 3 | 1997 | `#C0C0C0`, фаска 2 мм, синяя шапка `#000080`, бегунок прокрутки |
-| 4 | 1991 | белый с полосатым заголовком, рамка 1 мм, чёрно-белый |
-| 5 | 1983 | бумага `#F5F2EA`, моноширинный текст, блок-курсор, сканлайны |
+| Камера | 85 мм, f/2.8, 34° над плоскостью, точка съёмки слева, сетка уходит вправо вверх |
+| Свет | жёсткий сверху слева, сетка даёт ритм теней, каждая карточка бросает свою |
+| Ряды | 9 в глубину, 6 в ширину, шаг 180 мм |
+| Основа | плотная бумага `#F4F1EA`, ворс, пыль |
+| Карточки | 150×110 мм, белые, радиус 16, мягкая тень 8% |
+| Плита | 150×110 мм, `#D8D3C8`, толщина 3 мм, фаска 2 px, жёсткая тень 8 мм |
+| Смещение | плита стоит в 3-м ряду от переднего края, слева |
+| Плёнка | одна карточка в правом нижнем углу замёта и сдвинута на 4 мм |
+| Мелочь | отпечаток на плите, стружка, две пылинки, царапина на одной карточке |
 
 ## Палитра
 
 | Роль | Hex | Контраст |
 |---|---|---|
-| Стол | `#F4F1EA` | — |
-| Срез, светлый слой | `#E8E3D6` | — |
-| Срез, тёмный слой | `#B5AFA3` | 1,93:1 к столу |
-| Панель system | `#C0C0C0` | — |
-| Чернила | `#232326` | 13,89:1 к столу |
-| Шапка и бегунок | `#000080` | 14,19:1 к столу |
-| Заголовок 2027 | `#111114` | 16,71:1 к столу |
-| Lapis | `#2F6A45` | 5,85:1 (только одна строка на панели 1983) |
+| Бумага | `#F4F1EA` | — |
+| Карточка | `#FFFFFF` | — |
+| Плита | `#D8D3C8` | — |
+| Тёмная фаска | `#6B6B66` | 4,75:1 к бумаге |
+| Чернила текста | `#232326` | 13,89:1 к бумаге, 10,50:1 к плите |
+| Светлая фаска | `#FFFFFF` | 1,02:1 к бумаге (декор) |
+| Акцент | `#000080` | 14,19:1 к бумаге |
 
 ## Промпт
 
 ```
-Editorial photograph of five thick interface panels standing in a receding stack, taken at a low three quarter angle. 16:9, 2048x1152 pixels.
+Editorial photograph of a large printed sheet covered in an identical grid of interface cards, with one card replaced by a metal plate, shot at a low angle. 16:9, 2048x1152 pixels.
 
-Camera: 85mm lens at f/4, positioned 32 degrees above the table plane, off to the right of the stack, with the stack running diagonally from the near right corner up towards the left background. The nearest panel is cut off by the right and bottom edges of the frame. Focus sits on the second panel from the front; the furthest panel is soft.
+Camera: 85mm at f/2.8, positioned 34 degrees above the sheet, left of the group, with the grid running away from the camera towards the upper right. The metal plate in the third row is razor sharp. Cards in the nearest row are slightly soft, the farthest rows blur into texture. The grid is cut off by the top and right edges of the frame.
 
-Light: one hard directed source high on the right, 28 degrees above the table, throwing long shadows down and to the left. Each panel casts a shadow onto the panel behind it and onto the table, and those shadows are visible as soft edged bands of darkness. A weak fill from the left front at 10 percent stops the shadow side from going solid. Nothing is evenly lit.
+Light: one hard directed source high on the left at 26 degrees, grazing across the sheet so that every card throws its own short shadow to the lower right and the repetition of those shadows becomes a visible rhythm. A 10 percent fill from the right side keeps the shadow faces from going solid. No even lighting, the far corner of the sheet falls off into shade.
 
-Surface: warm bone paper #F4F1EA with visible fibre, a few dust motes, one 2 millimetre dent in the paper near the front edge. The stacked shadow of all five panels runs off the bottom left edge of the frame.
+Base: heavy warm paper #F4F1EA with visible fibre, a light scatter of dust, and one 2 millimetre crease running out of frame at the bottom edge.
 
-The panels: each is a slab 22 millimetres thick with a visible cut edge, 620 by 400 millimetres on its face. Each slab is offset 120 millimetres deeper into the scene and 92 millimetres higher than the one in front of it, and rotated 7 degrees counter clockwise relative to it, so the stack fans open like a hand of cards. The cut edge of every slab is laminated, alternating 1 millimetre of #E8E3D6 and 2 millimetres of #B5AFA3 every 4 millimetres, so each panel reads as a layer of material sitting on the layer behind it.
+The grid: nine rows receding into the distance and six cards across, step of 180 millimetres both ways, slightly rotated 4 degrees relative to the frame so the rows run diagonal. Every card is 150 by 110 millimetres, pure white #FFFFFF, 16 millimetre corner radius, one hairline border #E2E2E6, and a soft shadow 18 millimetres at 8 percent with no visible edge, exactly like a generated card component. Each card carries the same two lines of grey placeholder bars and one small rounded button, all identical. One card in the lower right has been lifted and shifted 4 millimetres out of register, its shadow detached.
 
-Panel 1, nearest, cut by the frame: 2027. Pure white face, one smooth neutral grotesque heading "Now" 64 millimetres tall in #111114, and around the slab edge only two bevel lines, 1 millimetre #FFFFFF on top and left and 1 millimetre #6B6B66 on bottom and right.
+The plate: at row three from the front, on the left, one card in the grid is not paper. It is a machined plate of #D8D3C8 laminate, 150 by 110 millimetres and 3 millimetres thick, standing on the sheet so it physically overlaps the two cards behind it and shades them. Zero corner radius. Around its perimeter runs a 2 millimetre bevel, #FFFFFF along the top and left catching one hard specular line, #6B6B66 along the bottom and right. It throws one hard shadow 8 millimetres long to the lower right with a crisp edge, and it also drops a narrow shadow onto the white card immediately behind it.
 
-Panel 2, sharp: 2001. A gel panel, face ruled with vertical stripes 6 millimetres wide alternating #FFFFFF and #EEF1F8, a 12 millimetre rounded corner, a 2 millimetre inner highlight along the top edge and a wet looking specular streak running down the left side.
+On the plate face: a 1 millimetre deep recess holding the single word "Save" laser etched in #232326 at 22 millimetres cap height, and a 1 millimetre line of #000080 paint along the lower edge of the plate.
 
-Panel 3: 1997. Face of #C0C0C0 with a 2 millimetre raised bevel, a solid #000080 title bar 26 millimetres tall across the top with three tiny square buttons at its right, and a 16 millimetre vertical scrollbar on its right edge with a #C0C0C0 thumb outlined in #000080.
+Details at natural scale: a fingerprint on the plate surface, three pencil shavings in the gap between rows, two dust motes on the white card in front, one fine scratch across the card at the lower left.
 
-Panel 4: 1991. White face with a pinstriped title band, 1 millimetre #B5AFA3 lines every 4 millimetres, a 1 millimetre black outer frame, and a small square close box at the left of the band.
+Colour: bone, white, warm grey, charcoal, one line of #000080. No purple, no indigo, no neon.
 
-Panel 5, furthest and softest: 1983. Face of #F5F2EA carrying four short lines of monospaced text at 9 millimetres, a solid 10 by 16 millimetre block cursor, and 1 millimetre scanlines every 4 millimetres.
+Mood: one real object inside a field of identical generated ones. Quiet, obsessive, slightly unsettling.
 
-Colour: the stack stays inside a bone to charcoal range, with #000080 as the only saturated colour and one single line of #2F6A45 text on the furthest panel. No purple, no indigo, no neon.
-
-Mood: five layers of the same material pulled apart to show the construction. Physical, weighty, shot on a real table.
-
-Avoid: orthographic projection, straight on elevation, symmetric grid, floating objects, even studio light, glow, bloom, bokeh balls, reflections of the room, hands, faces, screens, devices, cables, text other than the few words listed, watermarks, purple, indigo, violet, glass blur, plastic toy look.
+Avoid: screens, monitors, phones, floating elements, orthographic view, perfectly symmetric framing, even lighting, gradients, glow, bokeh balls, hands, faces, text other than the single etched word, watermarks, purple, indigo, violet, glass blur, retro desktop windows, vintage computers, cables, keyboards.
 ```
 
-**Alt:** five thick interface slabs fanned in depth, each a different retro era
+**Alt:** one bevelled metal card standing out in a field of identical white cards
 
-**Сильная сторона.** Перспектива и слоистый срез сами по себе движение, а не сетка.
-Дальний план мягко уходит, взгляд ведут по диагонали. В 400 px читается крупный срез и
-тёмная шапка плиты.
+**Сильная сторона.** Отвечает ровно на вопрос «почему сейчас»: причина в однообразии вокруг,
+и это видно без слов. Повтор даёт фактуру и масштаб, плита читается в 400 px как
+единственное непохожее пятно.
 
-**Риск.** Пять плит с разными стилями это плотно. Если модель смешает текстуры между
-плитами, кадр развалится в кашу. Помогает то, что палитра узкая, а срез один и тот же
-у всех пяти.
+**Риск.** Много мелких одинаковых карточек модель может превратить в шум. Нужны крупный
+передний план и явный ритм теней, иначе кадр станет ковром.
 
 ---
 
-# Концепция C. Три панели у стены
+# Концепция C. Из железа в стекло
 
 ## Идея
 
-Три интерфейсные плиты прислонены к студийной стене и стоят на полу под небольшими разными
-углами, как картины перед развеской. Снято снизу, с уровня колена, длинные косые тени уходят
-по полу. На каждой плите одно и то же слово `Save` в своей эпохе.
-
-Свет падает почти параллельно стене, поэтому плиты читаются как объёмные предметы, а не
-как картинки. Разные углы наклона дают три разных ракурса одной и той же вещи.
+Карманный прибор 2025 года и сегодняшний экран рядом на одном столе. Впереди, в резкости,
+лежит вымышленный одноразрядный аппарат с корпусом из светлого литого пластика, сегментным
+дисплеем и красным светодиодом. Позади, в мягком размытии, наклонённый экран с тем же
+интерфейсом, уже перенесённым в продукт: та же сетка, та же фаска, тот же статусный диод.
 
 ## Что доказывает
 
-Фаска не умерла, она ушла в 2013 и вернулась. Зрелый ответ 2027 года: две линии вместо
-четырёх. Это финал статьи и вся логика дозировки, показанная без слов.
+Механизм из статьи: словарь ретро пришёл не из скриншотов, а из железных приборов. У прибора
+мало состояний, и он вынужден различать их формой, а не оттенком. Поэтому приём так легко
+переехал в интерфейс и стал трендом.
 
-Кадр снят как редакционная съёмка, поэтому обложка выглядит дорого, а не как учебная
-инфографика.
+Это единственная концепция, где прошлое является не предметом ностальгии, а источником
+инженерного решения для сегодняшнего продукта.
 
 ## Композиция
 
 | Элемент | Геометрия |
 |---|---|
-| Камера | 50 мм, f/2.8, высота 620 мм от пола, взгляд вверх на 8°, смещение влево от центра |
-| Плиты | 520×640 мм, толщина 30 мм, стоят на полу |
-| Наклон | к стене 8°, 11° и 14°, третья ближе всех к стене |
-| Расстояние | 180 мм между плитами по горизонтали |
-| Свет | почти параллельно стене, справа налево, тени уходят по полу влево |
-| Пол | `#EDE9DF`, бетон с мелкими точками, видна линия стыка у нижнего края |
-| Стена | `#F4F1EA`, штукатурка, лёгкая зернистость |
-| Тени | 900 мм длиной, край мягкий на 40 мм |
-| Плита 1 | 1995, `#C0C0C0`, четыре линии по 3 мм, тень 8 мм |
-| Плита 2 | 2013, белая, рамка 1 мм, скругление 10 мм, глубины нет |
-| Плита 3 | 2027, `#EFEDE7`, две линии по 1 мм, тень 3 мм, скругление 6 мм |
-
-Слово `Save` на всех трёх одной высоты, разный только шрифт: растровый без сглаживания
-у 1995, гладкий гротеск у остальных.
+| Камера | 50 мм, f/2, высота 240 мм над столом, взгляд вниз 24°, смещение вправо |
+| Свет | окно слева, 18°, длинные тени вправо, лёгкая цветовая температура в тенях |
+| Стол | `#EDE9DF` бетон, мелкие точки, стык плит у нижнего края |
+| Прибор | 96×148×18 мм, передний план, резкий, угол 12° к камере |
+| Корпус | `#D8D3C8` литой пластик, шов по контуру, 4 винта, кнопки `#C9C4B6` |
+| Дисплей | `#E7EBDC`, панель 8 px, текст `#28352B`, солнце `#A8781A` |
+| Диод | `#E0453A`, горит, ореол 2 мм |
+| Экран позади | 34° наклон, размытие, тот же интерфейс в крупном размере |
+| Тень прибора | 40 мм, край мягкий на 6 мм |
 
 ## Палитра
 
 | Роль | Hex | Контраст |
 |---|---|---|
-| Стена | `#F4F1EA` | — |
-| Пол | `#EDE9DF` | — |
-| Плита 1995 | `#C0C0C0` | — |
-| Чернила | `#232326` | 13,89:1 к стене, 10,50:1 к `#C0C0C0` |
-| Тёмная линия | `#6B6B66` | 4,75:1 к стене |
-| Плита 2027 | `#EFEDE7` | — |
-| Светлая линия | `#FFFFFF` | 1,06:1 к стене (декор) |
+| Стол | `#EDE9DF` | — |
+| Корпус | `#D8D3C8` | — |
+| Кнопки | `#C9C4B6` | — |
+| Дисплей | `#E7EBDC` | — |
+| Текст дисплея | `#28352B` | 10,59:1 к дисплею |
+| Солнце | `#A8781A` | только заливка, 3,23:1 |
+| Диод | `#E0453A` | только индикатор |
+| Тени | `#232326` 60% | — |
 
 ## Промпт
 
 ```
-Editorial photograph of three thick interface panels leaning against a studio wall, shot from low down. 16:9, 2048x1152 pixels.
+Editorial photograph of a small handheld device with a segmented display lying on a concrete table, with a tilted screen showing the same interface at a larger size behind it. 16:9, 2048x1152 pixels.
 
-Camera: 50mm lens at f/2.8, lens height 620 millimetres above the floor, aimed 8 degrees upwards, placed 160 millimetres left of the panel group so the whole composition leans. The middle panel is in focus, the left panel is slightly soft, the right panel holds.
+Camera: 50mm at f/2, lens 240 millimetres above the table, aimed 24 degrees downward, placed slightly right of the device so the composition runs on a diagonal. The handheld in the foreground is razor sharp; the screen behind it is 380 millimetres away and falls into soft blur.
 
-Light: one large source placed almost parallel to the wall, high on the right, grazing the wall from the side so that plaster texture and the panel thickness both read. Shadows from each panel run 900 millimetres across the floor to the left with a 40 millimetre soft edge. A 6 percent fill from the camera side keeps the shadow faces open. The wall gets visibly darker towards the left edge of the frame. No even lighting.
+Light: window light from the left at 18 degrees above the table, cool in the highlights and slightly green in the shadows, throwing long soft edged shadows to the right. A 6 percent bounce from the right keeps the near shadow edge open. No even studio light.
 
-Set: floor of warm concrete #EDE9DF with fine aggregate speckles and one hairline joint running across the bottom of the frame. Wall of #F4F1EA plaster with light grain, one thin 1 millimetre crack above the middle panel. Both surfaces are worn and real, with dust in the corner where wall meets floor.
+Table: warm concrete #EDE9DF with fine aggregate, a scatter of grey dust, and one hairline slab joint crossing the lower edge of the frame.
 
-The panels: three rigid boards 520 by 640 millimetres and 30 millimetres thick, standing on the floor and leaning back against the wall at 8 degrees, 11 degrees and 14 degrees respectively, spaced 180 millimetres apart. Because the angles differ, each board presents a slightly different foreshortening, and the light catches each one differently. The cut edges of all three show a 2 millimetre white core beneath a coloured face, like foam board.
+Device, front, sharp: a pocket instrument 96 by 148 by 18 millimetres, lying at 12 degrees to the camera. Its shell is cast light metal #D8D3C8 with a visible moulding seam running around the contour, four tiny torx screws at the corners of the back plate, and a slight radius on every edge from the mould. Two rubber feet sit under the near edge. The housing has one small scuff at the corner where it has been dropped, showing the darker material underneath.
 
-Panel 1, left, 1995: face of #C0C0C0 with a raised edge built from four bands of 3 millimetres, #FFFFFF along the top and left, #6B6B66 along the bottom and right, and a hard 8 millimetre shadow painted at its lower right. The word "Save" is centred on the face in black bitmapped sans with squared stroke terminals, no anti-aliasing, aligned to a pixel grid, 46 millimetres tall.
+Display of the device: a segmented panel 68 by 46 millimetres, background #E7EBDC, with a visible 8 pixel grid, no backlight glow, no gradient. On it, in dark #28352B segment blocks, a four column weather readout: a pixel sun icon of #A8781A in the upper left, then the word "TUE", then "21", then a row of six small segment bars for a progress value filled to four of six. A block cursor sits after the last line, blinking.
 
-Panel 2, middle, sharp, 2013: face of #FFFFFF with a single 1 millimetre border of #E2E2E6, a 10 millimetre corner radius, no bevel and no shadow of any kind. The word "Save" is centred in a smooth neutral grotesque, 46 millimetres tall, black and anti-aliased.
+Controls: four round buttons 11 millimetres across on the right side, cast in #C9C4B6, raised 2 millimetres with a chamfered top, each sunk in a shallow 1 millimetre well. One of them is pressed and sits 1 millimetre lower than the others.
 
-Panel 3, right, 2027: face of #EFEDE7 with a 6 millimetre corner radius and exactly two edge lines of 1 millimetre, #FFFFFF along the top and left, #6B6B66 along the bottom and right, and a hard 3 millimetre shadow at its lower right. The word "Save" is centred in the same smooth grotesque, black.
+Status light: one 3 millimetre red diode #E0453A on the upper left of the panel, lit, with a 2 millimetre warm halo in the plastic around it.
 
-Colour: bone, concrete grey, warm off white, charcoal. Nothing saturated. No purple, no indigo, no neon.
+Behind, out of focus: a tablet standing at 34 degrees on the same table, its screen showing the same weather interface carried into a modern product, with the same four columns, the same segment bars, the same single red status indicator, but rendered at four times the size. The blur must still let the grid, the amber sun and the red dot read as the same design.
 
-Mood: three boards waiting to be hung in a gallery, photographed for a design annual. Quiet, precise, expensive.
+Details at natural scale: one fingerprint on the display glass, dust in the button wells, a 20 millimetre length of thin cable curled at the right edge of the frame, out of focus.
 
-Avoid: orthographic projection, straight on elevation, symmetric hanging, floating panels, framed pictures on the wall, galleries with visitors, hands, faces, ladders, tools, even light, glow, bloom, gradient mesh, text other than the single repeated word, watermarks, purple, indigo, violet, glass blur, glossy plastic.
+Colour: bone, light metal, pale LCD green, charcoal, one amber and one red. No purple, no indigo, no neon, no blue glow.
+
+Mood: a tool on a workbench and its descendant on a screen. The same decision at two scales.
+
+Avoid: even lighting, orthographic top down view, symmetric layout, gradients, glow, bloom, bokeh balls, hands, faces, other devices, keyboards, cables other than the one described, brand logos, readable text other than the four short labels, watermarks, purple, indigo, violet, glass blur, retro desktop windows, vintage computers, dark backgrounds.
 ```
 
-**Alt:** three interface boards leaning on a plaster wall, each with a save button
+**Alt:** a handheld segmented display device on concrete with its interface repeated on a screen
 
-**Сильная сторона.** Самый спокойный из трёх и самый «редакционный». Разные наклоны
-дают объём без перспективных искажений, длинные тени читаются в любом размере, а одна и
-та же надпись трижды делает аргумент очевидным.
+**Сильная сторона.** Показывает механизм, а не предмет: форма пришла из прибора, потому что
+у прибора мало состояний. Объёмный передний план и размытие сзади дают глубину, светодиод
+даёт единственное цветное пятно.
 
-**Риск.** По композиции это всё ещё «три объекта в ряд». Кадр спасают только наклон,
-свет и низкая точка. Если модель поставит плиты ровно, получится та же схема, что и в
-первой версии, только с тенями.
+**Риск.** Может прочитаться как реклама гаджета, особенно если экран позади окажется
+слишком читаемым. Лечится сильным размытием дальнего плана и явным несовпадением масштаба.
 
 ---
 
 # Сравнение
 
-| | A, верстак | B, стопка в глубину | C, три панели у стены |
+| | A, шов | B, один из тысячи | C, из железа в стекло |
 |---|---|---|---|
-| Что изображено | железные версии контролов на столе | пять плит веером в перспективе | три плиты, прислонённые к стене |
-| Материал в кадре | металл, латунь, керамика, бумага | слоистый срез, гель, пластик | штукатурка, бетон, пенокартон |
-| Что доказывает | интерфейс как физический прибор | эпохи накапливаются слоями | фаска вернулась, брать две линии |
-| Глубина | макро, малая ГРИП | сильная перспектива | низкая точка, длинные тени |
-| Читаемость в 400 px | высокая | средняя | высокая |
-| Текст в кадре | одно слово | два слова и три подписи | одно слово трижды |
-| Сложность генерации | высокая | высокая | средняя |
-| Риск | уедет в продуктовый рендер | смешает фактуры плит | встанет ровно и станет схемой |
+| Что изображено | одна панель в момент переделки | плита в поле одинаковых карточек | прибор и его интерфейс на экране |
+| Что доказывает | тренд существует в переходе | причина в однообразии вокруг | форма пришла из железа |
+| Где «сейчас» | правая половина кадра | всё поле карточек | оба объекта |
+| Глубина | макро, ребро 1,5 мм | повтор рядов вглубь | резкий передний план, размытый задний |
+| Читаемость в 400 px | высокая | высокая | средняя |
+| Сложность генерации | средняя | высокая | высокая |
+| Главный риск | шов сделают симметричным | карточки сольются в шум | прочитается как реклама гаджета |
 
 # Рекомендация
 
-**A.** Он единственный делает то, чего не может скриншот: показывает приём в материале.
-Крупная фаска под косым светом, латунь и стружка читаются на любом размере, а тема
-«интерфейс как прибор» звучит без единого слова объяснения.
+**A.** Он отвечает на вопрос «почему сейчас» точнее всех, потому что показывает не предмет
+и не эпоху, а момент, в который сегодняшний продукт получает глубину. Шов и поднятое ребро
+дают движение и фактуру, а два языка поверхностей в одном кадре объясняют причину без
+единого слова.
 
-**C** ближе всего к аргументу про 2027 год, и его проще всего спасти: наклон и низкая
-точка задают объём сами.
+**B** сильный второй вариант: причина видна сразу, но кадр сложнее собрать без шума.
 
-**B** самый красивый, но самый хрупкий: пять разных фактур в одном кадре модель легко
-смешает.
+**C** самый содержательный и самый рискованный: чуть больше резкости на заднем экране, и
+это уже реклама устройства.
 
 # Что дальше
 
