@@ -5,6 +5,7 @@
 
 import { M3E_REVIEW, M3E_REVIEW_SLUG, type ReviewEntry } from "./m3e-review";
 import { TVC_REVIEW, TVC_REVIEW_SLUG } from "./tvc-review";
+import { RETRO_REVIEW, RETRO_REVIEW_SLUG } from "./retro-review";
 
 export type ReviewSet = {
   dir: string;
@@ -26,6 +27,9 @@ export type ResolvedEntry = ReviewEntry & { name: string; slug: string; dir: str
 export const REVIEW_SETS: Record<string, ReviewSet> = {
   [M3E_REVIEW_SLUG]: { dir: "m3e", entries: M3E_REVIEW },
   [TVC_REVIEW_SLUG]: { dir: "tvc", entries: TVC_REVIEW },
+  // Ten retro frames are under review right now, so the pickers turn on in
+  // `npm run dev` without `?review`. Drop `autoOn` once the batch is approved.
+  [RETRO_REVIEW_SLUG]: { dir: "retro", entries: RETRO_REVIEW, autoOn: true },
 };
 
 /** A post has a review mode only while at least one image awaits a choice. */

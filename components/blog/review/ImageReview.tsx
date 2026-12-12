@@ -82,9 +82,15 @@ export default function ImageReview({ entry, alt = "", width, height, float }: P
       // A code block right after a float has `position: relative` on its
       // wrapper, so its box slides under the float and paints on top of it,
       // swallowing clicks on the variant buttons. Lift the picker above it.
+      //
+      // `clear` keeps a floating picker below the previous float on the same
+      // side. Without it a picker whose paragraph starts before the earlier
+      // float's bottom margin gets shoved left instead of down: the frame
+      // leaves the right edge and the wrapping paragraph collapses to a
+      // narrow column (measured: 393px float at x=562, text at 140px).
       style={
         floating
-          ? { position: "relative", zIndex: 3 }
+          ? { position: "relative", zIndex: 3, clear: float }
           : { display: "block", scrollMarginTop: 120, position: "relative", zIndex: 3 }
       }
     >
