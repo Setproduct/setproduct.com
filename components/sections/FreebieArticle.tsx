@@ -1548,9 +1548,9 @@ export default function FreebieArticle({ slug }: Props) {
                     theme, with badges next to monospace values.
                   </li>
                   <li>
-                    → A dashboard mockup claims live numbers. Real counts, real
-                    formatting and a real empty state beat invented ones, and the
-                    site is honest about loading states.
+                    → A dashboard mockup claims live numbers. Copy the real
+                    counts and the real empty state, because the site shows both
+                    while the list loads and neither is a placeholder.
                   </li>
                   <li>
                     → The contrast between sans headings and mono values is a
