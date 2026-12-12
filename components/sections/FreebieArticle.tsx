@@ -18,6 +18,27 @@ type ArticleHeading = {
   text: string;
 };
 
+const ICONES_HEADINGS: ArticleHeading[] = [
+  { id: "what-icones-does", text: "What Icônes actually does" },
+  {
+    id: "searching-icones",
+    text: "Searching 580,000 icons without a server round trip",
+  },
+  {
+    id: "drawing-to-search",
+    text: "Drawing an icon when you do not know its name",
+  },
+  { id: "copying-into-code", text: "Copying an icon straight into code" },
+  {
+    id: "packing-a-bag",
+    text: "Packing a bag into a sprite or icon font",
+  },
+  { id: "licenses-to-check", text: "Licenses you still have to check" },
+  { id: "use-cases-icones", text: "Use cases" },
+  { id: "faq-icones", text: "Frequently asked questions" },
+  { id: "why-it-belongs-icones", text: "Why it belongs in your stack" },
+];
+
 const OPENFACE_HEADINGS: ArticleHeading[] = [
   { id: "what-openface-does", text: "What OpenFace actually does" },
   {
@@ -334,6 +355,7 @@ const USEANIMATIONS_HEADINGS: ArticleHeading[] = [
 ];
 
 const ARTICLE_HEADINGS: Record<string, ArticleHeading[]> = {
+  icones: ICONES_HEADINGS,
   openface: OPENFACE_HEADINGS,
   openvector: OPENVECTOR_HEADINGS,
   "expandable-bottom-tabs": EXPANDABLE_TABS_HEADINGS,
@@ -1302,6 +1324,313 @@ export default function FreebieArticle({ slug }: Props) {
                   other <Link href="/freebies">free resources</Link> and{" "}
                   <Link href="/code">design and code kits</Link> are built for the
                   same ship-it-yourself workflow.
+                </p>
+                  </>
+                )}
+
+                {slug === "icones" && (
+                  <>
+                <p className="blog_big-paragraph">
+                  You have Lucide open in one tab and Tabler in another, and the
+                  arrow you need hides under a name you did not think to type.
+                  Icônes puts 273 open source icon sets behind one search box and
+                  runs the search inside your browser, so the grid updates as you
+                  type.
+                </p>
+
+                <h2 id="what-icones-does">What Icônes actually does</h2>
+                <p>
+                  <a
+                    href="https://icones.js.org/"
+                    target="_blank"
+                    rel="nofollow noopener noreferrer"
+                  >
+                    Icônes
+                  </a>{" "}
+                  is a free icon explorer built by Anthony Fu, the author of
+                  UnoCSS. It reads icon data from Iconify, an open project that
+                  packages icon sets into one JSON format, and lays all of it out
+                  as a browsable grid. At the time of writing that means 273 sets
+                  and about 581,500 icons, with deprecated sets hidden.
+                </p>
+                <p>
+                  The app has lived on GitHub since July 2020 under the MIT
+                  license. When this page went up the repository had 7,644 stars
+                  and a commit from the day before. It is a static Vue 3 site
+                  built with Vite, so you open it and search, with no account to
+                  create.
+                </p>
+
+                <h2 id="searching-icones">
+                  Searching 580,000 icons without a server round trip
+                </h2>
+                <p>
+                  Search runs locally, either across every set or inside the one
+                  you opened. A star on a collection adds it to your favorites,
+                  and a third scope searches only those.
+                </p>
+                <p>
+                  The query box understands fzf syntax, the filter language
+                  terminal users know from file pickers. Five operators cover most
+                  searches:
+                </p>
+                <ul>
+                  <li>
+                    → <code>&apos;arrow</code> matches the exact text
+                  </li>
+                  <li>
+                    → <code>^arrow</code> matches names that start with it
+                  </li>
+                  <li>
+                    → <code>circle$</code> matches names that end with it
+                  </li>
+                  <li>
+                    → <code>!outline</code> drops every outlined variant
+                  </li>
+                  <li>
+                    → <code>home | house</code> returns either word
+                  </li>
+                </ul>
+                <p>
+                  Local synonym prediction adds a second layer, so a search for
+                  one word also returns icons named with a close synonym. Style
+                  filters narrow the grid by variant: Line, Filled, Duotone,
+                  Color, Pixel and Animated, with Shift+click to combine them.
+                </p>
+                <p>
+                  ☞ Star the two or three sets your product already uses and
+                  search only those. A UI with one icon family reads as designed.
+                  A UI that mixes Lucide strokes with Material fills reads as
+                  assembled.
+                </p>
+
+                <h2 id="drawing-to-search">
+                  Drawing an icon when you do not know its name
+                </h2>
+                <p>
+                  Half the time I know the shape and have no idea what the author
+                  called it. Is it a chevron or a caret? Icônes answers that with
+                  a canvas. Sketch the glyph with a mouse or a finger, and it
+                  returns icons that match the strokes. The matching runs in the
+                  browser through sketch-svg-match, a small library by the same
+                  author.
+                </p>
+                <p>
+                  Every icon also has a similar icons panel that finds neighbours
+                  by shape and by meaning, within one set or across all of them.
+                  Drawings are shareable too: the sketch is encoded into the URL
+                  through <code>?draw=</code>, so a teammate gets the scribble and
+                  the results in one link.
+                </p>
+                <p>
+                  This is the feature I would keep if I could keep only one. Name
+                  search fails exactly when you need it most, on the first day
+                  with an unfamiliar set.
+                </p>
+
+                <h2 id="copying-into-code">Copying an icon straight into code</h2>
+                <p>
+                  Click an icon and a detail panel opens with a highlighted code
+                  preview. You can copy or download it as SVG, SVG Symbol, PNG or
+                  a Data URL, as an UnoCSS class or an Unplugin Icons import, and
+                  as a component for Vue, React, Svelte, Solid, Qwik, Astro or
+                  React Native. The preview color is editable, and you can copy
+                  the icon with that color baked into the markup.
+                </p>
+                <p>
+                  Name templates decide how the copied name is written. For{" "}
+                  <code>mdi:home-outline</code>, the template{" "}
+                  <code>{"{name|pascal}Icon"}</code> produces{" "}
+                  <code>HomeOutlineIcon</code>, and{" "}
+                  <code>{"i-{collection}-{name}"}</code> produces{" "}
+                  <code>i-mdi-home-outline</code> for UnoCSS. Set it once in the
+                  settings and every copy matches the naming in your codebase.
+                </p>
+                <p>
+                  For a one-off asset you can skip the app and ask the Iconify API
+                  directly.{" "}
+                  <code>
+                    https://api.iconify.design/mdi/home.svg?color=%237c4dff&amp;height=24
+                  </code>{" "}
+                  returns a purple house at 24 px.
+                </p>
+                <p>
+                  ☛ Copying the icon is the easy half. An icon-only button still
+                  needs an accessible name, and{" "}
+                  <a
+                    href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    WCAG lists it under non-text content
+                  </a>
+                  . The{" "}
+                  <Link href="/blog/button-ui-design">button UI design guide</Link>{" "}
+                  covers where the <code>aria-label</code> goes and when a visible
+                  label works better than a tooltip.
+                </p>
+
+                <h2 id="packing-a-bag">Packing a bag into a sprite or icon font</h2>
+                <p>
+                  Shift+click drops icons into the bag, a shopping list that stays
+                  with you while you browse other sets. When the list is done,
+                  export it as an icon font, an SVG sprite, or a zip of SVG files
+                  or components. The packer behind that export grew into its own
+                  library, svg-packer.
+                </p>
+                <p>
+                  A bag also travels as a link. The URL{" "}
+                  <code>/bag#mdi:home,carbon:add</code> opens the same selection
+                  for anyone, which turns the icon list from a design review into
+                  one message for the developer.
+                </p>
+                <p>
+                  I pick the icon family before I draw the first button of a
+                  component library. Stroke width and corner radius on icons set
+                  the tone for everything around them, and changing the family
+                  later means redrawing half the kit. The{" "}
+                  <Link href="/blog/how-to-design-a-ui-kit-foundation">
+                    UI kit foundation guide
+                  </Link>{" "}
+                  walks through that order. If you would rather start from a
+                  finished system, the{" "}
+                  <Link href="/templates/material-x">Material X kit for Figma</Link>{" "}
+                  is where I would begin.
+                </p>
+
+                <h2 id="licenses-to-check">Licenses you still have to check</h2>
+                <p>
+                  Icônes is MIT licensed. The icons inside it keep the license of
+                  their set, and the license is listed on every collection. In
+                  the current index 153 sets use MIT, 57 use CC BY 4.0 and 32 use
+                  Apache 2.0. The rest split between OFL, CC0, ISC and a few
+                  others.
+                </p>
+                <p>
+                  CC BY 4.0 requires attribution. An icon from one of those 57
+                  sets needs a credit line somewhere in your product or its docs.
+                  The settings page has a license filter at{" "}
+                  <code>/settings?tab=licenses</code>. Hide every set your legal
+                  team has not approved, and the search stops offering them.
+                </p>
+                <p>
+                  Offline use has a limit as well. The app installs as a PWA and
+                  caches your favorite collections automatically, while sets you
+                  never starred still load from the network. Deprecated sets stay
+                  hidden by default, and a new set shows up here only after
+                  Iconify packages it.
+                </p>
+
+                <h2 id="use-cases-icones">Use cases</h2>
+
+                <h3>For a designer</h3>
+                <ul>
+                  <li>
+                    → An empty state needs an illustration-sized icon and the
+                    obvious names return nothing. Sketch the shape, pick from the
+                    matches, download the SVG and drop it into Figma.
+                  </li>
+                  <li>
+                    → A design review ends with a dozen icon replacements. Put
+                    them in a bag and send the link along with the review notes.
+                  </li>
+                  <li>
+                    → A product has drifted into mixed icon families after two
+                    years of quick fixes. Search one concept across all sets with
+                    the Line filter on, then pick the family that covers most of
+                    your screens.
+                  </li>
+                </ul>
+
+                <h3>For a coder</h3>
+                <ul>
+                  <li>
+                    → A React app needs twenty icons and no extra runtime package.
+                    Export the bag as an SVG sprite and reference each symbol with{" "}
+                    <code>{"<use>"}</code>.
+                  </li>
+                  <li>
+                    → A Tailwind or UnoCSS project already uses icon classes. Set
+                    the name template to the class format and paste names straight
+                    into the markup.
+                  </li>
+                  <li>
+                    → An AI agent picks icons while it writes UI code. Point it at{" "}
+                    <code>/llms.txt</code> and <code>/collections.json</code>, or
+                    let it call the WebMCP tools the page registers in the browser.
+                  </li>
+                </ul>
+
+                <h2 id="faq-icones">Frequently asked questions</h2>
+
+                <h3>Is Icônes free for commercial projects?</h3>
+                <p>
+                  The app is MIT licensed and free to use. Commercial rights come
+                  from each icon set. MIT, Apache 2.0 and ISC sets allow
+                  commercial use as long as you keep their license notice. CC0
+                  asks for nothing, and CC BY 4.0 asks for a visible credit. Check
+                  the label on the collection before you ship.
+                </p>
+
+                <h3>What is the difference between Icônes and Iconify?</h3>
+                <p>
+                  Iconify is the data layer. It packages icon sets into one JSON
+                  format and serves them through an API and framework components.
+                  Icônes is the browsing interface built on that data. You search
+                  and pick in Icônes, and formats such as Unplugin Icons and
+                  UnoCSS classes read from Iconify packages at build time.
+                </p>
+
+                <h3>How do I use Icônes icons in React?</h3>
+                <p>
+                  Open an icon, choose React in the copy menu and paste the
+                  component into your project. It is a self-contained SVG
+                  component with no package to install. For dozens of icons,
+                  export a bag as a zip of components or set up Unplugin Icons,
+                  which compiles icons on demand from Iconify data.
+                </p>
+
+                <h3>Does Icônes work offline?</h3>
+                <p>
+                  Partly. Install it as a PWA from the browser, and favorite
+                  collections are cached automatically. The settings page can
+                  download other collections ahead of time too. Sets you never
+                  cached need a connection.
+                </p>
+
+                <h2 id="why-it-belongs-icones">Why it belongs in your stack</h2>
+                <p>
+                  Icon hunting is small work that repeats on every screen. Icônes
+                  turns it into one search box over 273 sets with an exit to any
+                  format you need. It is free and runs in a browser tab with no
+                  account.
+                </p>
+                <p>
+                  If you want a set with more character, the pencil-style{" "}
+                  <Link href="/freebies/matita-icons">Matita icons</Link> and the{" "}
+                  <Link href="/freebies/runeicons">RuneIcons set</Link> live in
+                  this same section. The animated glyphs in{" "}
+                  <Link href="/freebies/react-useanimations">
+                    react-useanimations
+                  </Link>{" "}
+                  cover the moments where an icon should move. The{" "}
+                  <Link href="/blog/open-source-tools-digest-2026-10">
+                    digest of open source design tools
+                  </Link>{" "}
+                  tracks what else is worth installing this month.
+                </p>
+                <p>
+                  For layouts that put these icons to work, the{" "}
+                  <a
+                    href="https://app.setproduct.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    AI inspiration gallery
+                  </a>{" "}
+                  collects real product screens, and the other{" "}
+                  <Link href="/freebies">free resources</Link> follow the same
+                  ship-it-yourself pattern.
                 </p>
                   </>
                 )}

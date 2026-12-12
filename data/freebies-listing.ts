@@ -25,6 +25,27 @@ export const FREEBIE_PRODUCTS: FreebieItem[] = [
   // mirrors the top of it for the home page. A new resource therefore goes
   // first here, not at the end.
   {
+    slug: "icones",
+    title: "Icônes, search 580,000 open source icons",
+    description:
+      "Find an icon by name or by sketching it, then copy it as SVG or a React component. About 580,000 icons from 273 sets, searched locally in your browser.",
+    thumb: "/freebies/thumbs/freebie-icones-4x3-q82.webp",
+    image: "/freebies/freebie-icones.webp",
+    imageAlt:
+      "Icônes icon explorer with a search box above a grid of open source icons",
+    category: "Icons and animations",
+    previewHref: "/freebies/icones",
+    duplicateHref: "https://github.com/antfu-collective/icones",
+    isFree: true,
+    ctaLabel: "View on GitHub ★",
+    menuCtaLabel: "Get the code",
+    relatedPosts: [
+      "button-ui-design",
+      "open-source-tools-digest-2026-10",
+      "how-to-design-a-ui-kit-foundation",
+    ],
+  },
+  {
     slug: "openface",
     title: "OpenFace, seed open AI models yourself",
     description:
