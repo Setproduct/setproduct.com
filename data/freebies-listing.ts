@@ -25,6 +25,27 @@ export const FREEBIE_PRODUCTS: FreebieItem[] = [
   // mirrors the top of it for the home page. A new resource therefore goes
   // first here, not at the end.
   {
+    slug: "icon-design-skill",
+    title: "Icon Design, icon skill for Claude Code",
+    description:
+      "Ask Claude Code, Codex or Cursor to match the icons your app already uses or draw new 16 and 24 px sets. The skill checks each SVG on light and dark. MIT.",
+    thumb: "/freebies/thumbs/freebie-icon-design.webp",
+    image: "/freebies/freebie-icon-design.webp",
+    imageAlt:
+      "Twenty icons drawn by the Icon Design skill on light and dark backgrounds",
+    category: "Design and AI tools",
+    previewHref: "/freebies/icon-design-skill",
+    duplicateHref: "https://github.com/Jaksenc/icon-design",
+    isFree: true,
+    ctaLabel: "View on GitHub ★",
+    menuCtaLabel: "Get the code",
+    relatedPosts: [
+      "design-skills-for-ai-agents-compared",
+      "design-to-code-ai-agents-guide",
+      "button-ui-design",
+    ],
+  },
+  {
     slug: "icones",
     title: "Icônes, search 580,000 open source icons",
     description:

@@ -28,6 +28,7 @@ export const HOME_KITS_COUNT = 6;
  * last one. A new Figma file does not go here at all.
  */
 export const HOME_FREEBIE_SLUGS = [
+  "icon-design-skill", // 12.12.2026
   "icones", // 12.12.2026
   "openface", // 11.12.2026
   "liquid-glass-ui", // 09.12.2026
@@ -36,7 +37,6 @@ export const HOME_FREEBIE_SLUGS = [
   "openvector", // 29.11.2026
   "expandable-bottom-tabs", // 29.11.2026
   "archify", // 17.11.2026
-  "ramka", // 11.11.2026
 ] as const;
 
 // The UI guides list that sits under "Most read" now comes from

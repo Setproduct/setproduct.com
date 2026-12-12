@@ -18,6 +18,18 @@ type ArticleHeading = {
   text: string;
 };
 
+const ICON_DESIGN_HEADINGS: ArticleHeading[] = [
+  { id: "what-icon-design-does", text: "What Icon Design actually does" },
+  { id: "installing-icon-design", text: "Installing it with one command" },
+  { id: "what-to-ask", text: "What to ask your agent" },
+  { id: "how-it-decides", text: "How the skill decides what to draw" },
+  { id: "stroke-math", text: "The stroke math behind a matching icon" },
+  { id: "auditing-svgs", text: "Auditing a folder of SVGs from the terminal" },
+  { id: "use-cases-icon-design", text: "Use cases" },
+  { id: "faq-icon-design", text: "Frequently asked questions" },
+  { id: "why-it-belongs-icon-design", text: "Why it belongs in your stack" },
+];
+
 const ICONES_HEADINGS: ArticleHeading[] = [
   { id: "what-icones-does", text: "What Icônes actually does" },
   {
@@ -355,6 +367,7 @@ const USEANIMATIONS_HEADINGS: ArticleHeading[] = [
 ];
 
 const ARTICLE_HEADINGS: Record<string, ArticleHeading[]> = {
+  "icon-design-skill": ICON_DESIGN_HEADINGS,
   icones: ICONES_HEADINGS,
   openface: OPENFACE_HEADINGS,
   openvector: OPENVECTOR_HEADINGS,
@@ -1324,6 +1337,354 @@ export default function FreebieArticle({ slug }: Props) {
                   other <Link href="/freebies">free resources</Link> and{" "}
                   <Link href="/code">design and code kits</Link> are built for the
                   same ship-it-yourself workflow.
+                </p>
+                  </>
+                )}
+
+                {slug === "icon-design-skill" && (
+                  <>
+                <p className="blog_big-paragraph">
+                  Your toolbar runs on Lucide, and the one icon a new feature
+                  needs is missing from the set. You ask the agent for it and get
+                  back a glyph that looks bolder than everything around it. Icon
+                  Design is a skill for Claude Code, Codex and Cursor that reads
+                  your existing icons first and draws the missing one to match.
+                </p>
+
+                <h2 id="what-icon-design-does">What Icon Design actually does</h2>
+                <p>
+                  <a
+                    href="https://github.com/Jaksenc/icon-design"
+                    target="_blank"
+                    rel="nofollow noopener noreferrer"
+                  >
+                    Icon Design
+                  </a>{" "}
+                  is an open source agent skill published by the GitHub user
+                  Jaksenc. A skill is a folder of instructions and scripts that a
+                  coding agent loads when your request fits its description. This
+                  one covers product icons. It matches an existing set, fixes
+                  misaligned glyphs, audits SVG files and draws new families.
+                </p>
+                <p>
+                  The repository went public on 9 December 2026 under the MIT
+                  license. Three days later, when this page went up, it had 462
+                  stars. It knows the conventions of Lucide, Heroicons, Radix,
+                  Material Symbols, SF Symbols and Phosphor, and it also works
+                  with a folder of custom SVGs.
+                </p>
+
+                <h2 id="installing-icon-design">Installing it with one command</h2>
+                <p>
+                  The quickest route works for Claude Code, Codex, Cursor and
+                  other agents that read the open skills format:
+                </p>
+                <p>
+                  <code>npx skills add Jaksenc/icon-design -g</code>
+                </p>
+                <p>
+                  The <code>-g</code> flag installs it for every project. Drop it
+                  to keep the skill inside the current repository only.
+                </p>
+                <ul>
+                  <li>
+                    → Cursor without a terminal: open Settings → Plugins, paste
+                    the repository URL and click Install.
+                  </li>
+                  <li>
+                    → Claude Code 2.1.275 or later: run{" "}
+                    <code>/plugin install icon-design --marketplace Jaksenc/icon-design</code>{" "}
+                    inside a session.
+                  </li>
+                  <li>
+                    → Codex: add the marketplace with{" "}
+                    <code>codex plugin marketplace add Jaksenc/icon-design</code>,
+                    then run <code>codex plugin add icon-design@icon-design</code>.
+                  </li>
+                </ul>
+                <p>
+                  After that there is no command to remember. You describe the
+                  task in plain English, and the agent loads the skill when the
+                  request is about icons.
+                </p>
+
+                <h2 id="what-to-ask">What to ask your agent</h2>
+                <p>
+                  The README lists prompts for two situations. In a codebase that
+                  already has icons:
+                </p>
+                <ul>
+                  <li>
+                    → Add a custom icon for shift handoff that matches our Lucide
+                    icons.
+                  </li>
+                  <li>
+                    → Why does the play icon in this toolbar look off-center? Fix
+                    it.
+                  </li>
+                  <li>
+                    → Audit <code>src/icons</code> for dark-mode bugs, opaque
+                    white cutouts and stroke mismatches.
+                  </li>
+                </ul>
+                <p>When you start from an empty folder:</p>
+                <ul>
+                  <li>
+                    → Draw 16 px and 24 px icons for Home, Copy, Save and Archive.
+                  </li>
+                  <li>
+                    → Create filled active states for these sidebar icons that
+                    match the outline weight.
+                  </li>
+                  <li>
+                    → Turn this sketch into a clean SVG that fits our icon rules.
+                  </li>
+                </ul>
+                <p>
+                  The play icon prompt is the one I would test first. A triangle
+                  centred by its bounding box looks shifted to the left, because
+                  most of its mass sits near the flat edge. Designers nudge it by
+                  eye. An agent without guidance centres the box and calls the
+                  job done.
+                </p>
+
+                <h2 id="how-it-decides">How the skill decides what to draw</h2>
+                <p>
+                  Before drawing anything, the skill inspects your icon package,
+                  the wrapper component and the SVG files next to the target. Then
+                  it picks one of three paths:
+                </p>
+                <p>
+                  ❶ Reuse the host set when the concept already exists there.
+                </p>
+                <p>
+                  ❷ Take the glyph from its source when it lives in a design
+                  export or a repository asset.
+                </p>
+                <p>
+                  ❸ Draw a custom match for a real gap, copying the host
+                  geometry, paint and wrapper.
+                </p>
+                <p>
+                  The last step is a visual pass. The skill renders each icon
+                  beside text at the size it will be used, on a light and a dark
+                  background, plus one enlarged copy to catch drawing defects.
+                  Only then does it hand the result back.
+                </p>
+                <p>
+                  ☞ The first path is the one people skip. An icon that already
+                  exists in your library matches better than any custom drawing,
+                  however careful.
+                </p>
+
+                <h2 id="stroke-math">The stroke math behind a matching icon</h2>
+                <p>
+                  Lucide draws on a 24 × 24 grid with a 2 unit stroke. At 16 px
+                  that stroke renders at 1.33 px. Draw a custom icon on a 16 grid
+                  with a 1.5 stroke and it comes out heavier than every
+                  neighbour, which is exactly the bold glyph from the opening
+                  paragraph.
+                </p>
+                <p>
+                  The skill avoids this with one formula: effective stroke equals
+                  stroke width × use size ÷ viewBox height. It reads the stroke
+                  your wrapper applies, runs the numbers and matches the result.
+                  The{" "}
+                  <a
+                    href="https://lucide.dev/contribute/icons/design-principles"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Lucide design principles
+                  </a>{" "}
+                  list the grid and stroke rules it starts from.
+                </p>
+                <p>
+                  With no host set to copy, it falls back to quiet geometric
+                  strokes. That means 1.25 px on 16 px masters and 1.5 px on 24 px
+                  masters, angles of 0°, 45° and 90°, and transparent cutouts.
+                  The showcase in the repository has 20 icons drawn from one word
+                  per icon with these defaults.
+                </p>
+                <p>
+                  I pick the icon family before I draw the first button of a
+                  component library, because stroke weight sets the tone for
+                  every control around it. The{" "}
+                  <Link href="/blog/how-to-design-a-ui-kit-foundation">
+                    UI kit foundation guide
+                  </Link>{" "}
+                  explains that order. If you want a finished system with the
+                  icons already settled, the{" "}
+                  <Link href="/templates/material-x">Material X kit for Figma</Link>{" "}
+                  is where I would start.
+                </p>
+
+                <h2 id="auditing-svgs">Auditing a folder of SVGs from the terminal</h2>
+                <p>
+                  The skill ships with <code>icon_tool.py</code>, a Python script
+                  you can run without an agent. It needs Python 3.10 or later and
+                  installs no packages. The audit command scans standalone SVG
+                  files and inline <code>{"<svg>"}</code> blocks in TSX, JSX,
+                  Vue, Svelte and HTML files:
+                </p>
+                <p>
+                  <code>python3 scripts/icon_tool.py audit src/icons --use-size 16</code>
+                </p>
+                <p>
+                  Hard errors stop the run with exit code 1: broken XML, a missing{" "}
+                  <code>viewBox</code>, an empty drawing, a{" "}
+                  <code>{"<script>"}</code> tag or an external reference. Softer
+                  findings come back as advisories:
+                </p>
+                <ul>
+                  <li>
+                    → <code>hardcoded-color</code> marks paint that ignores{" "}
+                    <code>currentColor</code> and breaks theming
+                  </li>
+                  <li>
+                    → <code>opaque-white-cutout</code> marks a hole painted white,
+                    which turns into a white blob in dark mode
+                  </li>
+                  <li>
+                    → <code>duplicate-svg-id</code> marks clip and mask IDs that
+                    collide when one icon appears twice on a page
+                  </li>
+                  <li>
+                    → <code>stroke-weight-outlier</code> marks an icon whose
+                    rendered stroke differs from its neighbours by more than 15%
+                  </li>
+                </ul>
+                <p>
+                  Add <code>--strict</code> and the advisories fail the run too,
+                  which makes the audit usable as a CI check. The{" "}
+                  <code>gallery</code> command writes a local HTML page with the
+                  candidate icon beside its neighbours, a light and dark toggle,
+                  and a squint blur that shows which glyph carries too much
+                  weight.
+                </p>
+                <p>
+                  ☛ A clean audit says nothing about meaning. An icon-only button
+                  still needs an accessible name, and{" "}
+                  <a
+                    href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    WCAG lists it under non-text content
+                  </a>
+                  . The{" "}
+                  <Link href="/blog/button-ui-design">button UI design guide</Link>{" "}
+                  shows where the <code>aria-label</code> goes.
+                </p>
+
+                <h2 id="use-cases-icon-design">Use cases</h2>
+
+                <h3>For a designer</h3>
+                <ul>
+                  <li>
+                    → A spec calls for an icon your library lacks. Sketch it on
+                    paper, photograph it and ask the agent to turn it into an SVG
+                    on your grid.
+                  </li>
+                  <li>
+                    → A sidebar needs active states. Ask for filled variants that
+                    keep the outline weight, then review them in the gallery on a
+                    dark background.
+                  </li>
+                  <li>
+                    → A product mixes two icon families after years of quick
+                    fixes. Run the audit with <code>--use-size</code> and the
+                    outliers show up as a list.
+                  </li>
+                </ul>
+
+                <h3>For a coder</h3>
+                <ul>
+                  <li>
+                    → A dark theme ships next week. Audit the icons folder for
+                    hardcoded colors and white cutouts before QA finds them.
+                  </li>
+                  <li>
+                    → A toolbar looks uneven and nobody can say why. Ask the agent
+                    to compare the glyphs at use size and fix the one that drifts.
+                  </li>
+                  <li>
+                    → A pull request adds new SVGs. Run the audit with{" "}
+                    <code>--strict</code> in CI so a stray inline color fails the
+                    build.
+                  </li>
+                </ul>
+
+                <h2 id="faq-icon-design">Frequently asked questions</h2>
+
+                <h3>Is Icon Design free for commercial projects?</h3>
+                <p>
+                  Yes. The skill is MIT licensed, so you can use it in client and
+                  company work as long as the license notice stays with the skill
+                  files. The MIT license covers the skill itself. When the agent
+                  reuses an icon from Lucide or Heroicons, that icon keeps the
+                  license of its library.
+                </p>
+
+                <h3>What is an agent skill?</h3>
+                <p>
+                  An agent skill is a folder with a <code>SKILL.md</code> file and
+                  optional scripts and references. The coding agent reads the
+                  short description at startup and loads the full instructions
+                  only when a request matches. Icon Design adds icon rules, stroke
+                  math references and a Python checker this way.
+                </p>
+
+                <h3>Does it work outside Claude Code?</h3>
+                <p>
+                  Yes. The README gives install paths for Codex, Cursor and the
+                  Cursor Agent CLI, plus a plugin manifest for other clients. The
+                  Python checker runs on its own from any terminal, so a designer
+                  can audit a folder of SVGs with no agent installed.
+                </p>
+
+                <h3>Can it turn a screenshot or sketch into an SVG icon?</h3>
+                <p>
+                  Yes. Tracing a screenshot, logo or sketch into SVG is one of the
+                  tasks named in the skill description. It redraws the shape on
+                  your grid and stroke rules, then runs the same visual pass on
+                  light and dark backgrounds before returning the file.
+                </p>
+
+                <h2 id="why-it-belongs-icon-design">Why it belongs in your stack</h2>
+                <p>
+                  Coding agents write UI fast, and icons are where their output
+                  looks least finished. Icon Design gives the agent the rules a
+                  careful designer applies by eye, plus a checker that turns those
+                  rules into numbers. It is free and installs with one command.
+                </p>
+                <p>
+                  To find an existing icon before you draw one,{" "}
+                  <Link href="/freebies/icones">Icônes</Link> searches 273 open
+                  source sets in the browser. For a set with more character, see
+                  the pencil-style{" "}
+                  <Link href="/freebies/matita-icons">Matita icons</Link>. The{" "}
+                  <Link href="/blog/design-skills-for-ai-agents-compared">
+                    comparison of design skills for AI agents
+                  </Link>{" "}
+                  covers what else to install next to this one, and the{" "}
+                  <Link href="/blog/design-to-code-ai-agents-guide">
+                    design to code guide for AI agents
+                  </Link>{" "}
+                  shows the full workflow.
+                </p>
+                <p>
+                  For screens that put these icons to work, the{" "}
+                  <a
+                    href="https://app.setproduct.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    AI inspiration gallery
+                  </a>{" "}
+                  collects real product layouts, and the other{" "}
+                  <Link href="/freebies">free resources</Link> follow the same
+                  ship-it-yourself pattern.
                 </p>
                   </>
                 )}
