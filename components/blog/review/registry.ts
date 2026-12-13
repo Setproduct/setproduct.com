@@ -27,8 +27,8 @@ export type ResolvedEntry = ReviewEntry & { name: string; slug: string; dir: str
 export const REVIEW_SETS: Record<string, ReviewSet> = {
   [M3E_REVIEW_SLUG]: { dir: "m3e", entries: M3E_REVIEW },
   [TVC_REVIEW_SLUG]: { dir: "tvc", entries: TVC_REVIEW },
-  // Round two of the retro batch is installed (03 = A, 09 = B, 14 = C), so the
-  // pickers are off again. The entry stays as the record of what landed.
+  // Round three of the retro batch is installed (02 = A, 09 = A), so the pickers
+  // are off again. The entry stays as the record of what landed.
   [RETRO_REVIEW_SLUG]: { dir: "retro", entries: RETRO_REVIEW },
 };
 

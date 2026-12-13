@@ -51,14 +51,14 @@
 |---|---|---|---|
 | обложка | Обложка | 16:9 | `blog/covers/retro-ui-design-guide.webp` |
 | 01 | один экран в двух системах координат | 16:9, полная ширина | `blog/assets/retro-ui-design-guide/01-definition-same-screen.webp` |
-| 02 | три эпохи стопкой | 2:3, плавающий 40% | `blog/assets/retro-ui-design-guide/02-chronology-three-eras.webp` |
+| 02 | шесть эпох в один ряд | 16:9, полная ширина | `blog/assets/retro-ui-design-guide/02-six-eras-timeline.webp` |
 | 03 | полевой рекордер в духе прибора | 3:4, плавающий 40% | `blog/assets/retro-ui-design-guide/03-tactile-hardware-recorder.webp` |
 | 04 | шесть типов в одной сетке | 16:9, полная ширина | `blog/assets/retro-ui-design-guide/04-six-types-grid.webp` |
 | 05 | тип «system», банк в стиле Windows 9x | 3:4, плавающий 40% | `blog/assets/retro-ui-design-guide/05-type-system-bank.webp` |
 | 06 | тип «terminal», деплой-инструмент | 3:4, плавающий 40% | `blog/assets/retro-ui-design-guide/06-type-terminal-devtool.webp` |
 | 07 | тип «pixel», погода | 3:4, плавающий 40% | `blog/assets/retro-ui-design-guide/07-type-pixel-weather.webp` |
 | 08 | тип «Y2K», магазин | 3:4, плавающий 40% | `blog/assets/retro-ui-design-guide/08-type-y2k-shop.webp` |
-| 09 | кто уже так делает | 3:2, полная ширина | `blog/assets/retro-ui-design-guide/09-who-ships-it-grid-v2.webp` |
+| 09 | кто уже так делает | 3:2, полная ширина | `blog/assets/retro-ui-design-guide/09-who-ships-it-grid-v3.webp` |
 | 10 | анатомия одного контрола | 1:1, плавающий 40% | `blog/assets/retro-ui-design-guide/10-anatomy-one-control.webp` |
 | 11 | цена в удобстве | 3:4, плавающий 40% | `blog/assets/retro-ui-design-guide/11-usability-cost-contrast.webp` |
 | 12 | где ретро работает, а где ломается | 16:9, полная ширина | `blog/assets/retro-ui-design-guide/12-where-it-breaks-split.webp` |
@@ -146,12 +146,12 @@ Avoid: garbled text, lorem ipsum, extra UI elements not listed, watermarks, real
 | Параметр | Значение |
 |---|---|
 | Раздел поста | The interfaces we are actually nostalgic for |
-| Формат | 2:3, плавающий 40% |
-| Мастер | 1365×2048 |
-| Куда класть | `blog/assets/retro-ui-design-guide/02-chronology-three-eras.webp` |
+| Формат | 16:9, полная ширина |
+| Мастер | 2048×1152 |
+| Куда класть | `blog/assets/retro-ui-design-guide/02-six-eras-timeline.webp` |
 | Досье | [`03-chronology-three-eras.md`](03-chronology-three-eras.md:1) |
 
-Alt: three stacked screens from 1984, 1995 and 2001, each a music player in the style of its era
+Alt: six windows from 1981 to 2001 in one row, each labeled with its year
 
 ```
 Three app windows stacked vertically, straight-on orthographic rendering, 2:3, 1365x2048 pixels, straight-on view, no perspective, no tilt, no device frames, white background #FFFFFF.
@@ -432,10 +432,10 @@ Avoid: garbled text, lorem ipsum, extra tiles or buttons not listed, watermarks,
 | Раздел поста | Who is shipping retro UI right now |
 | Формат | 3:2, полная ширина |
 | Мастер | 2048×1365 |
-| Куда класть | `blog/assets/retro-ui-design-guide/09-who-ships-it-grid-v2.webp` |
+| Куда класть | `blog/assets/retro-ui-design-guide/09-who-ships-it-grid-v3.webp` |
 | Досье | [`10-who-ships-it-grid.md`](10-who-ships-it-grid.md:1) |
 
-Alt: four retro screens, a music player, a bank, a deploy log and a weather app
+Alt: four screens in four retro styles, music hardware, a calendar, a radio page and consoles
 
 ```
 Grid of four product screens in a two by two layout, straight-on orthographic rendering, 3:2, 2048x1365 pixels, no perspective, no tilt, no device frames.

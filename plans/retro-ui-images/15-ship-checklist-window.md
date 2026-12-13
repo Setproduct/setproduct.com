@@ -6,7 +6,7 @@
 | Раздел | Before you ship |
 | Формат | 3:4, 40% плавающий |
 | Мастер | 1536×2048 |
-| Файл | `public/blog/assets/retro-ui-design-guide/14-ship-checklist-window.webp` |
+| Файл | `public/blog/assets/retro-ui-design-guide/14-ship-checklist-window-v2.webp` |
 | Alt | a grayscale dialog with six checked items on a pre-ship checklist |
 | Подпись | не требуется: вымышленный бренд |
 | Модель | nano-banana-2-1 |

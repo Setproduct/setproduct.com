@@ -40,14 +40,14 @@ Slug: `retro-ui-design-guide`
 |---|---|---|---|---|---|
 | — | `01-cover.md` | обложка | 16:9 | 2048×1152 | `/blog/covers/retro-ui-design-guide.webp` |
 | 01 | `02-definition-same-screen.md` | What retro UI and retromorphism actually mean | 16:9 | 2048×1152 | `01-definition-same-screen.webp` |
-| 02 | `03-chronology-three-eras.md` | The interfaces we are actually nostalgic for | 2:3 | 1365×2048 | `02-chronology-three-eras.webp` |
+| 02 | `03-chronology-three-eras.md` | The interfaces we are actually nostalgic for | 16:9 | 2048×1152 | `02-six-eras-timeline.webp` |
 | 03 | `04-tactile-hardware-player.md` | Why retro UI came back | 3:4 | 1536×2048 | `03-tactile-hardware-recorder.webp` |
 | 04 | `05-six-types-grid.md` | The six types that differ in practice | 16:9 | 2048×1152 | `04-six-types-grid.webp` |
 | 05 | `06-type-system-bank.md` | The six types → System | 3:4 | 1536×2048 | `05-type-system-bank.webp` |
 | 06 | `07-type-terminal-devtool.md` | The six types → Terminal | 3:4 | 1536×2048 | `06-type-terminal-devtool.webp` |
 | 07 | `08-type-pixel-weather.md` | The six types → Pixel | 3:4 | 1536×2048 | `07-type-pixel-weather.webp` |
 | 08 | `09-type-y2k-shop.md` | The six types → Y2K | 3:4 | 1536×2048 | `08-type-y2k-shop.webp` |
-| 09 | `10-who-ships-it-grid.md` | Who is shipping retro UI right now | 3:2 | 2048×1365 | `09-who-ships-it-grid-v2.webp` |
+| 09 | `10-who-ships-it-grid.md` | Who is shipping retro UI right now | 3:2 | 2048×1365 | `09-who-ships-it-grid-v3.webp` |
 | 10 | `11-anatomy-one-control.md` | The anatomy of a retro interface | 1:1 | 2048×2048 | `10-anatomy-one-control.webp` |
 | 11 | `12-usability-cost-contrast.md` | What retro costs in usability | 3:4 | 1536×2048 | `11-usability-cost-contrast.webp` |
 | 12 | `13-where-it-breaks-split.md` | Where retro works and where it breaks | 16:9 | 2048×1152 | `12-where-it-breaks-split.webp` |
