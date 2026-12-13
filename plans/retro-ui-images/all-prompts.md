@@ -355,7 +355,7 @@ Avoid: garbled text, lorem ipsum, extra lines or panes not listed, watermarks, r
 | Куда класть | `blog/assets/retro-ui-design-guide/07-type-pixel-weather.webp` |
 | Досье | [`08-type-pixel-weather.md`](08-type-pixel-weather.md:1) |
 
-Alt: a pixel art weather screen showing a five day forecast with temperatures, drawn on a chunky pixel grid
+Alt: a pixel art weather screen, cream panel, four-day forecast numerals and a yellow sun tile
 
 ```
 Pixel art weather interface, 3:4, 1536x2048 pixels, straight-on, no perspective, no device frame, no anti-aliasing anywhere.
@@ -473,7 +473,7 @@ Avoid: garbled text, lorem ipsum, extra windows or elements not listed, watermar
 | Куда класть | `blog/assets/retro-ui-design-guide/10-anatomy-one-control.webp` |
 | Досье | [`11-anatomy-one-control.md`](11-anatomy-one-control.md:1) |
 
-Alt: a close-up of one Windows 95 button with numbered callouts pointing to its bevel, hard shadow, pixel type and focus rectangle
+Alt: one 1995 button with five label callouts on its bevel, type, focus, grid and shadow
 
 ```
 Extreme close-up technical diagram of a single Windows 95 style button, straight-on orthographic rendering, 1:1, 2048x2048 pixels, straight-on, no perspective.

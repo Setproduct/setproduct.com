@@ -207,9 +207,9 @@ Pick one base unit and never break it. Keep the palette to five values, which is
 
 Where it works: games, weather, fitness, anything with a score. Where it fails: text-heavy settings and any market that needs more than one script.
 
-![A pixel-art weather screen, cream panel, five-day forecast numerals and a yellow sun tile](/blog/assets/retro-ui-design-guide/07-type-pixel-weather.webp "float-right 1536x2048")
+![A pixel-art weather screen, cream panel, four-day forecast numerals and a yellow sun tile](/blog/assets/retro-ui-design-guide/07-type-pixel-weather.webp "float-right 1536x2048")
 
-Weather is the natural first project because the data is five numbers and one icon. The moment you add an hourly graph and a ten-day list, the grid stops being a style and becomes a layout problem, and the fix is fewer elements.
+Weather is the natural first project because the data is a short forecast and one icon. The moment you add an hourly graph and a ten-day list, the grid stops being a style and becomes a layout problem, and the fix is fewer elements.
 
 ### Y2K and Aqua, the gel surface
 
@@ -263,13 +263,13 @@ Take one control apart and the whole language becomes visible. A single Windows 
 
 ❸ The corner radius is zero, and a softened corner reads as a different decade.
 
-❹ The inner face is flat `#C0C0C0`, never a gradient.
+❹ The label sits on a pixel grid, and the optical centre is not the reference. Move the text half a pixel and the face turns grey.
 
-❺ The label is offset to the top left of the optical centre, leaving room for the press shift. When pressed, the label moves one pixel down and right and the bevel inverts.
+❺ Every edge sits on a whole-pixel grid. A border at a fractional offset renders as a grey smear at 1x, and the smear is what makes a copied retro button look soft.
 
 ❻ The shadow, when there is one, is eight pixels offset with no blur and 50% black. The absence of blur is the point. Mixing a blurred shadow with this physics reads as a mistake even to a user who cannot name it.
 
-![One 1995 button with six numbered callouts on its outline, bevel, face and shadow](/blog/assets/retro-ui-design-guide/10-anatomy-one-control.webp "float-right 2048x2048")
+![One 1995 button with five label callouts on its bevel, type, focus, grid and shadow](/blog/assets/retro-ui-design-guide/10-anatomy-one-control.webp "float-right 2048x2048")
 
 Focus is the one part the original got wrong. Windows 9x drew a one pixel dotted rectangle inside the face, which is invisible at 100% zoom on a modern display. Copy the dotted rectangle, then make it two pixels and put it outside the outline. The look survives and the keyboard user gets a target.
 

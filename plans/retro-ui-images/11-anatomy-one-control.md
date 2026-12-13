@@ -7,7 +7,7 @@
 | Формат | 1:1, плавающий 40% |
 | Мастер | 2048×2048 |
 | Файл | `public/blog/assets/retro-ui-design-guide/10-anatomy-one-control.webp` |
-| Alt | a close-up of one Windows 95 button with numbered callouts pointing to its bevel, hard shadow, pixel type and focus rectangle |
+| Alt | one 1995 button with five label callouts on its bevel, type, focus, grid and shadow |
 | Подпись | не требуется: нейтральный контрол |
 | Модель | nano-banana-2-1 |
 
