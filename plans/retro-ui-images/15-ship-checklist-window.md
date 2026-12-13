@@ -7,7 +7,7 @@
 | Формат | 3:4, 40% плавающий |
 | Мастер | 1536×2048 |
 | Файл | `public/blog/assets/retro-ui-design-guide/14-ship-checklist-window.webp` |
-| Alt | a small greyscale retro dialogue window with a five-item pre-ship checklist and five empty checkboxes |
+| Alt | a grayscale dialog with six checked items on a pre-ship checklist |
 | Подпись | не требуется: вымышленный бренд |
 | Модель | nano-banana-2-1 |
 
@@ -15,16 +15,13 @@
 
 Раздел закрывает статью: шесть пунктов проверки перед публикацией. Кадр — окно
 чеклиста из того же ревью, только нарисованное в стиле System 6: серый рабочий
-стол, чёрная обводка окна, полосатая заголовочная строка, пустые квадраты.
+стол, чёрная обводка окна, полосатая заголовочная строка, шесть отмеченных квадратов.
 
-Формат 3:4 плавающий, значит рядом нужно минимум 140 слов. В бюджете мастер-плана
-раздел «Before you ship» стоит 180 слов, то есть минимум выполняется с запасом
-в 40 слов. Ни один другой плавающий кадр в этом H2 не стоит, правило «один
-плавающий кадр на H2» соблюдено.
+Формат 3:4 плавающий, рядом в разделе больше 140 слов, минимум выполнен.
+Ни один другой плавающий кадр в этом H2 не стоит.
 
-В тексте раздела шесть пунктов, в кадре пять. Расхождение намеренное и объяснено
-в тексте: шестой пункт — про тень диода, а не про экран, он идёт последним
-абзацем без картинки.
+В тексте шесть пунктов и в кадре шесть. Набор совпадает один к одному, чтобы
+читатель мог сверить кадр со списком без пересчёта.
 
 ## 2. Ресёрч образцов
 
@@ -40,18 +37,19 @@
 
 ## 3. Сетка
 
-Окно 84% ширины и 56% высоты кадра, по центру по обеим осям. Сверху и снизу
-пустой рабочий стол по 22%.
+Окно 86% ширины и 68% высоты кадра, по центру по обеим осям. Сверху и снизу
+пустой рабочий стол по 16%.
 
 ```
 ┌──────────────────────┐
 │■■ Ship checklist  □  │  шапка 8%
 ├──────────────────────┤
-│ □  Color limits      │
-│ □  Contrast pass     │
-│ □  Target size       │
-│ □  Focus rings       │
-│ □  Motion off        │
+│ ☑  Contrast          │
+│ ☑  Target size       │
+│ ☑  Focus rings       │
+│ ☑  Pixel faces       │
+│ ☑  Motion off        │
+│ ☑  One per decision  │
 │                    ▐ │  полоса прокрутки
 └──────────────────────┘
 ```
@@ -71,11 +69,11 @@
 `#AAAAAA` с шагом 2 px. Слева квадрат закрытия 12×12 с обводкой 1 px `#000000`.
 Название `Ship checklist` по центру, растровый шрифт 11 px.
 
-**Тело.** `#FFFFFF`, внутренний отступ 32 px. Пять строк с шагом 96 px. В каждой
+**Тело.** `#FFFFFF`, внутренний отступ 28 px. Шесть строк с шагом 74 px. В каждой
 строке слева квадрат 11×11 с обводкой 1 px `#000000` и заливкой `#FFFFFF`, все
-пять пустые. Через 12 px справа подпись растровым шрифтом 10 px. Под подписью
-серая плашка 3 px высотой и 55–70% ширины строки: это вторичный текст, который
-в кадр не пишется.
+шесть отмечены одинаковой чёрной галочкой из двух штрихов по 1 px. Через 12 px
+справа подпись растровым шрифтом 10 px. Под подписью серая плашка 3 px высотой
+и 45–60% ширины строки: это вторичный текст, который в кадр не пишется.
 
 **Полоса прокрутки.** Ширина 16 px, во всю высоту тела, дорожка `#DDDDDD`
 с обводкой 1 px `#000000`, бегунок `#FFFFFF` с обводкой 1 px `#000000`, занимает
@@ -126,44 +124,45 @@
 | Зона | Строка | Слов |
 |---|---|---|
 | Шапка | `Ship checklist` | 2 |
-| Строка 1 | `Color limits` | 2 |
-| Строка 2 | `Contrast pass` | 2 |
-| Строка 3 | `Target size` | 2 |
-| Строка 4 | `Focus rings` | 2 |
+| Строка 1 | `Contrast` | 1 |
+| Строка 2 | `Target size` | 2 |
+| Строка 3 | `Focus rings` | 2 |
+| Строка 4 | `Pixel faces` | 2 |
 | Строка 5 | `Motion off` | 2 |
+| Строка 6 | `One per decision` | 3 |
 
-Шесть строк, предельные 4–6 и по три слова. Больше ни одной буквы в кадре:
-подписи под пунктами и всё, что ниже прокрутки, — серые плашки.
+Семь строк, предел 4–6 плюс шапка, каждая не больше трёх слов. Больше ни одной
+буквы в кадре: подписи под пунктами и всё, что ниже прокрутки, — серые плашки.
 
 ## 9. Промпт
 
 ```
-Single interface window on a desktop, straight-on orthographic rendering, 3:4 portrait, 1536x2048 pixels, straight-on, no perspective, no device frame, no browser chrome.
+Single interface window on a desktop, straight-on orthographic rendering, 3:4 portrait, 1536x2048 pixels, no perspective, no device frame, no browser chrome.
 
-Background: a #DDDDDD desktop field, that is #DDDDDD, with a sparse dot grid of 1 pixel #AAAAAA dots every 8 pixels, calm and even, no gradient.
+Background: a #DDDDDD desktop field with a sparse dot grid of 1 pixel #AAAAAA dots every 8 pixels, calm and even, no gradient.
 
-Window: 84% of the frame width and 56% of the frame height, centred both horizontally and vertically, leaving roughly 22% of empty desktop above and below. #DDDDDD body, 1 pixel #000000 outline, zero radius, one hard unblurred shadow 6 pixels to the right and down at 50% black. No other shadow, no glow.
+Window: 86% of the frame width and 68% of the frame height, centered both horizontally and vertically, leaving roughly 16% of empty desktop above and below. #DDDDDD body, 1 pixel #000000 outline, zero radius, one hard unblurred shadow 6 pixels to the right and down at 50% black. No other shadow, no glow.
 
-Title bar: 56 pixels tall, #FFFFFF fill with horizontal 1 pixel #AAAAAA pinstripes at a 2 pixel period. At the left end a 12x12 close box with a 1 pixel #000000 outline and #FFFFFF fill. The title "Ship checklist" centred, black bitmap UI sans at 11 pixels, no anti-aliasing, no drop shadow. No zoom box on the right.
+Title bar: 56 pixels tall, #FFFFFF fill with horizontal 1 pixel #AAAAAA pinstripes at a 2 pixel period. At the left end a 12x12 close box with a 1 pixel #000000 outline and #FFFFFF fill. The title "Ship checklist" centered, black bitmap UI sans at 11 pixels, no anti-aliasing, no drop shadow. No zoom box on the right.
 
-Body: #FFFFFF, 32 pixels inner padding. Five rows, each 96 pixels apart, top aligned. Each row begins with an 11x11 checkbox, 1 pixel #000000 outline, #FFFFFF fill, completely empty, no tick, no inner shadow. 12 pixels to the right of the checkbox a label in black bitmap UI sans at 10 pixels, left aligned, in this order from top: "Color limits", "Contrast pass", "Target size", "Focus rings", "Motion off". Under each label a #AAAAAA bar 3 pixels tall covering 55-70% of the row width, standing in for secondary text, never letters.
+Body: #FFFFFF, 28 pixels inner padding. Six rows, each 74 pixels apart, top aligned. Each row begins with an 11x11 checkbox, 1 pixel #000000 outline, #FFFFFF fill. Every one of the six boxes carries a black tick drawn as two hard 1 pixel strokes, and every tick must be identical in shape to the others. 12 pixels to the right of the checkbox a label in black bitmap UI sans at 10 pixels, left aligned, in this order from top: "Contrast", "Target size", "Focus rings", "Pixel faces", "Motion off", "One per decision". Under each label a #AAAAAA bar 3 pixels tall covering 45-60% of the row width, standing in for secondary text, never letters.
 
-Right edge of the body: a vertical scrollbar 16 pixels wide, full body height, #DDDDDD track with a 1 pixel #000000 outline, and a #FFFFFF thumb with a 1 pixel #000000 outline occupying the top 60% of the track, so it reads as more content below.
+Right edge of the body: a vertical scrollbar 16 pixels wide, full body height, #DDDDDD track with a 1 pixel #000000 outline, and a #FFFFFF thumb with a 1 pixel #000000 outline occupying the top 60% of the track.
 
 Bottom right corner of the window: a resize grip made of three diagonal 1 pixel #000000 lines.
 
-Material: matte and untextured, zero gradients, zero gloss, zero rounded corners, no anti-aliasing on any edge, no colour anywhere except pure greyscale.
+Material: matte and untextured, zero gradients, zero gloss, zero rounded corners, no anti-aliasing on any edge, no color anywhere except pure grayscale.
 
-Palette strictly: #DDDDDD, #FFFFFF, #AAAAAA, #000000. Nothing else. No blue, no purple, no accent colour.
+Palette strictly: #DDDDDD, #FFFFFF, #AAAAAA, #000000. Nothing else. No blue, no purple, no accent color.
 
-Avoid: garbled text, lorem ipsum, extra elements not listed, watermarks, real brand logos, perspective distortion, blur on readable text, inconsistent numbers, purple, indigo, violet, glass blur, soft modern shadows, gradient mesh, ticks inside the checkboxes, coloured rows, menu bar at the top of the screen, dark desktop, near-black window body.
+Avoid: garbled text, lorem ipsum, extra elements not listed, watermarks, real brand logos, perspective distortion, blur on readable text, inconsistent numbers, purple, indigo, violet, glass blur, soft modern shadows, gradient mesh, empty checkboxes, five rows, uneven number of rows, colored rows, menu bar at the top of the screen, dark desktop, near-black window body, ragged ticks.
 ```
 
 ## 10. Чек-лист приёмки
 
 → окно читается как System 6: полосатая шапка, квадрат закрытия только слева;
-→ все пять квадратов пустые, галочек нет;
-→ шесть строк, каждая не больше трёх слов;
+→ все шесть квадратов отмечены, галочки одинаковые;
+→ шесть пунктов, каждый не больше трёх слов;
 → рядом в разделе не меньше 140 слов;
 → кадр целиком серый, ни одного насыщенного цвета;
 → на 288 px читаются название и первые три пункта;

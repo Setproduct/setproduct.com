@@ -175,42 +175,42 @@ Avoid: garbled text, lorem ipsum, extra windows or elements not listed, watermar
 
 ---
 
-## 03 — мобильный экран в духе прибора
+## 03 — device chrome, портативный рекордер
 
 | Параметр | Значение |
 |---|---|
-| Раздел поста | Why retro UI came back → Hardware went tactile again |
+| Раздел поста | The six types that differ in practice → Device chrome, the molded shell |
 | Формат | 3:4, плавающий 40% |
 | Мастер | 1536×2048 |
-| Куда класть | `blog/assets/retro-ui-design-guide/03-tactile-hardware-player.webp` |
+| Куда класть | `blog/assets/retro-ui-design-guide/03-tactile-hardware-recorder.webp` |
 | Досье | [`04-tactile-hardware-player.md`](04-tactile-hardware-player.md:1) |
 
-Alt: light handheld synth device, recessed screen, knob seated in a round recess, red diode
+Alt: a synth in a molded shell, waveform screen, dial and red diode
 
 ```
-Product shot of a phone-shaped synthesiser app, 3:4, 1536x2048 pixels, straight-on frontal view, no perspective, no tilt, no hands, no reflections on the surface.
+Product shot of a handheld field recorder app, 3:4, 1536x2048 pixels, straight-on frontal view, no perspective, no tilt, no hands, no reflections on the surface.
 
 Background: warm off-white #F4F1EA, seamless, no gradient.
 
-Subject: one light device body centred, occupying 62% of the frame height, with rounded 28 pixel corners. The body is warm light metal #D8D3C8 with a 2 pixel darker edge line #B5AFA3 along the outer contour. Inside it, inset by a 26 pixel thick wall, sits a screen of off-white #F7F4EC. A thin 2 pixel line #B5AFA3 runs along the inner edge of the wall where it meets the screen, reading as a bead of the moulded shell.
+Subject: one light device body centred, occupying 62% of the frame height, with rounded 28 pixel corners. The body is warm light metal #D8D3C8 with a 2 pixel darker edge line #B5AFA3 along the outer contour. Inside it, inset by a 26 pixel thick wall, sits a screen of off-white #F7F4EC. A thin 2 pixel line #B5AFA3 runs along the inner edge of the wall where it meets the screen, reading as a bead of the molded shell.
 
 On the screen, top to bottom:
 
-Header row: at the left a 10 pixel red diode #E0453A, then the word "PARLOR" in small-caps monospace, 13 pixels, colour #232326, letter-spaced. At the right a grey block in place of text.
+Header row: at the left a 10 pixel red diode #E0453A, then the word "PARLOR" in small-caps monospace, 13 pixels, color #232326, letter-spaced. At the right a gray block in place of text.
 
-Main zone, about 40% of the screen height: a waveform graph drawn as a 3 pixel #232326 polyline on the light field, no fill, no grid, no axis labels.
+Main zone, about 36% of the screen height: the waveform of a recorded memo, drawn as a dense symmetric #232326 polyline mirrored around a center axis, no fill, no grid, no axis labels. Below it a right-aligned monospace duration "00:42:18" at 18 pixels in #232326.
 
-Parameter block: two rows, each with a small-caps monospace label at the left in #6A6862 at 13 pixels and a right-aligned monospace value at 18 pixels in #232326. Row 1 label "CUTOFF", value "2.4kHz". Row 2 label "RESONANCE", value "0.42". Under each row a 10 pixel tall track in #C9C4B6 with a square 18x22 pixel thumb in #232326; the first thumb sits at 55% of the track, the second at 30%.
+Transport row: four square buttons in a row, each 64x64 pixels, 6 pixel radius, separated by 10 pixels. The first is filled #232326 with a small light square glyph, reading as the armed record control. The other three are #C9C4B6 with a 1 pixel #B5AFA3 outline and a gray block in place of a glyph.
 
-Keyboard: four keys in a row, each 84x60 pixels, 6 pixel radius, separated by 8 pixels. The first key is lit: filled #232326 with a light label. The other three are #C9C4B6 with a 1 pixel #B5AFA3 outline and a grey block in place of a label.
+Level block: two rows, each with a small-caps monospace label at the left in #6A6862 at 13 pixels and a right-aligned monospace value at 18 pixels in #232326. Row 1 label "GAIN", value "6.2". Row 2 label "INPUT", value "-18". Under each row a 10 pixel tall track in #C9C4B6 with a square 18x22 pixel thumb in #232326; the first thumb sits at 70% of the track, the second at 40%.
 
 A physical knob seated in a round recess on the right side of the body, fully surrounded by body material, never touching the outer contour of the body. The recess is a 112 pixel circle sunk 6 pixels into the shell, its rim outlined by a 2 pixel #B5AFA3 edge, with a soft shadow inside the recess falling from its top left. Seated inside the recess, clear of its rim by 8 pixels, the knob itself is a 96 pixel circle in #C9C4B6 with twelve thin radial tick marks around it and one short red #E0453A pointer at the two o'clock position. At least 40 pixels of solid body material separate the outer edge of the recess from the outer contour of the body, so the knob reads as a part mounted into the shell, not as a shape placed beside it.
 
-Material and light: the body reads as matte moulded plastic, one soft contact shadow where the screen sits inside the shell, no glossy highlights, no screen glare, no reflection of the environment.
+Material and light: the body reads as matte molded plastic, one soft contact shadow where the screen sits inside the shell, no glossy highlights, no screen glare, no reflection of the environment.
 
-Palette strictly: #F4F1EA, #D8D3C8, #B5AFA3, #F7F4EC, #232326, #6A6862, #E0453A. No other colours.
+Palette strictly: #F4F1EA, #D8D3C8, #B5AFA3, #F7F4EC, #232326, #6A6862, #E0453A. No other colors.
 
-Avoid: garbled text, lorem ipsum, extra controls not listed, watermarks, real brand logos, perspective distortion, blur on readable text, inconsistent numbers, purple, indigo, violet, glass blur, gradient mesh, photographs of hands, cables, screens reflecting a room, dark device body, near-black screen, a knob that touches or crosses the outer edge of the body, a knob cut by the frame, a knob floating outside the body without a recess, a knob overlapping the screen bezel.
+Avoid: garbled text, lorem ipsum, extra controls not listed, watermarks, real brand logos, perspective distortion, blur on readable text, inconsistent numbers, purple, indigo, violet, glass blur, gradient mesh, photographs of hands, cables, screens reflecting a room, dark device body, near-black screen, a knob that touches or crosses the outer edge of the body, a knob cut by the frame, a knob floating outside the body without a recess, a knob overlapping the screen bezel, piano keys, musical note glyphs.
 ```
 
 ---
@@ -435,30 +435,30 @@ Avoid: garbled text, lorem ipsum, extra tiles or buttons not listed, watermarks,
 | Куда класть | `blog/assets/retro-ui-design-guide/09-who-ships-it-grid.webp` |
 | Досье | [`10-who-ships-it-grid.md`](10-who-ships-it-grid.md:1) |
 
-Alt: four app screens in a two by two grid, a music player, a banking app, a deploy tool and a weather app, each in a different retro style
+Alt: four retro screens, a music player, a bank, a deploy log and a weather app
 
 ```
-Grid of four app windows in a two by two layout, straight-on orthographic rendering, 3:2, 2048x1365 pixels, straight-on, no perspective, no tilt, no device frames.
+Grid of four product screens in a two by two layout, straight-on orthographic rendering, 3:2, 2048x1365 pixels, no perspective, no tilt, no device frames.
 
 Background: pure white #FFFFFF.
 
-Layout: two columns and two rows, each cell 44% of the frame width and 40% of the frame height, gaps 4% horizontally and 6% vertically. Each cell is a complete small app window with its own title bar.
+Layout: two columns and two rows, each cell 44% of the frame width and 40% of the frame height, gaps 4% horizontally and 6% vertically. Each cell is one complete product screen at a different retro construction, and the four cells must read as four different industries, not four skins of one product.
 
-Cell 1, top left, a music player in the Windows 95 style: surface #C0C0C0, zero radius, title bar #000080 with the word "Parlor" in white bitmap UI sans at 8 pixels, three small bevelled window buttons at the right. Inside, three list rows 22 pixels tall separated by 1 pixel #808080 lines, the first row inverted with #000080 fill. All row text replaced by grey bars.
+Cell 1, top left, music hardware: a hardware controller screen in the device chrome style. Surface #E8E4DA warm shell, zero radius, 2 pixel #B5AFA3 inner rim, no title bar. Header line "PARLOR" in small-caps monospace at 10 pixels in #232326. Below it a symmetric waveform polyline in #232326 on a #F7F4EC inset panel, then a row of four 40x40 pixel square pads, the first filled #232326, the other three #C9C4B6. No shadow.
 
-Cell 2, top right, a banking app in the Mac OS Classic style: surface #DDDDDD, zero radius, 1 pixel black border, title bar filled with five alternating 1 pixel black and white stripes with the word "Ledger" in black bitmap monospace serif at 8 pixels. Inside, three rows of grey bars with right-aligned grey blocks where numbers would be, and one row separated by a double 1 pixel rule.
+Cell 2, top right, a SaaS site that behaves like an operating system desktop: Windows 95 style. Surface #C0C0C0, zero radius, title bar #000080 at 26 pixels with the word "Ledger" in white bitmap UI sans at 9 pixels, three small beveled window buttons at the right. Inside, a sunken white list panel with 1 pixel #808080 inset edges, four rows 20 pixels tall separated by 1 pixel #808080 hairlines, the first row inverted with #000080 fill. All row text replaced by gray bars. One hard unblurred shadow, 6 pixel offset, 50% black.
 
-Cell 3, bottom left, a deploy tool in the light terminal style: paper #F5F2EA surface, zero radius, no title bar, faint 1 pixel scanlines in #EDE8DC every 3 pixels. Inside, one dark green #1E6B3C block cursor, then four lines: a dark green check mark followed by grey bars on three of them, and an amber #A05A00 triangle followed by grey bars on the last. The word "Relay" appears once at the top left in #232326 monospace at 10 pixels.
+Cell 3, bottom left, an online radio player in the early web style: page #FFFFCC, zero radius, one 2 pixel #003366 ridge border around the whole cell, a centered bold heading block in #003366 standing in for a title, then a centered table of two columns separated by a 1 pixel #999999 cell border: left column a #CC3300 underlined link bar, right column three gray bars. No shadow, no gradient, everything axis aligned and centered.
 
-Cell 4, bottom right, a weather app in the pixel style: #E7EBDC surface with a 4 pixel stepped #28352B border made of square blocks. Header line "Fieldnote" in a pixel font at 16 pixels in #28352B. Below it an #A8781A pixel sun glyph and three rows of pixel day labels replaced by #28352B blocks.
+Cell 4, bottom right, a catalog of handheld consoles in the pixel style: #E7EBDC surface with a 4 pixel stepped #28352B border made of square blocks. Header line "Fieldnote" in a pixel font at 16 pixels in #28352B. Below it a three by one row of pixel console silhouettes, each a small blocky rounded rectangle in #28352B, with one highlighted in #A8781A. No shadow.
 
 Each cell must sit strictly inside its own rectangle, no element overflowing, no overlap between cells.
 
-Material: matte and untextured, zero gradients, zero gloss. Only two cells carry a hard shadow (cells 1 and 2) and those shadows are unblurred, 6 pixel offset, 50% black. Cells 3 and 4 have no shadow.
+Material: matte and untextured, zero gradients, zero gloss. Only cell 2 carries a hard shadow.
 
-Palette per cell strictly as described. No colour may cross from one cell into another.
+Palette per cell strictly as described. No color may cross from one cell into another.
 
-Avoid: garbled text, lorem ipsum, extra windows or elements not listed, watermarks, real brand logos, perspective distortion, blur on readable text, inconsistent numbers, purple, indigo, violet, glass blur, soft modern shadows, gradient mesh, photographs, devices, app store badges, dark cell fills, near-black surfaces.
+Avoid: garbled text, lorem ipsum, extra windows or elements not listed, watermarks, real brand logos, perspective distortion, blur on readable text, inconsistent numbers, purple, indigo, violet, glass blur, soft modern shadows, gradient mesh, photographs, devices, app store badges, dark cell fills, near-black surfaces, identical palettes in two cells, four copies of the same window.
 ```
 
 ---
@@ -613,26 +613,26 @@ Avoid: garbled text, lorem ipsum, extra elements not listed, watermarks, real br
 | Куда класть | `blog/assets/retro-ui-design-guide/14-ship-checklist-window.webp` |
 | Досье | [`15-ship-checklist-window.md`](15-ship-checklist-window.md:1) |
 
-Alt: a small greyscale retro dialogue window with a five-item pre-ship checklist and five empty checkboxes
+Alt: a grayscale dialog with a five-item pre-ship checklist and empty boxes
 
 ```
-Single interface window on a desktop, straight-on orthographic rendering, 3:4 portrait, 1536x2048 pixels, straight-on, no perspective, no device frame, no browser chrome.
+Single interface window on a desktop, straight-on orthographic rendering, 3:4 portrait, 1536x2048 pixels, no perspective, no device frame, no browser chrome.
 
-Background: a #DDDDDD desktop field, that is #DDDDDD, with a sparse dot grid of 1 pixel #AAAAAA dots every 8 pixels, calm and even, no gradient.
+Background: a #DDDDDD desktop field with a sparse dot grid of 1 pixel #AAAAAA dots every 8 pixels, calm and even, no gradient.
 
-Window: 84% of the frame width and 56% of the frame height, centred both horizontally and vertically, leaving roughly 22% of empty desktop above and below. #DDDDDD body, 1 pixel #000000 outline, zero radius, one hard unblurred shadow 6 pixels to the right and down at 50% black. No other shadow, no glow.
+Window: 86% of the frame width and 68% of the frame height, centered both horizontally and vertically, leaving roughly 16% of empty desktop above and below. #DDDDDD body, 1 pixel #000000 outline, zero radius, one hard unblurred shadow 6 pixels to the right and down at 50% black. No other shadow, no glow.
 
-Title bar: 56 pixels tall, #FFFFFF fill with horizontal 1 pixel #AAAAAA pinstripes at a 2 pixel period. At the left end a 12x12 close box with a 1 pixel #000000 outline and #FFFFFF fill. The title "Ship checklist" centred, black bitmap UI sans at 11 pixels, no anti-aliasing, no drop shadow. No zoom box on the right.
+Title bar: 56 pixels tall, #FFFFFF fill with horizontal 1 pixel #AAAAAA pinstripes at a 2 pixel period. At the left end a 12x12 close box with a 1 pixel #000000 outline and #FFFFFF fill. The title "Ship checklist" centered, black bitmap UI sans at 11 pixels, no anti-aliasing, no drop shadow. No zoom box on the right.
 
-Body: #FFFFFF, 32 pixels inner padding. Five rows, each 96 pixels apart, top aligned. Each row begins with an 11x11 checkbox, 1 pixel #000000 outline, #FFFFFF fill, completely empty, no tick, no inner shadow. 12 pixels to the right of the checkbox a label in black bitmap UI sans at 10 pixels, left aligned, in this order from top: "Color limits", "Contrast pass", "Target size", "Focus rings", "Motion off". Under each label a #AAAAAA bar 3 pixels tall covering 55-70% of the row width, standing in for secondary text, never letters.
+Body: #FFFFFF, 28 pixels inner padding. Six rows, each 74 pixels apart, top aligned. Each row begins with an 11x11 checkbox, 1 pixel #000000 outline, #FFFFFF fill. Every one of the six boxes carries a black tick drawn as two hard 1 pixel strokes, and every tick must be identical in shape to the others. 12 pixels to the right of the checkbox a label in black bitmap UI sans at 10 pixels, left aligned, in this order from top: "Contrast", "Target size", "Focus rings", "Pixel faces", "Motion off", "One per decision". Under each label a #AAAAAA bar 3 pixels tall covering 45-60% of the row width, standing in for secondary text, never letters.
 
-Right edge of the body: a vertical scrollbar 16 pixels wide, full body height, #DDDDDD track with a 1 pixel #000000 outline, and a #FFFFFF thumb with a 1 pixel #000000 outline occupying the top 60% of the track, so it reads as more content below.
+Right edge of the body: a vertical scrollbar 16 pixels wide, full body height, #DDDDDD track with a 1 pixel #000000 outline, and a #FFFFFF thumb with a 1 pixel #000000 outline occupying the top 60% of the track.
 
 Bottom right corner of the window: a resize grip made of three diagonal 1 pixel #000000 lines.
 
-Material: matte and untextured, zero gradients, zero gloss, zero rounded corners, no anti-aliasing on any edge, no colour anywhere except pure greyscale.
+Material: matte and untextured, zero gradients, zero gloss, zero rounded corners, no anti-aliasing on any edge, no color anywhere except pure grayscale.
 
-Palette strictly: #DDDDDD, #FFFFFF, #AAAAAA, #000000. Nothing else. No blue, no purple, no accent colour.
+Palette strictly: #DDDDDD, #FFFFFF, #AAAAAA, #000000. Nothing else. No blue, no purple, no accent color.
 
-Avoid: garbled text, lorem ipsum, extra elements not listed, watermarks, real brand logos, perspective distortion, blur on readable text, inconsistent numbers, purple, indigo, violet, glass blur, soft modern shadows, gradient mesh, ticks inside the checkboxes, coloured rows, menu bar at the top of the screen, dark desktop, near-black window body.
+Avoid: garbled text, lorem ipsum, extra elements not listed, watermarks, real brand logos, perspective distortion, blur on readable text, inconsistent numbers, purple, indigo, violet, glass blur, soft modern shadows, gradient mesh, empty checkboxes, five rows, uneven number of rows, colored rows, menu bar at the top of the screen, dark desktop, near-black window body, ragged ticks.
 ```

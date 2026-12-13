@@ -7,15 +7,15 @@
 | Формат | 3:2, полная ширина |
 | Мастер | 2048×1365 |
 | Файл | `public/blog/assets/retro-ui-design-guide/09-who-ships-it-grid.webp` |
-| Alt | four app screens in a two by two grid, a music player, a banking app, a deploy tool and a weather app, each in a different retro style |
+| Alt | four product screens, music hardware, a desktop-style SaaS site, radio, console catalog |
 | Подпись | не требуется: вымышленные бренды |
 | Модель | nano-banana-2-1 |
 
 ## 1. Сценарий
 
 Четыре категории, четыре экрана, четыре разных ретро-типа. Задача кадра — показать,
-что ретро работает не только на лендингах: финансы, инфраструктура, погода, музыка
-все уже используют его.
+что ретро работает не только на лендингах: звукозапись, софт, радио и игры его
+уже используют.
 
 Это прямое продолжение предыдущего раздела: шесть типов показаны по одному,
 здесь те же типы разложены по отраслям.
@@ -23,10 +23,10 @@
 ```
 ┌─────────────┬─────────────┐
 │ Parlor      │ Ledger      │
-│ system      │ system      │
+│ device      │ system      │
 ├─────────────┼─────────────┤
 │ Relay       │ Fieldnote   │
-│ terminal    │ pixel       │
+│ early web   │ pixel       │
 └─────────────┴─────────────┘
 ```
 
@@ -46,10 +46,10 @@
 
 ## 3. Компоненты
 
-❶ Левый верх: плеер Parlor, тип system, шапка `#000080`, три строки.
-❷ Правый верх: банк Ledger, тип system, но палитра Mac OS Classic, чтобы два окна в одной сетке не дублировались буквально.
-❹ Левый низ: Relay, терминал, четыре шага.
-❺ Правый низ: Fieldnote, пиксельная погода, три дня.
+❶ Левый верх: Parlor, музыкальное железо, тип device chrome, тёплый корпус, волна, четыре квадратных пэда.
+❷ Правый верх: Ledger, SaaS-сайт, который ведёт себя как рабочий стол ОС, тип system, шапка `#000080`, вдавленный список.
+❸ Левый низ: Relay, онлайн-радио, тип early web, `#FFFFCC`, центрированная таблица, ссылка `#CC3300`.
+❹ Правый низ: Fieldnote, каталог карманных консолей, тип pixel, три силуэта, один выделен.
 
 ## 4. Палитра
 
@@ -74,6 +74,9 @@
 | Ячейка 3 | `Relay` |
 | Ячейка 4 | `Fieldnote` |
 
+Четыре названия читаются, всё остальное — серые полоски или плашки. Отрасль
+каждая ячейка показывает конструкцией, а не подписью.
+
 Полная ширина, лимит 15–20 строк, но в сетке из четырёх маленьких окон больше
 четырёх читаемых единиц превратят кадр в шум. Оставляю ровно четыре названия
 брендов, всё остальное — серые полоски.
@@ -84,35 +87,36 @@
 ## 8. Промпт
 
 ```
-Grid of four app windows in a two by two layout, straight-on orthographic rendering, 3:2, 2048x1365 pixels, straight-on, no perspective, no tilt, no device frames.
+Grid of four product screens in a two by two layout, straight-on orthographic rendering, 3:2, 2048x1365 pixels, no perspective, no tilt, no device frames.
 
 Background: pure white #FFFFFF.
 
-Layout: two columns and two rows, each cell 44% of the frame width and 40% of the frame height, gaps 4% horizontally and 6% vertically. Each cell is a complete small app window with its own title bar.
+Layout: two columns and two rows, each cell 44% of the frame width and 40% of the frame height, gaps 4% horizontally and 6% vertically. Each cell is one complete product screen at a different retro construction, and the four cells must read as four different industries, not four skins of one product.
 
-Cell 1, top left, a music player in the Windows 95 style: surface #C0C0C0, zero radius, title bar #000080 with the word "Parlor" in white bitmap UI sans at 8 pixels, three small bevelled window buttons at the right. Inside, three list rows 22 pixels tall separated by 1 pixel #808080 lines, the first row inverted with #000080 fill. All row text replaced by grey bars.
+Cell 1, top left, music hardware: a hardware controller screen in the device chrome style. Surface #E8E4DA warm shell, zero radius, 2 pixel #B5AFA3 inner rim, no title bar. Header line "PARLOR" in small-caps monospace at 10 pixels in #232326. Below it a symmetric waveform polyline in #232326 on a #F7F4EC inset panel, then a row of four 40x40 pixel square pads, the first filled #232326, the other three #C9C4B6. No shadow.
 
-Cell 2, top right, a banking app in the Mac OS Classic style: surface #DDDDDD, zero radius, 1 pixel black border, title bar filled with five alternating 1 pixel black and white stripes with the word "Ledger" in black bitmap monospace serif at 8 pixels. Inside, three rows of grey bars with right-aligned grey blocks where numbers would be, and one row separated by a double 1 pixel rule.
+Cell 2, top right, a SaaS site that behaves like an operating system desktop: Windows 95 style. Surface #C0C0C0, zero radius, title bar #000080 at 26 pixels with the word "Ledger" in white bitmap UI sans at 9 pixels, three small beveled window buttons at the right. Inside, a sunken white list panel with 1 pixel #808080 inset edges, four rows 20 pixels tall separated by 1 pixel #808080 hairlines, the first row inverted with #000080 fill. All row text replaced by gray bars. One hard unblurred shadow, 6 pixel offset, 50% black.
 
-Cell 3, bottom left, a deploy tool in the light terminal style: paper #F5F2EA surface, zero radius, no title bar, faint 1 pixel scanlines in #EDE8DC every 3 pixels. Inside, one dark green #1E6B3C block cursor, then four lines: a dark green check mark followed by grey bars on three of them, and an amber #A05A00 triangle followed by grey bars on the last. The word "Relay" appears once at the top left in #232326 monospace at 10 pixels.
+Cell 3, bottom left, an online radio player in the early web style: page #FFFFCC, zero radius, one 2 pixel #003366 ridge border around the whole cell, a centered bold heading block in #003366 standing in for a title, then a centered table of two columns separated by a 1 pixel #999999 cell border: left column a #CC3300 underlined link bar, right column three gray bars. No shadow, no gradient, everything axis aligned and centered.
 
-Cell 4, bottom right, a weather app in the pixel style: #E7EBDC surface with a 4 pixel stepped #28352B border made of square blocks. Header line "Fieldnote" in a pixel font at 16 pixels in #28352B. Below it an #A8781A pixel sun glyph and three rows of pixel day labels replaced by #28352B blocks.
+Cell 4, bottom right, a catalog of handheld consoles in the pixel style: #E7EBDC surface with a 4 pixel stepped #28352B border made of square blocks. Header line "Fieldnote" in a pixel font at 16 pixels in #28352B. Below it a three by one row of pixel console silhouettes, each a small blocky rounded rectangle in #28352B, with one highlighted in #A8781A. No shadow.
 
 Each cell must sit strictly inside its own rectangle, no element overflowing, no overlap between cells.
 
-Material: matte and untextured, zero gradients, zero gloss. Only two cells carry a hard shadow (cells 1 and 2) and those shadows are unblurred, 6 pixel offset, 50% black. Cells 3 and 4 have no shadow.
+Material: matte and untextured, zero gradients, zero gloss. Only cell 2 carries a hard shadow.
 
-Palette per cell strictly as described. No colour may cross from one cell into another.
+Palette per cell strictly as described. No color may cross from one cell into another.
 
-Avoid: garbled text, lorem ipsum, extra windows or elements not listed, watermarks, real brand logos, perspective distortion, blur on readable text, inconsistent numbers, purple, indigo, violet, glass blur, soft modern shadows, gradient mesh, photographs, devices, app store badges, dark cell fills, near-black surfaces.
+Avoid: garbled text, lorem ipsum, extra windows or elements not listed, watermarks, real brand logos, perspective distortion, blur on readable text, inconsistent numbers, purple, indigo, violet, glass blur, soft modern shadows, gradient mesh, photographs, devices, app store badges, dark cell fills, near-black surfaces, identical palettes in two cells, four copies of the same window.
 ```
 
 ## 9. Чек-лист приёмки
 
 → ровно четыре ячейки;
 → четыре разные стилистики, ни одного повтора палитры;
+→ читаются четыре отрасли: железо, софт, радио, каталог консолей;
 → ровно четыре читаемых слова: Parlor, Ledger, Relay, Fieldnote;
-→ тени только у двух верхних ячеек;
-→ нижние две без тени;
+→ тень только у правой верхней ячейки;
+→ остальные три без тени;
 → ни один элемент не выходит за границу ячейки;
 → на 700 px все четыре категории различимы.

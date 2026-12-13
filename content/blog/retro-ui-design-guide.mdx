@@ -1,6 +1,6 @@
 ---
-title: 'Retro UI design in 2027, six types, anatomy and the dosing rules'
-description: 'Retro UI design is back on real products. Six retro languages, one bevelled control taken apart pixel by pixel, plus contrast limits and a dosing model.'
+title: 'Retro UI design in 2027, six types with real examples and CSS'
+description: 'Retro UI design in 2027, explained through six construction systems, one beveled control measured to the pixel, contrast limits and copy-paste CSS.'
 slug: retro-ui-design-guide
 date: '2026-12-12'
 author: Roman Kamushken
@@ -10,10 +10,10 @@ coverImageAlt: 'three generations of a music app window stacked in depth on a pa
 tags: []
 canonical: 'https://www.setproduct.com/blog/retro-ui-design-guide'
 category: Design Trends
-subtitle: 'Where retromorphism comes from and how to use it without letting bevels eat the screen'
-metaTitle: 'Retro UI design in 2027, six types and how much of it to use'
-cardDescription: 'Six retro languages and one bevelled control measured down to the pixel. Plus a three-dose model for shipping it in 2027.'
-readingTimeText: '23 min read'
+subtitle: 'Where retromorphism comes from, and how to use it before the bevels eat the screen'
+metaTitle: 'Retro UI design in 2027, six types with real examples and CSS'
+cardDescription: 'Six retro languages, one beveled control measured to the pixel, contrast limits and copy-paste CSS for a 2027 build.'
+readingTimeText: '19 min read'
 relatedSlugs:
   - retro-brutalist-ui-design-2026
   - why-every-ai-startup-looks-the-same
@@ -23,20 +23,20 @@ faq:
     answer: >-
       Retromorphism is the design language where an interface behaves like a physical
       device. Reusing an old palette is its weaker version. The name appeared in a
-      repository in February 2026 under an MIT licence. What you build is a moulded
+      repository in February 2026 under the MIT license. What you build is a molded
       shell, a fixed bevel, a status light and controls that shift by a set offset.
   - question: Is retro UI the same as skeuomorphism?
     answer: >-
       No. Skeuomorphism imitates a material so the control explains itself, like a leather
       calendar. Retro UI imitates a period interface, so its reference is a date.
-      Retromorphism sits closest to skeuomorphism, because it restores physical behaviour,
+      Retromorphism sits closest to skeuomorphism, because it restores physical behavior,
       yet what it rebuilds is a device.
   - question: How much retro UI is too much?
     answer: >-
       Past roughly one retro element per screen the interface stops reading as a style and
-      starts reading as a costume. Measure the area, and count second. One pixel icon and
-      one coloured link touch about 10% of the surface. A window frame around modern
-      content takes 40%. Beyond that it is a full commitment.
+      starts reading as a costume. Measure the area. One pixel icon and one colored link
+      touch about 10% of the surface. A window frame around modern content takes 40%.
+      Treat both numbers as a heuristic for a first sketch, then measure the real screen.
   - question: Can I use Windows 95 fonts and icons in my product?
     answer: >-
       The originals are proprietary. MS Sans Serif and the Windows 95 icon set ship with
@@ -53,7 +53,7 @@ faq:
     answer: >-
       It can be, if you treat the palette and the pixel grid as fixed constraints. Windows
       9x already passed 11.54:1 for black on silver, well above the 4.5:1 that WCAG asks
-      for body text. Failures come from grey bevels used as labels, pixel faces set too
+      for body text. Failures come from gray bevels used as labels, pixel faces set too
       small, and buttons under 24 CSS pixels.
   - question: Is retro UI a passing trend?
     answer: >-
@@ -63,275 +63,407 @@ faq:
       releasing devices with visible pixels, so the reference keeps refreshing.
 ---
 
-Put the billing screen of a 1995 bank next to a 2026 SaaS product. The numbers differ. The layout barely does. Two columns, a total at the bottom, a button to pay. Somewhere around 2013 the industry removed the last of the texture, and around 2024 it started putting it back.
+Retro UI is an interface that quotes the construction of an older operating system or device, so a 1981 terminal prompt, a 1995 silver window and a 2001 gel button all belong to the same move.
 
-Retromorphism is a design language where the interface behaves like a physical device, with a moulded shell and fixed bevels. Borrowing a palette from an old operating system is the surface version of that idea.
+Retromorphism is the narrower term inside that family, and it names the case where the interface behaves like a physical device: a shell with a fixed wall thickness, a screen set into it, a bevel that never changes with state and a control that shifts by a set offset when pressed.
 
-Below are six retro languages, each built differently, plus the anatomy of one bevelled control measured to the pixel. The closing sections cover the dose at which the look stops helping.
+Below are the six construction systems people lump together as retro, the anatomy of one beveled control, the contrast bill and CSS you can paste into a build today.
 
 ## What retro UI and retromorphism actually mean
 
-Two terms cover this ground, and they mean different things.
+Retromorphism is the newer and narrower term. A public [repository](https://github.com/Yyunozor/retromorphism) published the name in February 2026, ships design tokens and carries the MIT license. Its description is literal: the interface behaves like a device, with a molded shell, a bevel that never changes between states, one status light, and controls that shift by a fixed offset on press. A React library released under the joined spelling in August 2025 uses the same name for a retro component set built on hard shadows.
 
-Retro UI is the umbrella. It covers any interface that quotes an older period, be it terminal green or Aqua gel. Retromorphism is narrower and much newer. A public [repository](https://github.com/Yyunozor/retromorphism) published the name in February 2026, ships design tokens and carries the MIT licence. Its description is unusually literal: the interface behaves like a device. That means a moulded shell, a bevel that never changes with state, one status light, and controls that shift by a fixed offset when pressed.
+![The same music library twice, a 2027 minimal layout beside a 1995 beveled one](/blog/assets/retro-ui-design-guide/01-definition-same-screen.webp)
 
-A React library using the joined spelling appeared in August 2025 and applies the same idea to components. Both spellings describe one style, the way glass morphism and glassmorphism did before designers settled on the shorter one.
+Three neighboring terms get mixed into this conversation. Skeuomorphism imitates a material so the control explains itself: a leather calendar, a brushed metal slider. Its reference is an object. [Brutalism](/blog/retro-brutalist-ui-design-2026) removes ornament and leaves the structure exposed, which sometimes takes the affordance with it.
 
-Adoption is thin. The word has almost no search volume, and the repositories that own it are small: one has three stars, the other one. That is a useful signal. The vocabulary exists, the products have not arrived, and a designer who learns it now is early.
-
-![The same music library twice, a 2027 minimal layout beside a 1995 bevelled one](/blog/assets/retro-ui-design-guide/01-definition-same-screen.webp)
-
-Three neighbouring terms get mixed into this, so it is worth separating them once.
-
-Skeuomorphism imitates a material so the control explains itself. A leather calendar, a brushed metal slider. The reference is an object.
-
-[Brutalism](/blog/retro-brutalist-ui-design-2026) removes ornament and leaves the structure exposed. Its reference is engineering, and its common failure is deleting the affordance along with the decoration.
-
-Retro UI quotes a period interface. Its reference is a date. You can build a retro screen that is flat, and a skeuomorphic screen that belongs to no period. [Glassmorphism](/blog/glassmorphism-design-guide) and [neumorphism](/blog/neumorphism-design-guide) sit on the same shelf in most trend lists. Both quote a material, so neither carries a date.
+Retro UI quotes a period interface, which makes its reference a date. That is why a retro screen can be flat and why a skeuomorphic screen can belong to no period at all. [Glassmorphism](/blog/glassmorphism-design-guide) and [claymorphism](/blog/claymorphism-design-guide) sit on the same shelf in trend lists, and both quote a material.
 
 ## The interfaces we are actually nostalgic for
 
-Three dates carry almost all of the weight, and they sit inside twenty years of each other.
-
-1984 gave the Macintosh a 512 by 342 pixel screen with one pixel black outlines, white window bodies and a bitmap sans with squared terminals. No bevel, no gradient, no shadow. Depth came from a single pixel of black.
-
-1995 gave Windows a silver body at `#C0C0C0`, a two pixel bevel reading as light from the top left and shade from the bottom right, a navy title bar and a hard eight pixel shadow.
-
-2001 gave Aqua pinstripes behind every window, gel highlights inside every button and translucency the hardware of the time could barely draw.
-
-![Three stacked eras, 1984 monochrome, 1995 silver and 2001 pinstriped windows with gel buttons](/blog/assets/retro-ui-design-guide/02-chronology-three-eras.webp "float-right 1365x2048")
-
-Three sources cover this ground, and each one has a working vocabulary a designer has actually touched. Someone aged 38 in 2026 met the first at school, the second at a first job, the third on a friend's desk.
-
-That also sets the ceiling. Few people feel anything about a 1978 Xerox Alto screen, and no consumer brand builds an audience on it. Nostalgia scales only where the original shipped in volume.
-
-A second limit matters early. Each era arrives with a full construction system: a palette, a bevel direction, a type metric, a shadow physics. Mixing two inside one screen produces a costume party.
+Six periods carry almost all of the weight, and all six landed inside twenty years.
 
 <div class="blog-fit-table">
 
-| Era | Signature | Number to copy |
-|---|---|---|
-| 1984 Macintosh | 1 px black outline, white body | 1 |
-| 1995 Windows | 2 px bevel, `#C0C0C0` body, `#000080` bar | 2 |
-| 2001 Aqua | pinstripes, gel highlight, 3 px radius | 3 |
+| Type | Year | Signature | Construction |
+|---|---|---|---|
+| Terminal | 1981 | one color on near-black | monospaced grid, no depth |
+| Macintosh | 1984 | 1 px outline, white body | rounded buttons, 1 px window shadow |
+| Pixel games | 1985 | tile grid, 4 colors per sprite | integer scale, no anti-aliasing |
+| Windows | 1995 | silver body, navy bar | 4-layer bevel, no drop shadow |
+| Early web | 1996 | `#FFFFCC` page, blue links | table layout, fixed width |
+| Aqua | 2001 | pinstripes, gel highlight | capsule buttons, translucency |
 
 </div>
 
+![Three stacked eras, 1984 monochrome, 1995 silver and 2001 pinstriped windows with gel buttons](/blog/assets/retro-ui-design-guide/02-chronology-three-eras.webp "float-right 1365x2048")
+
+The 1984 Macintosh ran a 512 by 342 pixel screen with 1-bit color, one pixel black outlines and white bodies. Its buttons carried rounded corners, which most retro recreations miss, and its windows and menus sat on a 1 px black shadow.
+
+1995 gave Windows a silver body at `#C0C0C0` and a bevel built from four inset edges, light on the top left and dark on the bottom right. The face never cast a shadow. Any eight pixel drop shadow you see under a 1995 button today came from neo-brutalism, which borrowed the palette and added the offset years later.
+
+2001 gave Aqua pinstripes behind every window, a gel highlight inside every button and capsule shapes on the primary controls. The translucency it asked for was more than the hardware of that year could draw.
+
+Nostalgia scales only where the original shipped in volume. Someone aged 38 in 2026 met the 1984 Mac at school, the 1995 desktop at a first job and the 2001 gel on a friend's iMac. Pulling two eras into one screen produces a costume party.
+
 ## Why retro UI came back
 
-Seven things happened, in roughly this order.
+The current look has nine causes, and most of them carry a date.
 
 ### Flat design removed the last texture in 2013
 
-iOS 7 shipped in September 2013 without a single gradient button. Borders became hairlines, buttons became text, and the depth cue that had survived every earlier redesign disappeared.
+iOS 7 shipped in September 2013 without a single gradient button. Borders became hairlines, buttons became text, and the depth cue that had survived every earlier redesign left the default component library. The [notes on depth and layering](/blog/depth-in-ios-design) from that period are worth reading, because the loss was deliberate.
+
+<!-- TODO author: first-hand paragraph about the iOS 7 redesign. Roman, replace this comment with three to five sentences from your own work on a 2013 to 2014 project. -->
 
 ### Dense screens made flat buttons ambiguous
 
-A flat rectangle with no fill reads the same whether it is clickable or not. In a settings screen with forty rows that ambiguity costs real errors. [Nielsen Norman Group](https://www.nngroup.com/articles/skeuomorphism/) argued the trade between realism and clarity years before this wave, and the argument has not changed: users read depth as a signal of interactivity.
+A flat rectangle with no fill reads the same whether it is clickable or not. In a settings screen with forty rows that ambiguity costs real errors. Nielsen Norman Group measured that cost over a year of use in a 2017 [study of flat design](https://www.nngroup.com/articles/flat-design-long-exposure/).
 
 ### Hardware brought the pixels back first
 
-The recovery started outside screens. Teenage Engineering sells synthesisers with segmented displays and a shell that curves where your hand lands. Nothing builds dot-matrix typography into a phone's identity. Panic's Playdate runs a 400 by 240 one-bit screen with no greys at all and sells out in batches. Analogue ships a handheld that plays cartridges on a modern panel.
+The recovery started outside screens. Teenage Engineering sells synthesizers with segmented displays and a shell that curves where your hand lands. Panic's Playdate runs a 400 by 240 one-bit screen. Analogue ships a handheld that plays cartridges on a modern panel.
 
-Those products proved that a visible pixel grid can carry a whole brand, and they gave interface designers a reference taken from hardware, which no screenshot of Windows had supplied. The vocabulary of a moulded shell, a status diode and a fixed bevel comes from hardware photography.
+Those products proved that a visible pixel grid can carry a whole brand, and the vocabulary of a molded shell, a status diode and a fixed bevel comes from that photography.
 
-Shot straight on, those products also supplied the lighting: one soft key light from above, and a highlight running along the top edge with a shadow of a few millimetres under it. Copy that and a flat panel starts to read as a solid object. Copy the palette alone and it reads as a theme.
+### A bevel turned out to cost four declarations
 
-That is why the language travels into software so easily: a device has a small number of states, and a component library can enumerate them. A one-bit panel cannot shade a hover state, so a control on it has to differ in shape. That constraint is what makes the look portable.
-
-![Light handheld synth device, recessed screen, knob seated in a round recess, red diode](/blog/assets/retro-ui-design-guide/03-tactile-hardware-player.webp "float-right 1536x2048")
-
-### CSS can draw a bevel in two lines
-
-The technical barrier fell quietly. A Windows 9x control is three declarations:
-
-```css
-.bevel {
-  border: 1px solid #000000;
-  background: #c0c0c0;
-  box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #808080;
-}
-```
-
-No images, no nine-slice, no sprite sheet. The recipe survives at any size, in any colour, inside a flex row. Once a look costs two lines it becomes an option in a design system, which is the difference between a trend and a default.
+A Windows 9x button needs a background and four inset shadows, with no image, no nine-slice and no sprite sheet. That recipe survives at any size, in any color, inside a flex row. Once a look costs a few declarations it becomes an option inside a design system.
 
 ### Component libraries made it a download
 
-The community did the rest. A Windows 98 stylesheet collects 11,669 stars and was last pushed in September 2025. A Nintendo stylesheet has 21,879, a System 6 one 3,955, a Windows XP one 3,172. Those repositories are now the fastest way to make a product look dated on purpose, and their existence turns the look into a dependency.
+The community did the rest. [98.css](https://github.com/jdan/98.css) collects 11,670 stars and was last pushed in September 2025 (checked 13 Dec 2026). [NES.css](https://github.com/nostalgic-css/NES.css) has 21,881, [system.css](https://github.com/sakofchit/system.css) 3,955 and [XP.css](https://github.com/botoxparty/XP.css) 3,173. Those repositories are the fastest way to make a product look dated on purpose.
 
 ### Generated UI made rounded cards the default
 
-Every interface generator trained on the last decade produces the same object: a white card, a 16px radius, a soft shadow at 8% opacity. The sameness is [the running joke of 2026](/blog/why-every-ai-startup-looks-the-same). A two pixel bevel with a hard shadow is instantly unlike it, which makes retro the cheapest way to look handmade right now.
+Every interface generator trained on the last decade produces the same object: a white card, a 16px radius, a soft shadow at 8% opacity. The sameness is [the running joke of 2026](/blog/why-every-ai-startup-looks-the-same). A two pixel bevel reads as instantly unlike it.
+
+### Apple reopened the depth argument in 2025
+
+Apple announced Liquid Glass at WWDC 2025 and shipped it across iOS 26, which put a material again at the center of a platform. Light refracts through that surface, and the control has no bevel at all. The [practical Liquid Glass guide](/blog/liquid-glass-design-explained-a-practical-guide) takes the rendering apart. A platform vendor chose depth over flatness in the same year the retro libraries passed ten thousand stars.
+
+### Anemoia explains the audience
+
+The word for the feeling is anemoia, defined by [Wiktionary](https://en.wiktionary.org/wiki/anemoia) as nostalgia for a time or a place one has never known, with a first citation from 2015. That is the mechanism behind a 1995 revival running in 2027. Most people buying a retro-styled product never used Windows 95 at work, so the memory arrived second-hand.
 
 ### Nostalgia runs on a 25-year delay
 
-The pattern is old and boring. The 1950s revival landed in the 1970s. The 1980s revival landed in the mid 2000s. A 1995 interface revival therefore belongs to the late 2010s and the 2020s, and a 2001 revival belongs to right now. The delay is the time it takes for the people who used a thing at work to become the people who commission design.
+The 1950s revival landed in the 1970s, the 1980s revival in the mid 2000s. A 1995 revival therefore belongs to the 2020s, and a 2001 revival belongs to right now. The delay is the time it takes for the people who used a thing at work to become the people who commission design.
 
 ## The six types that differ in practice
 
-Most articles treat retro as one style with variants in colour. It is closer to six separate construction systems, and each one fails in a different way. A terminal screen and a Y2K shop share no palette, no font metric and no depth rule.
+Most articles treat retro as one style with variants in color. It is closer to six construction systems, and each one fails somewhere else.
 
-The six vary in how well they are supported. Two have component libraries and years of tutorials behind them. Two have almost nothing, which means you build from scratch. Four of the six get a frame below, because they are the ones you will ship. The other two get construction rules and a warning.
+| Type | Palette | Font | Bevel | Works on | Breaks on | Library |
+|---|---|---|---|---|---|---|
+| System | `#C0C0C0`, `#000080` | bitmap sans | four insets | lists, toolbars | dense forms | 98.css |
+| Terminal | `#0A0A0A`, `#33FF66` | monospaced | none | logs, consoles | forms | none |
+| Pixel | 5 colors | pixel face | none | scores, weather | long text | NES.css |
+| Y2K and Aqua | `#F0F0F0`, `#4A90D9` | humanist sans | gel highlight | shops, music | enterprise | XP.css |
+| Early web | `#FFFFCC`, `#003366` | system serif | one pixel | one page | mobile | none |
+| Device chrome | `#2A2A2C`, `#F4F1EA` | narrow sans | none | one-job tools | second feature | none |
 
-![Six small music players in a three by two grid, each labelled by retro style](/blog/assets/retro-ui-design-guide/04-six-types-grid.webp)
+![Six small music players in a three by two grid, each labeled by retro style](/blog/assets/retro-ui-design-guide/04-six-types-grid.webp)
+
+Two of the six have libraries behind them. Four get a frame below, and early web and device chrome get construction rules and a warning.
 
 ### System, the silver window
 
-The Windows 9x family is the most recognisable of the six and the best supported, since a stylesheet, a font pack and a decade of tutorials already exist.
+![A 1995 banking window with a ledger list, three amounts and a beveled transfer button](/blog/assets/retro-ui-design-guide/05-type-system-bank.webp "float-right 1536x2048")
 
-Body at `#C0C0C0`. Outline at one pixel of `#000000`, never a shadow around the window. Bevel at two pixels, light `#FFFFFF` on the top and left, shade `#808080` on the bottom and right. Title bar at 18 pixels in `#000080`. Pressed state inverts the bevel and shifts the label one pixel down and right. The inner face never carries a gradient, because a gradient implies a light source the rest of the system does not have.
+The Windows 9x family is the most recognizable of the six and the best supported, with a stylesheet, a font pack and a decade of tutorials behind it.
 
-Where it works: productivity tools, file managers, anything with a list and a toolbar. Where it fails: any screen with more than about fifteen interactive elements, because the eye has to sort twenty identical edges before it can find a number.
+Body at `#C0C0C0`. The bevel is four edges: `#FFFFFF` on the outer top left, `#DFDFDF` inside it, `#0A0A0A` on the outer bottom right and `#808080` inside it. A 1 px black outline runs around the whole control only on the default button, which is why a screen with five of them looks wrong. Pressed state inverts the four edges and shifts the label one pixel down and right.
 
-![A 1995 banking window with a ledger list, three amounts and a bevelled transfer button](/blog/assets/retro-ui-design-guide/05-type-system-bank.webp "float-right 1536x2048")
-
-A bank is the honest test, since it is the least forgiving audience for a novelty. The screen survives here because it holds three numbers and one action. Put the same bevel on a reconciliation screen with forty rows and the style collapses, because the density did not fit.
+A bank is the honest test. The screen survives here because it holds three numbers and one action, and the same bevel on a reconciliation screen with forty rows collapses.
 
 ### Terminal, the monospaced void
 
-The DOS and terminal family is the cheapest to build and the hardest to make pleasant. One colour on near-black, one monospaced grid, no depth at all.
-
-Background at `#0A0A0A`. Primary text at `#33FF66`, which measures 14.74:1 against it. Secondary text at `#C8C8C8` for anything read for more than a second. Amber `#FFB000` only for warnings, one per screen. No glow, no scanline overlay unless you test it against motion sensitivity, no blinking cursor where a user is trying to read.
-
-Where it works: developer tools, deploy consoles, logs, anything where a user expects to type. Where it fails: forms with more than three fields, because monospaced text at small sizes destroys the shape of a label.
-
 ![A terminal deploy console, six-line build log, progress bar at forty-one percent](/blog/assets/retro-ui-design-guide/06-type-terminal-devtool.webp "float-right 1536x2048")
 
-The progress bar is where this family beats every modern alternative. A block that fills in steps reads clearly at any size, needs no animation, and survives a screenshot. If you take one idea out of the terminal language, take that one.
+The DOS and terminal family is the cheapest to build and the hardest to make pleasant. One color on near-black, one monospaced grid, no depth at all.
+
+Background at `#0A0A0A`. Primary text at `#33FF66`, which measures 14.74:1 against it. Secondary text at `#C8C8C8` for anything read for more than a second.
+
+Where it fails: forms with more than three fields, because monospaced text at small sizes destroys the shape of a label. The progress bar is where this family beats every modern alternative, since a block that fills in steps needs no animation and survives a screenshot.
+
+Logs and consoles are its home. A deploy tool or a build runner is a stream of lines plus a single command field, and the monospaced grid is the cheapest way to keep columns aligned. Add a second column of actions and the family starts to look like a spreadsheet with a black background.
 
 ### Pixel, the tile grid
 
-Pixel art is a rendering discipline with its own palette rules. The constraint is the grid: every element aligns to a multiple of the base pixel size, usually 8 or 4 screen pixels at 1x, and nothing is anti-aliased.
-
-Pick one base unit and never break it. Keep the palette to five values, which is what a 16-colour era screen actually spent on a UI. Use a pixel face for numbers and a normal sans for sentences. Check every diacritic in every locale you ship, because a pixel grid cannot hold a tall accent without a custom glyph.
-
-Where it works: games, weather, fitness, anything with a score. Where it fails: text-heavy settings and any market that needs more than one script.
-
 ![A pixel-art weather screen, cream panel, four-day forecast numerals and a yellow sun tile](/blog/assets/retro-ui-design-guide/07-type-pixel-weather.webp "float-right 1536x2048")
 
-Weather is the natural first project because the data is a short forecast and one icon. The moment you add an hourly graph and a ten-day list, the grid stops being a style and becomes a layout problem, and the fix is fewer elements.
+Pixel art is a rendering discipline with its own palette rules. The constraint is the grid: every element aligns to a multiple of the base pixel size, usually 8 or 4 screen pixels at 1x, and nothing is anti-aliased.
+
+Pick one base unit and never break it. Keep the palette to five values, which is what a 16-color era screen actually spent on a UI. Use a pixel face for numbers and a normal sans for sentences, and check every diacritic in every locale you ship.
+
+Weather is the natural first project because the data is a short forecast and one icon. Add an hourly graph and a ten-day list and the grid stops being a style, because the layout now needs more cells than the palette can separate.
 
 ### Y2K and Aqua, the gel surface
 
-The 2001 look already contained depth and gloss, which makes it the easiest of the six to keep accessible and the hardest to keep from looking like a 2007 template.
-
-Base at `#F0F0F0`, panels at `#D9E4F5`, action at `#4A90D9` used as fill only, because that blue measures just 2.93:1 on the light base. One gel highlight per button, from the top edge to the middle. Radius three pixels, never more. Pink and cyan only as accents on a single element.
-
-Where it works: shops, music products, anything selling a mood. Where it fails: enterprise software, where gloss reads as unserious to a procurement team.
-
 ![A 2001 shop window, glossy blue header, three product tiles and a gel checkout button](/blog/assets/retro-ui-design-guide/08-type-y2k-shop.webp "float-right 1536x2048")
 
-A shop is the right home for this branch because the gloss does work there. A button that catches light reads as an object you press, and in a checkout that is exactly the signal you want. The same button inside a settings form is decoration, and decoration in a form is a cost.
+The 2001 look already contained depth and gloss, which makes it the easiest of the six to keep accessible and the hardest to keep from looking like a 2007 template.
+
+Base at `#F0F0F0`, panels at `#D9E4F5`, action at `#4A90D9`. That blue carries white text at 3.34:1, which passes the 3:1 floor for a large label and fails the 4.5:1 needed for body copy. Darken the fill to `#2F6FA8` before you put a 16px label on it. One gel highlight per button, from the top edge to the middle. Primary buttons are capsules, secondary ones keep square corners.
+
+A shop is the right home for this branch because the gloss does work there. A button that catches light reads as an object you press, and in a checkout that is the signal you want. In a settings form the same button is decoration.
 
 ### Early web, the unstyled document
 
 The 1996 web is `#FFFFCC` backgrounds, `#003366` headings, centered tables, one pixel borders and a hit counter. It is the least supported of the six, because there is no stylesheet and no community replicating it.
 
-Everything is a table cell. Headings are bold and centered. Links are `#CC3300` and underlined, since there is no other signal. Width is fixed at 760 pixels and the page does not reflow.
+Everything is a table cell, headings are bold and centered, links are `#CC3300` and underlined, and the width is fixed at 760 pixels. Where it works: one page, usually a joke, usually a portfolio. Where it fails: everywhere else, and it fails hard on mobile.
 
-Where it works: one page, usually a joke, usually a portfolio. Where it fails: everywhere else, and it fails hard on mobile, which is the reason to use it once and stop.
+### Device chrome, the molded shell
 
-### Device chrome, the moulded shell
+![A synth in a molded shell, waveform screen, dial and red diode](/blog/assets/retro-ui-design-guide/03-tactile-hardware-player.webp "float-right 1536x2048")
 
-This is the retromorphism branch proper, and the only one here defined by behaviour. The interface is a device: a shell with a fixed wall thickness, a screen inset into it, a row of physical controls and one status light.
+This is the retromorphism branch proper, and the only one here defined by behavior. The interface is a device: a shell with a fixed wall thickness, a screen inset into it, a row of physical controls and one status light that never blinks for decoration.
 
-Shell at `#2A2A2C`, screen at `#F4F1EA`, controls at `#3E3E42` with a `#D6D3CC` label, one red diode at `#E0453A`. The shell never changes state. The screen carries all feedback, which means the screen is the only thing that may move.
+Shell at `#2A2A2C`, screen at `#F4F1EA`, controls at `#3E3E42` with a `#D6D3CC` label, one red diode at `#E0453A`. The shell never changes state, so the screen is the only part allowed to move.
 
-Where it works: hardware brands, single-purpose tools, products with one job. Where it fails: anything that has to scale to a second feature, because a device holds a fixed number of controls and a software product keeps growing.
+The dial in that frame sits in a round recess, so the recess states the range of motion before the user touches anything. A slider on a web form has no such recess, which is why a device-styled form needs a visible track behind the handle. The branch holds one job per screen, which is why it rarely survives a settings page with two tabs.
 
 ## Who is shipping retro UI right now
 
-The list is short and it is mostly hardware, which tells you where the demand comes from.
+Nine products carry the look in 2027, five of them software. None of the teams uses the label.
 
-Teenage Engineering builds instruments whose interfaces are the product, and its web presence follows the same logic: few elements, large type, no decorative depth. Nothing puts a dot-matrix grid at the centre of a phone brand. Panic's Playdate ships a one-bit screen and a crank, and its storefront reads like a catalogue. Poolsuite has run a 2000s beach aesthetic for years and kept it consistent across web and desktop.
+Software with a period construction:
 
-None of those teams uses the label. They describe it as making a product that feels like an object.
+→ [Poolsuite](https://poolsuite.net) has run a 2000s beach aesthetic since 2013, unchanged across web and desktop.
 
-I keep an eye on the [AI inspiration gallery](https://app.setproduct.com) for shipped retro patterns, since a working screen settles arguments a moodboard cannot.
+→ [PCjs](https://www.pcjs.org) runs period machines in the browser, so the interface and the content are the same artifact.
 
-![Four product screens, a silver window, a terminal, a pixel panel and a pinstriped window](/blog/assets/retro-ui-design-guide/09-who-ships-it-grid.webp)
+→ [Infinite Mac](https://infinitemac.org) boots classic Mac OS versions in a tab, and the collection is the best reference library for pre-1995 screens.
 
-On the software side the library authors carry it, because a stylesheet with 11,669 stars distributes numbers. Someone who installs it gets the 2px bevel, the 8px hard shadow and the press offset on the first run, and every screen they build afterwards inherits that physics.
+→ [craigslist](https://craigslist.org) never left 1996, and its density is why it still works on a phone.
+
+→ [Hacker News](https://news.ycombinator.com) keeps a 2007 table layout and carries no bevel, which makes it an accidental member of the family.
+
+Hardware with a visible pixel grid:
+
+→ [teenage engineering](https://teenage.engineering) builds instruments whose interfaces are the product, with few elements and no decorative depth.
+
+→ [Playdate](https://play.date) ships a one-bit screen and a crank, and its storefront reads like a printed catalog.
+
+→ [Analogue Pocket](https://www.analogue.co/pocket) plays cartridges on a modern panel, and the page sells the object.
+
+→ [Nothing](https://nothing.tech) puts a dot-matrix grid at the center of a phone brand, which no other vendor has risked.
+
+PostHog runs a deliberately odd marketing site with hand-drawn art, and it does not belong here: no component quotes a period operating system.
+
+![Four retro screens, a music player, a bank, a deploy log and a weather app](/blog/assets/retro-ui-design-guide/09-who-ships-it-grid.webp)
+
+Library authors distribute the look further than product teams. Whoever installs a stylesheet with 11,670 stars inherits the four bevel edges and the press offset on the first run.
 
 ## The anatomy of a retro interface
 
-Take one control apart and the whole language becomes visible. A single Windows 9x button carries six decisions, and each one has a number.
+![One 1995 button with five label callouts on its bevel, type, focus, grid and shadow](/blog/assets/retro-ui-design-guide/10-anatomy-one-control.webp "float-right 2048x2048")
 
-❶ The outline is one pixel of pure black. It never softens at the corners and casts nothing.
+Take one control apart and the whole language becomes visible. A single Windows 9x button carries six decisions.
 
-❷ The bevel is two pixels and it is directional. Light `#FFFFFF` sits on the top and left edges. Shade `#808080` sits on the bottom and right. Reverse the direction and the control reads as pressed, which is the only state feedback the language has.
+❶ The outline is one pixel of pure black, and only the default button gets it on all four sides. The ring on one control in a row of five tells the user where Enter will land.
+
+❷ The bevel is four edges in two tones. `#FFFFFF` on the outer top left, `#DFDFDF` just inside it, `#0A0A0A` on the outer bottom right, `#808080` inside that. Two pixels on each side.
 
 ❸ The corner radius is zero, and a softened corner reads as a different decade.
 
-❹ The label sits on a pixel grid, and the optical centre is not the reference. Move the text half a pixel and the face turns grey.
+❹ The label sits on a pixel grid, and the optical center is not the reference. Move the text half a pixel and the face turns gray.
 
-❺ Every edge sits on a whole-pixel grid. A border at a fractional offset renders as a grey smear at 1x, and the smear is what makes a copied retro button look soft.
+❺ Every edge sits on a whole-pixel grid. A border at a fractional offset renders as a gray smear at 1x, and the smear is what makes a copied retro button look soft.
 
-❻ The shadow, when there is one, is eight pixels offset with no blur and 50% black. The absence of blur is the point. Mixing a blurred shadow with this physics reads as a mistake even to a user who cannot name it.
+❻ The face casts no shadow. Neobrutalism added an eight pixel offset at 50% black and kept the palette, which is a different system with a different light source.
 
-![One 1995 button with five label callouts on its bevel, type, focus, grid and shadow](/blog/assets/retro-ui-design-guide/10-anatomy-one-control.webp "float-right 2048x2048")
-
-Focus is the one part the original got wrong. Windows 9x drew a one pixel dotted rectangle inside the face, which is invisible at 100% zoom on a modern display. Copy the dotted rectangle, then make it two pixels and put it outside the outline. The look survives and the keyboard user gets a target.
-
-The same decisions transfer to a Mac OS Classic window and a terminal panel. Change the bevel direction and you have moved from 1995 to 1990. Add a gradient and you have moved to 2001. The numbers carry the period.
+Focus is the one part the original got wrong. Windows 9x drew a one pixel dotted rectangle inside the face, invisible at 100% zoom on a modern display. Copy the dotted rectangle, then make it two pixels and put it outside the outline.
 
 ## What retro costs in usability
 
-Every number above was decided when screens were 72 dpi and text was 8 points. Ported to a 2026 display, three of those decisions become liabilities.
+![Two panels, gray on gray above, black on silver below, and only one passes contrast](/blog/assets/retro-ui-design-guide/11-usability-cost-contrast.webp "float-right 1536x2048")
 
-Contrast is the first. A bevel built from `#808080` on `#C0C0C0` measures 2.17:1, which is fine as a decorative edge and unusable as a label. The same system passed 11.54:1 for black text on silver, so the palette was never the problem. The problem is using the shade colour for words, which happens the moment a designer reaches for grey to make a secondary label.
+Every number above was decided when screens were 72 dpi and text was 8 points. On a 2026 display, three of those decisions become liabilities.
 
-Size is the second. [WCAG 2.2](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) sets a minimum target of 24 by 24 CSS pixels at AA and 44 by 44 at AAA. A 1995 toolbar button at 16 by 16 fails both. The fix is unromantic: keep the 2px bevel, make the button 44 pixels tall, let the label sit in a bigger face.
+Contrast is the first. A bevel built from `#808080` on `#C0C0C0` measures 2.17:1, which is fine as a decorative edge and unusable as a label. The same system passed 11.54:1 for black text on silver, so the palette was never the problem. Using the shade color for words is.
 
-Typography is the third. A bitmap face at 10px on a retina display is a block of grey, because the pixels no longer align with the panel. Render at an integer scale, or move reading text to a normal sans and keep the bitmap for labels. The [font pairing guide](/blog/best-fonts-pairing) covers the second route.
+Size is the second. [WCAG 2.2](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) sets a minimum target of 24 by 24 CSS pixels at AA and 44 by 44 at AAA. A 1995 toolbar button at 16 by 16 fails both. The fix is unromantic: keep the bevel, make the button 44 pixels tall, let the label sit in a bigger face.
 
-![Two panels, grey on grey above, black on silver below, and only one passes contrast](/blog/assets/retro-ui-design-guide/11-usability-cost-contrast.webp "float-right 1536x2048")
+Typography is the third. A bitmap face at 10px on a retina display is a block of gray.
 
-Then there is a cost that has nothing to do with numbers. Retro interfaces make every element look equally important, because each one gets the same border and bevel. Hierarchy has to come from size and position, which is why retro screens need a [stronger button hierarchy](/blog/button-ui-design) than the flat ones they replaced.
+Then there is a cost that has nothing to do with numbers. Retro interfaces make every element look equally important, because each one gets the same border and bevel. Hierarchy has to come from size and position, which is why these screens need a [stronger button hierarchy](/blog/button-ui-design).
 
 ## Where retro works and where it breaks
 
-The pattern is mostly about density.
-
-A landing page has six or seven elements on screen. Two bevels read as deliberate. A dashboard has eighty, and eighty bevels read as noise, because the eye processes eighty edges before it can find a number.
-
 ![A sparse retro landing page beside a packed retro analytics dashboard in the same palette](/blog/assets/retro-ui-design-guide/12-where-it-breaks-split.webp)
 
-The rule that follows is blunt. Retro chrome belongs on screens where the user makes one decision. Charts, [data tables](/blog/data-table-ui-design), filters and settings get flat surfaces with one retro accent, usually the frame or the header. A screen that needs a filter bar and a pagination row has already left the retro zone.
+The pattern is mostly about density. A landing page has six or seven elements on screen, and two bevels read as deliberate. A dashboard has eighty, and eighty bevels read as noise: the eye processes eighty edges before it finds a number.
 
-A second break point shows up later: motion. A shell that never changes state means the screen carries every transition, and a flat grey panel gives that transition nowhere to live. Test a modal, a toast and a hover state before you commit.
+Retro chrome belongs on screens where the user makes one decision. Charts, [data tables](/blog/data-table-ui-design), filters and settings get flat surfaces with one retro accent, usually the frame or the header. A screen that needs a filter bar and a pagination row has already left the retro zone.
 
-A third is content. Retro screens were built for Latin text at one size. The moment a product ships in Finnish or Japanese, label lengths change and the fixed-width layout that made the screen look authentic starts to clip.
+A second break point is motion. A shell that never changes state means the screen carries every transition, and a flat gray panel gives that transition nowhere to live.
+
+A third is content. Retro screens were built for Latin text at one size, and the moment a product ships in Finnish or Japanese, label lengths change and the fixed-width layout clips.
 
 ## How much retro to use
 
 Three doses, and the choice is about area.
 
-The accent dose touches roughly 10% of the surface, and it is usually one pixel icon plus one status diode. It works on any product, including a bank, because the reference reads as a personality.
+The accent dose touches roughly 10% of the surface, usually one pixel icon plus one status diode. Treat that number as a heuristic: a dense mobile view carries it at 6%, a sparse landing page needs 14% to read at all.
 
-The layer dose touches about 40%. Content stays modern and flat, but it sits inside a period frame: a title bar, a sunken field, a scrollbar with a visible thumb. This is the safest dose for a working tool, because usability lives inside the frame and identity lives on it.
+The layer dose touches about 40%. Content stays modern and flat, but it sits inside a period frame: a title bar, a sunken field, a scrollbar with a visible thumb. This is the safest dose for a working tool.
 
-The whole dose touches everything. It needs the full construction system, the whole palette, and the accessibility pass above. It also needs an audience that recognises the reference without being told, which is a smaller group than most teams assume.
+The whole dose touches everything. It needs the full construction system, the whole palette, and the accessibility pass above. It also needs an audience that recognizes the reference without being told.
 
 ![One billing panel at three doses, one pixel icon, a window frame and full bevels](/blog/assets/retro-ui-design-guide/13-dosing-three-levels.webp)
 
-☞ Most teams fail by choosing the whole dose for a screen that needed the accent dose, then blaming the style. The dose is also the reversible part. An accent can ship on Monday and be removed on Friday without touching the layout, while a whole-dose screen is a rebuild.
+Most teams fail by choosing the whole dose for a screen that needed the accent dose, then blaming the style. An accent can be removed on Friday without touching the layout, while a whole-dose screen is a rebuild.
+
+### Which palettes survive dark mode
+
+The terminal palette is already dark, so it needs nothing: `#33FF66` on `#0A0A0A` measures 14.74:1 in either theme.
+
+System inverts with three substitutions. Body from `#C0C0C0` to `#2B2B2B`, outer light edge from `#FFFFFF` to `#3A3A3A`, and the navy title bar from `#000080` to `#1F3A6E`. Flip the bevel direction at the same time, or the control looks pressed by default.
+
+Pixel and early web need a second five-color set drawn against a dark base. Y2K gloss dies in dark mode, since a gel highlight on a dark panel reads as a smudge. Device chrome keeps the shell and lightens only the screen.
+
+## Copy-paste CSS for six retro looks
+
+Five fragments cover the decisions that matter in a build.
+
+### System, the four inset shadows
+
+A default Windows 9x button, with the pressed state inverting the same four edges:
+
+```css
+.btn {
+  background: #c0c0c0;
+  border: none;
+  box-shadow:
+    inset -1px -1px #0a0a0a,
+    inset 1px 1px #ffffff,
+    inset -2px -2px #808080,
+    inset 2px 2px #dfdfdf;
+}
+.btn:active {
+  box-shadow:
+    inset -1px -1px #ffffff,
+    inset 1px 1px #0a0a0a,
+    inset -2px -2px #dfdfdf,
+    inset 2px 2px #808080;
+}
+.btn:active > span { transform: translate(1px, 1px); }
+```
+
+The `> span` matters. Without it the label stays put while the face inverts, and the user cannot tell which state the control is in.
+
+A focus ring that survives:
+
+```css
+.btn:focus-visible {
+  outline: 2px solid #000080;
+  outline-offset: 2px;
+}
+```
+
+A global `outline: none` reset is why so many retro recreations fail a keyboard audit.
+
+### Terminal, the five tokens
+
+Four colors and one grid step are enough for the whole family:
+
+```css
+:root {
+  --term-bg: #0a0a0a;
+  --term-fg: #33ff66;
+  --term-dim: #c8c8c8;
+  --term-warn: #ffb000;
+  --term-grid: 8px;
+}
+```
+
+Set `line-height` to a multiple of `--term-grid`: a 16px monospaced face runs on a 24px line, so both block edges land on the grid.
+
+### Pixel type that stays sharp
+
+Three declarations keep a bitmap face from turning gray:
+
+```css
+.pixel-label {
+  font-family: "Pixel Operator", monospace;
+  font-size: 16px;
+  line-height: 16px;
+  -webkit-font-smoothing: none;
+}
+.pixel-icon {
+  image-rendering: pixelated;
+}
+```
+
+The font size must be an integer multiple of the face's native grid, so 16 or 24 for an 8px face. 18px forces the browser to resample every glyph.
+
+### CRT that respects a motion preference
+
+Scanlines are the one effect that needs a guard, and the guard belongs in the media query:
+
+```css
+@media (prefers-reduced-motion: no-preference) {
+  .crt::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(#0000 0 2px, #00000026 2px 3px);
+    animation: crt-flicker 1.2s steps(2) infinite;
+  }
+}
+
+@keyframes crt-flicker {
+  50% { opacity: 0.92; }
+}
+```
+
+Note the `no-preference` condition. Wrapping the effect in `reduce` leaves it active for everyone who never set the flag.
+
+## A retro.md file for AI coding agents
+
+An agent that builds a retro screen without a rule file produces a rounded card with a blurred shadow, because that is what its training data contains.
+
+```md
+# retro.md
+
+Palette: silver #c0c0c0, highlight #ffffff, shade #808080, edge #0a0a0a, navy #000080.
+
+Bevel: four inset shadows, 1px and 2px, light on the top left, dark on the bottom right.
+Pressed: invert the four shadows, move the label 1px right and 1px down.
+
+Never: blur on any shadow. Radius above 0 on a 1995 or 1984 surface.
+Never: #808080 as a text color, it measures 2.17:1 on silver.
+
+Contrast: black on silver 11.54:1. White on #4a90d9 3.34:1, so that blue carries no body text.
+Targets: 24px minimum, 44px preferred. Focus ring 2px outside the control.
+```
+
+Four sections are enough, and the "never" lines do most of the work. An agent reads prohibitions more reliably than descriptions.
 
 ## Is retro a fad, and what happens in 2027
 
-The landing page version is a fad. The material itself keeps working.
+The landing page version is a fad. The construction system keeps working, and three signals support that reading.
 
-Search data supports the second half. Almost nobody types a 2027 retro query yet, so the demand is neither speculative nor built. The traffic sits on generic phrases people type when they want a reference.
+Signal one is library maintenance. 98.css was pushed in September 2025 and XP.css in March 2025, both with more than three thousand stars, so the code keeps getting fixes.
 
-What changes in 2027 is packaging. Retro will arrive as a theme inside component libraries, the way dark mode did, and it will stop being a separate aesthetic you defend in a design review. One or two hardware releases will push the moulded-shell branch further into software. Aqua will age fastest, because gloss reads as 2007 to anyone who never used it.
+Signal two is hardware. Playdate restocks in batches, Analogue still sells the Pocket, and Nothing ships a dot-matrix phone, so the reference keeps arriving from shipped products.
 
-The limit itself stays put. Retro costs contrast, target size and hierarchy, and no amount of coverage moves those costs. A team that plans for them can ship retro for a decade. A team that treats it as a skin ships it once.
+Signal three is the platform swing. Apple shipped Liquid Glass across iOS 26 in 2025, which makes a beveled control a defensible design decision again.
+
+What changes in 2027 is packaging. Retro will arrive as a theme inside component libraries, the way dark mode did, and it will stop being a separate aesthetic you defend in a design review. Aqua will age fastest, because gloss reads as 2007 to anyone who never used it.
+
+The limit itself stays put. Retro costs contrast, target size and hierarchy, and no amount of coverage moves those costs.
 
 ## Before you ship
 
+![A grayscale dialog with a five-item pre-ship checklist and empty boxes](/blog/assets/retro-ui-design-guide/14-ship-checklist-window.webp "float-right 1536x2048")
+
 Six checks, run in this order, catch almost every retro screen that will embarrass you later.
 
-❶ **Contrast on every text pair.** Black on silver passes at 11.54:1. Grey bevel on silver fails the 4.5:1 body minimum at 2.17:1 and must never carry words. Check the worst surface a label can land on, and skip the swatch in the design file.
+❶ **Contrast on every text pair.** Black on silver passes at 11.54:1. Gray bevel on silver fails the 4.5:1 body minimum at 2.17:1 and must never carry words. Check the worst surface a label can land on.
 
 ❷ **Target size.** 24 by 24 CSS pixels is the AA floor under WCAG 2.2, and 44 is the comfortable one. Keep the bevel, grow the box.
 
@@ -343,38 +475,4 @@ Six checks, run in this order, catch almost every retro screen that will embarra
 
 ❻ **One retro element per decision.** A screen that asks for two things gets one retro frame and no more.
 
-![A greyscale System 6 dialogue with a five-item pre-ship checklist and five empty checkboxes](/blog/assets/retro-ui-design-guide/14-ship-checklist-window.webp "float-right 1536x2048")
-
-☛ One more check sits outside the screen, and it decides whether the work survives a redesign: write the numbers down. A bevel of two pixels, a shadow of eight, a palette of five values. A retro interface that exists only as a screenshot gets rebuilt wrong the first time someone new opens it, and that rebuild is where the period gets lost.
-
-If retro has to live inside a larger system, the safest home is a [component kit](/templates/react-ui-kit) where the bevel is a token and the flat variant is one flag away. That is also how the look will reach most teams in 2027.
-
-## Frequently asked questions
-
-### What is retromorphism in UI design?
-
-Retromorphism is the design language where an interface behaves like a physical device. Reusing an old palette is its weaker version. The name appeared in a repository in February 2026 under an MIT licence. What you build is a moulded shell, a fixed bevel, a status light and controls that shift by a set offset.
-
-### Is retro UI the same as skeuomorphism?
-
-No. Skeuomorphism imitates a material so the control explains itself, like a leather calendar. Retro UI imitates a period interface, so its reference is a date. Retromorphism sits closest to skeuomorphism, because it restores physical behaviour, yet what it rebuilds is a device.
-
-### How much retro UI is too much?
-
-Past roughly one retro element per screen the interface stops reading as a style and starts reading as a costume. Measure the area, and count second. One pixel icon and one coloured link touch about 10% of the surface. A window frame around modern content takes 40%. Beyond that it is a full commitment.
-
-### Can I use Windows 95 fonts and icons in my product?
-
-The originals are proprietary. MS Sans Serif and the Windows 95 icon set ship with the operating system and are not licensed for redistribution. Use free equivalents and keep the shape, which matters more than the file. Pixel Operator is CC0, and Silkscreen, VT323 and Press Start 2P are under the OFL.
-
-### What retro fonts stay readable?
-
-Bitmap faces above 16px are the safe zone. Pixel Operator, Silkscreen and VT323 hold up for headings and short labels. Keep a normal sans for body copy and let the retro live in the chrome around it. If a pixel face must carry reading text, check it at 200% zoom first.
-
-### Is retro UI accessible?
-
-It can be, if you treat the palette and the pixel grid as fixed constraints. Windows 9x already passed 11.54:1 for black on silver, well above the 4.5:1 that WCAG asks for body text. Failures come from grey bevels used as labels, pixel faces set too small, and buttons under 24 CSS pixels.
-
-### Is retro UI a passing trend?
-
-The landing-page wave will pass, the way the 2020 glass wave did. The material stays where it does a job, which means hardware-adjacent brands, developer tools, games and anything sold on craft. Component libraries already ship it, and hardware makers keep releasing devices with visible pixels, so the reference keeps refreshing.
+One more check sits outside the screen: write the numbers down. A bevel of two pixels, five palette values, a shadow of zero. An interface that exists only as a screenshot gets rebuilt wrong.
