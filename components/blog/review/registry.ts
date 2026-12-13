@@ -27,10 +27,10 @@ export type ResolvedEntry = ReviewEntry & { name: string; slug: string; dir: str
 export const REVIEW_SETS: Record<string, ReviewSet> = {
   [M3E_REVIEW_SLUG]: { dir: "m3e", entries: M3E_REVIEW },
   [TVC_REVIEW_SLUG]: { dir: "tvc", entries: TVC_REVIEW },
-  // The retro batch is approved and all ten frames are shipped, so the pickers
-  // stay off unless `?review` asks for them. The entry is kept as the record of
-  // which variant landed in the article.
-  [RETRO_REVIEW_SLUG]: { dir: "retro", entries: RETRO_REVIEW },
+  // Round two of the retro batch is under review (frames 03, 09 and 14 were
+  // regenerated from rewritten prompts), so the pickers turn on by themselves
+  // in `npm run dev`. Remove `autoOn` once the three choices are installed.
+  [RETRO_REVIEW_SLUG]: { dir: "retro", entries: RETRO_REVIEW, autoOn: true },
 };
 
 /** A post has a review mode only while at least one image awaits a choice. */
