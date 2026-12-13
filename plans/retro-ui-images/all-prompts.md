@@ -52,18 +52,18 @@
 | обложка | Обложка | 16:9 | `blog/covers/retro-ui-design-guide.webp` |
 | 01 | один экран в двух системах координат | 16:9, полная ширина | `blog/assets/retro-ui-design-guide/01-definition-same-screen.webp` |
 | 02 | три эпохи стопкой | 2:3, плавающий 40% | `blog/assets/retro-ui-design-guide/02-chronology-three-eras.webp` |
-| 03 | мобильный экран в духе прибора | 3:4, плавающий 40% | `blog/assets/retro-ui-design-guide/03-tactile-hardware-player.webp` |
+| 03 | полевой рекордер в духе прибора | 3:4, плавающий 40% | `blog/assets/retro-ui-design-guide/03-tactile-hardware-recorder.webp` |
 | 04 | шесть типов в одной сетке | 16:9, полная ширина | `blog/assets/retro-ui-design-guide/04-six-types-grid.webp` |
 | 05 | тип «system», банк в стиле Windows 9x | 3:4, плавающий 40% | `blog/assets/retro-ui-design-guide/05-type-system-bank.webp` |
 | 06 | тип «terminal», деплой-инструмент | 3:4, плавающий 40% | `blog/assets/retro-ui-design-guide/06-type-terminal-devtool.webp` |
 | 07 | тип «pixel», погода | 3:4, плавающий 40% | `blog/assets/retro-ui-design-guide/07-type-pixel-weather.webp` |
 | 08 | тип «Y2K», магазин | 3:4, плавающий 40% | `blog/assets/retro-ui-design-guide/08-type-y2k-shop.webp` |
-| 09 | кто уже так делает | 3:2, полная ширина | `blog/assets/retro-ui-design-guide/09-who-ships-it-grid.webp` |
+| 09 | кто уже так делает | 3:2, полная ширина | `blog/assets/retro-ui-design-guide/09-who-ships-it-grid-v2.webp` |
 | 10 | анатомия одного контрола | 1:1, плавающий 40% | `blog/assets/retro-ui-design-guide/10-anatomy-one-control.webp` |
 | 11 | цена в удобстве | 3:4, плавающий 40% | `blog/assets/retro-ui-design-guide/11-usability-cost-contrast.webp` |
 | 12 | где ретро работает, а где ломается | 16:9, полная ширина | `blog/assets/retro-ui-design-guide/12-where-it-breaks-split.webp` |
 | 13 | сколько ретро можно взять | 16:9, полная ширина | `blog/assets/retro-ui-design-guide/13-dosing-three-levels.webp` |
-| 14 | перед публикацией | 3:4, плавающий 40% | `blog/assets/retro-ui-design-guide/14-ship-checklist-window.webp` |
+| 14 | перед публикацией | 3:4, плавающий 40% | `blog/assets/retro-ui-design-guide/14-ship-checklist-window-v2.webp` |
 
 ---
 
@@ -432,7 +432,7 @@ Avoid: garbled text, lorem ipsum, extra tiles or buttons not listed, watermarks,
 | Раздел поста | Who is shipping retro UI right now |
 | Формат | 3:2, полная ширина |
 | Мастер | 2048×1365 |
-| Куда класть | `blog/assets/retro-ui-design-guide/09-who-ships-it-grid.webp` |
+| Куда класть | `blog/assets/retro-ui-design-guide/09-who-ships-it-grid-v2.webp` |
 | Досье | [`10-who-ships-it-grid.md`](10-who-ships-it-grid.md:1) |
 
 Alt: four retro screens, a music player, a bank, a deploy log and a weather app
@@ -610,7 +610,7 @@ Avoid: garbled text, lorem ipsum, extra elements not listed, watermarks, real br
 | Раздел поста | Before you ship |
 | Формат | 3:4, плавающий 40% |
 | Мастер | 1536×2048 |
-| Куда класть | `blog/assets/retro-ui-design-guide/14-ship-checklist-window.webp` |
+| Куда класть | `blog/assets/retro-ui-design-guide/14-ship-checklist-window-v2.webp` |
 | Досье | [`15-ship-checklist-window.md`](15-ship-checklist-window.md:1) |
 
 Alt: a grayscale dialog with a five-item pre-ship checklist and empty boxes
