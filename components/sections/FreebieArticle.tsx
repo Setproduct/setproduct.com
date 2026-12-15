@@ -1543,6 +1543,30 @@ export default function FreebieArticle({ slug }: Props) {
                   </li>
                 </ul>
 
+                <h3>For an AI-agent</h3>
+                <p>
+                  The agent does the searching, and you keep the judgement. Give
+                  it the app and the goal, then ask it to list the screens it
+                  used, so you can open the same sources yourself and check them.
+                </p>
+                <ul>
+                  <li>
+                    → A coding agent builds a checkout from memory. Connect the
+                    MCP first and ask for the checkout flows of three apps in the
+                    same category.
+                  </li>
+                  <li>
+                    → An agent needs a reference for an empty state. Ask{" "}
+                    <code>search_screens</code> for empty states in that category
+                    and compare the copy and the illustration.
+                  </li>
+                  <li>
+                    → A pipeline writes onboarding copy. Let <code>get_app</code>{" "}
+                    pull the real flow, so the agent counts the steps instead of
+                    guessing them.
+                  </li>
+                </ul>
+
                 <h2 id="faq-inspicado">Frequently asked questions</h2>
 
                 <h3>Is Inspicado free to use?</h3>
