@@ -29,7 +29,7 @@ export const FREEBIE_PRODUCTS: FreebieItem[] = [
     title: "Inspicado, real app screens and flows",
     description:
       "Browse 465K screens and 118K flows from real iOS, Android and web apps, with revenue estimates beside each app. Free library, plus an MCP for AI agents.",
-    thumb: "/freebies/thumbs/freebie-inspicado-4x3-q82.webp",
+    thumb: "/freebies/thumbs/freebie-inspicado.webp",
     image: "/freebies/freebie-inspicado.webp",
     imageAlt:
       "Inspicado library with app screens, onboarding flow steps and revenue estimates for each app",
