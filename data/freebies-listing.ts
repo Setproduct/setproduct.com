@@ -25,6 +25,27 @@ export const FREEBIE_PRODUCTS: FreebieItem[] = [
   // mirrors the top of it for the home page. A new resource therefore goes
   // first here, not at the end.
   {
+    slug: "inspicado",
+    title: "Inspicado, real app screens and flows",
+    description:
+      "Browse 465K screens and 118K flows from real iOS, Android and web apps, with revenue estimates beside each app. Free library, plus an MCP for AI agents.",
+    thumb: "/freebies/thumbs/freebie-inspicado-4x3-q82.webp",
+    image: "/freebies/freebie-inspicado.webp",
+    imageAlt:
+      "Inspicado library with app screens, onboarding flow steps and revenue estimates for each app",
+    category: "Design and AI tools",
+    previewHref: "/freebies/inspicado",
+    duplicateHref: "https://inspicado.com/",
+    isFree: true,
+    ctaLabel: "Open Inspicado",
+    menuCtaLabel: "Open the library",
+    relatedPosts: [
+      "how-to-use-ai-ui-inspiration-to-design-faster-without-copying-blindly",
+      "how-to-replace-onboarding-with-contextual-help",
+      "design-skills-for-ai-agents-compared",
+    ],
+  },
+  {
     slug: "icon-design-skill",
     title: "Icon Design, icon skill for Claude Code",
     description:

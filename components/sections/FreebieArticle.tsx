@@ -18,6 +18,18 @@ type ArticleHeading = {
   text: string;
 };
 
+const INSPICADO_HEADINGS: ArticleHeading[] = [
+  { id: "what-inspicado-does", text: "What Inspicado actually does" },
+  { id: "searching-inspicado", text: "Searching screens and following flows" },
+  { id: "revenue-next-to-screens", text: "Why revenue numbers sit next to the screens" },
+  { id: "creator-ads", text: "The creator ads library" },
+  { id: "inspicado-mcp", text: "Connecting the library to your AI agent" },
+  { id: "what-is-free-inspicado", text: "What is free and what needs an account" },
+  { id: "use-cases-inspicado", text: "Use cases" },
+  { id: "faq-inspicado", text: "Frequently asked questions" },
+  { id: "why-it-belongs-inspicado", text: "Why it belongs in your bookmarks" },
+];
+
 const ICON_DESIGN_HEADINGS: ArticleHeading[] = [
   { id: "what-icon-design-does", text: "What Icon Design actually does" },
   { id: "installing-icon-design", text: "Installing it with one command" },
@@ -367,6 +379,7 @@ const USEANIMATIONS_HEADINGS: ArticleHeading[] = [
 ];
 
 const ARTICLE_HEADINGS: Record<string, ArticleHeading[]> = {
+  inspicado: INSPICADO_HEADINGS,
   "icon-design-skill": ICON_DESIGN_HEADINGS,
   icones: ICONES_HEADINGS,
   openface: OPENFACE_HEADINGS,
@@ -1337,6 +1350,272 @@ export default function FreebieArticle({ slug }: Props) {
                   other <Link href="/freebies">free resources</Link> and{" "}
                   <Link href="/code">design and code kits</Link> are built for the
                   same ship-it-yourself workflow.
+                </p>
+                  </>
+                )}
+
+                {slug === "inspicado" && (
+                  <>
+                <p className="blog_big-paragraph">
+                  You need a paywall for a subscription app, so you open twenty
+                  tabs of screenshots. None of them shows the screen before the
+                  paywall or the one after it. Inspicado is a free library of
+                  real app screens that keeps every step of a flow in order and
+                  puts the app&apos;s revenue estimate next to it.
+                </p>
+
+                <h2 id="what-inspicado-does">What Inspicado actually does</h2>
+                <p>
+                  <a
+                    href="https://inspicado.com/"
+                    target="_blank"
+                    rel="nofollow noopener noreferrer"
+                  >
+                    Inspicado
+                  </a>{" "}
+                  collects screenshots from shipped products and sorts them by
+                  app, screen type and UI element. In December 2026 the home page
+                  counted 465K screens, 118K flows and 24K creator ads. The apps
+                  cover iOS, Android and the web, and a separate Sites section
+                  holds marketing websites.
+                </p>
+                <p>
+                  A flow is a sequence of screens captured in the order a user
+                  sees them. The Goodnotes onboarding on the home page runs 15
+                  screens. It starts at a welcome card and ends at an empty
+                  notebook, and you read it like a storyboard.
+                </p>
+
+                <h2 id="searching-inspicado">Searching screens and following flows</h2>
+                <p>
+                  Press <code>⌘K</code> and type what you are designing: a
+                  paywall, a sign up form, a settings page. The screens section
+                  filters by type and by element. It also searches the words
+                  saved from each screen, so a query like{" "}
+                  <code>start free trial</code> finds the buttons that say it.
+                </p>
+                <p>
+                  ❶ Find one screen close to what you need.
+                </p>
+                <p>
+                  ❷ Open the flow it belongs to and read the steps around it.
+                </p>
+                <p>
+                  ❸ Compare the same step in two or three apps from the same
+                  category.
+                </p>
+                <p>
+                  ☞ The second step is the one screenshot galleries skip. A
+                  paywall makes sense only next to the three screens that earned
+                  the right to show it.
+                </p>
+                <p>
+                  The{" "}
+                  <a
+                    href="https://www.nngroup.com/articles/mobile-app-onboarding/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Nielsen Norman Group analysis of mobile onboarding
+                  </a>{" "}
+                  warns that lengthy promotional onboarding will likely be
+                  skipped. A full flow shows how short the successful ones are.
+                </p>
+
+                <h2 id="revenue-next-to-screens">Why revenue numbers sit next to the screens</h2>
+                <p>
+                  Each app page shows estimated monthly revenue and downloads from
+                  Appfigures. In the October 2026 snapshot, Goodnotes earned about
+                  $9M a month on 860K monthly downloads. ChatGPT led the
+                  productivity chart at $235M.
+                </p>
+                <p>
+                  I use these numbers as a filter. When two apps solve the same
+                  problem, I study the flow of the one that earns more first. The
+                  site itself warns that the figures are estimates and that a
+                  missing number does not mean zero revenue.
+                </p>
+                <p>
+                  ☛ Revenue tells you an app is big. Which screen made it big is
+                  a question for your own users, so test what you borrow.
+                </p>
+
+                <h2 id="creator-ads">The creator ads library</h2>
+                <p>
+                  The UGC section holds short videos from TikTok and Instagram
+                  creators, each one linked to the app it promotes. Every ad is
+                  broken down by hook, format and pacing, with the script and the
+                  view count beside it. One Deepstash ad on the home page has 7.2M
+                  views and runs 15 seconds.
+                </p>
+                <p>
+                  This matters to a product designer more than it seems. The
+                  promise in the ad is the first screen of your onboarding, and
+                  the person who taps install expects to see it kept.
+                </p>
+
+                <h2 id="inspicado-mcp">Connecting the library to your AI agent</h2>
+                <p>
+                  Inspicado runs an MCP server, so a coding agent can search the
+                  library while it works on your interface. MCP is the Model
+                  Context Protocol, a standard way for an AI client to call
+                  outside tools. The setup page lists Claude, ChatGPT, Codex,
+                  Claude Code, Cursor and VS Code. Any other client works if it
+                  supports remote Streamable HTTP with OAuth sign in.
+                </p>
+                <p>The server exposes tools with plain names:</p>
+                <ul>
+                  <li>
+                    → <code>search_apps</code> finds apps by category, revenue or
+                    downloads
+                  </li>
+                  <li>
+                    → <code>get_app</code> returns estimates, screens and flows
+                    for one app
+                  </li>
+                  <li>
+                    → <code>search_screens</code> finds screens by type, element
+                    or the words on them
+                  </li>
+                </ul>
+                <p>
+                  There is also an agent skill in{" "}
+                  <a
+                    href="https://github.com/inspicado/skills"
+                    target="_blank"
+                    rel="nofollow noopener noreferrer"
+                  >
+                    the inspicado/skills repository
+                  </a>
+                  . It tells the agent how to research references and then build
+                  with your own framework and components. The server reads a saved
+                  snapshot of the library, and it keeps filtered searches for 30
+                  days to improve results.
+                </p>
+                <p>
+                  Try a prompt from the setup page: ask the agent to compare the
+                  subscription screens of Goodnotes, Suno and Speak, then adapt
+                  the useful parts to your design system.
+                </p>
+
+                <h2 id="what-is-free-inspicado">What is free and what needs an account</h2>
+                <p>
+                  The pricing page fits in one line: the public library is free.
+                  Browsing it needs no sign up. The MCP
+                  server and the skill need a free Inspicado account, with no API
+                  key and no subscription.
+                </p>
+                <p>
+                  Two caveats. Your AI client may limit custom MCP
+                  connections on its own plans, so check that before you set it
+                  up. The site also pays its bills through sponsor slots in the
+                  sidebar, which you will see on every page.
+                </p>
+
+                <h2 id="use-cases-inspicado">Use cases</h2>
+
+                <h3>For a designer</h3>
+                <ul>
+                  <li>
+                    → A client wants a paywall. Pull the subscription screens of
+                    the top earners in their category and present the patterns
+                    with revenue beside them.
+                  </li>
+                  <li>
+                    → An onboarding feels too long. Count the steps in three
+                    competing flows before you argue about yours.
+                  </li>
+                  <li>
+                    → A launch needs ad concepts. Read the hooks of creator videos
+                    for apps in the same niche.
+                  </li>
+                </ul>
+
+                <h3>For a coder</h3>
+                <ul>
+                  <li>
+                    → An agent writes a settings screen from memory and it looks
+                    generic. Connect the MCP and let it look at real ones first.
+                  </li>
+                  <li>
+                    → A product manager sends a screenshot without context. Find
+                    the app and open the full flow to see the states around it.
+                  </li>
+                </ul>
+
+                <h2 id="faq-inspicado">Frequently asked questions</h2>
+
+                <h3>Is Inspicado free to use?</h3>
+                <p>
+                  Yes. The public library is free to browse without an account.
+                  The MCP server and
+                  the agent skill are free too, but they ask you to sign in with
+                  a free Inspicado account. Your AI client may have its own
+                  limits on custom connections.
+                </p>
+
+                <h3>Where do the revenue and download numbers come from?</h3>
+                <p>
+                  They are Appfigures estimates, updated in snapshots. The latest
+                  one on the site is from October 2026. Treat them as a sign of
+                  scale. Some apps have no estimate at all, and the site notes
+                  that a blank field does not mean the app earns nothing.
+                </p>
+
+                <h3>Can I use Inspicado with Claude Code or Cursor?</h3>
+                <p>
+                  Yes. Both are on the list of supported MCP clients. For Cursor
+                  you merge the
+                  provided JSON into <code>.cursor/mcp.json</code>. The skill
+                  repository on GitHub has setup examples for Codex and Claude
+                  Code.
+                </p>
+
+                <h3>Are the screens current?</h3>
+                <p>
+                  Each screen is a capture from a past version of the app. The
+                  reference page shows the capture details when they are
+                  available. If a recent redesign matters to your decision, open
+                  the live app and check.
+                </p>
+
+                <h2 id="why-it-belongs-inspicado">Why it belongs in your bookmarks</h2>
+                <p>
+                  Most inspiration sites show the best screen of an app. Inspicado
+                  shows the whole path, and the revenue estimate gives you a
+                  reason to pick one path over another. It costs nothing to
+                  browse.
+                </p>
+                <p>
+                  The{" "}
+                  <Link href="/blog/how-to-use-ai-ui-inspiration-to-design-faster-without-copying-blindly">
+                    guide to using UI inspiration without copying it
+                  </Link>{" "}
+                  explains how I turn references into my own layout. If the flow
+                  you are studying is an onboarding, read{" "}
+                  <Link href="/blog/how-to-replace-onboarding-with-contextual-help">
+                    how to replace onboarding with contextual help
+                  </Link>{" "}
+                  before you copy fifteen screens of it. For agents, the{" "}
+                  <Link href="/blog/design-skills-for-ai-agents-compared">
+                    comparison of design skills for AI agents
+                  </Link>{" "}
+                  shows what pairs well with this MCP.
+                </p>
+                <p>
+                  When the references are settled, I build the screens on the{" "}
+                  <Link href="/templates/mobile-x">Mobile X kit for Figma</Link>,
+                  which has 150+ app templates for iOS and Android. For product
+                  layouts generated by AI, the{" "}
+                  <a
+                    href="https://app.setproduct.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    AI inspiration gallery
+                  </a>{" "}
+                  sits one tab over, and the other{" "}
+                  <Link href="/freebies">free resources</Link> are a click away.
                 </p>
                   </>
                 )}

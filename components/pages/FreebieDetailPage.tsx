@@ -30,6 +30,13 @@ function suffixForCategory(category: string) {
   return FREEBIE_CODE_CATEGORIES.includes(category) ? "free open source code" : "free Figma file";
 }
 
+// Точечные исключения для ресурсов, к которым общий суффикс неправдив.
+// Inspicado — бесплатная веб-библиотека, а не открытый код (согласовано
+// с автором 15.12.2026).
+const SUFFIX_OVERRIDES: Record<string, string> = {
+  inspicado: "free UI reference library",
+};
+
 export default function FreebieDetailPage({ item, navData, relatedPosts = [] }: Props) {
   const breadcrumbs = [
     { label: "Home", href: "/" },
@@ -37,7 +44,7 @@ export default function FreebieDetailPage({ item, navData, relatedPosts = [] }: 
     { label: item.title },
   ];
 
-  const title = `${item.title} (${suffixForCategory(item.category)})`;
+  const title = `${item.title} (${SUFFIX_OVERRIDES[item.slug] ?? suffixForCategory(item.category)})`;
   const description = item.description;
   const canonical = `${CANONICAL_SITE_URL}/freebies/${item.slug}`;
   // Page artwork stays in its own ratio; the social tags use the prepared
