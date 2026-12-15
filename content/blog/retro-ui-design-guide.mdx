@@ -312,6 +312,28 @@ One cost has nothing to do with numbers. Retro gives every element the same bord
 
 </div>
 
+## What retro costs on old phones
+
+Static retro is cheap to render. The effects stacked on top of it are where a budget Android from 2020 drops frames.
+
+Browsers animate only `transform` and `opacity` on the GPU without a repaint, per the [web.dev guide to compositor-only properties](https://web.dev/articles/stick-to-compositor-only-properties-and-manage-layer-count). Three retro habits break that rule:
+
+❶ **Pressed bevels.** A transition on `box-shadow` repaints the button every frame. Switch the state instantly, as Windows 95 did.
+
+❷ **The CRT overlay.** Its flicker animates `opacity`, yet the full-size layer holds GPU memory that a 2 GB phone needs for images.
+
+❸ **Glow and frost.** Stacked `text-shadow` and `backdrop-filter` panels repaint whenever content scrolls under them.
+
+☛ To test, set CPU throttling to 4x in the Chrome DevTools Performance panel and turn on Paint flashing. A press slower than the 200 ms [Interaction to Next Paint](https://web.dev/articles/inp) threshold will be slower still on a real old phone.
+
+Chromium exposes [`navigator.deviceMemory`](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/deviceMemory), enough to drop the overlay:
+
+```js
+if ((navigator.deviceMemory ?? 8) <= 2) document.documentElement.classList.add("retro-lite");
+```
+
+Pair it with `.retro-lite .crt::after { display: none; }`. Safari lacks the API, so old iPhones need a test on real hardware.
+
 ## Where retro works and where it breaks
 
 ![A sparse retro landing page beside a packed retro analytics dashboard in the same palette](/blog/assets/retro-ui-design-guide/12-where-it-breaks-split.webp)
