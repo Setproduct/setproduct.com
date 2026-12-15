@@ -1414,7 +1414,7 @@ export default function FreebieArticle({ slug }: Props) {
                   <a
                     href="https://www.nngroup.com/articles/mobile-app-onboarding/"
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="nofollow noopener noreferrer"
                   >
                     Nielsen Norman Group analysis of mobile onboarding
                   </a>{" "}
@@ -1610,7 +1610,7 @@ export default function FreebieArticle({ slug }: Props) {
                   <a
                     href="https://app.setproduct.com"
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="nofollow noopener noreferrer"
                   >
                     AI inspiration gallery
                   </a>{" "}
