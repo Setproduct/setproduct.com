@@ -1,4 +1,4 @@
-# Обложка: один тумблер в трёх дозах
+# Обложка: пять тактильных объектов
 
 | Поле | Значение |
 |---|---|
@@ -7,64 +7,71 @@
 | Мастер | 2048×1152 |
 | Файл | `public/blog/covers/skeuomorphism-design-guide.webp` |
 | Оригинал | `plans/skeuomorphism-images/originals/00-cover.png` |
-| Alt | three identical toggle switches in a row, gaining brushed metal and leather left to right |
+| Alt | five tactile interface objects in a grid: button, knob, icon, gauge and input well |
 | Модель | Nano Banana (Venice), resolution 2K |
 
-Alt: 15 слов, sentence case. Конструкция «from X to Y» убрана намеренно (запрещена правилами блога).
+Alt: 15 слов, sentence case. Конструкция «from X to Y» не используется.
 
 ## 1. Сценарий
 
-Тезис поста одной картинкой: skeuomorphism возвращается дозами. Один и тот же
-тумблер повторён трижды слева направо, и с каждым шагом у него прибавляется
-материала. Левый — плоский 2013 года, средний — с мягким светом и кромкой,
-правый — полный рецепт 2012 года: металл и кожа. Зритель читает шкалу дозы без
-единого слова.
+Тезис поста одной картинкой: skeuomorphism возвращается дозами и живёт в самых разных частях интерфейса. Пять объектов показывают пять тем статьи: кнопку, ручку плагина, иконку, индикатор дашборда и поле ввода. Каждый объект несёт один слой материала, поэтому кадр не сводится к одному переключателю и не читается как рассказ про тумблеры.
 
-Текста в кадре нет. Обложка уходит в листинг, Open Graph и превью 800 px,
-мелкий текст там всё равно не читается.
+Текста в кадре нет. Обложка уходит в листинг, Open Graph и превью 800 px, мелкий текст там всё равно не читается.
 
 ## 2. Ресёрч образцов
 
-→ `refs/iphone2012-more_calculator_image.jpg` (web.archive.org/web/20121102132415/http://www.apple.com/iphone/built-in-apps/) — глянцевая клавиша с бликом в верхней трети и тёмной кромкой снизу. Отсюда рецепт правого тумблера: блик 1 px сверху, короткая мягкая тень.
+→ `refs/iphone2012-more_calculator_icon.jpg` (web.archive.org/web/20121102132415/http://www.apple.com/iphone/built-in-apps/) — глянцевая клавиша с бликом в верхней трети. Отсюда рецепт кнопки: блик 1 px сверху, тёмная кромка снизу.
 
-→ `refs/iphone2012-more_findmyphone_image.jpg` (там же) — кожа со строчкой вокруг дерева. Отсюда подложка правого тумблера: кожа с видимой строчкой по краю.
+→ `refs/iphone2012-more_findmyphone_image.jpg` (там же) — объёмная рамка с бликом. Отсюда подложка индикатора.
 
-→ `refs/ios7-2013-functional1.jpg` (web.archive.org/web/20130613120035/http://www.apple.com/ios/ios7/design/) — тонкие контурные круги в Control Center iOS 7. Отсюда левый тумблер: плоская заливка, без кромки и тени.
+→ `refs/ipad2012-more_notes_image.jpg` (web.archive.org/web/20121014123500/http://www.apple.com/ipad/built-in-apps/) — жёлтый лист с линовкой. Отсюда иконка: плоский лист с двумя линиями и без текста.
+
+→ `refs/ios7-2013-functional1.jpg` (web.archive.org/web/20130613120035/http://www.apple.com/ios/ios7/design/) — плоские контурные элементы. Отсюда левый верхний объект: без кромки и тени, как точка отсчёта.
 
 ## 3. Сетка
 
 ```
 ┌───────────────────────────────────────────────┐
-│                                               │
-│    [ ●──── ]     [ ●──── ]     [ ●──── ]      │
-│      flat         lit          material       │
-│                                               │
+│ ┌──────────┐  ┌──────────┐  ┌──────────┐      │
+│ │ 1 кнопка │  │ 2 ручка  │  │ 3 иконка │      │
+│ └──────────┘  └──────────┘  └──────────┘      │
+│      ┌──────────────┐  ┌──────────────┐       │
+│      │ 4 индикатор  │  │ 5 поле ввода │       │
+│      └──────────────┘  └──────────────┘       │
 └───────────────────────────────────────────────┘
-   поле 12%   тумблер 20%   зазор 12%   ...
 ```
 
-Три тумблера на одной горизонтали, по центру кадра по вертикали. Каждый занимает
-20% ширины кадра, зазоры между ними равные. Подложка под каждым тумблером —
-прямоугольная плашка 26% ширины со скруглением, у левого плашки нет.
+Кадр 16:9, сетка 3 на 2. Первый ряд занимает три колонки, второй — центральную и правую, левая ячейка второго ряда остаётся пустой. Пустая ячейка задаёт ритм и не считается ошибкой.
+
+Объекты занимают около 75% высоты кадра и почти до краёв по ширине. Поля сверху и снизу — около 6% высоты, слева и справа — около 4% ширины. Это плотный кадр, без широкого воздуха вокруг.
+
+Объекты разного размера: кнопка и ручка мельче, индикатор и иконка крупнее, поле ввода самое широкое. Все объекты стоят на одной подложке `#F6F3EE` и одном направлении света сверху.
 
 ## 4. Компоненты
 
-❶ Тумблер 1 (слева): плоская капсула `#2F9E6E`, белый круг-ручка справа, без тени и кромки. Плашки нет.
+❶ Кнопка (верхний ряд, левая): капсула `#2F9E6E`, над ней белая подпись нет. Блик 1 px сверху, кромка тёмная снизу, тень 2 px.
 
-❷ Тумблер 2 (в центре): та же капсула, к ней добавлены верхний блик 1 px `#FFFFFF` 40%, внутренняя тень снизу и мягкая тень ручки 2 px. Плашка светло-серая матовая без текстуры.
+❷ Ручка (верхний ряд, центр): круглая ручка из шлифованного металла с концентрическим бликом, на тёмном кольце шкалы `#2B2520` 25%.
 
-❸ Тумблер 3 (справа): капсула с вдавленным желобом, ручка из шлифованного металла с концентрическим бликом, кромка тёмная снизу. Плашка — коричневая кожа с белой строчкой по периметру в 4% от края.
+❸ Иконка (верхний ряд, правая): квадрат со скруглёнными углами, жёлтый лист `#FFE27A`, две линии `#C9B45A` и поле `#C8453A` слева. Без текста и без лого.
 
-Материалы: металл и кожа, только на правом тумблере. Больше материалов нет.
+❹ Индикатор (нижний ряд, центр): матовый белый корпус `#FFFFFF` с блестящей кромкой, полукруглая шкала, стрелка `#F28C28`. Стекла нет, цифр нет.
+
+❺ Поле ввода (нижний ряд, правая): вдавленная ямка `#F4F0E9` с внутренней тенью сверху, ��елёная рамка фокуса `#2F9E6E`, справа плоская кожа `#7A4A2A` с белой строчкой `#F1E6D2` по краю.
+
+Материалы: металл, кожа и бумага. Больше материалов нет. Стекла, размытия и градиентной сетки нет.
 
 ## 5. Палитра
 
 | Роль | Hex |
 |---|---|
 | Фон | `#F6F3EE` |
-| Капсула «включено» | `#2F9E6E` |
-| Ручка, блики | `#FFFFFF` |
-| Плашка 2 | `#E4E0D8` |
+| Зелёный акцент | `#2F9E6E` |
+| Блики и корпус | `#FFFFFF` |
+| Жёлтый лист | `#FFE27A` |
+| Линовка | `#C9B45A` |
+| Поле | `#C8453A` |
+| Стрелка | `#F28C28` |
 | Кожа | `#7A4A2A` |
 | Строчка | `#F1E6D2` |
 | Металл | `#C9CCCF` → `#8E9296` |
@@ -76,9 +83,9 @@ Alt: 15 слов, sentence case. Конструкция «from X to Y» убра
 
 ## 7. Маркеры стиля
 
-→ правый тумблер похож на реальную вещь, левый — на диаграмму;
+→ каждый объект несёт один слой материала, а не весь набор сразу;
 
-→ свет падает сверху во всех трёх, направление одинаковое;
+→ свет падает сверху на все пять, направление одинаковое;
 
 → тени короткие, до 3 px в масштабе 576 px, никакой «левитации»;
 
@@ -86,44 +93,48 @@ Alt: 15 слов, sentence case. Конструкция «from X to Y» убра
 
 ## 8. Полный набор данных
 
-Текстовых строк: 0.
+Текстовых строк: 0. Объектов: 5. Пустых ячеек: 1.
 
 ## 9. Промпт
 
 ```
-Product design illustration, three identical rounded toggle switches in a horizontal row, each in the ON position, straight-on front view, no perspective, 16:9, 2048x1152 pixels.
+Product design illustration, straight-on front view, no perspective, 16:9, 2048x1152 pixels. Five tactile interface objects arranged in a 3 by 2 grid, tightly packed so the objects fill about 75% of the frame height and nearly reach the edges, margins about 6% top and bottom and 4% left and right. The bottom row has two objects centred under the middle and right columns, the bottom left cell stays empty.
 
-Background: warm off-white #F6F3EE, plain, no texture, soft even studio light from the top.
+Background: warm off-white #F6F3EE, plain, no texture, one soft even light source from the top, identical direction for all five objects.
 
-Layout: three toggles centred vertically, evenly spaced across the width, each toggle about 20% of the frame width. Generous empty margins on the left and right.
+Top row, left to right:
 
-Toggle 1 (left): plain pill shape filled solid green #2F9E6E, white circular knob on the right side, zero shadow, zero highlight, zero edge. Sits directly on the background with no plate under it.
+Object 1, a button: a solid green #2F9E6E rounded rectangle with a 1 pixel white highlight along its top edge, a darker bottom edge and a tight 2 pixel shadow. Size medium.
 
-Toggle 2 (centre): the same pill and knob, now with a thin 1 pixel white highlight along the top inner edge at 40% opacity, a soft inner shadow along the bottom inside the pill, and a short soft shadow under the knob. It sits on a matte light grey rounded rectangle plate #E4E0D8, plate about 26% of the frame width.
+Object 2, a knob: a brushed aluminium round knob with fine concentric circular brushing and a small specular highlight at the top, set in a dark ring #2B2520 at 25% opacity. Size small.
 
-Toggle 3 (right): the same shape built as a physical object. The pill is a recessed groove in green #2F9E6E with a darker inner bottom edge. The knob is brushed aluminium with fine concentric circular brushing and a small specular highlight at the top. It sits on a rounded rectangle plate of brown leather #7A4A2A with visible grain and a cream #F1E6D2 stitched seam running around the plate close to the edge.
+Object 3, an app icon: a rounded square tile with a yellow paper sheet #FFE27A, two horizontal ruled lines #C9B45A and a thin red margin line #C8453A on the left. No letters, no logo. Size medium.
 
-Lighting: one light source from the top, identical for all three toggles. Shadows short and soft, never longer than the knob radius.
+Bottom row, left to right:
 
-Materials allowed: brushed aluminium and leather, only on toggle 3. Nothing else.
+Object 4, an analog gauge: a matte white rounded housing #FFFFFF with a brighter edge on top, a semicircular scale with tick marks and an orange #F28C28 needle, no numbers. Size large.
+
+Object 5, an input well: a recessed rounded field #F4F0E9 with an inner shadow along its top edge, a green #2F9E6E focus ring, and on the right end a flat brown leather patch #7A4A2A with a cream #F1E6D2 stitched seam near its edge. Size wide.
+
+Materials allowed: brushed aluminium, leather and paper. Nothing else. Shadows short and soft, never longer than the knob radius.
 
 No text anywhere in the image.
 
-Avoid: any text, letters, numbers, logos, company logos, real app names, purple, indigo, violet, glass, frosted glass, blur, glassmorphism, neon, gradient mesh, dark background, long floating shadows, perspective tilt, extra toggles, hands, people, devices, phone frames.
+Avoid: any text, letters, numbers, logos, company logos, real app names, purple, indigo, violet, glass, frosted glass, blur, glassmorphism, neon, gradient mesh, dark background, long floating shadows, perspective tilt, extra objects, hands, people, devices, phone frames, toggle switches.
 ```
 
 ## 10. Чек-лист приёмки
 
-→ ровно три тумблера, все включены, ручка справа;
+→ ровно пять объектов, сетка 3 на 2, пустая ячейка слева внизу;
 
-→ форма одинаковая у всех трёх, меняется только материал;
+→ каждый объект узнаётся без подписи: кнопка, ручка, иконка, индикатор, поле ввода;
 
-→ левый без плашки и без тени;
+→ у каждого объекта один слой материала, без полного набора;
 
-→ на правом видны строчка и шлифовка металла;
+→ объекты занимают около 75% высоты кадра, поля сверху и снизу не шире 6%;
 
 → ни одного символа текста;
 
-→ нет фиолетового и стекла;
+→ нет фиолетового, стекла и переключателей;
 
-→ кадр читается в превью 800 px: три объекта различимы.
+→ кадр читается в превью 800 px: пять объектов различимы.

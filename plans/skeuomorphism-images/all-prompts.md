@@ -37,33 +37,37 @@
 ## Кадры
 
 
-### Обложка: один тумблер в трёх дозах
+### Обложка: пять тактильных объектов
 
 Досье: [`01-cover.md`](01-cover.md)
 
+## Промпт
 
 ```
-Product design illustration, three identical rounded toggle switches in a horizontal row, each in the ON position, straight-on front view, no perspective, 16:9, 2048x1152 pixels.
+Product design illustration, straight-on front view, no perspective, 16:9, 2048x1152 pixels. Five tactile interface objects arranged in a 3 by 2 grid, tightly packed so the objects fill about 75% of the frame height and nearly reach the edges, margins about 6% top and bottom and 4% left and right. The bottom row has two objects centred under the middle and right columns, the bottom left cell stays empty.
 
-Background: warm off-white #F6F3EE, plain, no texture, soft even studio light from the top.
+Background: warm off-white #F6F3EE, plain, no texture, one soft even light source from the top, identical direction for all five objects.
 
-Layout: three toggles centred vertically, evenly spaced across the width, each toggle about 20% of the frame width. Generous empty margins on the left and right.
+Top row, left to right:
 
-Toggle 1 (left): plain pill shape filled solid green #2F9E6E, white circular knob on the right side, zero shadow, zero highlight, zero edge. Sits directly on the background with no plate under it.
+Object 1, a button: a solid green #2F9E6E rounded rectangle with a 1 pixel white highlight along its top edge, a darker bottom edge and a tight 2 pixel shadow. Size medium.
 
-Toggle 2 (centre): the same pill and knob, now with a thin 1 pixel white highlight along the top inner edge at 40% opacity, a soft inner shadow along the bottom inside the pill, and a short soft shadow under the knob. It sits on a matte light grey rounded rectangle plate #E4E0D8, plate about 26% of the frame width.
+Object 2, a knob: a brushed aluminium round knob with fine concentric circular brushing and a small specular highlight at the top, set in a dark ring #2B2520 at 25% opacity. Size small.
 
-Toggle 3 (right): the same shape built as a physical object. The pill is a recessed groove in green #2F9E6E with a darker inner bottom edge. The knob is brushed aluminium with fine concentric circular brushing and a small specular highlight at the top. It sits on a rounded rectangle plate of brown leather #7A4A2A with visible grain and a cream #F1E6D2 stitched seam running around the plate close to the edge.
+Object 3, an app icon: a rounded square tile with a yellow paper sheet #FFE27A, two horizontal ruled lines #C9B45A and a thin red margin line #C8453A on the left. No letters, no logo. Size medium.
 
-Lighting: one light source from the top, identical for all three toggles. Shadows short and soft, never longer than the knob radius.
+Bottom row, left to right:
 
-Materials allowed: brushed aluminium and leather, only on toggle 3. Nothing else.
+Object 4, an analog gauge: a matte white rounded housing #FFFFFF with a brighter edge on top, a semicircular scale with tick marks and an orange #F28C28 needle, no numbers. Size large.
+
+Object 5, an input well: a recessed rounded field #F4F0E9 with an inner shadow along its top edge, a green #2F9E6E focus ring, and on the right end a flat brown leather patch #7A4A2A with a cream #F1E6D2 stitched seam near its edge. Size wide.
+
+Materials allowed: brushed aluminium, leather and paper. Nothing else. Shadows short and soft, never longer than the knob radius.
 
 No text anywhere in the image.
 
-Avoid: any text, letters, numbers, logos, company logos, real app names, purple, indigo, violet, glass, frosted glass, blur, glassmorphism, neon, gradient mesh, dark background, long floating shadows, perspective tilt, extra toggles, hands, people, devices, phone frames.
+Avoid: any text, letters, numbers, logos, company logos, real app names, purple, indigo, violet, glass, frosted glass, blur, glassmorphism, neon, gradient mesh, dark background, long floating shadows, perspective tilt, extra objects, hands, people, devices, phone frames, toggle switches.
 ```
-
 
 ### Кадр 01: предмет и его цифровой двойник
 
