@@ -57,7 +57,7 @@ export const SKEUO_REVIEW: Record<string, ReviewEntry> = {
   "10-indicator-closeup.webp": {
     pos: "10",
     file: "10-indicator-closeup.webp",
-    ratio: "3:4",
+    ratio: "1:1",
     variants: ["A", "B", "C"],
     current: "",
   },

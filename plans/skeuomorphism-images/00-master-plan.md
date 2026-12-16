@@ -56,7 +56,7 @@ Passbook и любых реальных приложений запрещены.
 | 07 | Skeuomorphic icons in 2027 | 12 иконок в сетке 4×3 | 16:9 | `07-icons-grid-4x3.webp` |
 | 08 | Skeuomorphic icons in 2027 (H3) | построение одной иконки | 1:1, плавающий | `08-icon-construction.webp` |
 | 09 | Tactile details in dashboards | дашборд 2027 с одним тактильным индикатором | 3:2 | `09-dashboard-one-tactile.webp` |
-| 10 | Tactile details in dashboards (H3) | индикатор крупно | 3:4, плавающий | `10-indicator-closeup.webp` |
+| 10 | Tactile details in dashboards (H3) | индикатор крупно, маркеры 1 и 2 на кромке и тени | 1:1, плавающий | `10-indicator-closeup.webp` |
 | 11 | What it costs in usability | контраст текстуры и текста, замеры | 3:4, плавающий | `11-usability-cost-contrast.webp` |
 | 12 | How much to use in 2027 | три дозы на одном экране | 16:9 | `12-dosage-three-levels.webp` |
 | 13 | Ship checklist | чек-лист в линованном блокноте | 3:4, плавающий | `13-ship-checklist-notebook.webp` |

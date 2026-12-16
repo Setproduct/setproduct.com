@@ -4,8 +4,8 @@
 |---|---|
 | № | 10 |
 | Раздел | Tactile details in dashboards, H3 «Build the one tactile widget» |
-| Формат | 3:4, плавающий справа |
-| Мастер | 1536×2048 |
+| Формат | 1:1, плавающий справа |
+| Мастер | 2048×2048 |
 | Файл | `public/blog/assets/skeuomorphism-design-guide/10-indicator-closeup.webp` |
 | Оригинал | `plans/skeuomorphism-images/originals/10-indicator-closeup.png` |
 | Alt | close-up of an analog orders gauge with an orange needle and a raised plastic bezel |
@@ -28,17 +28,18 @@ Alt: 15 слов.
 
 ```
 ┌──────────────┐
+│     ①       │
 │    Orders    │
 │   ◜──────◝   │
 │      ╲       │
 │    1 248     │
-│              │
-│ Edge  1 px   │
-│ Shadow 3 px  │
+│     ②       │
+│ ① Edge 1 px  │
+│ ② Shadow 3 px│
 └──────────────┘
 ```
 
-Индикатор занимает верхние 65% кадра. Подписи — нижние 25%.
+Индикатор занимает верхние две трети квадрата. Маркер ❶ стоит на верхней кромке безеля, маркер ❷ на нижней кромке и тени. Легенда — нижняя четверть кадра.
 
 ## 4. Компоненты
 
@@ -89,21 +90,29 @@ Alt: 15 слов.
 ## 9. Промпт
 
 ```
-Vertical 3:4 macro shot, 1536x2048 pixels, of a single dashboard widget on a light background #F7F7F5.
+Square 1:1 macro shot, 2048x2048 pixels, of a single dashboard widget on a light background #F7F7F5.
 
-The widget is a raised white matte plastic bezel #FFFFFF with a 1 px light highlight on its top edge, a thin warm grey edge #E6E3DE on the bottom and a tight 3 px shadow beneath it. Inside, a semicircular analog scale #F4F1EA behind flat glass with one narrow diagonal reflection, fine tick marks #6B675F and a single orange needle #F28C28 pointing at about two thirds of the scale. Above the scale the label "Orders", below it the large number "1 248" in a tabular sans serif, dark #1F1F1F.
+The widget is centred in the upper two thirds of the frame and fills about 72% of the frame width. It is a raised white matte plastic bezel #FFFFFF with a 1 px light highlight along its top edge, a thin warm grey edge #E6E3DE along its bottom edge and a tight 3 px shadow directly beneath it. Inside the bezel, a semicircular analog scale #F4F1EA behind flat glass with one narrow diagonal reflection, fine tick marks #6B675F and a single orange needle #F28C28 pointing at about two thirds of the scale. The label "Orders" is centred above the scale, the large number "1 248" below it in a tabular sans serif, dark #1F1F1F.
 
-The widget fills the top 65% of the frame. In the bottom 25% two small measurement captions with thin leader lines pointing at the widget: "Edge 1 px" pointing at the top edge and "Shadow 3 px" pointing at the shadow.
+Two callout markers pin the measurements. Marker 1: a small white circle, 30 px, thin outline #6B675F, dark digit "1", sitting centred on the top edge of the bezel, above the label "Orders", directly on the 1 px light highlight. Marker 2: the same circle with digit "2", sitting centred on the bottom edge of the bezel, directly on the 3 px shadow.
+
+Below the widget, in the bottom quarter, a two line legend centred, small semibold sans serif, dark #1F1F1F: first line a small circle with "1" followed by "Edge 1 px"; second line a small circle with "2" followed by "Shadow 3 px". Each legend circle matches the marker on the widget exactly.
+
+No arrows, no leader lines, no extra callouts.
 
 Photorealistic, soft studio light from above, sharp focus.
 
-Avoid: garbled text, extra numbers, purple, indigo, violet, neon, rainbow reflections, chrome, wood, leather, device frames, brand logos, hands.
+Avoid: garbled text, extra numbers, arrows, leader lines, crossing lines, fabric, cloth, drape, purple, indigo, violet, neon, rainbow reflections, chrome, wood, leather, device frames, brand logos, hands.
 ```
 
 ## 10. Чек-лист приёмки
 
 → `1 248` совпадает с кадром 09;
 
-→ две подписи-замера с указателями;
+→ на кадре ровно два маркера: ❶ на верхней кромке, ❷ на нижней кромке и тени;
+
+→ цифры маркеров совпадают с цифрами легенды `Edge 1 px` и `Shadow 3 px`;
+
+→ стрелок и линий-указателей нет;
 
 → стрелка оранжевая, остальное нейтральное.
