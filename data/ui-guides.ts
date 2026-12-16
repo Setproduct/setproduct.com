@@ -115,6 +115,7 @@ export const UI_GUIDES: UiGuide[] = [
   { slug: "neumorphism-design-guide", label: "Neumorphism", group: "visual-styles" },
   { slug: "retro-brutalist-ui-design-2026", label: "Retro brutalism", group: "visual-styles" },
   { slug: "retro-ui-design-guide", label: "Retro UI", group: "visual-styles" },
+  { slug: "skeuomorphism-design-guide", label: "Skeuomorphism", group: "visual-styles" },
 ];
 
 /**
