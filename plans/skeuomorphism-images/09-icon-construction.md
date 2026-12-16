@@ -23,7 +23,7 @@ silhouette first and finished paper sheet last», чтобы не попадат
 
 ## 2. Ресёрч образцов
 
-→ `refs/ipad2012-notes.jpg` — жёлтый лист с линовкой и полем.
+→ `refs/ipad2012-more_notes_image.jpg` — жёлтый лист с линовкой и полем.
 
 → Apple HIG, App icons (developer.apple.com/design/human-interface-guidelines/app-icons) —
 сетка иконки и безопасная зона.
@@ -97,7 +97,7 @@ Cell 4, label "4 Final": the same, plus a 1 px light top edge, a tight soft shad
 
 Light comes from the top left in every cell. Clean, precise, modern.
 
-Avoid: garbled text, extra cells, real app logos, Apple logo, purple, indigo, violet, neon, glass, blur, handwriting, words on the paper.
+Avoid: garbled text, extra cells, company logos, real app names, purple, indigo, violet, neon, glass, blur, handwriting, words on the paper.
 ```
 
 ## 10. Чек-лист приёмки

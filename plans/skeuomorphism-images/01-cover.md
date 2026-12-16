@@ -91,7 +91,7 @@ Alt: 15 слов, sentence case. Конструкция «from X to Y» убра
 ## 9. Промпт
 
 ```
-Product design illustration, three identical iOS-style toggle switches in a horizontal row, each in the ON position, straight-on front view, no perspective, 16:9, 2048x1152 pixels.
+Product design illustration, three identical rounded toggle switches in a horizontal row, each in the ON position, straight-on front view, no perspective, 16:9, 2048x1152 pixels.
 
 Background: warm off-white #F6F3EE, plain, no texture, soft even studio light from the top.
 
@@ -109,7 +109,7 @@ Materials allowed: brushed aluminium and leather, only on toggle 3. Nothing else
 
 No text anywhere in the image.
 
-Avoid: any text, letters, numbers, logos, Apple logo, real brand names, purple, indigo, violet, glass, frosted glass, blur, glassmorphism, neon, gradient mesh, dark background, long floating shadows, perspective tilt, extra toggles, hands, people, devices, phone frames.
+Avoid: any text, letters, numbers, logos, company logos, real app names, purple, indigo, violet, glass, frosted glass, blur, glassmorphism, neon, gradient mesh, dark background, long floating shadows, perspective tilt, extra toggles, hands, people, devices, phone frames.
 ```
 
 ## 10. Чек-лист приёмки

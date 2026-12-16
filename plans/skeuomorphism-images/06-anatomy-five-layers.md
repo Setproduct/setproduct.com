@@ -22,10 +22,10 @@ Alt: 15 слов.
 
 ## 2. Ресёрч образцов
 
-→ `refs/iphone2012-calculator.jpg` — клавиша калькулятора: база, лёгкий градиент,
+→ `refs/iphone2012-more_calculator_image.jpg` — клавиша калькулятора: база, лёгкий градиент,
 светлая кромка сверху, тень снизу.
 
-→ `refs/ipad2012-notes.jpg` — бумажная текстура поверх базового цвета.
+→ `refs/ipad2012-more_notes_image.jpg` — бумажная текстура поверх базового цвета.
 
 → Apple HIG, Materials (developer.apple.com/design/human-interface-guidelines/materials) —
 современный взгляд на слои материала.

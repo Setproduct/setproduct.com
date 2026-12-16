@@ -1,0 +1,335 @@
+# Сводное досье картинок: skeuomorphism-design-guide
+
+Дата: 2026-12-16. Итого 14 досье: обложка (файл 01) и 13 картинок в теле (файлы 02–14). Номер кадра в статье = номер файла − 1. Генерации ещё не было.
+
+## Проверка по трём критериям ревью
+
+Как проверял:
+- фиолетовый: каждый hex из промптов пересчитан в оттенок (hue). Под отказ попадает hue 220–320° при насыщенности выше 15%, таких совпадений 0. Слова purple, indigo и violet встречаются только в строках Avoid;
+- данные: grep по всем числам и датам между файлами и сверка с текстом статьи;
+- бренды: grep позитивной части промпта по Apple, iPhone, iPad, iOS, iBooks и названиям приложений.
+
+| Файл | Кадр | Фиолетовый / индиго | Данные согласованы | Логотипы и реальные приложения в промпте |
+|---|---|---|---|---|
+| 01-cover | обложка | нет | — | исправлено: «iOS-style toggle» заменено на «rounded toggle» |
+| 02-definition | 1 | нет | — | нет. Подпись «Calculator app, 2012» нейтральная |
+| 03-golden-age | 2 | нет | `Sep 12, 2012` на листе, день анонса iPhone 5 и за неделю до выхода iOS 6 (19.09.2012) | нет, «notes app» строчными буквами как класс приложения |
+| 04-why-dropped | 3 | нет | — | нет, книги и обложки вымышленные |
+| 05-audio-plugin | 4 | нет | `72%` под ручкой Output | нет, «real plugin names» в Avoid |
+| 06-anatomy | 5 | нет | порог `3:1` совпадает с 12 и 14 | нет. На кнопке слово `Play` |
+| 07-recipes | 6 | нет | `72%` у слайдера, как в тексте статьи («72% in the image above») | нет |
+| 08-icons | 7 | нет | — | ⚠ подписи Camera, Notes, Clock, Maps, Music, Wallet, Books. Слова общие, но часть совпадает с названиями системных приложений Apple. Логотипов нет |
+| 09-icon-build | 8 | нет | 4 стадии = 4 прохода в статье | нет |
+| 10-dashboard | 9 | нет | `1 248` Orders и `Dec 2026`, совпадает с 11 и с текстом статьи | нет |
+| 11-indicator | 10 | нет | `1 248`, совпадает с 10 | нет |
+| 12-contrast | 11 | нет | `5.1:1`, `2.6:1`, `#6B675F`, `#F6F3EE`, `#B9AE9C`, совпадает с текстом статьи | нет |
+| 13-dosage | 12 | нет | Trace, Accent, Full как в таблице доз. `Dec 2026` | нет, трек и артист вымышленные |
+| 14-checklist | 13 | нет | исправлено: `One material` заменено на `Two materials max` (в статье правило двух материалов). `4.5:1` и `3:1` по WCAG | нет |
+
+## Что исправлено в досье по ревью
+
+❶ 01: из позитивной части промпта убрано «iOS-style».
+
+❷ Все Avoid: убраны Apple logo, iPhone, iPad и iBooks name, вместо них «company logos, real app names». Если назвать бренд даже в негативе, модель всё равно тянется к его образу.
+
+❸ 14: пункт чек-листа приведён к статье, теперь «Two materials max».
+
+❹ 06–14: имена файлов в разделе «Ресёрч» приведены к реальным файлам в `plans/skeuomorphism-research/refs/`.
+
+❺ 07: непроверенный URL Apple Newsroom заменён проверенным (`apple-introduces-a-delightful-and-elegant-new-software-design`, отвечает 200).
+
+## Открытый вопрос автору
+
+08-icons: оставить подписи Notes, Maps, Wallet и Books или сменить на нейтральные (Memo, Route, Purse, Library)? Сейчас в промпте нет логотипов, есть только общие слова.
+
+---
+
+## Промпты всех кадров
+
+### 01-cover.md
+
+
+```
+Product design illustration, three identical rounded toggle switches in a horizontal row, each in the ON position, straight-on front view, no perspective, 16:9, 2048x1152 pixels.
+
+Background: warm off-white #F6F3EE, plain, no texture, soft even studio light from the top.
+
+Layout: three toggles centred vertically, evenly spaced across the width, each toggle about 20% of the frame width. Generous empty margins on the left and right.
+
+Toggle 1 (left): plain pill shape filled solid green #2F9E6E, white circular knob on the right side, zero shadow, zero highlight, zero edge. Sits directly on the background with no plate under it.
+
+Toggle 2 (centre): the same pill and knob, now with a thin 1 pixel white highlight along the top inner edge at 40% opacity, a soft inner shadow along the bottom inside the pill, and a short soft shadow under the knob. It sits on a matte light grey rounded rectangle plate #E4E0D8, plate about 26% of the frame width.
+
+Toggle 3 (right): the same shape built as a physical object. The pill is a recessed groove in green #2F9E6E with a darker inner bottom edge. The knob is brushed aluminium with fine concentric circular brushing and a small specular highlight at the top. It sits on a rounded rectangle plate of brown leather #7A4A2A with visible grain and a cream #F1E6D2 stitched seam running around the plate close to the edge.
+
+Lighting: one light source from the top, identical for all three toggles. Shadows short and soft, never longer than the knob radius.
+
+Materials allowed: brushed aluminium and leather, only on toggle 3. Nothing else.
+
+No text anywhere in the image.
+
+Avoid: any text, letters, numbers, logos, company logos, real app names, purple, indigo, violet, glass, frosted glass, blur, glassmorphism, neon, gradient mesh, dark background, long floating shadows, perspective tilt, extra toggles, hands, people, devices, phone frames.
+```
+
+
+### 02-definition-object-and-twin.md
+
+
+```
+Clean editorial illustration explaining skeuomorphism, 16:9, 2048x1152 pixels.
+
+Background: plain warm white #FAF8F4, no texture.
+
+Left half: a physical desk calculator shown in a gentle three-quarter top view, about 40% of the frame width. Beige plastic body #E8E1D3, a greenish LCD display #C9D3B8 showing the number "128" in thin dark digits, 20 dark grey keys #3A3A3A in a 4 by 5 grid, labelled exactly: "C", "M+", "M−", "MR", "7", "8", "9", "÷", "4", "5", "6", "×", "1", "2", "3", "−", "0", ".", "+", "=". The "=" key is orange #F28C28. Soft realistic studio shadow under the object.
+
+Right half: the matching calculator app screen from 2012, straight-on flat projection, no phone frame, about 80% of the frame height. Greenish LCD display panel #C9D3B8 at the top showing "128". Below it the same 20 keys in the same grid and the same labels, rendered as glossy black keys #1C1C1E with a soft highlight in the top third and a thin dark bottom edge, white key labels. The "=" key is glossy orange #F28C28.
+
+Three thin dark #1F1F1F arrows run from left object to right screen: from display to display, labelled "Display"; from the "7" key to the "7" key, labelled "Keys"; from the "=" key to the "=" key, labelled "Equals key". Labels in a clean semibold sans serif, small, placed above each arrow.
+
+Under the left object the caption "Desk calculator". Under the right screen the caption "Calculator app, 2012". Same sans serif.
+
+Two materials only: matte beige plastic on the left, glossy black keys on the right.
+
+Avoid: garbled text, misspelled labels, extra keys, device frame, company logos, real app names, purple, indigo, violet, glass blur, neon, dark background, hands, people, perspective on the right screen, text other than listed.
+```
+
+
+### 03-golden-age-ledger-notes.md
+
+
+```
+Straight-on screenshot-style illustration of a 2012 notes app, portrait 2:3, 1365x2048 pixels, no device frame, no perspective.
+
+The screen fills the frame with 5% margins on a plain light background #F4F1EC and a thin soft shadow around the screen edge.
+
+Top bar, 13% of the height: brown leather #6B3E22 with visible natural grain. A light cream #E9D9BC stitched seam runs horizontally near the bottom edge of the bar, real individual stitches. On the left a small rounded leather button #8A5734 with a darker edge #3E2414 reading "Notes". In the centre the title "Grocery list". On the right a small leather button reading "+". All bar text is in a semibold sans serif with a letterpress effect: dark text with a 1 pixel light shadow below, looking pressed into the leather.
+
+Below the bar: a sheet of yellow legal pad paper #FFF3A8 with fine paper grain, light blue ruled lines #9CC3DE evenly spaced, and a thin red vertical margin line #E08A8A near the left edge.
+
+At the top right of the paper, small: "Sep 12, 2012".
+
+Handwritten in a rounded felt-marker style font, dark brown #3B2A1E, sitting exactly on the ruled lines, one item per line: "Eggs", then "Rye bread". The rest of the lines are empty.
+
+Lighting from the top. Exactly two materials: leather and paper.
+
+Avoid: garbled text, extra words, more list items than listed, real app names, device frame, purple, indigo, violet, glass, blur, neon, dark mode, hands, pens, coffee cups, perspective, text between lines.
+```
+
+
+### 04-why-dropped-before-after.md
+
+
+```
+Before and after comparison of the same e-book reading app, 16:9, 2048x1152 pixels, two straight-on app screens side by side, no device frames, no perspective.
+
+Background: pure white #FFFFFF. A thin light grey vertical divider splits the frame into two equal halves. Each screen is about 70% of the frame height, centred in its half.
+
+LEFT SCREEN, 2012 style: top bar in dark wood #5C3A1E with visible grain. On the left a small rounded wooden button with a darker edge reading "Store", in the centre the title "Library", on the right a wooden button reading "Edit". Text on wood has a letterpress effect. Below: two horizontal wooden shelves #B07A45 with natural wood grain #8C5A2E. Three book covers stand on each shelf, each with a soft contact shadow on the shelf. Covers are plain colour blocks with a short title in white serif: top shelf "Salt Roads" #C8453A, "Blue Hour" #2E6E8E, "Paper Moons" #E2B33C; bottom shelf "Fern Atlas" #3F7D4E, "Late Orchard" #E07A3A, "Night Ferry" #2D2D2D.
+
+RIGHT SCREEN, 2013 style: plain white background, a white top bar with a hairline grey divider under it. On the left "Store" and on the right "Edit" as plain blue text #1E7BE0 with no button shape. Title "Library" in a thin sans serif. The same six covers with the same titles and colours in the same order, arranged in a 3 by 2 grid on white, no shelves, no shadows.
+
+Under the left screen the caption "Sep 2012". Under the right screen the caption "Sep 2013". Semibold sans serif, dark #1F1F1F.
+
+Bottom strip, 12% of the frame height, three captions evenly spaced: "Wood → white", "Buttons → text", "Shadows → none".
+
+Only one material in the whole image: wood, on the left screen only.
+
+Avoid: garbled text, misspelled book titles, extra books, real book covers, device frames, purple, indigo, violet, glass, blur, neon, the word "vs", checkmarks, crosses, arrows other than the three in captions, perspective.
+```
+
+
+### 05-never-left-audio-plugin.md
+
+
+```
+A vertical 3:4 product shot, 1536x2048 pixels, of a fictional audio plugin window seen straight on, centred on a warm off-white background #F6F3EE with a soft drop shadow under the window.
+
+The window is a brushed aluminium faceplate #C9CCD0 with fine horizontal brushing lines #B4B8BD, framed on the left and right by two walnut side panels #6E4426 with visible grain #4E2E18. The top edge of the faceplate has a 1 px light highlight, the bottom edge a 1 px darker line.
+
+At the top of the faceplate the name "Tape Drive" is debossed into the metal in a narrow uppercase sans serif.
+
+Below it an analog VU meter behind flat glass: cream paper scale #F4E9C8, black needle resting slightly left of centre, scale numbers -20, -10, -5, 0, +3 in small black sans serif, a red zone #C8453A after 0, and the label "VU" printed under the needle pivot.
+
+In the lower half two large round aluminium knobs with knurled edges and a single white index line each. Each knob casts a tight 2 to 3 px shadow downward. Under the left knob the label "Drive", under the right knob the label "Output", and under "Output" the value "72%".
+
+Only two materials: brushed aluminium and walnut. Photorealistic, studio light from above, sharp focus.
+
+Avoid: garbled text, extra labels, extra knobs, brand logos, real plugin names, purple, indigo, violet, neon, RGB lighting, glass reflections with rainbow, cables, a computer screen frame, a keyboard, a mouse, people.
+```
+
+
+### 06-anatomy-five-layers.md
+
+
+```
+Square 1:1 exploded-view diagram, 2048x2048 pixels, on a warm off-white background #F6F3EE.
+
+One rounded rectangular button is separated into five thin floating layers stacked diagonally in isometric view, from the bottom right towards the top left, with equal gaps between them. All five layers have the exact same rounded shape and size.
+
+Layer 1 at the bottom, labelled "Base": a flat solid green plate #2F9E6E.
+Layer 2, labelled "Texture": a semi-transparent plate with fine grain noise.
+Layer 3, labelled "Light": a vertical gradient from white at 40% opacity at the top to fully transparent at the bottom.
+Layer 4, labelled "Edge": only an outline, a thin light green line #7FD1A8 along the top edge and a thin dark green line #1E6B49 along the bottom edge, the inside empty.
+Layer 5 at the top, labelled "Shadow": a soft dark shadow shape #1F1F1F at 25% opacity.
+
+Each label sits to the left of its layer in a dark semibold sans serif #1F1F1F, with a thin hairline leader line.
+
+In the bottom right corner the assembled button: green #2F9E6E with subtle grain, a soft top highlight, a 1 px light top edge, a 1 px dark bottom edge, a tight 2 to 3 px shadow below, and the word "Play" in white, slightly debossed.
+
+Clean, precise, soft studio light, no perspective distortion beyond the isometric stack.
+
+Avoid: garbled text, extra layers, numbers, arrows other than leader lines, purple, indigo, violet, neon, glass, blur backgrounds, brand logos, hands, cursor.
+```
+
+
+### 07-component-recipes-grid.md
+
+
+```
+A clean 16:9 UI component sheet, 2048x1152 pixels, on a warm off-white background #F6F3EE. Six equal white cards #FFFFFF in a 3 by 2 grid with even gaps, each card with soft rounded corners and a faint shadow. One tactile component centred in each card, and a caption below it in dark #1F1F1F semibold sans serif.
+
+Tactile style for every component: matte plastic, light from the top, a 1 px white highlight on the top edge of raised parts, a 1 px warm grey line #D3CCC1 on their bottom edge, short 2 to 3 px shadows. Recessed parts #ECE7DF have the reverse: dark inner edge at the top, light at the bottom. Accent colour green #2F9E6E only on active elements.
+
+Card 1: a raised green button with the white label "Save". Caption "Button".
+Card 2: a toggle switch in the on state, green track, raised white knob with an edge highlight. Caption "Toggle".
+Card 3: a recessed horizontal slider track, green fill to about 72%, a raised round knob, a small tooltip above the knob reading "72%". Caption "Slider".
+Card 4: a recessed text field with the grey placeholder "Email address" #8A8379. Caption "Input".
+Card 5: a small raised card with the title "Weekly plan" and the line "3 tasks left". Caption "Card".
+Card 6: a tab bar with four simple line icons and labels "Home", "Search", "Saved", "Profile"; the "Home" tab is pressed in and green. Caption "Tab bar".
+
+Only one material: matte plastic. Crisp, flat-on view, high legibility.
+
+Avoid: garbled text, misspelled labels, leather, wood, metal, glass, blur, gradients in the background, purple, indigo, violet, neon, brand logos, device frames, extra components.
+```
+
+
+### 08-icons-grid-4x3.md
+
+
+```
+A 16:9 grid of twelve app icons, 2048x1152 pixels, on a warm off-white background #F6F3EE. Four columns, three rows, even spacing. Every icon is the same rounded square shape and size, and each one shows a small physical object rendered with soft volume and a single light source from the top left. Below each icon a one-word label in dark #1F1F1F medium sans serif.
+
+Row 1: "Camera" a lens in a brushed metal ring on a dark grey tile; "Notes" a yellow ruled paper sheet; "Clock" a white analog clock face with hands at 10:10 and an orange #F28C28 second hand; "Mail" a cream paper envelope on a blue #2E6E8E tile.
+Row 2: "Music" a black vinyl record with a red #C8453A label; "Maps" a folded paper map with a green #2F9E6E route; "Wallet" a brown leather wallet with a card peeking out; "Books" a stack of three cloth-bound books.
+Row 3: "Photos" an instant photo print with a white border; "Voice" a small desk microphone in metal; "Calculator" four raised calculator keys, one orange; "Files" a kraft cardboard folder.
+
+Each icon uses at most two materials. Clean modern rendering: no scratches, no stitching, no dust, no heavy gloss.
+
+Avoid: garbled text, misspelled labels, company logos, real app names, purple, indigo, violet, neon, glass, blur, extra icons, device frames, mismatched light directions.
+```
+
+
+### 09-icon-construction.md
+
+
+```
+Square 1:1 diagram, 2048x2048 pixels, warm off-white background #F6F3EE, divided into four equal cells in a 2 by 2 grid by thin light grey lines. Each cell shows the same rounded-square app icon at 60% of the cell size, at a different build stage. A small label in the top left corner of each cell in dark #1F1F1F semibold sans serif.
+
+Cell 1, label "1 Silhouette": a flat light grey rounded square #D9D4CC with thin construction grid lines and circles of an icon template drawn over it.
+Cell 2, label "2 Color": a white rounded square with a flat yellow paper sheet #FFE27A on it, no light, no lines.
+Cell 3, label "3 Light": the same, plus a soft highlight at the top, horizontal ruled lines #C9B45A and a red #C8453A margin line on the left.
+Cell 4, label "4 Final": the same, plus a 1 px light top edge, a tight soft shadow under the sheet and a slightly curled top right corner of the paper.
+
+Light comes from the top left in every cell. Clean, precise, modern.
+
+Avoid: garbled text, extra cells, company logos, real app names, purple, indigo, violet, neon, glass, blur, handwriting, words on the paper.
+```
+
+
+### 10-dashboard-one-tactile.md
+
+
+```
+A clean 3:2 desktop dashboard UI screenshot, 2048x1365 pixels, flat-on, no device frame. Background #F7F7F5, white cards #FFFFFF with thin borders #E6E3DE and no shadows. Dark text #1F1F1F, secondary text #6B675F, accent green #2F9E6E.
+
+Left sidebar, 14% width, menu items "Overview" (active, green), "Orders", "Products", "Customers".
+
+Header: title "Sales overview" on the left, "Dec 2026" on the right.
+
+Top row of four KPI cards. Card 1: label "Revenue", value "$84,310". Card 2: label "Visits", value "52,904". Card 3: label "Conversion", value "2.4%". These three are completely flat.
+
+Card 4 is the only tactile element on the screen: a raised matte plastic analog gauge with a semicircular scale behind flat glass, an orange #F28C28 needle, a 1 px light highlight on its top edge and a tight 2 to 3 px shadow under it. Label "Orders" above, large value "1 248" below the gauge.
+
+Below: a wide flat line chart card titled "Revenue by week" with a single green line, and a flat table card titled "Top products" with three rows "Linen shirt", "Canvas tote", "Wool beanie".
+
+Avoid: garbled text, extra numbers, misspelled labels, shadows on any card except the gauge, purple, indigo, violet, neon, glass panels, blur, gradients, brand logos, device frames, 3D perspective.
+```
+
+
+### 11-indicator-closeup.md
+
+
+```
+Vertical 3:4 macro shot, 1536x2048 pixels, of a single dashboard widget on a light background #F7F7F5.
+
+The widget is a raised white matte plastic bezel #FFFFFF with a 1 px light highlight on its top edge, a thin warm grey edge #E6E3DE on the bottom and a tight 3 px shadow beneath it. Inside, a semicircular analog scale #F4F1EA behind flat glass with one narrow diagonal reflection, fine tick marks #6B675F and a single orange needle #F28C28 pointing at about two thirds of the scale. Above the scale the label "Orders", below it the large number "1 248" in a tabular sans serif, dark #1F1F1F.
+
+The widget fills the top 65% of the frame. In the bottom 25% two small measurement captions with thin leader lines pointing at the widget: "Edge 1 px" pointing at the top edge and "Shadow 3 px" pointing at the shadow.
+
+Photorealistic, soft studio light from above, sharp focus.
+
+Avoid: garbled text, extra numbers, purple, indigo, violet, neon, rainbow reflections, chrome, wood, leather, device frames, brand logos, hands.
+```
+
+
+### 12-usability-cost-contrast.md
+
+
+```
+Vertical 3:4 explanatory graphic, 1536x2048 pixels, white background #FFFFFF.
+
+Two identical rounded rectangular cards stacked vertically, each about 70% of the frame width, aligned left with room on the right.
+
+Top card: a clean warm light background #F6F3EE. Inside, the text "Due Friday" in a medium grey sans serif #6B675F.
+
+Bottom card: the same size and the same text "Due Friday" in the same grey #6B675F and the same size, but the card is covered with a visible linen fabric texture #B9AE9C with darker threads #A39784 and uneven lightness, a slight inner shadow at the edges.
+
+To the right of the top card the measurement "5.1:1" with a small green dot #2F9E6E. To the right of the bottom card the measurement "2.6:1" with a small red dot #C8453A. Tabular sans serif, dark #1F1F1F.
+
+At the bottom of the frame the caption "Text needs 4.5:1" in dark semibold sans serif.
+
+Avoid: garbled text, misspelled words, extra numbers, checkmarks, crosses, purple, indigo, violet, neon, glass, blur, brand logos, device frames.
+```
+
+
+### 13-dosage-three-levels.md
+
+
+```
+A 16:9 comparison graphic, 2048x1152 pixels, warm off-white background #F6F3EE. Three identical music player phone screens side by side, straight-on, no device frames, each about 75% of the frame height, evenly spaced. Centred above them the small caption "Dec 2026".
+
+All three screens show identical content: a square album cover with an abstract orange-to-red wave #F28C28 to #C8453A, the track title "Harbor Lights", the artist "June Static", a progress bar with "1:24" on the left and "3:52" on the right, and three playback controls: previous, play, next.
+
+Screen 1, heading "Trace" above it: white background, flat line icons, flat thin progress bar in green #2F9E6E. Only the play button has a 1 px light top edge and a 2 px soft shadow. Caption below: "Edge only".
+
+Screen 2, heading "Accent": white background, the three playback buttons are raised matte plastic with top highlights and short shadows, the progress track is recessed with an inner shadow, green fill. Caption below: "Raised keys".
+
+Screen 3, heading "Full": dark brown leather background #3B2A20 with visible grain and light tan stitching #C9A77A around the edges, the progress track is a brushed metal groove #C9CCD0, the playback buttons are round brushed metal knobs, text is white and slightly debossed. Caption below: "Leather and metal".
+
+Headings and captions in dark #1F1F1F semibold sans serif.
+
+Avoid: garbled text, different content between screens, misspelled titles, real album art, brand logos, purple, indigo, violet, neon, glass, blur, device frames, the words good or bad, checkmarks, crosses.
+```
+
+
+### 14-ship-checklist-notebook.md
+
+
+```
+Vertical 3:4 top-down photo, 1536x2048 pixels, of a single open notebook page on a warm light desk #E9E4DA, the page tilted about 2 degrees and filling 85% of the frame.
+
+The paper is cream #FFF8DC with light blue ruled lines #A9C6DE and a red margin line #C8453A on the left. Neat, upright, highly legible print handwriting in dark ink #2A2A2A sits exactly on the lines.
+
+Title on the first line: "Before ship".
+Then five checklist items, each with a small hand-drawn square box on the left:
+"Two materials max" with a green #2F9E6E check mark in the box,
+"Light from top" checked,
+"Text 4.5:1" checked,
+"Controls 3:1" checked,
+"Test flat mode" with an empty box.
+
+Soft natural light from the top left, gentle paper texture, shallow shadow at the page edge.
+
+Avoid: garbled text, misspelled words, extra items, scribbles, crossed-out words, pens, pencils, hands, coffee cups, phones, purple, indigo, violet, neon, brand logos.
+```
+

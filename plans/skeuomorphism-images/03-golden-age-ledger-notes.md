@@ -119,7 +119,7 @@ Handwritten in a rounded felt-marker style font, dark brown #3B2A1E, sitting exa
 
 Lighting from the top. Exactly two materials: leather and paper.
 
-Avoid: garbled text, extra words, more list items than listed, Apple logo, real app names, device frame, iPhone, iPad, purple, indigo, violet, glass, blur, neon, dark mode, hands, pens, coffee cups, perspective, text between lines.
+Avoid: garbled text, extra words, more list items than listed, real app names, device frame, purple, indigo, violet, glass, blur, neon, dark mode, hands, pens, coffee cups, perspective, text between lines.
 ```
 
 ## 10. Чек-лист приёмки

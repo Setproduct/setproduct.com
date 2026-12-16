@@ -22,7 +22,7 @@ Alt: 15 слов.
 
 ## 2. Ресёрч образцов
 
-→ `refs/iphone2012-icon-*.jpg` (4 файла) — иконки iOS 6: объём, блик, предмет целиком.
+→ `refs/iphone2012-more_*_icon.jpg` (4 файла: calculator, calendar, contacts, gamecenter) — иконки iOS 6: объём, блик, предмет целиком.
 
 → macOS Big Sur и позже (apple.com/macos) — иконки-предметы в скруглённом квадрате,
 мягкий объём.
@@ -125,7 +125,7 @@ Row 3: "Photos" an instant photo print with a white border; "Voice" a small desk
 
 Each icon uses at most two materials. Clean modern rendering: no scratches, no stitching, no dust, no heavy gloss.
 
-Avoid: garbled text, misspelled labels, real app logos, Apple logo, purple, indigo, violet, neon, glass, blur, extra icons, device frames, mismatched light directions.
+Avoid: garbled text, misspelled labels, company logos, real app names, purple, indigo, violet, neon, glass, blur, extra icons, device frames, mismatched light directions.
 ```
 
 ## 10. Чек-лист приёмки

@@ -29,7 +29,7 @@ Alt: 15 слов.
 → WCAG 2.2, 1.4.3 Contrast (Minimum) — 4.5:1 для текста; 1.4.11 Non-text Contrast — 3:1
 (w3.org/TR/WCAG22/).
 
-→ `refs/ipad2012-notes.jpg`, `refs/ipad2012-contacts.jpg` — текст на бумаге и коже.
+→ `refs/ipad2012-more_notes_image.jpg`, `refs/ipad2012-more_contacts_image.jpg` — текст на бумаге и коже.
 
 ## 3. Сетка
 

@@ -21,11 +21,11 @@ Alt: 15 слов.
 
 ## 2. Ресёрч образцов
 
-→ `refs/iphone2012-calculator.jpg` — выпуклая клавиша.
+→ `refs/iphone2012-more_calculator_image.jpg` — выпуклая клавиша.
 
-→ `refs/ipad2012-clock.jpg` — тумблеры и переключатели эпохи iOS 6.
+→ `refs/ipad2012-more_clock_image.jpg` — тумблеры и переключатели эпохи iOS 6.
 
-→ Apple Newsroom, Liquid Glass (apple.com/newsroom/2025/06/apple-elevates-the-iphone-experience-with-ios-26/) —
+→ Apple Newsroom, Liquid Glass (www.apple.com/newsroom/2025/06/apple-introduces-a-delightful-and-elegant-new-software-design/) —
 современная доза: свет и кромка без текстур.
 
 ## 3. Сетка

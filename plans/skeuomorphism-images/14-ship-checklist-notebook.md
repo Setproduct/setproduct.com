@@ -21,7 +21,7 @@ skeuomorphic-объект, замыкающий статью.
 
 ## 2. Ресёрч образцов
 
-→ `refs/ipad2012-notes.jpg` — линовка, поле, жёлтая бумага.
+→ `refs/ipad2012-more_notes_image.jpg` — линовка, поле, жёлтая бумага.
 
 → Moleskine / Leuchtturm — реальные блокноты с точной линовкой.
 
@@ -30,7 +30,7 @@ skeuomorphic-объект, замыкающий статью.
 ```
 ┌──────────────────┐
 │ Before ship       │
-│ ☑ One material    │
+│ ☑ Two materials max    │
 │ ☑ Light from top  │
 │ ☑ Text 4.5:1      │
 │ ☑ Controls 3:1    │
@@ -76,7 +76,7 @@ skeuomorphic-объект, замыкающий статью.
 | Зона | Строка |
 |---|---|
 | Заголовок | `Before ship` |
-| Пункт 1 | `One material` |
+| Пункт 1 | `Two materials max` |
 | Пункт 2 | `Light from top` |
 | Пункт 3 | `Text 4.5:1` |
 | Пункт 4 | `Controls 3:1` |
@@ -94,7 +94,7 @@ The paper is cream #FFF8DC with light blue ruled lines #A9C6DE and a red margin 
 
 Title on the first line: "Before ship".
 Then five checklist items, each with a small hand-drawn square box on the left:
-"One material" with a green #2F9E6E check mark in the box,
+"Two materials max" with a green #2F9E6E check mark in the box,
 "Light from top" checked,
 "Text 4.5:1" checked,
 "Controls 3:1" checked,

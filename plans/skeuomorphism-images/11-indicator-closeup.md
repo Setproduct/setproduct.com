@@ -20,7 +20,7 @@ Alt: 15 слов.
 
 ## 2. Ресёрч образцов
 
-→ `refs/iphone2012-findmyphone.jpg` — объёмная рамка с бликом.
+→ `refs/iphone2012-more_findmyphone_image.jpg` — объёмная рамка с бликом.
 
 → Teenage Engineering OP-1 (teenage.engineering/products/op-1) — шкалы с одной цветной стрелкой.
 

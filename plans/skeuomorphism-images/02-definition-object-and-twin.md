@@ -122,7 +122,7 @@ Under the left object the caption "Desk calculator". Under the right screen the 
 
 Two materials only: matte beige plastic on the left, glossy black keys on the right.
 
-Avoid: garbled text, misspelled labels, extra keys, Apple logo, phone frame, iPhone, real brand names, purple, indigo, violet, glass blur, neon, dark background, hands, people, perspective on the right screen, text other than listed.
+Avoid: garbled text, misspelled labels, extra keys, device frame, company logos, real app names, purple, indigo, violet, glass blur, neon, dark background, hands, people, perspective on the right screen, text other than listed.
 ```
 
 ## 10. Чек-лист приёмки

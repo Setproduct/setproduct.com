@@ -136,7 +136,7 @@ Bottom strip, 12% of the frame height, three captions evenly spaced: "Wood → w
 
 Only one material in the whole image: wood, on the left screen only.
 
-Avoid: garbled text, misspelled book titles, extra books, real book covers, Apple logo, iBooks name, device frames, iPad, purple, indigo, violet, glass, blur, neon, the word "vs", checkmarks, crosses, arrows other than the three in captions, perspective.
+Avoid: garbled text, misspelled book titles, extra books, real book covers, device frames, purple, indigo, violet, glass, blur, neon, the word "vs", checkmarks, crosses, arrows other than the three in captions, perspective.
 ```
 
 ## 10. Чек-лист приёмки
