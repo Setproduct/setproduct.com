@@ -31,13 +31,9 @@ export const REVIEW_SETS: Record<string, ReviewSet> = {
   // Round three of the retro batch is installed (02 = A, 09 = A), so the pickers
   // are off again. The entry stays as the record of what landed.
   [RETRO_REVIEW_SLUG]: { dir: "retro", entries: RETRO_REVIEW },
-  // Frames 04-13 of the skeuomorphism guide are under review: three candidates
-  // each, nothing installed yet, so the pickers turn on by themselves locally.
-  [SKEUO_REVIEW_SLUG]: {
-    dir: "skeuo",
-    entries: SKEUO_REVIEW,
-    autoOn: true,
-  },
+  // Every frame of the skeuomorphism guide is picked and installed, so the
+  // pickers are off. The entry stays as the record of what landed.
+  [SKEUO_REVIEW_SLUG]: { dir: "skeuo", entries: SKEUO_REVIEW },
 };
 
 /** A post has a review mode only while at least one image awaits a choice. */
