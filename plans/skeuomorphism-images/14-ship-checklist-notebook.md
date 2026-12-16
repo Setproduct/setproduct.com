@@ -1,4 +1,4 @@
-# Кадр 13: чек-лист в линованном блокноте
+# Кадр 13: чек-лист как тактильная панель интерфейса
 
 | Поле | Значение |
 |---|---|
@@ -8,16 +8,18 @@
 | Мастер | 1536×2048 |
 | Файл | `public/blog/assets/skeuomorphism-design-guide/13-ship-checklist-notebook.webp` |
 | Оригинал | `plans/skeuomorphism-images/originals/13-ship-checklist-notebook.png` |
-| Alt | a ruled paper notebook page with a five item checklist for shipping tactile interface details |
+| Alt | tactile checklist panel with a leather header and five plastic checkboxes for shipping interface details |
 | Модель | GPT Image (Venice), resolution 2K |
 
 Alt: 15 слов.
 
 ## 1. Сценарий
 
-Страница линованного блокнота, вид сверху. Пять пунктов с квадратиками, четыре
-отмечены, пятый пуст. Блокнот — отсылка к Notes 2012 года и сам по себе
-skeuomorphic-объект, замыкающий статью.
+Плавающая панель-чек-лист как UI-компонент: белая пластиковая карточка с
+кожаной шапкой, внутри пять рядов с тактильными чекбоксами. Четыре чекбокса
+вжаты, зелёные, с кремовой галочкой. Пятый выпуклый, пустой. Контраст
+вжатого и выпуклого и есть смысл кадра: тактильный чекбокс показывает
+состояние нажатием, тем же приёмом, что кнопка в кадре 05.
 
 ## 2. Ресёрч образцов
 
@@ -38,25 +40,26 @@ skeuomorphic-объект, замыкающий статью.
 └──────────────────┘
 ```
 
-Страница занимает 85% кадра, лёгкий наклон 2°. Строки по линовке.
+Панель занимает 76% ширины и 80% высоты кадра, по центру. Кожаная шапка с
+прострочкой, под ней белая карточка с пятью рядами.
 
 ## 4. Компоненты
 
-❶ Заголовок `Before ship`.
+❶ Кожаная шапка `Before ship` с прострочкой.
 
-❷ Пять пунктов с квадратиками, четыре отмечены зелёным.
+❷ Белая пластиковая карточка с кромкой и тенью.
 
-❸ Красное поле слева, голубая линовка.
+❸ Пять тактильных чекбоксов: четыре вжаты и зелёные, пятый выпуклый и пустой.
 
-Материалы: бумага. Карандаш не нужен.
+Материалы: пластик и кожа.
 
 ## 5. Палитра
 
 | Роль | Hex |
 |---|---|
-| Фон | `#E9E4DA` |
-| Бумага | `#FFF8DC` |
-| Линовка | `#A9C6DE` |
+| Фон | `#F7F7F5` |
+| Карточка | `#FFFFFF` |
+| Шапка | `#6B3E22`, прострочка `#E9D9BC` |
 | Поле | `#C8453A` |
 | Текст | `#2A2A2A` |
 | Отметки | `#2F9E6E` |
@@ -67,9 +70,11 @@ skeuomorphic-объект, замыкающий статью.
 
 ## 7. Маркеры стиля
 
-→ текст стоит ровно на строках;
+→ четыре чекбокса вжаты, пятый выпуклый;
 
-→ пятый пункт пустой — читателю остаётся последний шаг.
+→ зелёный показывают только отмеченные чекбоксы;
+
+→ у выпуклого чекбокса светлая верхняя кромка и тень снизу.
 
 ## 8. Полный набор данных
 
@@ -100,15 +105,15 @@ Then five checklist items, each with a small hand-drawn square box on the left:
 "Controls 3:1" checked,
 "Test flat mode" with an empty box.
 
-Soft natural light from the top left, gentle paper texture, shallow shadow at the page edge.
+Light from the top, soft and even. Photorealistic, sharp focus.
 
-Avoid: garbled text, misspelled words, extra items, scribbles, crossed-out words, pens, pencils, hands, coffee cups, phones, purple, indigo, violet, neon, brand logos.
+Avoid: paper, ruled lines, spiral binding, desk, wood, plants, shadows of plants, handwriting, pens, pencils, hands, garbled text, misspelled words, extra rows, extra labels, purple, indigo, violet, neon, glass, blur, gradient mesh, dark background, brand logos, real app names, device frames.
 ```
 
 ## 10. Чек-лист приёмки
 
-→ пять пунктов, четыре отмечены, пятый пуст;
+→ пять рядов, четыре чекбокса вжаты, пятый выпуклый;
 
 → числа `4.5:1` и `3:1` без ошибок;
 
-→ на столе нет посторонних предметов.
+→ в кадре только пластик и кожа, нет бумаги и линовки.

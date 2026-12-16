@@ -337,26 +337,32 @@ Avoid: garbled text, different content between screens, misspelled titles, real 
 ```
 
 
-### Кадр 13: чек-лист в линованном блокноте
+### Кадр 13: чек-лист как тактильная панель интерфейса
 
 Досье: [`14-ship-checklist-notebook.md`](14-ship-checklist-notebook.md)
 
 
 ```
-Vertical 3:4 top-down photo, 1536x2048 pixels, of a single open notebook page on a warm light desk #E9E4DA, the page tilted about 2 degrees and filling 85% of the frame.
+Vertical 3:4 product illustration, 1536x2048 pixels, of a single tactile ship checklist panel as a UI component, floating on a light background #F7F7F5. Straight-on front view, no perspective, no device frame.
 
-The paper is cream #FFF8DC with light blue ruled lines #A9C6DE and a red margin line #C8453A on the left. Neat, upright, highly legible print handwriting in dark ink #2A2A2A sits exactly on the lines.
+The panel is a tall rounded rectangle, about 76% of the frame width and 80% of the frame height, centred. It is a raised white matte plastic card #FFFFFF with a 1 px light highlight along its top edge, a thin warm grey edge #E6E3DE at the bottom and a tight 3 px shadow under it.
 
-Title on the first line: "Before ship".
-Then five checklist items, each with a small hand-drawn square box on the left:
-"Two materials max" with a green #2F9E6E check mark in the box,
-"Light from top" checked,
-"Text 4.5:1" checked,
-"Controls 3:1" checked,
-"Test flat mode" with an empty box.
+At the top of the panel a brown leather header strip #6B3E22 with visible natural grain, full width of the panel, with a light cream #E9D9BC stitched seam along its bottom edge. Centred on the header, in a semibold sans serif with a letterpress effect, dark text with a 1 px light shadow below: "Before ship".
 
-Soft natural light from the top left, gentle paper texture, shallow shadow at the page edge.
+Below the header, five checklist rows stacked vertically on the white card, each row a tactile rounded square checkbox on the left and one label on the right in dark #1F1F1F semibold sans serif:
 
-Avoid: garbled text, misspelled words, extra items, scribbles, crossed-out words, pens, pencils, hands, coffee cups, phones, purple, indigo, violet, neon, brand logos.
+Row 1: "Two materials max", checkbox pressed in, green #2F9E6E fill with a cream check mark #F1E6D2.
+Row 2: "Light from top", checkbox pressed in, green #2F9E6E fill with a cream check mark.
+Row 3: "Text 4.5:1", checkbox pressed in, green #2F9E6E fill with a cream check mark.
+Row 4: "Controls 3:1", checkbox pressed in, green #2F9E6E fill with a cream check mark.
+Row 5: "Test flat mode", checkbox raised and empty, white #FFFFFF face with a 1 px highlight on the top edge and a 2 px shadow below, no check mark.
+
+Each raised checkbox has a light top edge and a short shadow under it. Each pressed checkbox is inset, with a thin dark top inner shadow. The four checked rows are the same tactile object pressed in, the last row is the same object left raised. That contrast is the point of the image.
+
+Only two materials in the whole image: matte plastic and leather.
+
+Light from the top, soft and even. Photorealistic, sharp focus.
+
+Avoid: paper, ruled lines, spiral binding, desk, wood, plants, shadows of plants, handwriting, pens, pencils, hands, garbled text, misspelled words, extra rows, extra labels, purple, indigo, violet, neon, glass, blur, gradient mesh, dark background, brand logos, real app names, device frames.
 ```
 

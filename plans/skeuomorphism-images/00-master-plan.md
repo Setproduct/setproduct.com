@@ -59,7 +59,7 @@ Passbook и любых реальных приложений запрещены.
 | 10 | Tactile details in dashboards (H3) | индикатор крупно, маркеры 1 и 2 на кромке и тени | 1:1, плавающий | `10-indicator-closeup.webp` |
 | 11 | What it costs in usability | контраст текстуры и текста, замеры | 3:4, плавающий | `11-usability-cost-contrast.webp` |
 | 12 | How much to use in 2027 | три дозы на одном экране | 16:9 | `12-dosage-three-levels.webp` |
-| 13 | Ship checklist | чек-лист в линованном блокноте | 3:4, плавающий | `13-ship-checklist-notebook.webp` |
+| 13 | Ship checklist | чек-лист как тактильная панель интерфейса | 3:4, плавающий | `13-ship-checklist-notebook.webp` |
 
 Итого 14 кадров: 7 полноширинных, 7 плавающих.
 
