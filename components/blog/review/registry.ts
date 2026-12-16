@@ -6,6 +6,7 @@
 import { M3E_REVIEW, M3E_REVIEW_SLUG, type ReviewEntry } from "./m3e-review";
 import { TVC_REVIEW, TVC_REVIEW_SLUG } from "./tvc-review";
 import { RETRO_REVIEW, RETRO_REVIEW_SLUG } from "./retro-review";
+import { SKEUO_REVIEW, SKEUO_REVIEW_SLUG } from "./skeuo-review";
 
 export type ReviewSet = {
   dir: string;
@@ -30,6 +31,13 @@ export const REVIEW_SETS: Record<string, ReviewSet> = {
   // Round three of the retro batch is installed (02 = A, 09 = A), so the pickers
   // are off again. The entry stays as the record of what landed.
   [RETRO_REVIEW_SLUG]: { dir: "retro", entries: RETRO_REVIEW },
+  // Frames 04-13 of the skeuomorphism guide are under review: three candidates
+  // each, nothing installed yet, so the pickers turn on by themselves locally.
+  [SKEUO_REVIEW_SLUG]: {
+    dir: "skeuo",
+    entries: SKEUO_REVIEW,
+    autoOn: true,
+  },
 };
 
 /** A post has a review mode only while at least one image awaits a choice. */
