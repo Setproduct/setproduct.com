@@ -1651,6 +1651,26 @@ export default function FreebieArticle({ slug }: Props) {
                   </li>
                 </ul>
 
+                <h3>For an AI-agent</h3>
+                <ul>
+                  <li>
+                    → An agent writes the README for an infrastructure product and
+                    needs a diagram of the stack. Ask for an exploded view and the
+                    kernel computes the geometry, so the drawing stays true
+                    through the next edit.
+                  </li>
+                  <li>
+                    → An agent builds a status page from metrics. Pass the drive
+                    count into the kernel and the raised bays show the state with
+                    no extra chart beside the drawing.
+                  </li>
+                  <li>
+                    → A second agent reviews the result before a pull request. The
+                    output is a plain SVG, so a diff shows exactly which path
+                    changed, and a headless render confirms it before merge.
+                  </li>
+                </ul>
+
                 <h2 id="faq-isometric">Frequently asked questions</h2>
 
                 <h3>Can Claude Code draw isometric illustrations in SVG?</h3>
