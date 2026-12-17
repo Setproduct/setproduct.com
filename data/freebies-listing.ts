@@ -29,7 +29,7 @@ export const FREEBIE_PRODUCTS: FreebieItem[] = [
     title: "Isometric technical drawings in plain SVG",
     description:
       "An agent skill that draws servers and devices as isometric SVG line art. Parts can follow live data and animate between states. One npx command installs it.",
-    thumb: "/freebies/thumbs/freebie-isometric-technical-drawing.webp",
+    thumb: "/freebies/thumbs/freebie-isometric-technical-drawing-4x3.webp",
     image: "/freebies/freebie-isometric-technical-drawing.webp",
     imageAlt:
       "Isometric line drawings of a server rack, satellite, laptop, data hall and graphics card",
