@@ -46,3 +46,7 @@ plans/m3e-guide/gsc/*.zip
 # Outpaint drafts for blog thumbs: tens of megabytes of working PNGs.
 # Only the approved webp files land in public/blog/covers/thumbs.
 plans/blog-thumb-outpaint-*/
+
+# Private mail exports and GSC/GA4 dumps for the reseller-chain post
+plans/gsc-gp-resell/
+plans/reseller-chain/inbox*
