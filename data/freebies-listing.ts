@@ -25,6 +25,27 @@ export const FREEBIE_PRODUCTS: FreebieItem[] = [
   // mirrors the top of it for the home page. A new resource therefore goes
   // first here, not at the end.
   {
+    slug: "isometric-technical-drawing",
+    title: "Isometric technical drawings in plain SVG",
+    description:
+      "An agent skill that draws servers and devices as isometric SVG line art. Parts can follow live data and animate between states. One npx command installs it.",
+    thumb: "/freebies/thumbs/freebie-isometric-technical-drawing.webp",
+    image: "/freebies/freebie-isometric-technical-drawing.webp",
+    imageAlt:
+      "Isometric line drawing of a graphics card with three fans and red accent cells",
+    category: "Design and AI tools",
+    previewHref: "/freebies/isometric-technical-drawing",
+    duplicateHref: "https://github.com/Smintfy/skills",
+    isFree: true,
+    ctaLabel: "View on GitHub ★",
+    menuCtaLabel: "Get the code",
+    relatedPosts: [
+      "design-skills-for-ai-agents-compared",
+      "chart-ui-design-guide",
+      "design-to-code-ai-agents-guide",
+    ],
+  },
+  {
     slug: "inspicado",
     title: "Inspicado, real app screens and flows",
     description:

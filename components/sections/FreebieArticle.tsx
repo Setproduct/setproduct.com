@@ -30,6 +30,18 @@ const INSPICADO_HEADINGS: ArticleHeading[] = [
   { id: "why-it-belongs-inspicado", text: "Why it belongs in your bookmarks" },
 ];
 
+const ISOMETRIC_HEADINGS: ArticleHeading[] = [
+  { id: "what-isometric-does", text: "What the isometric drawing skill does" },
+  { id: "installing-isometric", text: "Installing it with one command" },
+  { id: "how-isometric-builds", text: "How it builds a drawing point by point" },
+  { id: "shading-isometric", text: "Shading by role and colours from your tokens" },
+  { id: "data-motion-isometric", text: "Drawings that follow data and move" },
+  { id: "before-ship-isometric", text: "What to check before you ship it" },
+  { id: "use-cases-isometric", text: "Use cases" },
+  { id: "faq-isometric", text: "Frequently asked questions" },
+  { id: "why-it-belongs-isometric", text: "Why it belongs in your stack" },
+];
+
 const ICON_DESIGN_HEADINGS: ArticleHeading[] = [
   { id: "what-icon-design-does", text: "What Icon Design actually does" },
   { id: "installing-icon-design", text: "Installing it with one command" },
@@ -379,6 +391,7 @@ const USEANIMATIONS_HEADINGS: ArticleHeading[] = [
 ];
 
 const ARTICLE_HEADINGS: Record<string, ArticleHeading[]> = {
+  "isometric-technical-drawing": ISOMETRIC_HEADINGS,
   inspicado: INSPICADO_HEADINGS,
   "icon-design-skill": ICON_DESIGN_HEADINGS,
   icones: ICONES_HEADINGS,
@@ -1350,6 +1363,364 @@ export default function FreebieArticle({ slug }: Props) {
                   other <Link href="/freebies">free resources</Link> and{" "}
                   <Link href="/code">design and code kits</Link> are built for the
                   same ship-it-yourself workflow.
+                </p>
+                  </>
+                )}
+
+                {slug === "isometric-technical-drawing" && (
+                  <>
+                <p className="blog_big-paragraph">
+                  You need a server rack for a landing page or a graphics card
+                  for a docs page. You ask the agent, and after the second edit
+                  the edges of its isometric sketch stop meeting. Isometric
+                  technical drawing is an agent skill that removes the cause: it
+                  computes every point from world coordinates and writes the
+                  result as plain SVG.
+                </p>
+
+                <h2 id="what-isometric-does">What the isometric drawing skill does</h2>
+                <p>
+                  <a
+                    href="https://www.smintfy.com/skills/"
+                    target="_blank"
+                    rel="nofollow noopener noreferrer"
+                  >
+                    Isometric technical drawing
+                  </a>{" "}
+                  is an agent skill by Mint, who posts as @smintfy. A skill is a
+                  folder of instructions and scripts that a coding agent loads
+                  when your request matches its description. This one draws
+                  technical subjects such as servers and enclosures, plus
+                  cutaways and exploded views.
+                </p>
+                <p>
+                  The repository went public on 2 December 2026. The author
+                  announced the isometric skill on 15 December, and the post
+                  collected 126,000 views and 3,600 bookmarks within two days.
+                  When this page went up, the repository had 85 stars.
+                </p>
+                <p>
+                  The output is a plain SVG file with no runtime and no
+                  framework. It drops into any page that renders SVG, and Figma
+                  imports it as editable vectors.
+                </p>
+
+                <h2 id="installing-isometric">Installing it with one command</h2>
+                <p>
+                  The skill follows the open Agent Skills format, so one command
+                  installs it for Claude Code, Codex and Cursor:
+                </p>
+                <p>
+                  <code>npx skills add Smintfy/skills --skill isometric-technical-drawing</code>
+                </p>
+                <p>
+                  Drop the <code>--skill</code> flag to install the whole
+                  collection. Today the repository holds this one skill.
+                </p>
+                <p>
+                  To see the output before you involve an agent, clone the{" "}
+                  <a
+                    href="https://github.com/Smintfy/skills"
+                    target="_blank"
+                    rel="nofollow noopener noreferrer"
+                  >
+                    Smintfy/skills repository
+                  </a>{" "}
+                  and run the bundled example. It needs Node and installs no
+                  packages:
+                </p>
+                <p>
+                  <code>
+                    {"node skills/isometric-technical-drawing/assets/example.mjs 5 2 > example.svg"}
+                  </code>
+                </p>
+                <p>
+                  The two numbers are drive bays in use and bays reserved. The
+                  script draws an open storage enclosure with eight bays that
+                  fill from those numbers, plus a stacked database beside it.
+                  Change 5 to 8 and every bay fills.
+                </p>
+
+                <h2 id="how-isometric-builds">How it builds a drawing point by point</h2>
+                <p>
+                  Ask a language model for isometric art and it types screen
+                  coordinates by hand. The first draft can look right. The next
+                  edit moves one part, and its edges drift away from everything
+                  around it.
+                </p>
+                <p>
+                  The skill ships with <code>isometric.js</code>, a small ES
+                  module with no dependencies. Every point passes through{" "}
+                  <code>iso(x, y, z)</code>, which turns a world position into a
+                  screen position. The agent describes each part as a box with a
+                  position and a size, and the kernel does the projection.
+                </p>
+                <p>The rest of the kernel covers the usual shapes of hardware:</p>
+                <ul>
+                  <li>
+                    → <code>slab()</code> for solid boxes, square or rounded
+                  </li>
+                  <li>
+                    → <code>cylinder()</code> for disks and databases
+                  </li>
+                  <li>
+                    → <code>openBox()</code> for enclosures and trays with the lid
+                    off
+                  </li>
+                  <li>
+                    → <code>rising()</code> for a part that rises out of the
+                    surface under it
+                  </li>
+                  <li>
+                    → <code>fit()</code> for the scale and viewBox that hold every
+                    part
+                  </li>
+                  <li>
+                    → <code>depthSort()</code> for the paint order, back to front
+                  </li>
+                </ul>
+                <p>
+                  The SKILL.md file adds seven hard rules on top. Three of them
+                  matter most when you review the result:
+                </p>
+                <p>
+                  ❶ Every point comes from <code>iso()</code>. A coordinate typed
+                  by hand drifts on the next change.
+                </p>
+                <p>
+                  ❷ One stroke width for the whole drawing. The scale lives in
+                  the projection, so no group scales its lines.
+                </p>
+                <p>
+                  ❸ Look at the render. The agent renders a PNG at display width
+                  and at the extremes of the data before it reports back.
+                </p>
+                <p>
+                  ☞ Rule three is the one I check in any agent skill. A model
+                  that skips its own picture can&apos;t tell a hidden face from a
+                  visible one.
+                </p>
+
+                <h2 id="shading-isometric">Shading by role and colours from your tokens</h2>
+                <p>
+                  The skill brings no palette of its own. Faces take tones by
+                  role: tops are lightest, left faces a step darker, right faces
+                  darkest. Outlines and etched detail get two more roles, and the
+                  accent gets the last one.
+                </p>
+                <p>
+                  The roles are CSS custom properties. Map three of your tokens
+                  onto them and the drawing restyles itself with no change to
+                  its geometry:
+                </p>
+                <ul>
+                  <li>
+                    → <code>--iso-surface</code> takes your surface colour
+                  </li>
+                  <li>
+                    → <code>--iso-ink</code> takes your text colour
+                  </li>
+                  <li>
+                    → <code>--iso-accent</code> takes your brand or status colour
+                  </li>
+                </ul>
+                <p>
+                  In greyscale, the left face is the surface with 3% ink and the
+                  right face carries 7%. Steps that small keep the drawing in
+                  line-art territory, so it sits on a product page as an
+                  illustration.
+                </p>
+                <p>
+                  The accent goes only on parts the data controls, such as a lit
+                  status light or a raised drive. I hold charts to the same rule:
+                  one accent for the series the reader came to see. The{" "}
+                  <Link href="/blog/chart-ui-design-guide">chart UI design guide</Link>{" "}
+                  explains why that works.
+                </p>
+
+                <h2 id="data-motion-isometric">Drawings that follow data and move</h2>
+                <p>
+                  Before drawing, the skill writes the mapping from data to parts
+                  as one sentence a viewer could check. The example in SKILL.md
+                  reads: one raised drive is one drive in use. Counts fill in
+                  reading order, and a second state gets a line style or a
+                  position before it gets a second hue.
+                </p>
+                <p>
+                  Motion has its own reference file, and its rules read like a
+                  motion designer&apos;s notes:
+                </p>
+                <ul>
+                  <li>
+                    → One SVG stays mounted and its parts move between states. A
+                    crossfade between two drawings hides that they show one
+                    object.
+                  </li>
+                  <li>
+                    → Parts travel along the object&apos;s own axes with{" "}
+                    <code>shift()</code>, so a drawer slides toward the viewer and
+                    a drive rises straight up.
+                  </li>
+                  <li>
+                    → Rising parts start about 30 ms apart in reading order, and a
+                    light turns on when its part seats.
+                  </li>
+                  <li>
+                    → With no motion tokens in the project, parts use a spring
+                    with no bounce that settles in 0.3 to 0.5 s.
+                  </li>
+                  <li>
+                    → With <code>prefers-reduced-motion</code> set to reduce,
+                    every part jumps to its end position and keeps its tone
+                    change.
+                  </li>
+                </ul>
+                <p>
+                  Each height also keeps one meaning across views. A part
+                  hovering high is waiting to be added, a part resting just above
+                  the surface is added, and a flush part is installed.
+                </p>
+
+                <h2 id="before-ship-isometric">What to check before you ship it</h2>
+                <p>
+                  The repository has no LICENSE file. Public code without a
+                  license stays under default copyright, which{" "}
+                  <a
+                    href="https://choosealicense.com/no-permission/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    gives you the right to view and fork it on GitHub
+                  </a>{" "}
+                  and little else. For a commercial product, ask the author for a
+                  license first. A short issue on the repository is enough.
+                </p>
+                <p>Two more checks come from the skill itself:</p>
+                <ul>
+                  <li>
+                    → The smallest repeated part stops reading as a part at about
+                    4 px on its short side. If fans or vents fall below that at
+                    display size, ask for fewer, larger parts.
+                  </li>
+                  <li>
+                    → Render the SVG in a headless browser at its empty and full
+                    states, plus one in between.
+                  </li>
+                </ul>
+                <p>
+                  ☛ On a dark surface, set the face tones by hand. Faces mixed
+                  toward a light ink look lit from below, and the skill warns
+                  about this in its own notes.
+                </p>
+
+                <h2 id="use-cases-isometric">Use cases</h2>
+
+                <h3>For a designer</h3>
+                <ul>
+                  <li>
+                    → A landing page for an infrastructure product needs a hero.
+                    Ask for a server rack in your brand tokens and get a vector
+                    you can still edit in Figma.
+                  </li>
+                  <li>
+                    → Documentation needs an exploded view of a device. The skill
+                    stacks layers along the vertical axis and sets labels in a
+                    column beside them.
+                  </li>
+                  <li>
+                    → A pitch deck needs one diagram of the hardware stack. Ask
+                    for it in greyscale and put the accent on the part your story
+                    is about.
+                  </li>
+                </ul>
+
+                <h3>For a coder</h3>
+                <ul>
+                  <li>
+                    → A status dashboard shows how many drives are in use. Map the
+                    count to raised drives and the drawing updates with the data.
+                  </li>
+                  <li>
+                    → An onboarding step shows a device being assembled. The
+                    motion rules land each layer onto the one below it, ground
+                    layer first.
+                  </li>
+                  <li>
+                    → A design system already has colour tokens. Bind them to the
+                    three CSS variables and every drawing follows a brand change.
+                  </li>
+                </ul>
+
+                <h2 id="faq-isometric">Frequently asked questions</h2>
+
+                <h3>Can Claude Code draw isometric illustrations in SVG?</h3>
+                <p>
+                  Yes, with this skill installed. Claude Code loads it when a
+                  request asks for an isometric drawing or an exploded view of a
+                  technical object. The agent builds the drawing with the bundled
+                  kernel and checks a PNG render before it returns the SVG file.
+                </p>
+
+                <h3>Does the skill work in Cursor and Codex?</h3>
+                <p>
+                  Yes. It uses the open Agent Skills format, and the{" "}
+                  <code>npx skills</code> installer supports Cursor and Codex
+                  next to Claude Code. The kernel is a plain JavaScript module, so
+                  you can also port it to another language and keep the function
+                  names, as the skill suggests.
+                </p>
+
+                <h3>Can I use the drawings in a commercial product?</h3>
+                <p>
+                  Ask the author first. The repository has no license file, so
+                  its code carries default copyright. A static SVG holds only
+                  paths and colours. A page that animates the drawing runs the
+                  kernel code itself, and that code is what needs a license.
+                </p>
+
+                <h3>How do I make an isometric SVG react to live data?</h3>
+                <p>
+                  Write the mapping as one sentence first, for example one raised
+                  drive per drive in use. Then ask the agent to drive part
+                  positions from that number with <code>shift()</code> and{" "}
+                  <code>rising()</code>. The accent colour goes only on those
+                  parts, so the change is the first thing a viewer sees.
+                </p>
+
+                <h2 id="why-it-belongs-isometric">Why it belongs in your stack</h2>
+                <p>
+                  For me, isometric art used to mean an afternoon in Figma per
+                  object. This skill hands that job to the agent and keeps the
+                  geometry honest, because no point on the canvas is a guess. It
+                  is free to try and installs with one command.
+                </p>
+                <p>
+                  If you set up agents for design work, the{" "}
+                  <Link href="/blog/design-skills-for-ai-agents-compared">
+                    comparison of design skills for AI agents
+                  </Link>{" "}
+                  lists what to install next to this one, and the{" "}
+                  <Link href="/blog/design-to-code-ai-agents-guide">
+                    design to code guide for AI agents
+                  </Link>{" "}
+                  shows the full workflow. The{" "}
+                  <Link href="/freebies/icon-design-skill">Icon Design skill</Link>{" "}
+                  covers the icons around your drawings.
+                </p>
+                <p>
+                  For dashboards that put a live drawing next to real charts, the{" "}
+                  <Link href="/templates/neolex-dashboard">Neolex dashboard kit</Link>{" "}
+                  has 370+ templates to start from. The{" "}
+                  <a
+                    href="https://app.setproduct.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    AI inspiration gallery
+                  </a>{" "}
+                  collects real product screens, and the other{" "}
+                  <Link href="/freebies">free resources</Link> follow the same
+                  ship-it-yourself pattern.
                 </p>
                   </>
                 )}

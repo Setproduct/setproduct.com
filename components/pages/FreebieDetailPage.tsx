@@ -33,8 +33,11 @@ function suffixForCategory(category: string) {
 // Точечные исключения для ресурсов, к которым общий суффикс неправдив.
 // Inspicado — бесплатная веб-библиотека, а не открытый код (согласовано
 // с автором 15.12.2026).
+// Isometric technical drawing — в репозитории нет файла LICENSE, поэтому
+// «open source» был бы неправдой (согласовано с автором 17.12.2026).
 const SUFFIX_OVERRIDES: Record<string, string> = {
   inspicado: "free UI reference library",
+  "isometric-technical-drawing": "free agent skill",
 };
 
 export default function FreebieDetailPage({ item, navData, relatedPosts = [] }: Props) {
