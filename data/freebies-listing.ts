@@ -32,7 +32,7 @@ export const FREEBIE_PRODUCTS: FreebieItem[] = [
     thumb: "/freebies/thumbs/freebie-isometric-technical-drawing.webp",
     image: "/freebies/freebie-isometric-technical-drawing.webp",
     imageAlt:
-      "Isometric line drawing of a graphics card with three fans and red accent cells",
+      "Isometric line drawings of a server rack, satellite, laptop, data hall and graphics card",
     category: "Design and AI tools",
     previewHref: "/freebies/isometric-technical-drawing",
     duplicateHref: "https://github.com/Smintfy/skills",
