@@ -32,7 +32,7 @@ export const FREEBIE_PRODUCTS: FreebieItem[] = [
     thumb: "/freebies/thumbs/freebie-bob-4x3.webp",
     image: "/freebies/freebie-bob.webp",
     imageAlt:
-      "Lit 3D plate with beveled edges rendered by Bob from a pipe script",
+      "Side by side Blender and Bob renders of one gear with timings",
     category: "Design and AI tools",
     previewHref: "/freebies/bob",
     duplicateHref: "https://github.com/Bndrwe/bob",
