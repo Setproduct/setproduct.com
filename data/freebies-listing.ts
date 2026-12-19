@@ -25,6 +25,27 @@ export const FREEBIE_PRODUCTS: FreebieItem[] = [
   // mirrors the top of it for the home page. A new resource therefore goes
   // first here, not at the end.
   {
+    slug: "bob",
+    title: "Bob, a 1.03 MB 3D engine for AI agents",
+    description:
+      "Open source 3D engine for agents. Builds solid parts from a short script, checks each solid, exports GLB or STL, and renders lit scenes from a 1.03 MB file.",
+    thumb: "/freebies/thumbs/freebie-bob-4x3.webp",
+    image: "/freebies/freebie-bob.webp",
+    imageAlt:
+      "Lit 3D plate with beveled edges rendered by Bob from a pipe script",
+    category: "Design and AI tools",
+    previewHref: "/freebies/bob",
+    duplicateHref: "https://github.com/Bndrwe/bob",
+    isFree: true,
+    ctaLabel: "View on GitHub ★",
+    menuCtaLabel: "Get the code",
+    relatedPosts: [
+      "design-skills-for-ai-agents-compared",
+      "design-to-code-ai-agents-guide",
+      "open-source-tools-digest-2026-10",
+    ],
+  },
+  {
     slug: "isometric-technical-drawing",
     title: "Isometric technical drawings in plain SVG",
     description:

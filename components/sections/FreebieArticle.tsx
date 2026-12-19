@@ -18,6 +18,18 @@ type ArticleHeading = {
   text: string;
 };
 
+const BOB_HEADINGS: ArticleHeading[] = [
+  { id: "what-bob-does", text: "What Bob actually does" },
+  { id: "installing-bob", text: "Installing Bob or building it from source" },
+  { id: "the-pipe-language", text: "The pipe language in one screen" },
+  { id: "checking-solids-bob", text: "Checking solids before export" },
+  { id: "export-and-render-bob", text: "Export and rendering" },
+  { id: "compared-with-blender-and-sculta", text: "Compared with Blender and Sculta" },
+  { id: "use-cases-bob", text: "Use cases" },
+  { id: "faq-bob", text: "Frequently asked questions" },
+  { id: "why-it-belongs-bob", text: "Why it belongs in your stack" },
+];
+
 const INSPICADO_HEADINGS: ArticleHeading[] = [
   { id: "what-inspicado-does", text: "What Inspicado actually does" },
   { id: "searching-inspicado", text: "Searching screens and following flows" },
@@ -391,6 +403,7 @@ const USEANIMATIONS_HEADINGS: ArticleHeading[] = [
 ];
 
 const ARTICLE_HEADINGS: Record<string, ArticleHeading[]> = {
+  bob: BOB_HEADINGS,
   "isometric-technical-drawing": ISOMETRIC_HEADINGS,
   inspicado: INSPICADO_HEADINGS,
   "icon-design-skill": ICON_DESIGN_HEADINGS,
@@ -1363,6 +1376,519 @@ export default function FreebieArticle({ slug }: Props) {
                   other <Link href="/freebies">free resources</Link> and{" "}
                   <Link href="/code">design and code kits</Link> are built for the
                   same ship-it-yourself workflow.
+                </p>
+                  </>
+                )}
+
+                {slug === "bob" && (
+                  <>
+                <p className="blog_big-paragraph">
+                  You ask an agent for a bracket or a housing, and the tool it
+                  reaches for is Blender. The install runs to hundreds of
+                  megabytes, and the script to 719 tokens with the bpy helpers
+                  it needs. Bob is a 3D modeling, lighting and rendering engine
+                  for agents that ships as one 1.03 MB file with no runtime
+                  dependencies. It turns a short script into a checked solid and
+                  a rendered picture.
+                </p>
+
+                <h2 id="what-bob-does">What Bob actually does</h2>
+                <p>
+                  Bob is a 3D engine written in Rattle, Anthropic's verified
+                  systems language, by Andrew, who publishes it under the GitHub
+                  handle Bndrwe. The repository went public on 18 December 2026
+                  under the MIT license. You write a <code>.pipe</code> script,
+                  Bob builds
+                  solid parts from it, checks that each one is a closed solid,
+                  writes GLB, STL or OBJ for other tools, and renders a
+                  physically based picture of the scene.
+                </p>
+                <p>
+                  The binary is one program of 1,029,632 bytes with no runtime
+                  dependencies. That number is the point of the project. An agent
+                  can carry the whole modeler and path tracer in a sandbox or a
+                  container image with no install step.
+                </p>
+                <p>Here is what the README lists as the feature set:</p>
+                <ul>
+                  <li>
+                    → Modeling with boxes, cylinders, cones, spheres, tori,
+                    revolve, extrude and tubes, plus union, cut and intersect
+                    with exact local booleans and a BSP fallback. Bevel, shell,
+                    solidify, subdivision surface, mirror, array and radial
+                    copies cover the rest.
+                  </li>
+                  <li>
+                    → Checks on every part, reported as watertightness,
+                    non-manifold and boundary edges, shell count, genus, volume,
+                    area and bounding box.
+                  </li>
+                  <li>
+                    → Materials and light from a Principled-style BSDF with
+                    metal, roughness, glass, clearcoat, sheen and emission,
+                    procedural shaders such as checker, noise, marble, wood,
+                    brick and voronoi, and photo textures boxed onto a mesh with
+                    no UVs. Point, spot, area and sun lights, plus sky.
+                  </li>
+                  <li>
+                    → Rendering with a path tracer that uses a BVH and a denoiser
+                    on every core. HDRI and physical sky lighting, depth of
+                    field, bloom, lens effects, and AgX or ACES tone mapping.
+                  </li>
+                  <li>
+                    → Export to GLB with PBR materials, lights and camera, plus
+                    STL and OBJ.
+                  </li>
+                  <li>
+                    → Animation where the script runs once per frame with the
+                    time <code>t</code> set.
+                  </li>
+                </ul>
+                <p>
+                  The <code>examples</code> folder holds 19 <code>.pipe</code>{" "}
+                  scripts, among them a rounded plate, a material sphere grid, an
+                  alpine valley at sunset and a night skyline with lit windows.
+                </p>
+
+                <h2 id="installing-bob">
+                  Installing Bob or building it from source
+                </h2>
+                <p>
+                  The README points to Releases for a single static file for
+                  64-bit Linux. At the time of writing this page, the Releases
+                  page was empty and that download link returned 404. Check the{" "}
+                  <a
+                    href="https://github.com/bndrwe/bob/releases"
+                    target="_blank"
+                    rel="nofollow noopener noreferrer"
+                  >
+                    Releases tab
+                  </a>{" "}
+                  before you script the install. Once the binary is there, the
+                  setup is two commands:
+                </p>
+                <ul>
+                  <li>
+                    <code>
+                      {
+                        "curl -LO https://github.com/bndrwe/bob/releases/latest/download/bob-linux-x86_64"
+                      }
+                    </code>
+                  </li>
+                  <li>
+                    <code>
+                      chmod +x bob-linux-x86_64 && ./bob-linux-x86_64
+                      version
+                    </code>
+                  </li>
+                </ul>
+                <p>
+                  The build route works today. Bob is written in{" "}
+                  <a
+                    href="https://github.com/anthropics/rattle"
+                    target="_blank"
+                    rel="nofollow noopener noreferrer"
+                  >
+                    Rattle
+                  </a>
+                  , Anthropic's verified systems language, and every source
+                  file is <code>.rt</code>. Clone the repository and a Rattle
+                  checkout with <code>build/rattle</code> bootstrapped, then:
+                </p>
+                <ul>
+                  <li>
+                    ❶ Link the Rattle checkout into the project:{" "}
+                    <code>{"ln -s /path/to/rattle third_party/rattle"}</code>
+                  </li>
+                  <li>
+                    ❷ Build the optimized binary:{" "}
+                    <code>bazel build //:bob</code>
+                  </li>
+                  <li>
+                    ❸ For profilers,{" "}
+                    <code>{"bazel build //:bob_with_symbols"}</code> keeps the
+                    function names.
+                  </li>
+                  <li>
+                    ❹ <code>{"bazel build //:bob_proved"}</code> proves the
+                    kernel's contracts and the whole program safe.
+                  </li>
+                </ul>
+                <p>
+                  Only <code>cli.rt</code> does IO. Every other module is
+                  confined, and where a bound depends on the input, such as a
+                  face's vertex index, the code checks it at run time and
+                  panics, as Rust would.
+                </p>
+
+                <h2 id="the-pipe-language">The pipe language in one screen</h2>
+                <p>
+                  The README sample builds a plate, rounds its vertical edges,
+                  drills one hole and four bolt holes, sets a steel material,
+                  places an area light and a camera, and renders a 1280 by 720
+                  frame at 64 samples:
+                </p>
+                <ul>
+                  <li>
+                    → <code>box(4.0, 2.0, 0.4)</code> makes the plate. Units are
+                    metres, Z is up, and angles are degrees.
+                  </li>
+                  <li>
+                    → <code>{"bevel(vertical, 0.3, segs=6)"}</code> rounds the
+                    vertical edges with six segments. Use <code>segs=1</code>{" "}
+                    for a chamfer.
+                  </li>
+                  <li>
+                    → <code>{"cut(cyl(0.5, 0.6, segs=64))"}</code> drills one
+                    hole. <code>at=</code> takes a list of points, so one{" "}
+                    <code>cut</code> drills the whole bolt pattern.
+                  </li>
+                  <li>
+                    → <code>{'mat("steel", metallic=1, roughness=0.3)'}</code>{" "}
+                    sets the material of the part it follows. Presets such as{" "}
+                    <code>steel</code>, <code>glass</code> and{" "}
+                    <code>walnut</code> work by name.
+                  </li>
+                  <li>
+                    →{" "}
+                    <code>{'light("area", at=(-3,-4,5), power=900, size=3)'}</code>{" "}
+                    and{" "}
+                    <code>{'camera((4.2,-5.0,3.4), (0,0,0), fov=34)'}</code> set
+                    the shot, and{" "}
+                    <code>{"render(size=(1280,720), spp=64)"}</code> draws it.
+                  </li>
+                </ul>
+                <p>Two commands cover daily work:</p>
+                <ul>
+                  <li>
+                    →{" "}
+                    <code>
+                      {"bob eval --json --out plate.glb --render plate.png plate.pipe"}
+                    </code>{" "}
+                    builds the script, reports every part as one JSON line,
+                    writes GLB and renders a PNG.
+                  </li>
+                  <li>
+                    → <code>bob spec</code> prints the whole language on one
+                    screen, sized for an agent context.
+                  </li>
+                </ul>
+                <p>
+                  The skill file lives at <code>skills/bob/SKILL.md</code> and
+                  teaches the loop in five steps. Write the script, run{" "}
+                  <code>bob eval --json</code>, read the fields, fix and rerun,
+                  then export. A run takes milliseconds, so checking after each
+                  change costs nothing.
+                </p>
+                <p>
+                  The language is compatible with Sculta-Pipe, so scripts written
+                  for Sculta (formerly Forma) run unchanged in Bob.
+                </p>
+
+                <h2 id="checking-solids-bob">Checking solids before export</h2>
+                <p>
+                  Each part prints one JSON line with <code>watertight</code>,{" "}
+                  <code>boundary_edges</code>, <code>non_manifold_edges</code>,{" "}
+                  <code>components</code> and <code>volume</code>. A part you
+                  plan to print or cut further needs{" "}
+                  <code>watertight: true</code> and <code>components: 1</code>,
+                  unless you meant more than one piece. The skill lists the
+                  mistakes that break the check:
+                </p>
+                <ul>
+                  <li>
+                    → Two solids that touch only along an edge give a
+                    non-manifold edge, and the part reports{" "}
+                    <code>watertight: false</code>. Overlap them a little or
+                    move them apart.
+                  </li>
+                  <li>
+                    → A handle or a stem placed beside a body stays a separate
+                    component. Push it into the body.
+                  </li>
+                  <li>
+                    → A cutter must pass right through the part. Coplanar faces
+                    are handled, and a cutter that ends exactly on a face runs
+                    slower, so push it a little past the surface.
+                  </li>
+                  <li>
+                    → <code>scale</code> with one number scales all three axes.
+                    Give three numbers to scale one axis.
+                  </li>
+                </ul>
+                <p>
+                  Names that start with an underscore are helpers and are not
+                  exported. <code>--out x.glb</code> writes the last part built,
+                  and adding <code>--scene</code> writes every part.
+                </p>
+                <p>
+                  ☛ A run takes milliseconds, so the check belongs inside the
+                  loop. Fix the script until the part reports watertight, and
+                  only then spend time on light and camera.
+                </p>
+
+                <h2 id="export-and-render-bob">Export and rendering</h2>
+                <p>
+                  A GLB carries PBR materials, the script's lights through{" "}
+                  <code>KHR_lights_punctual</code>, and the camera. three.js and
+                  Blender read all three, and Bob writes Y-up glTF as the format
+                  requires, so <code>MeshStandardMaterial</code> lighting in
+                  three.js matches Bob's own renders closely. STL goes to
+                  slicers, and OBJ covers the tools that still ask for it.
+                </p>
+                <p>
+                  The renderer is a path tracer with a BVH and a denoiser, and it
+                  uses every core. A preview at <code>spp=64</code> is the
+                  starting point the skill recommends, and 256 or more goes to a
+                  final image, with the denoiser on by default. Tone mapping runs
+                  through AgX or ACES, so bright lights stay in range.
+                </p>
+                <p>
+                  Materials take a Principled-style BSDF, procedural shaders and
+                  photo textures boxed onto any mesh in world space with no UVs.
+                  The <code>examples</code> folder has scripts for HDRI and
+                  physical sky lighting, depth of field and a night city with lit
+                  windows. For animation, the script runs once per frame with{" "}
+                  <code>t</code>, <code>frame</code>, <code>frames</code> and{" "}
+                  <code>fps</code> set, so any number can move.{" "}
+                  <code>{"render(frames=48, fps=24)"}</code> writes numbered PNG
+                  frames, a looping GIF or a Y4M video that <code>ffmpeg</code>{" "}
+                  turns into MP4. With <code>--out</code> set to GLB, STL or
+                  OBJ, Bob exports frame 0.
+                </p>
+
+                <h2 id="compared-with-blender-and-sculta">
+                  Compared with Blender and Sculta
+                </h2>
+                <p>
+                  The repository ships a benchmark of 32 test parts in{" "}
+                  <code>bench/tasks</code>, run on a shared 4-core machine with 5
+                  runs each. Each figure is a geometric mean over 31 parts,
+                  because the chess pawn is left out. Blender's script for
+                  that part uses no boolean, so the job differs.
+                </p>
+                <div className="blog-fit-table">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Measure</th>
+                        <th>Bob</th>
+                        <th>Sculta 0.4.8</th>
+                        <th>Blender 4.0.2</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Whole run</td>
+                        <td>2.89 ms</td>
+                        <td>5.81 ms (2.0x slower)</td>
+                        <td>637 ms (220x slower)</td>
+                      </tr>
+                      <tr>
+                        <td>Modeling step only</td>
+                        <td>1.07 ms</td>
+                        <td>2.51 ms (2.3x slower)</td>
+                        <td>29.0 ms (27x slower)</td>
+                      </tr>
+                      <tr>
+                        <td>Peak memory</td>
+                        <td>1.98 MB</td>
+                        <td>5.86 MB (3.0x more)</td>
+                        <td>220 MB (111x more)</td>
+                      </tr>
+                      <tr>
+                        <td>Cold start</td>
+                        <td>0.97 ms</td>
+                        <td>1.52 ms</td>
+                        <td>425 ms</td>
+                      </tr>
+                      <tr>
+                        <td>Program size</td>
+                        <td>1.03 MB</td>
+                        <td>4.06 MB</td>
+                        <td>149 MB, plus 467 MB of libraries</td>
+                      </tr>
+                      <tr>
+                        <td>Script size</td>
+                        <td>70 tokens</td>
+                        <td>70 tokens (same script)</td>
+                        <td>719 tokens with bpy helpers</td>
+                      </tr>
+                      <tr>
+                        <td>Closed solids</td>
+                        <td>32 of 32</td>
+                        <td>32 of 32</td>
+                        <td>32 of 32</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>
+                  The whole run covers start, build and save GLB. Bob is faster
+                  than Sculta on all 31 parts, by 1.45x to 2.94x, and faster than
+                  Blender on every part's whole run. The method and per-part
+                  tables sit in <code>bench/results</code>, and the scripts and
+                  harness are in <code>bench</code>.{" "}
+                  <code>python3 bench/compare.py</code> checks every part against
+                  Sculta for volume, watertightness, components and genus, and
+                  times both.
+                </p>
+                <p>
+                  Run the numbers on your own machine before you quote them. They
+                  come from the author's benchmark on a shared 4-core box,
+                  and your CPU and disk will move the result.
+                </p>
+
+                <h2 id="use-cases-bob">Use cases</h2>
+
+                <h3>For a designer</h3>
+                <ul>
+                  <li>
+                    → A product shot for a landing page. Model the housing in a
+                    few lines, set one area light as key, and render a 1280 by
+                    720 frame at 64 samples.
+                  </li>
+                  <li>
+                    → A hero that keeps the same light between edits. The script
+                    holds the material and the light, so a rerun changes only
+                    what you edited.
+                  </li>
+                  <li>
+                    → A 3D item for a deck. Export GLB or a PNG render and place
+                    it next to the layout.
+                  </li>
+                </ul>
+
+                <h3>For a coder</h3>
+                <ul>
+                  <li>
+                    → A three.js scene needs a labelled part. Bob writes GLB with
+                    PBR materials, lights and camera, and the skill shows the
+                    three-line <code>GLTFLoader</code> call.
+                  </li>
+                  <li>
+                    → A slicer needs a closed STL. The watertight check runs
+                    before export, so a non-manifold edge shows up in the JSON
+                    line and not inside your slicer.
+                  </li>
+                  <li>
+                    → A CI job needs assets without a toolchain. One 1.03 MB
+                    binary with no runtime dependencies runs in a container, and{" "}
+                    <code>bob eval --json</code> gives the checks back as data.
+                  </li>
+                </ul>
+
+                <h3>For an AI agent</h3>
+                <ul>
+                  <li>
+                    → The agent loads <code>skills/bob/SKILL.md</code> and{" "}
+                    <code>bob spec</code>, writes a <code>.pipe</code> script,
+                    reads the JSON line, fixes the geometry and renders a
+                    preview.
+                  </li>
+                  <li>
+                    → A sandboxed agent can build a part and render a preview in
+                    one process, with no Blender and no browser beside it.
+                  </li>
+                  <li>
+                    → A reviewer can read the script as text. Every part is a
+                    named expression, so a diff shows the geometry change without
+                    opening a 3D editor.
+                  </li>
+                </ul>
+
+                <h2 id="faq-bob">Frequently asked questions</h2>
+
+                <h3>Is Bob free to use?</h3>
+                <p>
+                  Yes. The repository is MIT licensed, Copyright (c) 2026 Andrew,
+                  so you can use Bob in a commercial project as long as you keep
+                  the licence notice. The README also has a Buy me a coffee link
+                  for support.
+                </p>
+
+                <h3>Does Bob work on macOS or Windows?</h3>
+                <p>
+                  The README publishes a single static file for 64-bit Linux.
+                  Building from source needs Bazel and a Rattle checkout, and the
+                  README does not list macOS or Windows builds. Check the
+                  Releases tab for newer targets.
+                </p>
+
+                <h3>How does Bob compare with Blender?</h3>
+                <p>
+                  On the author's benchmark of 32 parts, Bob ran a whole
+                  build 220x faster than Blender 4.0.2 and used 111x less peak
+                  memory. The test measures scripted solid parts of the same
+                  kind, which is a narrow slice of what Blender does.
+                </p>
+
+                <h3>What files can Bob export?</h3>
+                <p>
+                  GLB with PBR materials, lights and camera, plus STL and OBJ.
+                  Renders come as PNG frames, a looping GIF or a Y4M video, and
+                  with <code>--out</code> Bob writes the mesh of frame 0.
+                </p>
+
+                <h3>Can I run Sculta scripts in Bob?</h3>
+                <p>
+                  Yes. The pipe language is compatible with Sculta-Pipe, so
+                  scripts written for Sculta (formerly Forma) run unchanged.
+                </p>
+
+                <h2 id="why-it-belongs-bob">Why it belongs in your stack</h2>
+                <p>
+                  An agent that builds a checked solid and a picture in one 1.03
+                  MB binary avoids the 425 ms cold start of Blender. On a
+                  scripted part, Bob returns both in milliseconds, and the MIT
+                  license covers commercial use.
+                </p>
+                <p>
+                  If you set up agents for design work, the{" "}
+                  <Link href="/blog/design-skills-for-ai-agents-compared">
+                    comparison of design skills for AI agents
+                  </Link>{" "}
+                  lists what to install next to Bob, and the{" "}
+                  <Link href="/blog/design-to-code-ai-agents-guide">
+                    design to code guide for AI agents
+                  </Link>{" "}
+                  covers the workflow around a generated asset. The{" "}
+                  <Link href="/freebies/archify">Archify agent skill</Link> turns
+                  a repository into one HTML diagram, and the{" "}
+                  <Link href="/freebies/isometric-technical-drawing">
+                    isometric drawing skill
+                  </Link>{" "}
+                  makes flat vector art when a 3D render is more than the page
+                  needs.
+                </p>
+                <p>
+                  For staging a 3D scene on a scroll, the{" "}
+                  <Link href="/blog/how-to-3d-animate-scroll">
+                    scroll animation tutorial
+                  </Link>{" "}
+                  walks through the AirPods-style effect, and the{" "}
+                  <Link href="/blog/open-source-tools-digest-2026-10">
+                    open source tools digest
+                  </Link>{" "}
+                  collects more utilities with the same single-purpose shape. The{" "}
+                  <Link href="/templates/levitate">Levitate 3D kit for Figma</Link>{" "}
+                  has 3D items for presentations and landing pages when the
+                  render needs a layout around it.
+                </p>
+                <p>
+                  To see which patterns are landing in shipped products right
+                  now, browse the{" "}
+                  <a
+                    href="https://app.setproduct.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    AI inspiration gallery
+                  </a>
+                  . When the screens around the render need a faster start, the
+                  other <Link href="/freebies">free resources</Link> and{" "}
+                  <Link href="/code">design and code kits</Link> follow the same
+                  ship-it-yourself pattern.
                 </p>
                   </>
                 )}
