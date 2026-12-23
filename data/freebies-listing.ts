@@ -29,7 +29,7 @@ export const FREEBIE_PRODUCTS: FreebieItem[] = [
     title: "BoardUI Cards, 870 React card examples",
     description:
       "870 card designs for 17 kinds of app, each a React component on semantic tokens. Light and dark themes work with no override. MIT licensed.",
-    thumb: "/freebies/thumbs/freebie-card-ui-4x3.webp",
+    thumb: "/freebies/thumbs/freebie-card-ui.webp",
     image: "/freebies/freebie-card-ui.webp",
     imageAlt:
       "BoardUI Cards gallery showing React card examples in dark and light themes",
