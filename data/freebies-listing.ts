@@ -25,6 +25,27 @@ export const FREEBIE_PRODUCTS: FreebieItem[] = [
   // mirrors the top of it for the home page. A new resource therefore goes
   // first here, not at the end.
   {
+    slug: "card-ui",
+    title: "BoardUI Cards, 870 React card examples",
+    description:
+      "870 card designs for 17 kinds of app, each a React component on semantic tokens. Light and dark themes work with no override. MIT licensed.",
+    thumb: "/freebies/thumbs/freebie-card-ui-4x3.webp",
+    image: "/freebies/freebie-card-ui.webp",
+    imageAlt:
+      "BoardUI Cards gallery showing React card examples in dark and light themes",
+    category: "UI components",
+    previewHref: "/freebies/card-ui",
+    duplicateHref: "https://card-ui.com/",
+    isFree: true,
+    ctaLabel: "Open BoardUI Cards",
+    menuCtaLabel: "Open the gallery",
+    relatedPosts: [
+      "card-ui-design",
+      "how-to-design-a-ui-kit-foundation",
+      "liftkit-open-source-design-system-for-figma-react",
+    ],
+  },
+  {
     slug: "bob",
     title: "Bob, a 1.03 MB 3D engine for AI agents",
     description:

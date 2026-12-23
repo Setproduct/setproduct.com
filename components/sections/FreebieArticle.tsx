@@ -402,7 +402,20 @@ const USEANIMATIONS_HEADINGS: ArticleHeading[] = [
   { id: "why-it-belongs-useanimations", text: "Why it belongs in your stack" },
 ];
 
+const CARD_UI_HEADINGS: ArticleHeading[] = [
+  { id: "what-card-ui-does", text: "What BoardUI Cards actually does" },
+  { id: "how-it-is-built", text: "How a card is built in the repository" },
+  { id: "categories", text: "Seventeen kinds of app, one card family each" },
+  { id: "tokens-and-dark-mode", text: "Semantic tokens and dark mode" },
+  { id: "card-guide", text: "The 26-chapter guide inside the gallery" },
+  { id: "agents-and-mcp", text: "Taking a card with an AI agent" },
+  { id: "where-it-stops", text: "What it does not cover" },
+  { id: "faq-card-ui", text: "Frequently asked questions" },
+  { id: "why-it-belongs-card-ui", text: "Why it belongs in your bookmarks" },
+];
+
 const ARTICLE_HEADINGS: Record<string, ArticleHeading[]> = {
+  "card-ui": CARD_UI_HEADINGS,
   bob: BOB_HEADINGS,
   "isometric-technical-drawing": ISOMETRIC_HEADINGS,
   inspicado: INSPICADO_HEADINGS,
@@ -9594,6 +9607,340 @@ export default function FreebieArticle({ slug }: Props) {
                   <Link href="/freebies">open source code</Link> and{" "}
                   <Link href="/code">design and code kits</Link> cover the same
                   ship-it-yourself workflow.
+                </p>
+                  </>
+                )}
+
+                {slug === "card-ui" && (
+                  <>
+                <p className="blog_big-paragraph">
+                  You need a card for a pricing block or a KPI tile, and the
+                  fastest way is to copy one that already ships in a real
+                  product. <a
+                    href="https://card-ui.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    BoardUI Cards
+                  </a>{" "}
+                  is an open gallery of 870 card designs across 17 kinds of
+                  app. Each one is a React component on semantic tokens, so
+                  one file renders in light and dark mode.
+                </p>
+
+                <h2 id="what-card-ui-does">
+                  What BoardUI Cards actually does
+                </h2>
+                <p>
+                  BoardUI Cards is an open sample from Setproduct, the
+                  publication behind this site. The gallery collects card
+                  designs for shopping, dashboards, finance, health, travel
+                  and twelve more app kinds. Every entry opens a family page
+                  with the cards, the source path and the tokens they use.
+                </p>
+                <p>
+                  The numbers are on the page. 870 cards ship across 73
+                  family pages, and a Coming next tab lists 268 more, among
+                  them a set of 132 for AI and agents. The repository holds
+                  the source, the license is MIT, and the gallery links
+                  straight to{" "}
+                  <a
+                    href="https://github.com/setproduct/boardui-cards"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GitHub
+                  </a>
+                  .
+                </p>
+
+                <h2 id="how-it-is-built">
+                  How a card is built in the repository
+                </h2>
+                <p>
+                  Each entry in the gallery is a real component under{" "}
+                  <code>components/application/</code>, styled with BoardUI
+                  semantic tokens, so a light state and a dark state come from
+                  one source file. You can read the markup before you copy
+                  anything.
+                </p>
+                <p>
+                  The repository keeps a map. <code>CARDS.md</code> lists, for
+                  every category, the family file with the cards, the shared
+                  kit, the CSS and the images. That map is what makes a single
+                  card portable: you copy the card function, its kit file from{" "}
+                  <code>styles/</code>, <code>fx-kit.tsx</code>,{" "}
+                  <code>fx.css</code> and the images the card uses from{" "}
+                  <code>public/</code>.
+                </p>
+                <p>
+                  The foundation is one command:{" "}
+                  <code>npx boardui@latest add theme typography cx</code>. After
+                  that the copied card reads the same tokens as the rest of
+                  your app.
+                </p>
+
+                <h2 id="categories">
+                  Seventeen kinds of app, one card family each
+                </h2>
+                <p>
+                  Every category has its own count, and the counts are easy to
+                  verify on card-ui.com:
+                </p>
+                <div className="blog-fit-table">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Category</th>
+                        <th>Cards</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Dashboard</td>
+                        <td>109</td>
+                      </tr>
+                      <tr>
+                        <td>Finance</td>
+                        <td>114</td>
+                      </tr>
+                      <tr>
+                        <td>Social</td>
+                        <td>77</td>
+                      </tr>
+                      <tr>
+                        <td>Health and fitness</td>
+                        <td>62</td>
+                      </tr>
+                      <tr>
+                        <td>Lifestyle</td>
+                        <td>59</td>
+                      </tr>
+                      <tr>
+                        <td>Food and drink</td>
+                        <td>54</td>
+                      </tr>
+                      <tr>
+                        <td>Shopping</td>
+                        <td>48</td>
+                      </tr>
+                      <tr>
+                        <td>Travel and transport</td>
+                        <td>48</td>
+                      </tr>
+                      <tr>
+                        <td>Productivity</td>
+                        <td>45</td>
+                      </tr>
+                      <tr>
+                        <td>News</td>
+                        <td>40</td>
+                      </tr>
+                      <tr>
+                        <td>Photo and video</td>
+                        <td>39</td>
+                      </tr>
+                      <tr>
+                        <td>Music and audio</td>
+                        <td>37</td>
+                      </tr>
+                      <tr>
+                        <td>Entertainment</td>
+                        <td>35</td>
+                      </tr>
+                      <tr>
+                        <td>Education</td>
+                        <td>31</td>
+                      </tr>
+                      <tr>
+                        <td>CRM</td>
+                        <td>27</td>
+                      </tr>
+                      <tr>
+                        <td>Utilities</td>
+                        <td>24</td>
+                      </tr>
+                      <tr>
+                        <td>Maps and navigation</td>
+                        <td>21</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>
+                  The dashboard set is the deepest one, because a dashboard
+                  card carries a number, a chart, a direction and a period at
+                  the same time. The set covers 18 chart grammars plus live
+                  operations, teams, growth and the edge states people skip:
+                  empty, loading, failed, offline and locked.
+                </p>
+
+                <h2 id="tokens-and-dark-mode">
+                  Semantic tokens and dark mode
+                </h2>
+                <p>
+                  Most card libraries ship a light component and ask you to
+                  add dark styles yourself. Here the colors come from semantic
+                  tokens such as <code>--background-primary-default</code> and{" "}
+                  <code>--foreground-icon-primary</code>, so dark mode is a
+                  token swap. A card with no <code>dark:</code> class still
+                  flips.
+                </p>
+                <p>
+                  That detail decides how much work a copied card costs. A
+                  component with forty hardcoded hex values needs a pass in
+                  both themes. A component on tokens already matches the
+                  surface around it on the first paste. The repository runs{" "}
+                  <code>npm run verify</code>, which checks contrast, tab
+                  stops, focus ring, hit targets and reduced motion. The
+                  contrast and focus checks follow the{" "}
+                  <a
+                    href="https://www.w3.org/WAI/standards-guidelines/wcag/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    WCAG guidelines
+                  </a>
+                  , and reduced motion is a separate check in the same run.
+                </p>
+
+                <h2 id="card-guide">
+                  The 26-chapter guide inside the gallery
+                </h2>
+                <p>
+                  <code>/cards</code> is a guide to card UI in 26 chapters,
+                  each with a live stage. The chapters follow the same
+                  eight-zone anatomy we covered in{" "}
+                  <Link href="/blog/card-ui-design">
+                    card UI design with eight-zone anatomy
+                  </Link>
+                  . Chapter 05 walks through the column count in a card grid,
+                  chapter 13 shows eight card states and the CSS behind them,
+                  and chapter 24 lists eight card anti-patterns.
+                </p>
+                <p>
+                  The motion in the dashboard set names its Disney principle
+                  on every card: anticipation, follow-through, squash and
+                  stretch. That is unusual for a gallery. It turns a demo into
+                  something you can discuss with a reviewer.
+                </p>
+                <p>
+                  ☛ The guide and the gallery share one source of truth. The
+                  article on this site came first, and the 26 chapters on
+                  card-ui.com expand it with a live stage for every claim.
+                </p>
+
+                <h2 id="agents-and-mcp">Taking a card with an AI agent</h2>
+                <p>
+                  The repository ships rules for agents: <code>AGENTS.md</code>
+                  , <code>.cursor/rules</code> and <code>CARDS.md</code>. The
+                  BoardUI MCP server installs any missing base component:{" "}
+                  <code>claude mcp add boardui -- npx -y boardui@latest mcp</code>
+                  .
+                </p>
+                <p>
+                  A prompt that works: read CARDS.md in
+                  github.com/Setproduct/boardui-cards, port the card with the
+                  title you want from its category page into your project,
+                  and keep the BoardUI semantic tokens.
+                </p>
+                <p>
+                  This fits the workflow from our guide to{" "}
+                  <Link href="/blog/design-skills-for-ai-agents-compared">
+                    design skills for AI agents
+                  </Link>
+                  , where a card component is the smallest unit an agent can
+                  port without breaking a layout.
+                </p>
+
+                <h2 id="where-it-stops">What it does not cover</h2>
+                <p>
+                  Cards are the whole scope here, and the gallery does not
+                  pretend otherwise. Tables, forms, navigation and full page
+                  layouts stay out. The components cover surfaces that hold
+                  one block of content.
+                </p>
+                <p>
+                  To run it locally, clone the repository, run{" "}
+                  <code>npm install</code> and <code>npm run dev</code>. Node
+                  20.9 or newer is required, and <code>.nvmrc</code> pins 22.
+                  No API key or database is needed.
+                </p>
+
+                <h2 id="faq-card-ui">Frequently asked questions</h2>
+                <h3>Is BoardUI Cards free to use?</h3>
+                <p>
+                  Yes. The repository is MIT licensed, so you can copy a card
+                  into a commercial project and modify it. No account is
+                  needed to browse the gallery or read the source.
+                </p>
+                <h3>Do I need the BoardUI theme to use a card?</h3>
+                <p>
+                  The card reads BoardUI semantic tokens, so the foundation
+                  command{" "}
+                  <code>npx boardui@latest add theme typography cx</code> is
+                  the shortest path. You can also map those token names onto
+                  your own variables, since the values live in the theme file,
+                  not inside the card.
+                </p>
+                <h3>Does dark mode work out of the box?</h3>
+                <p>
+                  Yes. Colors come from semantic tokens, so a card switches
+                  with the theme and needs no <code>dark:</code> override.
+                  That is the reason the gallery shows one source file per card
+                  in both themes.
+                </p>
+                <h3>Can I use these cards outside React?</h3>
+                <p>
+                  The components are React and TypeScript. For another stack
+                  you can read the markup and the token names and rebuild the
+                  card from the CSS, since the state and focus styles are in
+                  plain CSS. Chapter 21 of the guide also covers building a
+                  card component in Figma.
+                </p>
+
+                <h2 id="why-it-belongs-card-ui">
+                  Why it belongs in your bookmarks
+                </h2>
+                <p>
+                  Most card galleries stop at a picture. This one gives you
+                  the component, the token list and the CSS, and the count is
+                  high enough that a dashboard, a storefront and a feed each
+                  have more than one option. When the card needs to sit inside
+                  a larger layout, the guide to{" "}
+                  <Link href="/blog/how-to-design-a-ui-kit-foundation">
+                    designing a UI kit foundation
+                  </Link>{" "}
+                  covers the token layer underneath.
+                </p>
+                <p>
+                  It pairs with the rest of the reading here. The{" "}
+                  <Link href="/blog/liftkit-open-source-design-system-for-figma-react">
+                    LiftKit design system for Figma and React
+                  </Link>{" "}
+                  is the open source route when the design file and the code
+                  stay in sync, and the other{" "}
+                  <Link href="/freebies">free resources</Link> and{" "}
+                  <Link href="/code">design and code kits</Link> follow the
+                  same copy-and-own pattern.
+                </p>
+                <p>
+                  When the cards are ready, the{" "}
+                  <Link href="/templates/material-desktop">
+                    Material Desktop kit
+                  </Link>{" "}
+                  covers the screens around them with 550+ components and 48
+                  desktop templates in light and dark themes. To see which
+                  card patterns are landing in shipped products right now,
+                  browse the{" "}
+                  <a
+                    href="https://app.setproduct.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    AI inspiration gallery
+                  </a>
+                  .
                 </p>
                   </>
                 )}
