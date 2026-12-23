@@ -46,6 +46,27 @@ export const FREEBIE_PRODUCTS: FreebieItem[] = [
     ],
   },
   {
+    slug: "pascal-editor",
+    title: "Pascal Editor, open source 3D buildings",
+    description:
+      "Open source 3D building editor that runs in the browser. Trace a floor plan, import a LiDAR scan, edit walls by hand or ask an agent, export GLB or IFC4.",
+    thumb: "/freebies/thumbs/freebie-pascal-editor-4x3.webp",
+    image: "/freebies/freebie-pascal-editor.webp",
+    imageAlt:
+      "Pascal Editor showing a 3D house model beside its floor plan",
+    category: "Design and AI tools",
+    previewHref: "/freebies/pascal-editor",
+    duplicateHref: "https://www.pascal.app/editor",
+    isFree: true,
+    ctaLabel: "Open Pascal Editor",
+    menuCtaLabel: "Open the editor",
+    relatedPosts: [
+      "design-skills-for-ai-agents-compared",
+      "design-to-code-ai-agents-guide",
+      "how-to-3d-animate-scroll",
+    ],
+  },
+  {
     slug: "bob",
     title: "Bob, a 1.03 MB 3D engine for AI agents",
     description:

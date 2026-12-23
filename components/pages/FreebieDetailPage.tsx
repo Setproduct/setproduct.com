@@ -84,7 +84,11 @@ export default function FreebieDetailPage({ item, navData, relatedPosts = [] }: 
                       className="button w-inline-block"
                       href={item.duplicateHref}
                       target="_blank"
-                      rel={item.slug === "inspicado" ? "nofollow noopener noreferrer" : "noopener noreferrer"}
+                      rel={
+                        item.slug === "inspicado" || item.slug === "pascal-editor"
+                          ? "nofollow noopener noreferrer"
+                          : "noopener noreferrer"
+                      }
                     >
                       <div className="text-size-large text-weight-bold">
                         {item.ctaLabel ?? (item.isFree ? "Duplicate ⚡" : "Buy")}

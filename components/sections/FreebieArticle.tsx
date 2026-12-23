@@ -414,8 +414,21 @@ const CARD_UI_HEADINGS: ArticleHeading[] = [
   { id: "why-it-belongs-card-ui", text: "Why it belongs in your bookmarks" },
 ];
 
+const PASCAL_EDITOR_HEADINGS: ArticleHeading[] = [
+  { id: "what-pascal-editor-does", text: "What Pascal Editor does" },
+  { id: "four-ways-in", text: "Four ways to start a building" },
+  { id: "scene-graph", text: "The scene graph behind the model" },
+  { id: "agents-and-apis", text: "Agents, MCP and the Scene API" },
+  { id: "views-and-exports", text: "Six views and the export list" },
+  { id: "free-and-paid", text: "What is free and what costs credits" },
+  { id: "running-locally", text: "Running it locally or in Docker" },
+  { id: "faq-pascal-editor", text: "Frequently asked questions" },
+  { id: "why-it-belongs-pascal-editor", text: "Why it belongs in your bookmarks" },
+];
+
 const ARTICLE_HEADINGS: Record<string, ArticleHeading[]> = {
   "card-ui": CARD_UI_HEADINGS,
+  "pascal-editor": PASCAL_EDITOR_HEADINGS,
   bob: BOB_HEADINGS,
   "isometric-technical-drawing": ISOMETRIC_HEADINGS,
   inspicado: INSPICADO_HEADINGS,
@@ -9933,6 +9946,283 @@ export default function FreebieArticle({ slug }: Props) {
                   desktop templates in light and dark themes. To see which
                   card patterns are landing in shipped products right now,
                   browse the{" "}
+                  <a
+                    href="https://app.setproduct.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    AI inspiration gallery
+                  </a>
+                  .
+                </p>
+                  </>
+                )}
+
+                {slug === "pascal-editor" && (
+                  <>
+                <p className="blog_big-paragraph">
+                  You need a 3D model of a building for a page, a presentation
+                  or a project brief. Most tools start from a blank scene and
+                  a mesh. <a
+                    href="https://www.pascal.app/editor"
+                    target="_blank"
+                    rel="nofollow noopener noreferrer"
+                  >
+                    Pascal Editor
+                  </a>{" "}
+                  starts from whatever you already have: a floor plan on
+                  paper, a LiDAR scan from a phone, a grid, or one sentence
+                  given to an agent. The result is a building you can keep
+                  editing by hand.
+                </p>
+
+                <h2 id="what-pascal-editor-does">
+                  What Pascal Editor does
+                </h2>
+                <p>
+                  Pascal Editor is a free and open source 3D building editor
+                  that runs in the browser. It is built for the
+                  architecture and construction world, and the model it
+                  produces stays a building: walls, openings and levels keep
+                  their dimensions and stay editable the whole way.
+                </p>
+                <p>
+                  The project is MIT licensed and lives on{" "}
+                  <a
+                    href="https://github.com/pascalorg/editor"
+                    target="_blank"
+                    rel="nofollow noopener noreferrer"
+                  >
+                    GitHub
+                  </a>{" "}
+                  as pascalorg/editor, published on npm as{" "}
+                  <code>@pascal-app</code> packages. The landing page quotes
+                  25k stars, the GitHub API reports about 26.7k, and the
+                  project says 80,000+ people are building with it. The
+                  viewer, the editor, the scene engine and the MCP server are
+                  all in the MIT part.
+                </p>
+
+                <h2 id="four-ways-in">Four ways to start a building</h2>
+                <p>
+                  The page names four entry points, and each ends in the same
+                  editable model:
+                </p>
+                <ul>
+                  <li>
+                    ❶ <strong>Plan image</strong> → drop in a floor-plan
+                    picture, set it to its real scale and trace walls over it,
+                    then check the heights the paper never showed.
+                  </li>
+                  <li>
+                    ❷ <strong>Pascal Capture</strong> → walk a room with the
+                    iPhone Pro app and import the LiDAR scan at true scale.
+                  </li>
+                  <li>
+                    ❸ <strong>Draw from scratch</strong> → click walls out on
+                    a 0.25 m grid. Doors and windows snap into them, and rooms
+                    close themselves.
+                  </li>
+                  <li>
+                    ❹ <strong>Describe it</strong> → tell the Architect what
+                    you need, add a photo, a plan or a link, then review what
+                    it draws. This route spends credits.
+                  </li>
+                </ul>
+                <p>
+                  That last route is the interesting one. The Architect builds
+                  the same editable parts a person would, so the output is not
+                  a finished picture you cannot touch.
+                </p>
+
+                <h2 id="scene-graph">The scene graph behind the model</h2>
+                <p>
+                  The editor keeps a semantic scene graph. A
+                  wall is a wall with a height and a thickness, joined to its
+                  neighbours at the corners, and it hosts the openings in it.
+                  The node list on the page is short: site, building, level,
+                  wall, door, window, slab, ceiling, roof, stair, zone and
+                  item.
+                </p>
+                <p>
+                  A model an agent builds is one a person can open, correct
+                  and keep working on. A model a person draws is one an agent
+                  can read and change.
+                </p>
+                <p>
+                  ☞ The page puts that as one sentence, and it is the honest
+                  summary of why the graph matters more than the renderer.
+                </p>
+
+                <h2 id="agents-and-apis">
+                  Agents, MCP and the Scene API
+                </h2>
+                <p>
+                  An agent gets three ways in, and they edit the same projects
+                  you open, under your own identity. Edits land in your file,
+                  so you can review, undo or continue by hand.
+                </p>
+                <ul>
+                  <li>
+                    → <strong>Hosted MCP server</strong> over Streamable HTTP
+                    at <code>https://editor.pascal.app/api/mcp</code>. Claude
+                    and Cursor sign in through the browser, other clients use
+                    an API key from Settings.
+                  </li>
+                  <li>
+                    → <strong>Scene API</strong> over REST, described by an
+                    OpenAPI 3.1 document, with live edits streamed as
+                    server-sent events.
+                  </li>
+                  <li>
+                    → <strong>Pascal API</strong> that serves the Architect in
+                    the OpenAI Responses and Chat Completions formats, with a
+                    cap on the credits a turn can spend.
+                  </li>
+                </ul>
+                <p>
+                  Setup for the hosted server is one line:{" "}
+                  <code>
+                    claude mcp add --transport http pascal https://editor.pascal.app/api/mcp
+                  </code>
+                  . The agent can create walls, rooms, openings and items,
+                  inspect the scene graph, validate the model before it saves,
+                  and upload or read project files.
+                </p>
+                <p>
+                  The pages also publish machine-readable versions for
+                  crawlers and agents: <code>/llms.txt</code>,{" "}
+                  <code>/agents.md</code> and <code>/index.md</code>, and
+                  errors come back as JSON with a code. This fits the workflow
+                  from our comparison of{" "}
+                  <Link href="/blog/design-skills-for-ai-agents-compared">
+                    design skills for AI agents
+                  </Link>{" "}
+                  and the guide to{" "}
+                  <Link href="/blog/design-to-code-ai-agents-guide">
+                    design to code with AI agents
+                  </Link>
+                  .
+                </p>
+
+                <h2 id="views-and-exports">
+                  Six views and the export list
+                </h2>
+                <p>
+                  One model answers six questions: 3D orbits the whole
+                  building, Plan cuts at 1.2 m with rooms zoned and prints as
+                  a PDF floor plan, Exploded pulls the levels apart, X-ray
+                  turns walls to glass, Section makes a live cut, and Walk
+                  puts you at eye height behind the doors.
+                </p>
+                <p>
+                  Publishing offers a view-only link anyone can walk in 3D
+                  without an account, or one iframe you can put on any site.
+                  Export formats run GLB, USDZ, STL, OBJ and IFC4, plus a PDF
+                  plan and 3D-print-ready parts. Import covers IFC,
+                  floor-plan images and Pascal Capture scans.
+                </p>
+                <p>
+                  IFC4 on both sides is what makes this usable outside the
+                  editor. The file goes to a BIM pipeline, and the STL goes to
+                  a slicer. The same trick we saw with{" "}
+                  <Link href="/freebies/bob">Bob</Link>, where one script
+                  serves a renderer and a printer at once.
+                </p>
+
+                <h2 id="free-and-paid">
+                  What is free and what costs credits
+                </h2>
+                <p>
+                  Building, editing and sharing are free. Personal accounts
+                  get up to 150 credits a day for the Architect. Paid plans
+                  replace the daily refill with a monthly pool: Starter is
+                  $10 a month for 2,000 credits, Pro drops to $100 for 25,000,
+                  and Max is $200 for 100,000. A $10 pack adds 500 credits
+                  that never expire, and the page notes the pack does not
+                  give access to Pro models.
+                </p>
+                <p>
+                  The important line is the first one. A person who traces a
+                  plan and edits walls by hand never needs a credit. The
+                  Architect and the hosted agents are the paid path, and the
+                  cap per turn means a run stops at the number you set.
+                </p>
+
+                <h2 id="running-locally">
+                  Running it locally or in Docker
+                </h2>
+                <p>
+                  The editor starts on your machine with one command:{" "}
+                  <code>npx @pascal-app/cli editor</code>. It brings its own
+                  project store and MCP connector, and the same editor
+                  self-hosts with Docker. Local projects stay on your machine
+                  unless you share them, which matters when the outline of a
+                  building is not something you want on a public server.
+                </p>
+                <p>
+                  ☛ For a designer, the fastest test is a traced floor plan on
+                  a project you already know, then one export to GLB. If the
+                  plan and the 3D view agree, the model is sound.
+                </p>
+
+                <h2 id="faq-pascal-editor">Frequently asked questions</h2>
+                <h3>Does Pascal Editor cost anything?</h3>
+                <p>
+                  Building, editing and sharing cost nothing, and personal
+                  accounts get up to 150 credits a day for the Architect.
+                  Paid plans from $10 a month add a monthly credit pool and
+                  Pro models. The source is MIT licensed on GitHub.
+                </p>
+                <h3>Can an AI agent edit my project?</h3>
+                <p>
+                  Yes. Connect it to the hosted MCP server at{" "}
+                  <code>https://editor.pascal.app/api/mcp</code> or to the
+                  REST Scene API with your own Pascal identity. Its edits land
+                  in the same project you open, so you can review, undo and
+                  keep going by hand.
+                </p>
+                <h3>Which formats can I export?</h3>
+                <p>
+                  GLB, USDZ, STL, OBJ and IFC4, plus 3D-print-ready parts or a
+                  PDF floor plan. A published project also bakes a web-ready
+                  copy for fast viewing and embedding. Import covers IFC,
+                  floor-plan images and capture scans.
+                </p>
+                <h3>Can I self-host it?</h3>
+                <p>
+                  Yes. <code>npx @pascal-app/cli editor</code> starts the
+                  editor locally with its own project store, and the same
+                  editor self-hosts with Docker. The viewer, editor, scene
+                  engine and MCP server are all published under MIT.
+                </p>
+
+                <h2 id="why-it-belongs-pascal-editor">
+                  Why it belongs in your bookmarks
+                </h2>
+                <p>
+                  Most 3D tools ask you to learn a modeling language before
+                  you see a building. This one hands you a grid, a plan tracer
+                  and a text prompt, then keeps the result editable in a
+                  browser tab. For anyone staging a model on a page, the{" "}
+                  <Link href="/blog/how-to-3d-animate-scroll">
+                    3D scroll animation tutorial
+                  </Link>{" "}
+                  shows how to use that asset once it is exported.
+                </p>
+                <p>
+                  It pairs with the rest of the reading here. The{" "}
+                  <Link href="/freebies/card-ui">BoardUI Cards</Link> gallery
+                  covers the interface blocks around such a model, and the{" "}
+                  <Link href="/templates/levitate">Levitate 3D kit for Figma</Link>{" "}
+                  has 3D items for presentations when the file needs a layout
+                  around it. The other <Link href="/freebies">free resources</Link>{" "}
+                  and <Link href="/code">design and code kits</Link> follow
+                  the same ship-it-yourself pattern.
+                </p>
+                <p>
+                  To see which patterns are landing in shipped products right
+                  now, browse the{" "}
                   <a
                     href="https://app.setproduct.com"
                     target="_blank"
