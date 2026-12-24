@@ -88,9 +88,12 @@ export default function ImageReview({ entry, alt = "", width, height, float }: P
       // float's bottom margin gets shoved left instead of down: the frame
       // leaves the right edge and the wrapping paragraph collapses to a
       // narrow column (measured: 393px float at x=562, text at 140px).
+      //
+      // A floating picker sits one layer above a full-width one: the box of the
+      // next full-width picker also slides under the float.
       style={
         floating
-          ? { position: "relative", zIndex: 3, clear: float }
+          ? { position: "relative", zIndex: 4, clear: float }
           : { display: "block", scrollMarginTop: 120, position: "relative", zIndex: 3 }
       }
     >

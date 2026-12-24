@@ -7,6 +7,7 @@ import { M3E_REVIEW, M3E_REVIEW_SLUG, type ReviewEntry } from "./m3e-review";
 import { TVC_REVIEW, TVC_REVIEW_SLUG } from "./tvc-review";
 import { RETRO_REVIEW, RETRO_REVIEW_SLUG } from "./retro-review";
 import { SKEUO_REVIEW, SKEUO_REVIEW_SLUG } from "./skeuo-review";
+import { TRENDS_COVER, TRENDS_REVIEW, TRENDS_REVIEW_SLUG } from "./trends-review";
 
 export type ReviewSet = {
   dir: string;
@@ -34,6 +35,13 @@ export const REVIEW_SETS: Record<string, ReviewSet> = {
   // Every frame of the skeuomorphism guide is picked and installed, so the
   // pickers are off. The entry stays as the record of what landed.
   [SKEUO_REVIEW_SLUG]: { dir: "skeuo", entries: SKEUO_REVIEW },
+  // Round six of the trends hub is installed (09 = F, 12 = F, 13 = F,
+  // 14 = F), so the pickers are off again. The entry stays as the record.
+  [TRENDS_REVIEW_SLUG]: {
+    dir: "trends",
+    entries: TRENDS_REVIEW,
+    cover: TRENDS_COVER,
+  },
 };
 
 /** A post has a review mode only while at least one image awaits a choice. */
@@ -65,7 +73,12 @@ export function coverReviewForSrc(src?: string): ResolvedEntry | null {
   if (!src) return null;
   const m = src.match(COVER_RE);
   if (!m) return null;
-  const set = REVIEW_SETS[m[1]];
-  const entry = set?.cover;
-  return entry ? { ...entry, name: entry.file, slug: m[1], dir: set.dir } : null;
+  // The cover file may be named differently from the post slug.
+  const slug = REVIEW_SETS[m[1]]
+    ? m[1]
+    : Object.keys(REVIEW_SETS).find((s) => REVIEW_SETS[s].cover?.file === `${m[1]}.webp`);
+  if (!slug) return null;
+  const set = REVIEW_SETS[slug];
+  const entry = set.cover;
+  return entry ? { ...entry, name: entry.file, slug, dir: set.dir } : null;
 }
