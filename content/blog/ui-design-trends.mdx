@@ -1,0 +1,476 @@
+---
+title: 'UI design trends 2027 with examples, what stays and what dies'
+description: 'UI design trends 2027 with real examples. See which to ship, which to skip and which are fading, with a product-fit table and a launch checklist.'
+slug: ui-design-trends
+date: '2026-12-24'
+author: Roman Kamushken
+coverImage: /blog/covers/ui-design-trends-2027.webp
+thumbImage: /blog/covers/thumbs/ui-design-trends-2027.webp
+coverImageAlt: 'The number 2027 built from glass, clay, pixel and blueprint digits'
+tags: []
+canonical: 'https://www.setproduct.com/blog/ui-design-trends'
+category: Design Trends
+subtitle: 'Ten trends worth a decision and one habit on its way out, with dated sources and a clear mark where the verdict is my opinion'
+metaTitle: 'UI design trends 2027 with examples, what stays and what dies'
+cardDescription: 'Eleven verdicts on 2027 interface trends, with dated sources, live products and notes on when to hold back.'
+relatedSlugs:
+  - ai-agent-ui-design-patterns
+  - liquid-glass-vs-glassmorphism
+  - retro-ui-design-guide
+inlineCta:
+  title: 'Found your trend? Pick the component next'
+  description: 'The UI guides hub sorts our component and style guides by the job they do, so you can go straight to the screen you are building.'
+  buttonText: 'Browse UI guides'
+  buttonLink: '/ui-guides'
+faq:
+  - question: What are the biggest UI design trends for 2027?
+    answer: >-
+      AI agents that ask for approval, generative UI, voice input with editable drafts,
+      command palettes, adaptive layouts and accessibility are the growing trends across
+      platforms. Material 3 Expressive is growing on Android. Liquid Glass stays on
+      navigation, and retro remains a niche. In my opinion, blueprint grids will hold on
+      developer sites.
+  - question: Which UI trends are going out of style in 2027?
+    answer: >-
+      The default AI look is fading: cream background, terracotta accent, serif headline
+      and three identical cards. That is a forecast, and you can test it by counting these
+      features across 20 new launches in June 2027. In my opinion, bento grids are also
+      losing ground, except where tiles differ in importance.
+  - question: Is Liquid Glass still worth using in 2027?
+    answer: >-
+      Yes, on navigation. Apple's Human Interface Guidelines tell designers to keep
+      Liquid Glass out of the content layer and use its effects sparingly. Tab bars and
+      floating controls over photos or maps suit it well. Tables, forms and long text
+      need a solid surface, because shapes showing through make words harder to read.
+  - question: What is generative UI?
+    answer: >-
+      Generative UI is an interface that an AI model assembles in response to a request,
+      such as a flight card with a Book button inside a chat. In the safer approach, the
+      model chooses from components your team already designed and fills them with data.
+      It suits occasional questions better than screens people use daily.
+  - question: Do small products need to follow accessibility laws?
+    answer: >-
+      It depends on where you sell. The European Accessibility Act has applied since 28
+      June 2025 and exempts service businesses with under 10 staff and up to €2 million
+      in turnover. US state and local bodies face WCAG 2.1 AA deadlines in 2027 and 2028.
+      Ask a lawyer about your case.
+  - question: How do I know if a UI trend fits my product?
+    answer: >-
+      Write down one thing users fail to do, then ask whether the trend removes that
+      failure. If it does, test it on one screen with 10% of users and compare completion
+      rate or errors with the old version. If you cannot name a failure, the trend is
+      decoration and can wait.
+  - question: How often should I update my product's UI?
+    answer: >-
+      Update a screen when its numbers or its platform change. A new Android rule, a
+      rising error rate or a new device shape are good reasons. A yearly restyle makes
+      regular users relearn the product for little return. Small releases behind a
+      feature flag keep the interface current and leave a way back.
+---
+
+<span class="blog_big-paragraph">UI design in 2027 is about control: agents do the work and ask before the costly step, chat replies arrive as working screens, and glass retreats to the navigation bar.</span>
+
+That is my forecast, and the rest of this page shows what it stands on. I graded ten trends and one habit that is on its way out. I checked the sources on 23 December 2026. Where I found no dated proof, the verdict is marked as my opinion.
+
+Building one specific part today? The [UI guides hub](/ui-guides) sorts our guides by component and style. The two questions I would settle first are [how an agent asks for permission](/blog/ai-agent-ui-design-patterns) and [where glass still belongs](/blog/liquid-glass-vs-glassmorphism).
+
+☞ A trend earns a place in your product when it removes a step or an error. Looking current is a weak reason to rebuild a screen.
+
+## The 2027 trend scorecard
+
+Seven of the eleven are growing. Pick the row that matches your product, then read the last column before you open a design file.
+
+<div class="blog-fit-table">
+
+| Trend | Verdict | Use it for | Hold back when |
+|---|---|---|---|
+| [AI agents](#ai-agents-that-ask-before-they-act) | Growing | Long tasks with a costly step | One step, easy to undo |
+| [Generative UI](#generative-ui-built-from-your-own-components) | Growing | Rare, one-off questions | People open the screen daily |
+| [Voice input](#voice-input-with-a-draft-you-can-edit) | Growing | Long notes, busy hands | Exact numbers, open offices |
+| [Liquid Glass](#liquid-glass-on-the-navigation-layer) | Staying | Bars over photos and maps | Tables, forms, long text |
+| [M3 Expressive](#material-3-expressive-on-android) | Growing | Players, mail, consumer Android | Banking and strict flows |
+| [Retro](#retro-ui-as-a-niche) | Niche | Brands with a story to tell | Dense work, checkout |
+| [Blueprint grid](#blueprint-grid-for-technical-brands) | Staying (opinion) | Developer landing pages | Plain columns would do |
+| [Command palette](#the-command-palette-goes-mainstream) | Growing | Tools with dozens of actions | Few commands, mostly phones |
+| [Adaptive layouts](#adaptive-layouts-for-every-window-size) | Growing | Apps on phones and foldables | One known monitor type |
+| [Accessibility](#accessibility-with-a-deadline) | Growing | Every product | Never |
+| [Default AI look](#what-quietly-dies-in-2027) | Fading | Throwaway prototypes | A real brand page |
+
+</div>
+
+Growing means I found a release from late 2026 or a platform rule that forces the change. Staying means the pattern has settled into one job. Niche works for a narrow set of brands. Fading is a forecast, and its section names the signal that would prove me wrong.
+
+![Empty refund form beside the same form filled by an agent](/blog/assets/ui-design-trends/refund-task-2026-vs-2027.webp)
+
+The refund above shows the year in one task. The form asks a person to fill three fields. The agent fills the same three fields by itself, then stops at the amount and waits for a click.
+
+## AI interfaces
+
+Three trends share one problem: software now acts or answers before anyone has checked it. The design work sits in the moment of checking.
+
+### AI agents that ask before they act
+
+**Verdict: growing.** The chat window is losing its place as the main screen for agents. A queue is taking over, because people now run more than one agent at a time and need to see which one is stuck.
+
+Linear shipped the clearest version. Its [Workbench beta of 17 December 2026](https://linear.app/changelog/2026-12-17-orbit-launches) promises to "run local and cloud agents in parallel, see which need your attention". Cursor went after responsibility [ten days earlier](https://cursor.com/changelog/multiplayer-slack): its agent acts on behalf of the person steering it, and approval requests go to that person.
+
+Claude Code covers part of the way back. Its [`/rewind` command](https://code.claude.com/docs/en/checkpointing) restores the conversation, the files Claude edited, or both. A sent email or a payment needs an undo of its own.
+
+![Logistics agent queue with one task waiting for human approval](/blog/assets/ui-design-trends/agent-queue-approval.webp)
+
+In the freight queue above, two agents run and one has finished. Only the rebooking needs a human, so it gets the single accent color. The card gives the reason, the new date and the extra cost. That is enough to decide without opening a log.
+
+To build it:
+
+❶ Sort tasks by who has to act next, and put "needs you" on top.
+
+❷ Ask once, right before the step that spends money or reaches another person.
+
+❸ Show the price of a yes next to the button, in dollars or days.
+
+❹ State how long undo works. "Undo until 18:00" is a promise a user can plan around.
+
+☛ An agent that asks about every step trains people to click Approve without reading.
+
+**Skip it** when the task takes one step and is easy to reverse. Renaming a file needs a text field. Our guide to agent UI patterns covers plans, permissions and failure states.
+
+### Generative UI built from your own components
+
+**Verdict: growing.** Generative UI means the model answers with an interface: a card, a form or a chart you can use inside the conversation. In 2027 the safe version assembles that answer from parts your team has already designed.
+
+![Flight card split into separate layers for route, price and buttons](/blog/assets/ui-design-trends/generated-flight-card.webp "float-right 1536x2048")
+
+The plumbing became standard this year. [MCP Apps](https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/) launched on 26 January 2026 as the first official extension of the Model Context Protocol, and ChatGPT, Claude, Goose and VS Code support it. One widget can now appear in all four.
+
+Google's A2UI format handles the design side. The model picks components from your catalog and sends plain data, with no code to execute. Notion joined on 16 December 2026 with a beta of Custom Blocks.
+
+Your component library therefore becomes the vocabulary of the model, and vague names produce vague screens. Three habits help:
+
+→ Name components by job. `PriceSummary` tells a model more than `Card2`.
+
+→ Write one line on when to use each part, and one on when to avoid it.
+
+→ Limit a generated card to one decision and two buttons, like the flight card shown here.
+
+If the library is still a blank page, [Nocra](/templates/nocra) is our Figma kit for AI products, with 1200+ components to name and prune.
+
+**Skip it** for screens people open every day. They remember where things are, and a layout that rearranges itself breaks that memory. The design system vocabulary for agents goes deeper on naming.
+
+### Voice input with a draft you can edit
+
+**Verdict: growing.** Speech has become a normal way to write a long prompt or a note. The part worth designing starts after the person stops talking.
+
+Two late 2026 releases show the split. Cursor added [Voice Chat](https://cursor.com/changelog/voice-chat) on 6 November, so you can talk to an agent while it works, and kept dictation as a separate feature. [Raycast 2.17](https://www.raycast.com/changelog/macos/2-17), released on 15 December, lets you choose how far it rewrites your dictation: None, Light or Strong.
+
+![Vet clinic app turning a dictated note into editable text](/blog/assets/ui-design-trends/voice-note-review.webp)
+
+The vet app above treats the transcript as a draft. It sorts the speech into sections and flags the weight, since a wrong digit there could change a dose. The note becomes a record only after someone signs it.
+
+→ Show the text before anything is sent or saved.
+
+→ Mark numbers and names for review, because a mistake there costs the most.
+
+→ Keep the keyboard one tap away, with the draft intact.
+
+→ Say whether the text was rewritten, and offer the original.
+
+**Skip it** in open offices, for private data and wherever an exact number is the whole input. Typing 11.4 is faster than checking it. The prompt input guide covers the field itself.
+
+## Visual language
+
+Four styles, and each one has found its place. The mistake I expect to see most in 2027 is a good style applied one layer too deep.
+
+### Liquid Glass on the navigation layer
+
+**Verdict: staying, in navigation only.** Apple's own rules now settle the argument. The [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/materials) say "Don't use Liquid Glass in the content layer" and ask designers to use its effects sparingly.
+
+![Hiking app map with a trail and a floating glass tab bar](/blog/assets/ui-design-trends/glass-tab-bar-photo.webp "float-right 1080x1440")
+
+There is one exception. A slider or a toggle inside content may turn to glass while a finger is on it, then settle back. That small moment of tactile depth is the part of skeuomorphism worth keeping.
+
+iOS 27 moved in the same direction. It raised the contrast of the material and gave people a slider for its look, so your bar has to survive settings you did not choose.
+
+The hiking screen shows the right conditions: a photo underneath, a few short labels on top, and a dark tint that keeps white text readable.
+
+→ Put glass on bars and floating controls that sit above scrolling content.
+
+→ Test the bar over your brightest photo and your darkest one.
+
+→ Check it with Reduce Transparency switched on.
+
+→ Keep one glass layer per screen.
+
+![Two cropped recipe screens showing glass under text and on tabs](/blog/assets/ui-design-trends/glass-content-vs-navigation.webp)
+
+The recipe pair shows the cost of going deeper. On the left, tomato shapes show through the ingredient list. On the right, the list sits on solid cream and only the tab bar is glass.
+
+**Skip it** for tables, forms and long text. Our comparison of liquid glass and glassmorphism explains which material you are looking at. For the older frosted style, with blur and contrast settings, the glassmorphism guide covers it.
+
+### Material 3 Expressive on Android
+
+**Verdict: growing on Android.** Expressive is Google's louder version of Material 3, with bigger key buttons, shapes that change with state and springy motion. Large type does the rest of the work.
+
+The good news is that Google tested it. Its [design research](https://design.google/library/expressive-material-design-google-research) covers 46 studies with more than 18,000 participants. In an eye-tracking test of 10 apps, people spotted key elements up to four times faster. Read that number with care, because it measures finding a button, and "up to" describes the best case.
+
+Claude for Android is the example I would study, because two informed people describe it differently. On 23 November 2026 [9to5Google wrote](https://9to5google.com/2026/11/23/claude-android-material-3-update/) that the redesign is "not a full embrace of Google's design language" and saw no obvious Material You colors. The same day Robert Bye, a product manager at Anthropic, [said the team](https://x.com/RobertJBye/status/2124961333494124589) "went full Material 3 Expressive".
+
+Both can be right. The components follow Google, and the color theme stays Anthropic's. I would copy that split.
+
+![Podcast player screen beside circle, square and flower state buttons](/blog/assets/ui-design-trends/expressive-player-states.webp)
+
+In the podcast player, shape carries the state. A circle means paused, a rounded square means playing and a scalloped flower means finished. The button stays in one place, so the thumb never has to search.
+
+❶ Find the one action people open the screen for, and make it the largest thing there.
+
+❷ Give each state its own shape, then back it up with an icon.
+
+❸ Leave everything else in standard Material 3.
+
+**Skip it** for banking and strict flows. Google says so itself: the approach is "not a one-size-fits-all solution", and what suits a media player might not suit a bank. On iOS the shapes read as a port. Tokens and component specs are in the [Material 3 Expressive guide](/blog/material-3-expressive-guide).
+
+### Retro UI as a niche
+
+**Verdict: niche, and healthy there.** Retro works when the old interface says something true about the brand.
+
+![Retro music mixer window with grey bevels and teal title bar](/blog/assets/ui-design-trends/retro-mixer-window.webp "float-right 2048x2048")
+
+Two small launches from late 2026 show the niche is alive. [MakeWorks 98](https://makeworks98.com/), an office game set on a late-90s desktop, [reached Hacker News](https://news.ycombinator.com/item?id=50378506) on 5 November. [Burn CD Online](https://burncdonline.com/), a mix CD maker built as a Windows 98 wizard, [followed on 5 December](https://news.ycombinator.com/item?id=50774342). In both, the subject comes from the same decade as the interface.
+
+The bigger example is older. PostHog rebuilt its website as a desktop operating system in September 2025, and [the launch post](https://posthog.com/blog/why-os) called it "initially a jarring experience". That is the best argument for keeping retro away from checkout.
+
+Playdate gets there from the hardware side. The handheld has a 400 by 240 screen with 1-bit color, so its pixel look is a fact about the device.
+
+A music mixer is another natural home. Faders and bevels already belong to the subject, and the window needs only a handful of words.
+
+→ Start with one retro element, such as a title bar or a button.
+
+→ Keep body text in a modern typeface.
+
+→ Leave focus rings and error messages alone.
+
+**Skip it** on dense work screens and anywhere people pay. Clay and other soft 3D looks follow the same rule: fine for a mascot or an empty state, tiring in a table. The [retro UI guide](/blog/retro-ui-design-guide) has the six types with CSS, and the retro-brutalist guide covers the rougher branch.
+
+### Blueprint grid for technical brands
+
+**Verdict: staying, in my opinion.** I found strong references for this style and no dated launch from late 2026, so treat the verdict as a judgment call.
+
+The blueprint look exposes the page structure: thin grid lines, small crosses where they meet, square corners and captions such as "Fig. 1".
+
+Two references are worth an hour. Vercel ships the pattern as a [Grid component](https://vercel.com/geist/grid) in its Geist design system, guides included. Stripe's [developer blog](https://stripe.dev/) uses the drawn-diagram side of the style, where a figure explains how something works.
+
+![Hookyard API page with Fig. 1 retry chart and Fig. 2 replay diagram](/blog/assets/ui-design-trends/blueprint-api-landing.webp)
+
+The Hookyard page is invented, and it follows the rule that separates this style from wallpaper: every line does a job. Grid lines divide real cells. Figure 1 plots the retry delay in seconds, and Figure 2 shows how a replay travels.
+
+To keep it useful:
+
+→ Draw lines only where content starts or ends.
+
+→ Number a figure when the text refers to it.
+
+→ Hold the lines back in color so the headline wins.
+
+→ On phones, drop the vertical lines first.
+
+**Skip it** when plain columns would do the job. Vercel's own documentation calls Grid "overkill when guides aren't visible". I would also skip it for consumer brands, since a technical drawing next to a skincare photo only confuses the message. Line weights and code live in the [blueprint grid guide](/blog/complete-guide-to-blueprint-grid-design).
+
+## Structure and control
+
+These three trends rarely make mood boards. They decide whether people can reach a feature at all, so I would fund them before any of the four styles above.
+
+### The command palette goes mainstream
+
+**Verdict: growing.** The palette used to be a perk for power users. GitHub changed its status on 1 December 2026, when it [released a rebuilt version to everyone](https://github.blog/changelog/2026-12-01-a-rebuilt-command-palette-is-now-generally-available/) after five years in preview.
+
+The details of that release matter more than the date. GitHub fixed problems that blocked screen reader and keyboard users, and it let people change the shortcut. Ctrl+K or Command+K opens it from any page. Windows users have a system-wide version in PowerToys.
+
+![Command palette open over an issue tracker with matching actions listed](/blog/assets/ui-design-trends/command-palette-tracker.webp)
+
+The tracker above gets the order right. Typing "assign" brings up actions first and matching issues second, because a verb signals that the person wants to do something. The selected row shows its own shortcut, so the palette teaches people to stop needing it.
+
+❶ List every action in the product, including the ones buried in settings.
+
+❷ Add the words people type. "Assign", "give to" and "owner" should all find the same row.
+
+❸ Show recent commands before the first keystroke.
+
+❹ Put a visible search button in the header, with the shortcut printed on it.
+
+**Skip it** when the product has a handful of commands or lives mostly on phones. A palette also cannot rescue confusing navigation. It only helps people who already know the name of the thing they want. Ranking and empty states are in the [command palette guide](/blog/command-palette-ui-design-guide).
+
+### Adaptive layouts for every window size
+
+**Verdict: growing, and partly mandatory.** Android 16 already ignored an app's limits on orientation and resizing on screens from 600dp wide, and it let developers opt out. [Android 17 removes the opt-out](https://developer.android.com/about/versions/17/changes/ff-restrictions-ignored) for apps that target it, so a portrait lock stops working there. Games are exempt, and users can still choose an app's default behavior in the aspect ratio settings.
+
+Apple added its own pressure. The [iPhone Duo](https://www.apple.com/newsroom/2026/09/apple-unveils-iphone-duo/) is the first folding iPhone and opens to 7.6 inches, so one app now meets two screen shapes in a single session. In October 2026 the Human Interface Guidelines also gained advice on touch input for the Mac.
+
+![One mail app shown on phone, foldable and laptop screens](/blog/assets/ui-design-trends/adaptive-mail-three-widths.webp)
+
+The mail app follows one idea across three widths: add a pane when there is room, and leave the panes themselves alone. The phone shows the list. The foldable adds the open message, split exactly at the fold. The laptop adds folders.
+
+Android's documentation names three layouts to begin with: list-detail, feed and supporting pane. Most work apps are the first one.
+
+→ Choose breakpoints by window width. The device name tells you little once windows can be resized.
+
+→ Keep buttons and text away from the fold.
+
+→ Save the selected item and scroll position when the layout changes.
+
+→ Size targets for fingers even on laptops.
+
+**Skip it** for an internal tool that runs on one known type of monitor. Spend that time on density, and use the dashboard UI guide for it.
+
+### Accessibility with a deadline
+
+**Verdict: growing, and there is no skip case.** The web is getting worse at this while the law gets stricter. [WebAIM's 2026 scan](https://webaim.org/projects/million/) of one million home pages found low-contrast text on 83.9% of them, up from 79.1% a year earlier. The average page had 56.1 detectable errors.
+
+![Water bill payment form comparing a colour only error with four signals](/blog/assets/ui-design-trends/accessible-payment-error.webp "float-right 1536x2048")
+
+Now the dates. US state and local governments serving 50,000 people or more must meet WCAG 2.1 AA by [26 April 2027](https://www.ada.gov/resources/2024-03-08-web-rule/), and smaller ones follow a year later. If you sell software to a city, its deadline becomes a line in your contract. The European Accessibility Act has applied since 28 June 2025.
+
+Good work here is often invisible. On 8 October 2026 GitHub changed its issue and pull request timelines so that screen readers announce them as lists, with a count and a position. When more entries load, the user hears "11 new items loaded".
+
+The water bill form shows the visible half. The message says "Add 4 digits", which is an instruction. The error has an icon, a thick border and words, so color is only one of four signals.
+
+→ Fix contrast in your color tokens first. One change repairs every screen.
+
+→ Complete your main flow using only the keyboard.
+
+→ Write errors that name the next action.
+
+☛ Do not buy an overlay widget as a substitute for repairs. The faulty markup stays underneath.
+
+Blocked and locked screens need the same clarity, and the [guide to permission states](/blog/permission-states-in-saas-ui) covers them.
+
+## What quietly dies in 2027
+
+**Verdict: fading.** My forecast is that the default AI look loses its value first. You know the page: cream background, terracotta accent, a polite serif headline, a tiny line of spaced capitals above it and three identical cards below.
+
+Each piece is fine alone. Together they say that nobody made a choice. A visitor who has seen the same page four times this week learns nothing about your product from the fifth.
+
+The strongest evidence comes from the toolmakers. Anthropic publishes a [frontend design skill](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md) for its models on GitHub, and that file lists the cream and terracotta page, down to a background near `#F4F1EA`, among the defaults to avoid unless a brief asks for them.
+
+![Two full landing pages, a cream template page and a Kestrel coffee page](/blog/assets/ui-design-trends/default-hero-vs-own-hero.webp)
+
+Compare the two coffee pages. The left one could sell coffee, software or insurance. The right one says "Roasted Tuesday, posted Wednesday", shows the bag and names the price.
+
+Three moves get you out of the default:
+
+❶ Write the headline from a fact that only your company can claim.
+
+❷ Show the product itself in the first screen, at a size that lets people inspect it.
+
+❸ Choose one element to push hard, such as color, type or hand-drawn art, and keep the rest quiet.
+
+The bento grid is next, in my opinion. I have no dated proof for that, only a sense that it became an automatic choice. It still works when the tiles differ in importance. Six equal boxes with six icons are a feature list in costume, and the bento grid guide shows how to size them by weight.
+
+**How to check this forecast.** In June 2027, open 20 new AI product launches and count the pages with a pale cream background and three matching cards. If more than half still use them, I was early. My own evidence has a gap as well: I can point to the warnings, and I have no reliable count of how many sites use the look today.
+
+**Keep the default** for a prototype you plan to throw away. It is quick and readable, which suits a test. The full story is in [why every AI startup looks the same](/blog/why-every-ai-startup-looks-the-same).
+
+## Which trends fit your product
+
+Start with one trend. The table gives my first pick for four product types, plus the one I would leave out.
+
+<div class="blog-fit-table">
+
+| Product | Adopt first | Skip for now | Why |
+|---|---|---|---|
+| SaaS | AI agents | Retro | Long tasks repeat daily, and dense screens need calm |
+| Fintech | AI agents, amount check | M3 Expressive | The agent prepares a payment, and a person confirms the sum |
+| Mobile app | Adaptive layouts | Command palette | Foldables change the screen, and phones lack a keyboard |
+| Landing page | Blueprint grid | AI agents | Structure explains a technical product in one scroll |
+
+</div>
+
+![Four product types with the trend to adopt and the one to skip](/blog/assets/ui-design-trends/trend-fit-map.webp)
+
+These are my judgment calls, so argue with them. The landing page row assumes a technical startup. A bakery should ignore the grid and buy a good photograph.
+
+Accessibility has no row because it applies to all four. In fintech, the agent may fill in the transfer, and the confirmation has to repeat the exact amount and the recipient before any money moves.
+
+Two products in one? Judge each surface by itself. A SaaS company can run agents in the app and a blueprint grid on the marketing site.
+
+If you want to see a style on more screens before you commit, our [AI inspiration gallery](https://app.setproduct.com) collects interface concepts generated with AI. Use them as sketches for direction, and look at live products like the ones linked above for proof that a pattern works.
+
+## How to adopt a trend without a redesign
+
+Change one screen, for a small share of users, with a way back. A trend that cannot survive that test would not have survived a full redesign.
+
+![Feature flag panel with ten percent rollout and a rollback button](/blog/assets/ui-design-trends/feature-flag-rollout.webp "float-right 2048x2048")
+
+❶ **Name the problem.** Write one sentence about what people fail to do today. If you cannot, stop here.
+
+❷ **Pick one screen** where that failure happens often enough to measure.
+
+❸ **Record the current number.** Completion rate, time on task or errors will do.
+
+❹ **Build it from your tokens.** New colors and radii belong in variables, so removing them later takes one edit.
+
+❺ **Release behind a feature flag** to 10% of users, as the panel shows.
+
+❻ **Set the rollback rule first.** Decide which number ends the test while you are still calm about it.
+
+❼ **Wait two weeks** before you judge the number, so the novelty can wear off.
+
+Then widen the release or roll it back, and write down why. Regular users deserve a warning as well: tell them what moved, and let them keep the old view for a while if their work depends on it.
+
+☞ If the number drops, roll back and keep the note. Nine users in ten never saw the change.
+
+## Before you ship
+
+Run this list on the finished screen. Each line can be checked in a few minutes.
+
+→ The trend solves the problem you wrote down in step one.
+
+→ An agent shows the cost and the undo window before it acts.
+
+→ Generated cards use only components from your library.
+
+→ Dictated text can be edited before it is saved.
+
+→ Glass appears on navigation and nowhere under body text.
+
+→ Body text reaches 4.5:1 contrast in light and dark themes.
+
+→ The main flow works by keyboard, with a visible focus ring.
+
+→ The layout holds at phone, foldable and laptop widths.
+
+→ Motion respects the reduced motion setting.
+
+→ Every error message names the next action.
+
+→ With the logo covered, a colleague can still tell whose product it is.
+
+→ The feature flag turns off, and you have tried it.
+
+## Frequently asked questions
+
+### What are the biggest UI design trends for 2027?
+
+AI agents that ask for approval, generative UI, voice input with editable drafts, command palettes, adaptive layouts and accessibility are the growing trends across platforms. Material 3 Expressive is growing on Android. Liquid Glass stays on navigation, and retro remains a niche. In my opinion, blueprint grids will hold on developer sites.
+
+### Which UI trends are going out of style in 2027?
+
+The default AI look is fading: cream background, terracotta accent, serif headline and three identical cards. That is a forecast, and you can test it by counting these features across 20 new launches in June 2027. In my opinion, bento grids are also losing ground, except where tiles differ in importance.
+
+### Is Liquid Glass still worth using in 2027?
+
+Yes, on navigation. Apple's Human Interface Guidelines tell designers to keep Liquid Glass out of the content layer and use its effects sparingly. Tab bars and floating controls over photos or maps suit it well. Tables, forms and long text need a solid surface, because shapes showing through make words harder to read.
+
+### What is generative UI?
+
+Generative UI is an interface that an AI model assembles in response to a request, such as a flight card with a Book button inside a chat. In the safer approach, the model chooses from components your team already designed and fills them with data. It suits occasional questions better than screens people use daily.
+
+### Do small products need to follow accessibility laws?
+
+It depends on where you sell. The European Accessibility Act has applied since 28 June 2025 and exempts service businesses with under 10 staff and up to €2 million in turnover. US state and local bodies face WCAG 2.1 AA deadlines in 2027 and 2028. Ask a lawyer about your case.
+
+### How do I know if a UI trend fits my product?
+
+Write down one thing users fail to do, then ask whether the trend removes that failure. If it does, test it on one screen with 10% of users and compare completion rate or errors with the old version. If you cannot name a failure, the trend is decoration and can wait.
+
+### How often should I update my product's UI?
+
+Update a screen when its numbers or its platform change. A new Android rule, a rising error rate or a new device shape are good reasons. A yearly restyle makes regular users relearn the product for little return. Small releases behind a feature flag keep the interface current and leave a way back.
